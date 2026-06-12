@@ -6,4 +6,6 @@ _site
 _build.qmd
 /.quarto/
 _book/
-renv/library
+Thumbs.db
+
+**/*.quarto_ipynb

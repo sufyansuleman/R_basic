@@ -7,6 +7,30 @@ source(here::here("R/functions.R"))
 source(here::here("R/load-packages.R"))
 ```
 
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
+
+**Estimated time:** ~45 minutes
+
+**By the end of this session you'll be able to:**
+
+-   Create numeric, character, and logical vectors using `c()`.
+-   Access, add, remove, and change elements of a vector using square
+    bracket `[ ]` indexing.
+-   Explain what a *factor* is and how its *levels* relate to
+    categorical data.
+-   Create an ordered factor and convert between factors, characters,
+    and numbers.
+
+**Before you start:** [R Markdown Basics](rmarkdown-basics.qmd) -- you
+should have a `workbook.Rmd` file ready to type your code into.
+
+**Self-paced tip:** This session introduces a small "fruit shop"
+dataset that we'll keep coming back to in later sessions -- as a data
+frame, a CSV file, and a chart. Take your time getting comfortable with
+it here.
+:::
+
 ## Creating and Manipulating Vectors
 
 Vectors are fundamental data structures in R, which allow you to store
@@ -54,6 +78,25 @@ numeric_vector[2]
 # the answer is  3
 ```
 
+The diagram below shows how indexing works for `numeric_vector <- c(1,
+3, 5, 7, 9)`. Notice that R starts counting from **1**, not 0:
+
+```{mermaid}
+flowchart LR
+    subgraph numeric_vector
+        direction LR
+        A["[1]\n1"] --- B["[2]\n3"] --- C["[3]\n5"] --- D["[4]\n7"] --- E["[5]\n9"]
+    end
+    Q["numeric_vector[2]"] -.-> B
+```
+
+::: {.callout-tip title="Try it yourself"}
+Using the same `numeric_vector`, try `numeric_vector[1]` and
+`numeric_vector[5]` in your console. What do you get? Now try
+`numeric_vector[6]` -- what happens when you ask for an index that
+doesn't exist?
+:::
+
 ### Manipulating Vectors
 
 There are various ways to manipulate vectors in R. Some of them include:
@@ -83,7 +126,19 @@ assigning a new value to it.
 numeric_vector[3] <- 10  # numeric_vector is now c(2, 3, 10, 5, 6)
 ```
 
-## Excercise 3
+::: {.callout-warning title="Common Mistakes"}
+-   **Forgetting `c()`.** `my_vector <- 1, 2, 3` is invalid R -- you must
+    write `my_vector <- c(1, 2, 3)`. `c()` is what *combines* the
+    individual values into one vector.
+-   **Indexing from 0.** Unlike some other languages, R's first element
+    is at position `[1]`, not `[0]`. `my_vector[0]` doesn't give you the
+    first element -- it returns an empty vector.
+-   **Mixing types without realising it.** `c(1, 2, "3")` silently
+    converts everything to character (`"1" "2" "3"`), because all
+    elements of a vector must share the same type.
+:::
+
+## Exercise 3
 
 Now it's your turn to practice!
 
@@ -95,7 +150,7 @@ Now it's your turn to practice!
 5.  Change the last element of your vector to a different food item.
 6.  On every step verify the output, is it what you expected?
 
-::: {.callout-tip collapse="true" title="Excercise 3: Click to see solution"}
+::: {.callout-tip collapse="true" title="Exercise 3: Click to see solution"}
 ```{r}
 
 # 1. Create a character vector with names of three of your favorite fruits.
@@ -105,7 +160,7 @@ favorite_fruits <- c("Apple", "Banana", "Cherry")
 second_fruit <- favorite_fruits[2]
 print(second_fruit)
 
-# 4. Add another favorite fruit to your vector.
+# 3. Add another favorite fruit to your vector.
 favorite_fruits <- c(favorite_fruits, "Date")
 print(favorite_fruits)
 
@@ -113,7 +168,7 @@ print(favorite_fruits)
 favorite_fruits <- favorite_fruits[-1]
 print(favorite_fruits)
 
-# 4. Change the last element of your vector to a different fruit item.
+# 5. Change the last element of your vector to a different fruit item.
 
 favorite_fruits[3] <- "Elderberry"
 print(favorite_fruits)
@@ -139,6 +194,17 @@ the name of a fruit. In R, each basket is like a *level* of a factor.
 The factor is the concept of "fruit types". If you have three types of
 fruits---apples, bananas, and cherries---then your factor has three
 levels: "Apple", "Banana", and "Cherry".
+
+The diagram below shows this relationship: the *factor* "fruit type" is
+the overall container, and "Apple", "Banana", and "Cherry" are its
+*levels* -- the distinct categories it can hold:
+
+```{mermaid}
+flowchart TD
+    F["Factor: fruit type"] --> L1["Level: Apple"]
+    F --> L2["Level: Banana"]
+    F --> L3["Level: Cherry"]
+```
 
 **Why Use Factors?**
 
@@ -200,7 +266,7 @@ plotly_visual
 
 ```
 
-**Practical Example: Fruit Count Chart without factor levles** In this
+**Practical Example: Fruit Count Chart without factor levels** In this
 example, we didn't specify to R that our data should be treated as
 categorical with distinct factor levels. Instead, we've labeled all
 entries simply as "All Fruits," akin to placing various fruits into one
@@ -249,7 +315,7 @@ fruit_vector <- c("Apple", "Banana", "Cherry", "Apple", "Cherry", "Banana", "Ban
 ```
 
 ```{r}
-fruit_vector #  you can get the value of a vector just by runnin gits name in console or in the code chunk
+fruit_vector #  you can get the value of a vector just by running its name in console or in the code chunk
 ```
 
 **Convert the vector to a factor**
@@ -401,7 +467,7 @@ depends on what you need at the moment:
     do some sort of calculation where categories are represented by
     numbers.
 
-### Excercise 4
+### Exercise 4
 
 Now, practice what you've learned!
 
@@ -411,7 +477,7 @@ Now, practice what you've learned!
 4.  Get a summary of your ordered factor.
 5.  Convert the factor back to a character vector.
 
-::: {.callout-tip collapse="true" title="Excercise 4: Click to see solution"}
+::: {.callout-tip collapse="true" title="Exercise 4: Click to see solution"}
 ```{r}
 
 # 1. Create a factor variable with your favorite colors.
@@ -422,11 +488,11 @@ color_factor <- factor(favorite_colors)
 color_levels <- levels(color_factor)
 color_levels  # Output: "Blue" "Green" "Red"
 
-# 5. Create an ordered factor with levels "Low", "Medium", "High".
+# 3. Create an ordered factor with levels "Low", "Medium", "High".
 ordered_vector <- c("Low", "Medium", "High", "Medium", "Low")
 ordered_factor <- factor(ordered_vector, ordered = TRUE, levels = c("Low", "Medium", "High"))
 
-# 5. Get a summary of your ordered factor.
+# 4. Get a summary of your ordered factor.
 ordered_summary <- summary(ordered_factor)
 ordered_summary  # Output: a table showing the counts of each level
 
@@ -436,4 +502,39 @@ char_vector  # Output: "Low" "Medium" "High" "Medium" "Low"
 
 ```
 :::
+
+## Summary & Self-Check
+
+**Key takeaways:**
+
+-   A **vector** is created with `c()` and stores multiple values of the
+    same type in a specific order.
+-   R uses **1-based indexing**: `my_vector[1]` is the first element, not
+    the second.
+-   Square brackets `[ ]` let you access, add, remove (`[-1]`), and
+    change elements of a vector.
+-   A **factor** stores categorical data; its **levels** are the set of
+    distinct categories it can take, even if some levels don't appear in
+    the data.
+-   An **ordered factor** (`ordered = TRUE`) remembers the ranking of its
+    levels (e.g. "Low" \< "Medium" \< "High"), which matters for sorting
+    and analysis.
+-   Factors can be converted to characters (`as.character()`) or numbers
+    (`as.numeric()`) depending on what you need to do next.
+
+**Check your understanding:**
+
+For `numeric_vector <- c(1, 3, 5, 7, 9)`, what does `numeric_vector[3]`
+return? `r fitb(c("5"))`
+
+What is the term for the distinct categories that a factor can take
+(e.g. "Apple", "Banana", "Cherry")?
+`r mcq(c("indices", "vectors", answer = "levels", "objects"))`
+
+True or false: in R, `my_vector[0]` returns the first element of
+`my_vector`. `r torf(FALSE)`
+
+**What's next:** Continue to [Data Frames and Lists](df-lists.qmd),
+where you'll combine vectors like `fruits` and `counts` into a single
+`fruit_data` data frame.
 

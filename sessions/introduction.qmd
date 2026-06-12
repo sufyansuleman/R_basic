@@ -7,6 +7,28 @@ source(here::here("R/functions.R"))
 source(here::here("R/load-packages.R"))
 ```
 
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
+
+**Estimated time:** ~45 minutes (plus time to download and install R and
+RStudio)
+
+**By the end of this session you'll be able to:**
+
+-   Explain what R and RStudio are, and how they work together.
+-   Install R and RStudio on your computer.
+-   Identify the four main panes of the RStudio interface.
+-   Know where to look if something goes wrong during installation.
+
+**Before you start:** Nothing -- this is the first session!
+
+**Self-paced tip:** Downloading and installing software can take a
+while, depending on your internet connection. If R and RStudio are
+already installed on your computer, skim the installation steps to make
+sure your versions are reasonably up to date, then focus on the
+interface tour.
+:::
+
 ## Introduction to R
 
 R is a powerful programming language primarily used for statistical
@@ -65,6 +87,14 @@ individuals to interact with and learn R. Lets understand this with and
 example, R and RStudio are like a car and its dashboard respectively. R
 is the engine that powers your data analysis tasks, while RStudio is the
 dashboard that helps you interact with that engine more easily.
+
+```{mermaid}
+flowchart LR
+    You(["You"]) -- "1. write code in" --> RStudio["RStudio\n(the dashboard)"]
+    RStudio -- "2. sends code to" --> R["R\n(the engine)"]
+    R -- "3. returns results to" --> RStudio
+    RStudio -- "4. displays results to" --> You
+```
 
 ### R: The Engine
 
@@ -181,6 +211,19 @@ how to install it:
 This setup ensures you have both R and RStudio ready for use, providing
 a complete environment for your R programming journey.
 
+::: {.callout-warning title="Common Mistakes"}
+-   **Installing RStudio without installing R first.** RStudio is just
+    the dashboard -- it needs R (the engine) to actually run. Always
+    install R first, then RStudio.
+-   **Downloading from an unofficial site.** Only download R from
+    [CRAN](https://cran.r-project.org/) and RStudio from
+    [posit.co](https://posit.co/download/rstudio-desktop/). Other sites
+    may host outdated or modified versions.
+-   **Opening "R" instead of "RStudio".** Windows installs both as
+    separate programs. For this course, always open **RStudio** -- it
+    will use the R engine in the background automatically.
+:::
+
 ## Navigating the RStudio Interface
 
 When you open RStudio it looks like this
@@ -268,3 +311,34 @@ Community](https://community.rstudio.com/) R-bloggers for articles and
 tutorials from various R bloggers
 [R-bloggers](https://www.r-bloggers.com/) Twitter for the latest news
 and updates [Twitter](https://twitter.com/rstats)
+
+## Summary & Self-Check
+
+**Key takeaways:**
+
+-   R is the engine that does the calculations; RStudio is the dashboard
+    you use to control it -- you write code in RStudio, which sends it
+    to R and displays the results back to you.
+-   You install R first, then RStudio, always from their official sites
+    (CRAN and posit.co).
+-   RStudio's interface has four main panes: **Console** (run code
+    directly), **Script/Source** (write and save code), **Environment/
+    History** (see your objects), and **Files/Plots/Packages/Help**.
+-   If something doesn't look right, the [Troubleshooting &
+    FAQ](../appendix/troubleshooting.qmd) appendix and the R community
+    links above are good places to ask for help.
+
+**Check your understanding:**
+
+Which of these best describes the relationship between R and RStudio?
+`r mcq(c("They are two unrelated programming languages", "RStudio replaces R entirely and you no longer need R", answer = "RStudio is an interface (IDE) that makes R easier to use", "R is a package installed inside RStudio"))`
+
+True or false: you must have RStudio installed before you can use R at
+all. `r torf(FALSE)`
+
+The pane where you can type R code directly and see results immediately
+is called the `r fitb(c("console", "Console"), ignore_case = TRUE)`
+pane.
+
+**What's next:** Head to [Basic R Syntax and
+Operations](basic-syntax.qmd) to write your first lines of R code.

@@ -11,6 +11,67 @@ advanced programming and statistical analysis in R, setting you up for a
 world of opportunities and deeper exploration in this powerful
 programming language.
 
+## How to Use This Course {.unnumbered}
+
+This is a **self-paced course** -- there's no instructor, no fixed
+schedule, and no deadline. You decide when to start, when to pause, and
+when to continue. Most learners complete the whole course in roughly
+**6-9 hours**, but take whatever pace feels comfortable. Little and
+often (e.g. one session a day) tends to work better than cramming.
+
+### The course at a glance
+
+The course is organised into **3 modules** made up of **9 sessions**.
+Head to the [Course Roadmap](programme/roadmap.qmd) for the full
+breakdown, time estimates, and a few suggested pacing plans.
+
+-   **Module 1 -- Getting Started**: install R and RStudio, learn the
+    basic building blocks of the language, and start writing your work
+    in R Markdown.
+-   **Module 2 -- Working with Data**: store and manipulate data using
+    vectors, factors, data frames, and lists, and learn how to extend R
+    with packages.
+-   **Module 3 -- Data in Action**: import real data, explore and clean
+    it, visualise it, and learn how to find help when you get stuck.
+
+### What every session looks like
+
+Every session follows the same pattern, so you always know what to
+expect:
+
+1.  **Session Overview** -- a box at the top telling you the estimated
+    time, what you'll be able to do by the end, and what you should
+    already know before starting.
+2.  **Lesson content** -- explanations, analogies, and code examples you
+    can follow along with in RStudio.
+3.  **"Try it yourself" prompts** -- small, ungraded tweaks to try
+    immediately after an example, before moving on.
+4.  **Exercises** -- numbered practice tasks with a click-to-reveal
+    solution, so you can attempt them yourself first.
+5.  **Summary & Self-Check** -- a recap of the key points plus a couple
+    of short self-check questions to confirm the ideas have landed,
+    finishing with a link to what's next.
+
+### Tips for learning on your own
+
+::: callout-tip
+-   **Type the code yourself** rather than copy-pasting -- it builds
+    muscle memory and helps errors stick in your memory too.
+-   **Attempt exercises before checking the solution.** Getting it
+    "wrong" first is part of how you learn.
+-   **Use the self-check questions** at the end of each session as a
+    signal -- if something doesn't click, re-read that section before
+    moving on.
+-   **Don't panic about errors.** They're a normal part of coding. The
+    [Troubleshooting & FAQ](appendix/troubleshooting.qmd) appendix covers
+    the errors beginners hit most often.
+-   **Look up unfamiliar terms** in the [Glossary](appendix/glossary.qmd)
+    at any time -- you don't need to memorise definitions before moving
+    on.
+-   **Still stuck?** The R community is large and friendly -- see the
+    Community and Support links in the first session.
+:::
+
 ## What You Will Learn {.unnumbered}
 
 -   Grasp the fundamentals of R and RStudio.
@@ -50,6 +111,9 @@ a larger community.
 3.  Teach essential R syntax, operations, and R Markdown usage.
 4.  Equip learners to manage R data structures for analysis.
 5.  Actively engage learners throughout the course.
+6.  Support independent, self-paced learning with built-in checkpoints,
+    self-check questions, and reference material (glossary,
+    troubleshooting guide).
 
 # Learning Objectives {#Learning-Objectives}
 

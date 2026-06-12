@@ -7,6 +7,29 @@ source(here::here("R/functions.R"))
 source(here::here("R/load-packages.R"))
 ```
 
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
+
+**Estimated time:** ~30 minutes
+
+**By the end of this session you'll be able to:**
+
+-   Explain the difference between an R Markdown document and an R
+    Script.
+-   Create an organised project folder and a new R Markdown file
+    (`workbook.Rmd`).
+-   Insert and run R code chunks inside an R Markdown document.
+-   Use the `class()` function to check the data type of an object.
+
+**Before you start:** [Basic R Syntax and
+Operations](basic-syntax.qmd) -- you'll reuse the `num1`, `char1`, and
+`log1` variables created there.
+
+**Self-paced tip:** The `workbook.Rmd` file you create in this session
+is used throughout the rest of the course, so follow the folder and
+file-naming steps carefully -- it'll save you confusion later.
+:::
+
 ## What is R Markdown?
 
 -   R Markdown is a file format for making dynamic documents with R. An
@@ -31,6 +54,16 @@ source(here::here("R/load-packages.R"))
     RStudio IDE, allowing you to quickly create documents and
     presentations that are fully reproducible.
 
+The diagram below summarises what happens when you click "Knit" (or
+"Render"):
+
+```{mermaid}
+flowchart LR
+    A["workbook.Rmd\n(text + code chunks)"] -- "Knit / Render" --> B["knitr runs\nthe R code"]
+    B --> C["Markdown (.md)\nwith code + output"]
+    C --> D["Final document\n(HTML, PDF, Word, ...)"]
+```
+
 ## What is R Script?
 
 -   R Script is a plain-text file that contains R code that you intend
@@ -45,7 +78,7 @@ source(here::here("R/load-packages.R"))
     presentations that are fully reproducible. In this course we will
     work with R Markdown files.
 
-## Creat an R Markdown file
+## Create an R Markdown file
 
 In this section, you will learn how to create a new R Markdown file, and
 save it with a specific name in a designated directory. This is a
@@ -103,6 +136,19 @@ OR by typing in the console without \#
     may result in missing crucial information and getting errors.
 :::
 
+::: {.callout-warning title="Common Mistakes"}
+-   **Saving the file outside `learning_R`.** If `workbook.Rmd` ends up
+    in the wrong folder, R won't be able to find it (or files you later
+    try to import) using simple relative paths. Double-check the save
+    location in step 5.
+-   **Not setting the working directory.** If you skip step 3, R may
+    look for files in the wrong place later in the course, leading to
+    `cannot open file` or `No such file or directory` errors.
+-   **Forgetting the file extension.** Windows sometimes hides file
+    extensions. Make sure your file is `workbook.Rmd`, not
+    `workbook.Rmd.txt` or just `workbook`.
+:::
+
 ## Read and Reflect
 
 -   How does organizing your files into designated directories help
@@ -130,7 +176,7 @@ and this for
     already open, you can open it by clicking on its name in the file
     pane.
 
-When the file is open the the RStudio interface look like this.
+When the file is open, the RStudio interface looks like this.
 
 ![RStudio Interface on Start](../images/RStudio_interface_2.PNG)
 
@@ -141,10 +187,10 @@ When the file is open the the RStudio interface look like this.
 -   Read the content of the file and then delete the everything below
     \## R Markdown
 
--   Let's proceed to complete Exercise 3 inside the **workbook.Rmd**
+-   Let's proceed to complete Exercise 1 inside the **workbook.Rmd**
     file.
 
-## Excercise 1
+## Exercise 1
 
 -   **Discovering Data Types**
 
@@ -200,7 +246,7 @@ class(char1) # Output: "character"
 class(log1)  # Output: "logical"
 ```
 
-## Excercise 2
+## Exercise 2
 
 1.  Create a numeric variable and perform a basic arithmetic operation.
 2.  Create a character variable containing your name.
@@ -230,7 +276,7 @@ generally a good practice to choose descriptive and unique names for
 your variables to avoid any issues.
 :::
 
-::: {.callout-tip collapse="true" title="Excercise 2: Click to see solution"}
+::: {.callout-tip collapse="true" title="Exercise 2: Click to see solution"}
 1.  
 
 ```{r}
@@ -260,3 +306,35 @@ comparison_variable <- (10 > 5)  # Checking if 10 is greater than 5
 3.  A logical variable named `comparison_variable` is created by
     comparing two numbers using the greater than (`>`) operator.
 :::
+
+## Summary & Self-Check
+
+**Key takeaways:**
+
+-   An **R Markdown** document (`.Rmd`) mixes narrative text with R code
+    chunks; an **R Script** (`.R`) contains only code.
+-   "Knitting" or "Rendering" runs all the code chunks with knitr and
+    weaves the results into a final document (HTML, PDF, Word, ...).
+-   Keep your work organised in a project folder (e.g. `learning_R`)
+    with your working directory set to that folder, and save your
+    workbook as `workbook.Rmd`.
+-   Insert a new code chunk with `Ctrl + Alt + I`; run a chunk with the
+    green arrow, or run a single line with `Ctrl + Enter`.
+-   The `class()` function tells you the data type of an object (e.g.
+    `"numeric"`, `"character"`, `"logical"`).
+
+**Check your understanding:**
+
+Which file type lets you combine narrative text and R code chunks in
+the same document?
+`r mcq(c("R Script (.R)", answer = "R Markdown (.Rmd)", "CSV file (.csv)", "Plain text file (.txt)"))`
+
+True or false: like an R Markdown file, an R Script (`.R`) can contain
+headings, paragraphs of text, and code chunks. `r torf(FALSE)`
+
+Which function would you use to check whether a variable is numeric,
+character, or logical? `r fitb(c("class()", "class"), ignore_case = TRUE)`
+
+**What's next:** Continue to [Vectors and Factors](vectors.qmd), where
+you'll start storing and working with collections of values inside your
+`workbook.Rmd`.

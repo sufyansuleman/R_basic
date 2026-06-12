@@ -26,7 +26,19 @@ jobs:
         run: sudo apt install libcurl4-openssl-dev libgmp3-dev libglpk40
 
       - name: Install package dependencies
-        uses: r-lib/actions/setup-renv@v2
+        uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::here
+            any::tidyverse
+            any::dplyr
+            any::ggplot2
+            any::readr
+            any::usethis
+            any::webexercises
+            any::plotly
+            any::knitr
+            any::rmarkdown
 
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2

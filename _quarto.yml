@@ -11,9 +11,9 @@ book:
       affiliation: "Department of Biomedicine, Faculty of Health, Aarhus University Denmark"
   chapters:
   - index.qmd
-  - part: "Programme"
+  - part: "Course Roadmap"
     chapters:
-    - programme/schedule.qmd
+    - programme/roadmap.qmd
   - part: "Sessions"
     chapters:
     - sessions/introduction.qmd
@@ -28,8 +28,10 @@ book:
 
   appendices:
     - LICENSE.md
+    - appendix/glossary.qmd
+    - appendix/troubleshooting.qmd
+    - appendix/reflection.qmd
     - appendix/references.qmd
-    - appendix/discussion.qmd
     - appendix/acknowledgements.qmd
   page-footer:
     center:
@@ -47,8 +49,10 @@ editor:
 
 format:
   html:
+    css: "includes/webex.css"
     include-after-body:
       - "includes/site-counter.html"
+      - "includes/webex.js"
     theme: "cosmo"
 
 

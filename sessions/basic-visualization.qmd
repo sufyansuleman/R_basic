@@ -7,15 +7,30 @@ source(here::here("R/functions.R"))
 source(here::here("R/load-packages.R"))
 ```
 
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
 
+**Estimated time:** ~45 minutes
+
+**By the end of this session you'll be able to:**
+
+-   Explain the three building blocks of a `ggplot2` plot: data,
+    aesthetics (`aes`), and geometries (`geom_`).
+-   Create scatter plots, line plots, bar plots, histograms, and
+    boxplots with `ggplot2`.
+-   Customize a plot with titles, axis labels, colors, and fill.
+-   Combine importing, wrangling, and plotting a dataset from start to
+    finish.
+
+**Before you start:** [Importing Data](basic-import.qmd) -- make sure
+`ggplot2` is installed and loaded with `library(ggplot2)`.
+
+**Self-paced tip:** Don't just read the code -- run each plot yourself
+and try tweaking one argument (a color, a column name, a label) to see
+what changes.
+:::
 
 In this section, we focus on the fundamentals of data visualization in R using `ggplot2`. Data visualization is crucial in data analysis for understanding and communicating patterns, trends, and insights effectively.
-
-By the end of this section, students will be able to:
-1. Understand the basics of the `ggplot2` package.
-2. Create simple plots using `ggplot2`.
-3. Customize plots to enhance their interpretability and aesthetic appeal.
-
 
 ## Introduction to ggplot2
 
@@ -32,10 +47,6 @@ ggplot2 is one of the most powerful and flexible tools for data visualization in
 :::{.callout-note}
 Before using ggplot2, it must be installed and loaded into your R environment. To install ggplot2, use the command `install.packages("ggplot2")`. To load ggplot2, use the command `library(ggplot2)`.
 :::
-
-Certainly! Here's how you would format the content about basic data visualization with `ggplot2` in Quarto:
-
-
 
 ## Creating Simple Plots
 
@@ -171,7 +182,7 @@ ggplot(iris, aes(x = Species, y = Sepal.Width)) +
 
 These examples illustrate the basic types of plots you can create using `ggplot2` and the `iris` dataset. Each type of plot serves a different purpose and can provide various insights into your data. Remember, the key to effective data visualization is choosing the right type of plot for your data and the story you want to tell.
 
-## Excercise 9
+## Exercise 9
 
 **Tasks**
 
@@ -197,7 +208,7 @@ These examples illustrate the basic types of plots you can create using `ggplot2
 
 - Experiment with customizing your plots. Try changing the color of the points in the scatter plot or the fill color of the box plot. Use color or fill arguments within geom_point() or geom_boxplot()
 
-:::{.callout-tip collapse="true" title="Excercise 9: Click to see solution"}
+:::{.callout-tip collapse="true" title="Exercise 9: Click to see solution"}
 
 1. 
 ```{r}
@@ -243,11 +254,84 @@ ggplot(mtcars, aes(x = hp, y = mpg)) +
 ```{r}
 ggplot(mtcars, aes(x = factor(cyl), y = mpg, fill = factor(cyl))) +
   geom_boxplot() +
-  labs(title = "MPG Distribution Across Cylinder Counts", 
-       x = "Number of Cylinders", 
+  labs(title = "MPG Distribution Across Cylinder Counts",
+       x = "Number of Cylinders",
        y = "Miles per Gallon") +
   scale_fill_brewer(palette = "Pastel1")
 ```
 
 :::
+
+## Putting It All Together
+
+This is the final stop for our "fruit shop" data, and a chance to
+practice the whole **import -\> wrangle -\> plot** workflow in one go.
+
+**1. Import** the `fruit_data.csv` file you created in the [Importing
+Data](basic-import.qmd) session:
+
+```{r}
+fruit_data <- read_csv("../data/fruit_data.csv")
+fruit_data
+```
+
+**2. Wrangle**: add a new column that flags fruits with a count of 15
+or more as `"High"` stock, and the rest as `"Low"`:
+
+```{r}
+fruit_data$Stock_Level <- ifelse(fruit_data$Count >= 15, "High", "Low")
+fruit_data
+```
+
+**3. Plot**: create a bar chart of fruit counts, coloured by stock
+level:
+
+```{r}
+ggplot(fruit_data, aes(x = Fruit, y = Count, fill = Stock_Level)) +
+  geom_bar(stat = "identity") +
+  labs(title = "Fruit Shop Stock Levels",
+       x = "Fruit",
+       y = "Count") +
+  theme_minimal()
+```
+
+::: {.callout-tip title="Try it yourself"}
+Using your own small dataset (or the `fruit_data` above), try the same
+three steps: import a CSV with `read_csv()`, add or change a column,
+and create a plot with `ggplot()`. This is the core workflow you'll use
+again and again in R.
+:::
+
+## Summary & Self-Check
+
+**Key takeaways:**
+
+-   Every `ggplot2` plot starts with `ggplot(data, aes(...))`, then adds
+    one or more `geom_` layers (e.g. `geom_point()`, `geom_bar()`,
+    `geom_boxplot()`, `geom_histogram()`).
+-   `aes()` maps columns in your data to visual properties like `x`,
+    `y`, `color`, and `fill`.
+-   `labs(title = ..., x = ..., y = ...)` adds titles and axis labels;
+    arguments like `color =` or `fill =` inside `geom_*()` set a fixed
+    appearance.
+-   The **import -\> wrangle -\> plot** workflow -- read data with
+    `read_csv()`, transform it with simple column operations, then
+    visualize it with `ggplot()` -- is the backbone of most data
+    analysis in R.
+
+**Check your understanding:**
+
+Which `ggplot2` function would you add to a plot to create a bar chart?
+`r mcq(c("geom_point()", answer = "geom_bar()", "geom_line()", "geom_boxplot()"))`
+
+In `ggplot(fruit_data, aes(x = Fruit, y = Count, fill = Stock_Level))`,
+which argument controls the fill color of the bars?
+`r fitb(c("fill", "fill = Stock_Level"), ignore_case = TRUE)`
+
+True or false: `labs()` is used to add a title and axis labels to a
+`ggplot2` plot. `r torf(TRUE)`
+
+**What's next:** Continue to [Help and
+Documentation](help-docs.qmd) to learn how to find documentation and
+troubleshoot on your own -- the final session of the course.
 

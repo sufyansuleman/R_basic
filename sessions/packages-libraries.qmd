@@ -7,6 +7,27 @@ source(here::here("R/functions.R"))
 source(here::here("R/load-packages.R"))
 ```
 
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
+
+**Estimated time:** ~30 minutes
+
+**By the end of this session you'll be able to:**
+
+-   Explain the difference between an R **package** and a **library**.
+-   Install a package from CRAN with `install.packages()`.
+-   Load an installed package into your session with `library()`.
+-   Use RStudio's Help tab to look up a package or function's
+    documentation.
+
+**Before you start:** [Data Frames and Lists](df-lists.qmd) -- no new
+objects are required, but a working RStudio setup is.
+
+**Self-paced tip:** You only need to install a package once, but you
+need to `library()` it every time you start a new R session. Installing
+`ggplot2` and `readr` here sets you up for the next two sessions.
+:::
+
 ## Understanding R Packages and Libraries
 
 When working with R, you'll often hear about "packages" and "libraries."
@@ -145,8 +166,8 @@ GitHub. - The syntax is
 the GitHub username and `repository` is the name of the repository.
 
 **Example Command** - For instance, if you want to install a package
-named `leaflet` from a GitHub user
-``` rstudio``, use: ```devtools::install_github("rstudio/leaflet")\`.
+named `leaflet` from a GitHub user `rstudio`, use:
+`devtools::install_github("rstudio/leaflet")`.
 
 **Note on Private Repositories** - For private repositories, you may
 need to configure additional authentication settings.
@@ -235,7 +256,7 @@ function from the package in the search bar. Press enter, and a new page
 will open, displaying detailed information about the package or
 function.
 
-::: {.callout-tip collapse="true" title="Excercise 7: Click to see solution"}
+::: {.callout-tip collapse="true" title="Exercise 7: Click to see solution"}
 1.  **Install**
 
 Install one by one
@@ -294,7 +315,7 @@ Using RStudio's Help Tab
 
     -   In the search bar, type `ggplot`, which is a function in the
         `ggplot2`, package and press enter. A new documentation page
-        opens with Description, Usage, Arguments, Details and Exxamples
+        opens with Description, Usage, Arguments, Details and Examples
         on information page.
 
     -   In the search bar, type `readr` and press enter. You will see
@@ -328,3 +349,33 @@ and will not read the first row of the data as column names.
 -   By exploring these resources, you gain insights into how to
     effectively use these packages in your R programming tasks.
 :::
+
+## Summary & Self-Check
+
+**Key takeaways:**
+
+-   A **package** is a bundle of functions, data, and documentation; a
+    **library** is the folder on your computer where installed packages
+    are stored.
+-   `install.packages("name")` downloads and installs a package (usually
+    from CRAN) -- you only need to do this once per computer.
+-   `library(name)` loads an already-installed package into your current
+    R session -- you need to do this every time you start a new session.
+-   The Help tab (or `?function_name`) shows a function's description,
+    arguments, and examples.
+
+**Check your understanding:**
+
+Which function downloads and installs a package from CRAN?
+`r mcq(c(answer = "install.packages()", "library()", "require()", "download.packages()"))`
+
+True or false: once you've installed a package, you need to run
+`library()` again at the start of every new R session to use it.
+`r torf(TRUE)`
+
+To open the help page for the `read_csv` function, you can type
+`r fitb(c("?read_csv"), ignore_case = TRUE)` in the console.
+
+**What's next:** Continue to [Importing
+Data](basic-import.qmd), where you'll use the `readr` package you just
+installed to load real data into R.

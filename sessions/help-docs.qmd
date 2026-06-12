@@ -7,8 +7,30 @@ source(here::here("R/functions.R"))
 source(here::here("R/load-packages.R"))
 ```
 
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
 
+**Estimated time:** ~15 minutes
 
+**By the end of this session you'll be able to:**
+
+-   Open a function's help file using `?` or `help()`.
+-   View all the documentation for an installed package with
+    `help(package = "packageName")`.
+-   Search across R's documentation with `??` or `help.search()` when
+    you don't know a function's exact name.
+-   Know where to look (online communities, the
+    [Troubleshooting & FAQ](../appendix/troubleshooting.qmd) appendix)
+    when you get stuck.
+
+**Before you start:** [Basic Data
+Visualization](basic-visualization.qmd) -- no new objects are required
+for this session.
+
+**Self-paced tip:** This is the shortest session in the course, but one
+of the most useful -- the skills here are how you'll keep learning R
+long after this course ends.
+:::
 
 Understanding how to access help and documentation in R is crucial for both beginners and experienced users. This section will guide you through two essential skills: accessing help files and searching for R documentation. These tools will empower you to find solutions and understand functions or packages better as you progress in your R journey.
 
@@ -51,3 +73,38 @@ Mastering the use of help files and knowing how to search the R documentation ef
 :::{.callout-tip}
 Always explore the examples given in the help files, as they often provide practical insights into how functions can be used.
 :::
+
+## Summary & Self-Check
+
+**Key takeaways:**
+
+-   `?function_name` (or `help(function_name)`) opens the help file for
+    a specific function -- check the **Arguments** and **Examples**
+    sections first.
+-   `help(package = "packageName")` lists all the help files for an
+    entire package.
+-   `??keyword` (or `help.search("keyword")`) searches R's documentation
+    when you don't know the exact function name.
+-   When R's built-in help isn't enough, the
+    [Troubleshooting & FAQ](../appendix/troubleshooting.qmd) appendix and
+    communities like Stack Overflow and the RStudio Community are great
+    next steps.
+
+**Check your understanding:**
+
+Which command opens the help file for the `mean()` function?
+`r mcq(c(answer = "?mean", "??mean", "library(mean)", "mean(help)"))`
+
+True or false: `??regression` searches R's documentation for anything
+related to "regression", even if you don't know the exact function
+name. `r torf(TRUE)`
+
+To see all the help files for an installed package called `dplyr`, you
+would type
+`r fitb(c('help(package = "dplyr")', "help(package=\"dplyr\")"), ignore_case = TRUE)`.
+
+**What's next:** Congratulations -- you've completed all 9 sessions!
+Revisit the [Course Roadmap](../programme/roadmap.qmd) for a recap of
+everything you've covered, and take a few minutes for [Pause &
+Reflect](../appendix/reflection.qmd#reflect-module-3) to consolidate
+what you've learned.

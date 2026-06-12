@@ -7,6 +7,30 @@ source(here::here("R/functions.R"))
 source(here::here("R/load-packages.R"))
 ```
 
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
+
+**Estimated time:** ~45 minutes
+
+**By the end of this session you'll be able to:**
+
+-   Perform arithmetic calculations in R and predict the order in which
+    operations are evaluated.
+-   Create variables (objects) using the assignment operator `<-` and
+    reuse them in later calculations.
+-   Apply R's variable naming rules, including why R is case-sensitive.
+-   Create simple vectors with `c()` and identify R's three basic data
+    types: numeric, character, and logical.
+
+**Before you start:** [Overview of R and
+RStudio](introduction.qmd) -- make sure R and RStudio are installed and
+you know how to find the Console pane.
+
+**Self-paced tip:** Work directly in the RStudio Console for this
+session. Type each example yourself rather than copy-pasting -- it's
+the fastest way to build muscle memory for R syntax.
+:::
+
 ## Arithmetic / Mathematical Operations
 
 Arithmetic operations are fundamental in R, as in many programming
@@ -128,14 +152,12 @@ type is to develop muscles memory.
 8 / 2  # Output: 4
 ```
 
-### Exponention
+### Exponentiation
 
 ```{r}
 # Exponentiation
 2^3  # Output: 8
 ```
-
-Certainly! Here's a section on the Order of Operations in R:
 
 ### Order of Operations in R
 
@@ -178,7 +200,8 @@ to execute:
 
 -   `8 + 2 * 5`
 -   `(8 + 2) * 5`
--   `20 / 4 - 3` -`20 / (4 - 3)`
+-   `20 / 4 - 3`
+-   `20 / (4 - 3)`
 -   `3 ^ 2 + 4`
 -   `3 ^ (2 + 4)`
 
@@ -200,7 +223,7 @@ Understanding the order of operations is essential for accurate
 computations in R
 :::
 
-## Objetcs, Variables and Vectors
+## Objects, Variables and Vectors
 
 In R, think of an "object" as a box where you can store all kinds of
 things. This box could contain a single item, like a marble, or many
@@ -301,6 +324,13 @@ my_number <- 20  # 'my_number' is now 20
 
 ```
 
+::: {.callout-tip title="Try it yourself"}
+Create a variable called `my_age` and set it to your age. Then, on a new
+line, use it in a calculation, e.g. `my_age * 2`. Finally, reassign
+`my_age` to a different number and run the calculation again -- notice
+how the result updates.
+:::
+
 ### Variable Naming Rules
 
 When naming your variables, keep in mind the following rules:
@@ -321,6 +351,20 @@ Type the code in console without \# and see the error message
 ```{r}
 # not valid <- 30
 ```
+
+::: {.callout-warning title="Common Mistakes"}
+-   **Spaces in names.** `not valid <- 30` fails because R reads `not`,
+    `valid`, and `<- 30` as separate pieces. Use `not_valid` instead.
+-   **R is case-sensitive.** `my_number` and `My_Number` are two
+    completely different objects. If R says `object not found`, check
+    that you've typed the name with exactly the same capitalisation as
+    when you created it.
+-   **`<-` vs `=` vs `==`.** Use `<-` to assign a value to a variable
+    (e.g. `x <- 5`). A single `=` can also assign at the top level, but
+    `<-` is the convention used throughout this course. A double `==` is
+    different again -- it *compares* two values (you'll meet this in
+    [Data Frames and Lists](df-lists.qmd)).
+:::
 
 ## Basic Data Types
 
@@ -365,3 +409,34 @@ log1 <- TRUE            # TRUE value
 log2 <- (5 > 3)         # TRUE, because 5 is greater than 3
 
 ```
+
+## Summary & Self-Check
+
+**Key takeaways:**
+
+-   R follows the standard order of operations: parentheses first, then
+    exponents, then multiplication/division (left to right), then
+    addition/subtraction (left to right).
+-   An **object** is a box for storing values; a **variable** is the
+    name tag on that box; a **vector** (created with `c()`) is a row of
+    values of the same type stored in one object.
+-   The assignment operator `<-` (shortcut: Alt + - on Windows/Linux,
+    Option + - on Mac) stores a value in a variable. Reassigning a
+    variable overwrites its old value.
+-   Variable names start with a letter, can contain letters, numbers,
+    `_` and `.`, cannot contain spaces, and are case-sensitive.
+-   R's three basic data types are **numeric** (numbers), **character**
+    (text, in quotes), and **logical** (`TRUE`/`FALSE`).
+
+**Check your understanding:**
+
+What is the result of `2 + 3 * 4`? `r fitb(c("14"))`
+
+Which of these is the conventional assignment operator used throughout
+this course? `r mcq(c("=", answer = "<-", "->", "=="))`
+
+True or false: in R, `my_var` and `My_Var` refer to the same object.
+`r torf(FALSE)`
+
+**What's next:** Continue to [R Markdown Basics](rmarkdown-basics.qmd)
+to start saving your code in a workbook instead of just the console.
