@@ -424,7 +424,13 @@ Tip
 <p>A computer with a stable internet connection is required. Any operating system (Windows, Mac, or Linux) is suitable, but Windows or Mac is recommended for the best experience.</p>
 <p id="gc-visit-count" style="margin-top:2.5rem; font-size:0.82rem; color:#999; text-align:center;"></p>
 <script>
-  window.goatcounter.visit_count({append: '#gc-visit-count'})
+  (function poll() {
+    if (window.goatcounter && window.goatcounter.visit_count) {
+      window.goatcounter.visit_count({append: '#gc-visit-count'})
+    } else {
+      setTimeout(poll, 300)
+    }
+  })()
 </script>
 
 
