@@ -133,3 +133,10 @@ Upon completing this course, you'll gain proficiency in:
 A computer with a stable internet connection is required. Any operating
 system (Windows, Mac, or Linux) is suitable, but Windows or Mac is
 recommended for the best experience.
+
+```{=html}
+<p id="gc-visit-count" style="margin-top:2.5rem; font-size:0.82rem; color:#999; text-align:center;"></p>
+<script>
+  window.goatcounter.visit_count({append: '#gc-visit-count'})
+</script>
+```
