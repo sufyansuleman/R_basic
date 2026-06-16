@@ -9,6 +9,7 @@ name: Render and Publish
 permissions:
   contents: write
   pages: write
+  id-token: write
 
 jobs:
   build-deploy:
@@ -45,8 +46,7 @@ jobs:
         with:
           tinytex: false
 
-      - name: Publish to Netlify (and render)
+      - name: Publish to GitHub Pages (and render)
         uses: quarto-dev/quarto-actions/publish@v2
         with:
-          target: netlify
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          target: gh-pages
