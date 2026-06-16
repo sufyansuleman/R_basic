@@ -5,7 +5,6 @@ below shows the suggested order, how long each session takes, and what
 you'll be able to do once you finish it.
 
 ```{mermaid}
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#ffffff', 'primaryTextColor': '#000000', 'primaryBorderColor': '#000000', 'lineColor': '#000000', 'secondaryColor': '#ffffff', 'tertiaryColor': '#ffffff', 'edgeLabelBackground': '#ffffff', 'clusterBkg': '#ffffff', 'clusterBorder': '#000000', 'titleColor': '#000000', 'nodeBorder': '#000000', 'mainBkg': '#ffffff'}}}%%
 flowchart TD
     Start(["Start here"]) --> M1
 

@@ -54,6 +54,8 @@ format:
       - "includes/site-counter.html"
       - "includes/webex.js"
     theme: "cosmo"
+    mermaid:
+      theme: neutral
 
 
 execute:
