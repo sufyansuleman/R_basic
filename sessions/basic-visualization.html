@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>8&nbsp; Basic Data Visualization – Getting Started with R</title>
+<title>9&nbsp; Basic Data Visualization – Getting Started with R</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -72,7 +72,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../sessions/help-docs.html" rel="next">
-<link href="../sessions/basic-import.html" rel="prev">
+<link href="../sessions/data-wrangling.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -125,7 +125,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/introduction.html">Sessions</a></li><li class="breadcrumb-item"><a href="../sessions/basic-visualization.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Basic Data Visualization</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/introduction.html">Sessions</a></li><li class="breadcrumb-item"><a href="../sessions/basic-visualization.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Basic Data Visualization</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -220,14 +220,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../sessions/data-wrangling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Data Wrangling with dplyr</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../sessions/basic-visualization.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Basic Data Visualization</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Basic Data Visualization</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/help-docs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span></a>
   </div>
 </li>
       </ul>
@@ -286,36 +292,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#introduction-to-ggplot2" id="toc-introduction-to-ggplot2" class="nav-link active" data-scroll-target="#introduction-to-ggplot2"><span class="header-section-number">8.1</span> Introduction to ggplot2</a>
+  <li><a href="#introduction-to-ggplot2" id="toc-introduction-to-ggplot2" class="nav-link active" data-scroll-target="#introduction-to-ggplot2"><span class="header-section-number">9.1</span> Introduction to ggplot2</a>
   <ul class="collapse">
-  <li><a href="#what-is-ggplot2" id="toc-what-is-ggplot2" class="nav-link" data-scroll-target="#what-is-ggplot2"><span class="header-section-number">8.1.1</span> What is ggplot2?</a></li>
-  <li><a href="#main-features-of-ggplot2" id="toc-main-features-of-ggplot2" class="nav-link" data-scroll-target="#main-features-of-ggplot2"><span class="header-section-number">8.1.2</span> Main Features of ggplot2</a></li>
+  <li><a href="#what-is-ggplot2" id="toc-what-is-ggplot2" class="nav-link" data-scroll-target="#what-is-ggplot2"><span class="header-section-number">9.1.1</span> What is ggplot2?</a></li>
+  <li><a href="#main-features-of-ggplot2" id="toc-main-features-of-ggplot2" class="nav-link" data-scroll-target="#main-features-of-ggplot2"><span class="header-section-number">9.1.2</span> Main Features of ggplot2</a></li>
   </ul></li>
-  <li><a href="#creating-simple-plots" id="toc-creating-simple-plots" class="nav-link" data-scroll-target="#creating-simple-plots"><span class="header-section-number">8.2</span> Creating Simple Plots</a>
+  <li><a href="#creating-simple-plots" id="toc-creating-simple-plots" class="nav-link" data-scroll-target="#creating-simple-plots"><span class="header-section-number">9.2</span> Creating Simple Plots</a>
   <ul class="collapse">
-  <li><a href="#understanding-the-basic-plot-structure-in-ggplot2" id="toc-understanding-the-basic-plot-structure-in-ggplot2" class="nav-link" data-scroll-target="#understanding-the-basic-plot-structure-in-ggplot2"><span class="header-section-number">8.2.1</span> Understanding the Basic Plot Structure in <code>ggplot2</code></a></li>
-  <li><a href="#making-a-scatter-plot" id="toc-making-a-scatter-plot" class="nav-link" data-scroll-target="#making-a-scatter-plot"><span class="header-section-number">8.2.2</span> Making a Scatter Plot</a></li>
+  <li><a href="#understanding-the-basic-plot-structure-in-ggplot2" id="toc-understanding-the-basic-plot-structure-in-ggplot2" class="nav-link" data-scroll-target="#understanding-the-basic-plot-structure-in-ggplot2"><span class="header-section-number">9.2.1</span> Understanding the Basic Plot Structure in <code>ggplot2</code></a></li>
+  <li><a href="#making-a-scatter-plot" id="toc-making-a-scatter-plot" class="nav-link" data-scroll-target="#making-a-scatter-plot"><span class="header-section-number">9.2.2</span> Making a Scatter Plot</a></li>
   </ul></li>
-  <li><a href="#examples-of-plots-types-with-iris-dataset" id="toc-examples-of-plots-types-with-iris-dataset" class="nav-link" data-scroll-target="#examples-of-plots-types-with-iris-dataset"><span class="header-section-number">8.3</span> Examples of Plots types with iris dataset</a>
+  <li><a href="#examples-of-plots-types-with-iris-dataset" id="toc-examples-of-plots-types-with-iris-dataset" class="nav-link" data-scroll-target="#examples-of-plots-types-with-iris-dataset"><span class="header-section-number">9.3</span> Examples of Plots types with iris dataset</a>
   <ul class="collapse">
-  <li><a href="#scatter-plot" id="toc-scatter-plot" class="nav-link" data-scroll-target="#scatter-plot"><span class="header-section-number">8.3.1</span> Scatter Plot</a></li>
-  <li><a href="#line-plot" id="toc-line-plot" class="nav-link" data-scroll-target="#line-plot"><span class="header-section-number">8.3.2</span> Line Plot</a></li>
-  <li><a href="#bar-plot" id="toc-bar-plot" class="nav-link" data-scroll-target="#bar-plot"><span class="header-section-number">8.3.3</span> Bar Plot</a></li>
-  <li><a href="#histogram" id="toc-histogram" class="nav-link" data-scroll-target="#histogram"><span class="header-section-number">8.3.4</span> Histogram</a></li>
-  <li><a href="#boxplot" id="toc-boxplot" class="nav-link" data-scroll-target="#boxplot"><span class="header-section-number">8.3.5</span> Boxplot</a></li>
+  <li><a href="#scatter-plot" id="toc-scatter-plot" class="nav-link" data-scroll-target="#scatter-plot"><span class="header-section-number">9.3.1</span> Scatter Plot</a></li>
+  <li><a href="#line-plot" id="toc-line-plot" class="nav-link" data-scroll-target="#line-plot"><span class="header-section-number">9.3.2</span> Line Plot</a></li>
+  <li><a href="#bar-plot" id="toc-bar-plot" class="nav-link" data-scroll-target="#bar-plot"><span class="header-section-number">9.3.3</span> Bar Plot</a></li>
+  <li><a href="#histogram" id="toc-histogram" class="nav-link" data-scroll-target="#histogram"><span class="header-section-number">9.3.4</span> Histogram</a></li>
+  <li><a href="#boxplot" id="toc-boxplot" class="nav-link" data-scroll-target="#boxplot"><span class="header-section-number">9.3.5</span> Boxplot</a></li>
   </ul></li>
-  <li><a href="#exercise-9" id="toc-exercise-9" class="nav-link" data-scroll-target="#exercise-9"><span class="header-section-number">8.4</span> Exercise 9</a></li>
-  <li><a href="#putting-it-all-together" id="toc-putting-it-all-together" class="nav-link" data-scroll-target="#putting-it-all-together"><span class="header-section-number">8.5</span> Putting It All Together</a></li>
-  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">8.6</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#exercise-10" id="toc-exercise-10" class="nav-link" data-scroll-target="#exercise-10"><span class="header-section-number">9.4</span> Exercise 10</a></li>
+  <li><a href="#putting-it-all-together" id="toc-putting-it-all-together" class="nav-link" data-scroll-target="#putting-it-all-together"><span class="header-section-number">9.5</span> Putting It All Together</a></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">9.6</span> Summary &amp; Self-Check</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/introduction.html">Sessions</a></li><li class="breadcrumb-item"><a href="../sessions/basic-visualization.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Basic Data Visualization</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/introduction.html">Sessions</a></li><li class="breadcrumb-item"><a href="../sessions/basic-visualization.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Basic Data Visualization</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-basic-visualization" class="quarto-section-identifier"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Basic Data Visualization</span></span></h1>
+<h1 class="title"><span id="sec-basic-visualization" class="quarto-section-identifier"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Basic Data Visualization</span></span></h1>
 </div>
 
 
@@ -350,19 +356,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Customize a plot with titles, axis labels, colors, and fill.</li>
 <li>Combine importing, wrangling, and plotting a dataset from start to finish.</li>
 </ul>
-<p><strong>Before you start.</strong> Complete <a href="../sessions/basic-import.html">Importing Data</a>. Make sure <code>ggplot2</code> is installed and loaded with <code>library(ggplot2)</code>.</p>
+<p><strong>Before you start.</strong> Complete <a href="../sessions/data-wrangling.html">Data Wrangling</a>. Make sure <code>ggplot2</code> and <code>dplyr</code> are installed. Load them with <code>library(ggplot2)</code> and <code>library(dplyr)</code>.</p>
 <p><strong>Self-paced tip.</strong> Don’t just read the code. Run each plot yourself and try tweaking one argument (a color, a column name, a label) to see what changes.</p>
 </div>
 </div>
 <p>In this section, we focus on the fundamentals of data visualization in R using <code>ggplot2</code>. Plots help you see patterns in your data and show them to others.</p>
-<section id="introduction-to-ggplot2" class="level2" data-number="8.1">
-<h2 data-number="8.1" class="anchored" data-anchor-id="introduction-to-ggplot2"><span class="header-section-number">8.1</span> Introduction to ggplot2</h2>
-<section id="what-is-ggplot2" class="level3" data-number="8.1.1">
-<h3 data-number="8.1.1" class="anchored" data-anchor-id="what-is-ggplot2"><span class="header-section-number">8.1.1</span> What is ggplot2?</h3>
+<section id="introduction-to-ggplot2" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="introduction-to-ggplot2"><span class="header-section-number">9.1</span> Introduction to ggplot2</h2>
+<section id="what-is-ggplot2" class="level3" data-number="9.1.1">
+<h3 data-number="9.1.1" class="anchored" data-anchor-id="what-is-ggplot2"><span class="header-section-number">9.1.1</span> What is ggplot2?</h3>
 <p>ggplot2 is one of the most widely used packages for data visualization in R. Part of the tidyverse collection of packages, ggplot2 is based on the Grammar of Graphics, a framework for creating graphics in a structured way. With ggplot2, you can create a wide range of static and interactive plots, from simple scatter plots to complex multi-layered graphics.</p>
 </section>
-<section id="main-features-of-ggplot2" class="level3" data-number="8.1.2">
-<h3 data-number="8.1.2" class="anchored" data-anchor-id="main-features-of-ggplot2"><span class="header-section-number">8.1.2</span> Main Features of ggplot2</h3>
+<section id="main-features-of-ggplot2" class="level3" data-number="9.1.2">
+<h3 data-number="9.1.2" class="anchored" data-anchor-id="main-features-of-ggplot2"><span class="header-section-number">9.1.2</span> Main Features of ggplot2</h3>
 <p>1- Layered Approach. ggplot2 uses a layering system, allowing you to add elements to a plot incrementally. Each layer can consist of data points, statistical summaries, axes, legends, and more. 2- Aesthetic Mappings. You can map variables in your data to visual properties (aesthetics) like color, size, and shape. 3- Extensible. ggplot2 can be easily extended with numerous add-on packages, making it adaptable to a wide range of visualization needs. 4- Theme System. Customize the appearance of your plots with adjustable themes.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -379,10 +385,10 @@ Note
 </div>
 </section>
 </section>
-<section id="creating-simple-plots" class="level2" data-number="8.2">
-<h2 data-number="8.2" class="anchored" data-anchor-id="creating-simple-plots"><span class="header-section-number">8.2</span> Creating Simple Plots</h2>
-<section id="understanding-the-basic-plot-structure-in-ggplot2" class="level3" data-number="8.2.1">
-<h3 data-number="8.2.1" class="anchored" data-anchor-id="understanding-the-basic-plot-structure-in-ggplot2"><span class="header-section-number">8.2.1</span> Understanding the Basic Plot Structure in <code>ggplot2</code></h3>
+<section id="creating-simple-plots" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="creating-simple-plots"><span class="header-section-number">9.2</span> Creating Simple Plots</h2>
+<section id="understanding-the-basic-plot-structure-in-ggplot2" class="level3" data-number="9.2.1">
+<h3 data-number="9.2.1" class="anchored" data-anchor-id="understanding-the-basic-plot-structure-in-ggplot2"><span class="header-section-number">9.2.1</span> Understanding the Basic Plot Structure in <code>ggplot2</code></h3>
 <p>In this section, we go through the basics of making a plot with <code>ggplot2</code>.</p>
 <p><strong>The Three Parts of a <code>ggplot2</code> Plot</strong></p>
 <ol type="1">
@@ -391,8 +397,8 @@ Note
 <li><p><strong>Geometries (<code>geom_</code>).</strong> These are the types of plots you can create, like scatter plots, bar charts, etc. Each <code>geom_</code> function in <code>ggplot2</code> is a different way to visually represent your data.</p></li>
 </ol>
 </section>
-<section id="making-a-scatter-plot" class="level3" data-number="8.2.2">
-<h3 data-number="8.2.2" class="anchored" data-anchor-id="making-a-scatter-plot"><span class="header-section-number">8.2.2</span> Making a Scatter Plot</h3>
+<section id="making-a-scatter-plot" class="level3" data-number="9.2.2">
+<h3 data-number="9.2.2" class="anchored" data-anchor-id="making-a-scatter-plot"><span class="header-section-number">9.2.2</span> Making a Scatter Plot</h3>
 <p><strong>Data Preparation</strong></p>
 <p>Consider a dataset <code>df</code> with two numeric variables, <code>x</code> and <code>y</code>, representing coordinates on a graph.</p>
 <div class="cell">
@@ -446,10 +452,10 @@ Note
 </div>
 </section>
 </section>
-<section id="examples-of-plots-types-with-iris-dataset" class="level2" data-number="8.3">
-<h2 data-number="8.3" class="anchored" data-anchor-id="examples-of-plots-types-with-iris-dataset"><span class="header-section-number">8.3</span> Examples of Plots types with iris dataset</h2>
-<section id="scatter-plot" class="level3" data-number="8.3.1">
-<h3 data-number="8.3.1" class="anchored" data-anchor-id="scatter-plot"><span class="header-section-number">8.3.1</span> Scatter Plot</h3>
+<section id="examples-of-plots-types-with-iris-dataset" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="examples-of-plots-types-with-iris-dataset"><span class="header-section-number">9.3</span> Examples of Plots types with iris dataset</h2>
+<section id="scatter-plot" class="level3" data-number="9.3.1">
+<h3 data-number="9.3.1" class="anchored" data-anchor-id="scatter-plot"><span class="header-section-number">9.3.1</span> Scatter Plot</h3>
 <p>A scatter plot is ideal for visualizing the relationship between two continuous variables. For the <code>iris</code> dataset, we can plot sepal length against sepal width.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(iris, <span class="fu">aes</span>(<span class="at">x =</span> Sepal.Length, <span class="at">y =</span> Sepal.Width)) <span class="sc">+</span></span>
@@ -466,8 +472,8 @@ Note
 </div>
 </div>
 </section>
-<section id="line-plot" class="level3" data-number="8.3.2">
-<h3 data-number="8.3.2" class="anchored" data-anchor-id="line-plot"><span class="header-section-number">8.3.2</span> Line Plot</h3>
+<section id="line-plot" class="level3" data-number="9.3.2">
+<h3 data-number="9.3.2" class="anchored" data-anchor-id="line-plot"><span class="header-section-number">9.3.2</span> Line Plot</h3>
 <p>Line plots are great for showing trends over a variable, usually time. However, as the <code>iris</code> dataset doesn’t contain a time variable, we can use it to show how sepal length varies with sepal width for different species, using species as a grouping variable.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(iris, <span class="fu">aes</span>(<span class="at">x =</span> Sepal.Length, <span class="at">y =</span> Sepal.Width, <span class="at">color =</span> Species)) <span class="sc">+</span></span>
@@ -484,8 +490,8 @@ Note
 </div>
 </div>
 </section>
-<section id="bar-plot" class="level3" data-number="8.3.3">
-<h3 data-number="8.3.3" class="anchored" data-anchor-id="bar-plot"><span class="header-section-number">8.3.3</span> Bar Plot</h3>
+<section id="bar-plot" class="level3" data-number="9.3.3">
+<h3 data-number="9.3.3" class="anchored" data-anchor-id="bar-plot"><span class="header-section-number">9.3.3</span> Bar Plot</h3>
 <p>Bar plots are used for categorical data. We can use it to show the count of iris for each species in the <code>iris</code> dataset.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(iris, <span class="fu">aes</span>(<span class="at">x =</span> Species)) <span class="sc">+</span></span>
@@ -502,8 +508,8 @@ Note
 </div>
 </div>
 </section>
-<section id="histogram" class="level3" data-number="8.3.4">
-<h3 data-number="8.3.4" class="anchored" data-anchor-id="histogram"><span class="header-section-number">8.3.4</span> Histogram</h3>
+<section id="histogram" class="level3" data-number="9.3.4">
+<h3 data-number="9.3.4" class="anchored" data-anchor-id="histogram"><span class="header-section-number">9.3.4</span> Histogram</h3>
 <p>Histograms are used to visualize the distribution of a single continuous variable. Let’s create a histogram for sepal length.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(iris, <span class="fu">aes</span>(<span class="at">x =</span> Sepal.Length)) <span class="sc">+</span></span>
@@ -523,8 +529,8 @@ Note
 </div>
 </div>
 </section>
-<section id="boxplot" class="level3" data-number="8.3.5">
-<h3 data-number="8.3.5" class="anchored" data-anchor-id="boxplot"><span class="header-section-number">8.3.5</span> Boxplot</h3>
+<section id="boxplot" class="level3" data-number="9.3.5">
+<h3 data-number="9.3.5" class="anchored" data-anchor-id="boxplot"><span class="header-section-number">9.3.5</span> Boxplot</h3>
 <p>Boxplots are useful for showing the distribution of a continuous variable and detecting outliers. We can create a boxplot for sepal width across the different species.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(iris, <span class="fu">aes</span>(<span class="at">x =</span> Species, <span class="at">y =</span> Sepal.Width)) <span class="sc">+</span></span>
@@ -543,8 +549,8 @@ Note
 <p>These examples illustrate the basic types of plots you can create using <code>ggplot2</code> and the <code>iris</code> dataset. Each type of plot has a different purpose, so choose the one that fits your data and what you want to show.</p>
 </section>
 </section>
-<section id="exercise-9" class="level2" data-number="8.4">
-<h2 data-number="8.4" class="anchored" data-anchor-id="exercise-9"><span class="header-section-number">8.4</span> Exercise 9</h2>
+<section id="exercise-10" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="exercise-10"><span class="header-section-number">9.4</span> Exercise 10</h2>
 <p><strong>Tasks</strong></p>
 <ol type="1">
 <li><p>Load the ggplot2 package using the command library(ggplot2).</p></li>
@@ -578,7 +584,7 @@ Note
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 9, click to see solution
+<span class="screen-reader-only">Tip</span>Exercise 10, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -675,8 +681,8 @@ Valiant           18.1   6  225 105 2.76 3.460 20.22  1  0    3    1</code></pre
 </div>
 </div>
 </section>
-<section id="putting-it-all-together" class="level2" data-number="8.5">
-<h2 data-number="8.5" class="anchored" data-anchor-id="putting-it-all-together"><span class="header-section-number">8.5</span> Putting It All Together</h2>
+<section id="putting-it-all-together" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="putting-it-all-together"><span class="header-section-number">9.5</span> Putting It All Together</h2>
 <p>This is the final stop for our “fruit shop” data, and a chance to practice the whole <strong>import, wrangle and plot</strong> workflow in one go.</p>
 <p><strong>1. Import</strong> the <code>fruit_data.csv</code> file you created in the <a href="../sessions/basic-import.html">Importing Data</a> session.</p>
 <div class="cell">
@@ -705,8 +711,12 @@ dbl (1): Count
 </div>
 <p><strong>2. Wrangle.</strong> Add a new column that flags fruits with a count of 15 or more as <code>"High"</code> stock, and the rest as <code>"Low"</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>fruit_data<span class="sc">$</span>Stock_Level <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(fruit_data<span class="sc">$</span>Count <span class="sc">&gt;=</span> <span class="dv">15</span>, <span class="st">"High"</span>, <span class="st">"Low"</span>)</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>fruit_data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>fruit_data <span class="ot">&lt;-</span> fruit_data <span class="sc">|&gt;</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Stock_Level =</span> <span class="fu">if_else</span>(Count <span class="sc">&gt;=</span> <span class="dv">15</span>, <span class="st">"High"</span>, <span class="st">"Low"</span>))</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>fruit_data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 3
   Fruit      Count Stock_Level
@@ -748,14 +758,14 @@ dbl (1): Count
 </div>
 </div>
 </section>
-<section id="summary-self-check" class="level2" data-number="8.6">
-<h2 data-number="8.6" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">8.6</span> Summary &amp; Self-Check</h2>
+<section id="summary-self-check" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">9.6</span> Summary &amp; Self-Check</h2>
 <p><strong>Main points</strong></p>
 <ul>
 <li>Every <code>ggplot2</code> plot starts with <code>ggplot(data, aes(...))</code>, then adds one or more <code>geom_</code> layers (e.g.&nbsp;<code>geom_point()</code>, <code>geom_bar()</code>, <code>geom_boxplot()</code>, <code>geom_histogram()</code>).</li>
 <li><code>aes()</code> maps columns in your data to visual properties like <code>x</code>, <code>y</code>, <code>color</code>, and <code>fill</code>.</li>
 <li><code>labs(title = ..., x = ..., y = ...)</code> adds titles and axis labels, while arguments like <code>color =</code> or <code>fill =</code> inside <code>geom_*()</code> set a fixed appearance.</li>
-<li>Most data analysis in R follows the same <strong>import, wrangle and plot</strong> workflow. You read data with <code>read_csv()</code>, change it with simple column operations, then visualize it with <code>ggplot()</code>.</li>
+<li>Most data analysis in R follows the same <strong>import, wrangle and plot</strong> workflow. You read data with <code>read_csv()</code>, change it with <code>dplyr</code>, then visualize it with <code>ggplot()</code>.</li>
 </ul>
 <p><strong>Check your understanding</strong></p>
 <p>Which <code>ggplot2</code> function would you add to a plot to create a bar chart? <select class="webex-select"><option value="blank"></option><option value="">geom_point()</option><option value="answer">geom_bar()</option><option value="">geom_line()</option><option value="">geom_boxplot()</option></select></p>
@@ -1474,13 +1484,13 @@ window.onload = function() {
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../sessions/basic-import.html" class="pagination-link" aria-label="Basic Data Import">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Basic Data Import</span></span>
+      <a href="../sessions/data-wrangling.html" class="pagination-link" aria-label="Data Wrangling with dplyr">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Data Wrangling with dplyr</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../sessions/help-docs.html" class="pagination-link" aria-label="Help and Documentation">
-        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

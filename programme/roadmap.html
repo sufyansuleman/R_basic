@@ -189,14 +189,20 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../sessions/data-wrangling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Data Wrangling with dplyr</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../sessions/basic-visualization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Basic Data Visualization</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Basic Data Visualization</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/help-docs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span></a>
   </div>
 </li>
       </ul>
@@ -311,7 +317,7 @@ flowchart TD
 
     subgraph M3["Module 3, Data in Action"]
         direction LR
-        S7["7. Basic Data Import"] --&gt; S8["8. Basic Data Visualization"] --&gt; S9["9. Help &amp; Documentation"]
+        S7["7. Data Import"] --&gt; S8["8. Data Wrangling"] --&gt; S9["9. Visualization"] --&gt; S10["10. Help &amp; Documentation"]
     end
 
     M3 --&gt; Finish(["You're done!"])
@@ -417,17 +423,23 @@ Tip
 <tr class="odd">
 <td>7</td>
 <td><a href="../sessions/basic-import.html">Basic Data Import</a></td>
-<td style="text-align: center;">~60 min</td>
+<td style="text-align: center;">~45 min</td>
 <td>Import data from a file or the web, and explore its structure.</td>
 </tr>
 <tr class="even">
 <td>8</td>
+<td><a href="../sessions/data-wrangling.html">Data Wrangling with dplyr</a></td>
+<td style="text-align: center;">~60 min</td>
+<td>Filter, sort and summarise data, and handle missing values.</td>
+</tr>
+<tr class="odd">
+<td>9</td>
 <td><a href="../sessions/basic-visualization.html">Basic Data Visualization</a></td>
 <td style="text-align: center;">~45 min</td>
 <td>Create and customise plots with <code>ggplot2</code>.</td>
 </tr>
-<tr class="odd">
-<td>9</td>
+<tr class="even">
+<td>10</td>
 <td><a href="../sessions/help-docs.html">Help and Documentation</a></td>
 <td style="text-align: center;">~15 min</td>
 <td>Find and read R’s built-in help files when you get stuck.</td>
@@ -438,7 +450,7 @@ Tip
 </section>
 <section id="pacing-ideas" class="level2">
 <h2 class="anchored" data-anchor-id="pacing-ideas">Pacing Ideas</h2>
-<p>The estimates above (~6 hours total) cover reading and following along. Add extra time for exercises and the self-check questions. Most learners spend <strong>6-9 hours</strong> on the whole course. Here are some ways to spread that out.</p>
+<p>The estimates above (~7 hours total) cover reading and following along. Add extra time for exercises and the self-check questions. Most learners spend <strong>7-10 hours</strong> on the whole course. Here are some ways to spread that out.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">

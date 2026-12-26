@@ -71,7 +71,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../sessions/basic-visualization.html" rel="next">
+<link href="../sessions/data-wrangling.html" rel="next">
 <link href="../sessions/packages-libraries.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -220,14 +220,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../sessions/data-wrangling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Data Wrangling with dplyr</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../sessions/basic-visualization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Basic Data Visualization</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Basic Data Visualization</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/help-docs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span></a>
   </div>
 </li>
       </ul>
@@ -294,12 +300,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#exploring-the-structure-of-imported-data" id="toc-exploring-the-structure-of-imported-data" class="nav-link" data-scroll-target="#exploring-the-structure-of-imported-data"><span class="header-section-number">7.1.4</span> Exploring the structure of imported data</a></li>
   </ul></li>
   <li><a href="#exercise-8" id="toc-exercise-8" class="nav-link" data-scroll-target="#exercise-8"><span class="header-section-number">7.2</span> Exercise 8</a></li>
-  <li><a href="#missing-data" id="toc-missing-data" class="nav-link" data-scroll-target="#missing-data"><span class="header-section-number">7.3</span> Missing Data</a>
-  <ul class="collapse">
-  <li><a href="#identifying-missing-data" id="toc-identifying-missing-data" class="nav-link" data-scroll-target="#identifying-missing-data"><span class="header-section-number">7.3.1</span> Identifying Missing Data</a></li>
-  <li><a href="#handling-missing-data" id="toc-handling-missing-data" class="nav-link" data-scroll-target="#handling-missing-data"><span class="header-section-number">7.3.2</span> Handling Missing Data</a></li>
-  </ul></li>
-  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">7.4</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">7.3</span> Summary &amp; Self-Check</a></li>
   </ul>
 </nav>
     </div>
@@ -335,13 +336,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Estimated time.</strong> About 60 minutes</p>
+<p><strong>Estimated time.</strong> About 45 minutes</p>
 <p><strong>By the end of this session you’ll be able to</strong></p>
 <ul>
 <li>Import a CSV file into R from your computer or directly from the web using <code>readr::read_csv()</code>.</li>
 <li>Save a data frame to a CSV file with <code>write_csv()</code> and read it back in.</li>
 <li>Use <code>head()</code>, <code>tail()</code>, <code>summary()</code>, <code>str()</code>, <code>dim()</code>, <code>names()</code>, and <code>class()</code> to explore an imported dataset.</li>
-<li>Identify and handle missing values (<code>NA</code>) using <code>is.na()</code>, <code>na.omit()</code>, and simple imputation.</li>
 </ul>
 <p><strong>Before you start.</strong> Complete <a href="../sessions/packages-libraries.html">R Packages and Libraries</a>. Make sure <code>readr</code> is installed and loaded with <code>library(readr)</code>.</p>
 <p><strong>Self-paced tip.</strong> File paths are one of the most common stumbling blocks for beginners. Take your time with the “Different Scenarios for Importing Data” section below, and check <code>getwd()</code> if a <code>read_csv()</code> call can’t find your file.</p>
@@ -853,192 +853,19 @@ Valiant           18.1   6  225 105 2.76 3.460 20.22  1  0    3    1</code></pre
 </div>
 </div>
 </section>
-<section id="missing-data" class="level2" data-number="7.3">
-<h2 data-number="7.3" class="anchored" data-anchor-id="missing-data"><span class="header-section-number">7.3</span> Missing Data</h2>
-<p>Missing data is a prevalent issue in real-world datasets, arising from various sources like data entry errors, equipment malfunctions, or participant dropout in studies. It poses challenges for many machine learning algorithms, which often require complete datasets. Thus, identifying and handling missing data is an important step in data analysis.</p>
-<p>We will demonstrate how to identify missing data in R using the <code>airquality</code> dataset, which records daily air quality measurements in New York from May to September 1973.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Tip
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>To begin, load the <code>airquality</code> dataset into your R environment using the <code>data(airquality)</code> function.</p>
-</div>
-</div>
-<section id="identifying-missing-data" class="level3" data-number="7.3.1">
-<h3 data-number="7.3.1" class="anchored" data-anchor-id="identifying-missing-data"><span class="header-section-number">7.3.1</span> Identifying Missing Data</h3>
-<p><strong>Using the is.na() Function</strong></p>
-<p>The <code>is.na()</code> function in R helps in checking for missing values. It returns a logical vector where each value is <code>TRUE</code> if it’s missing (<code>NA</code>), and <code>FALSE</code> otherwise.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check for missing values in the airquality dataset</span></span>
-<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>missing_values <span class="ot">&lt;-</span> <span class="fu">is.na</span>(airquality)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(missing_values)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>     Ozone Solar.R  Wind  Temp Month   Day
-[1,] FALSE   FALSE FALSE FALSE FALSE FALSE
-[2,] FALSE   FALSE FALSE FALSE FALSE FALSE
-[3,] FALSE   FALSE FALSE FALSE FALSE FALSE
-[4,] FALSE   FALSE FALSE FALSE FALSE FALSE
-[5,]  TRUE    TRUE FALSE FALSE FALSE FALSE
-[6,] FALSE    TRUE FALSE FALSE FALSE FALSE</code></pre>
-</div>
-</div>
-<p><strong>Counting missing values in a specific column</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Counting missing values in specific columns of the airquality dataset</span></span>
-<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>num_missing_ozone <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(airquality<span class="sc">$</span>Ozone))</span>
-<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>num_missing_ozone</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 37</code></pre>
-</div>
-</div>
-<p>function sum() is used to count the number of missing values in the Ozone column.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>num_missing_solarR <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(airquality<span class="sc">$</span>Solar.R))</span>
-<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>num_missing_solarR</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 7</code></pre>
-</div>
-</div>
-<p><strong>Counting missing values in each column</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Counting missing values in each column of the dataset</span></span>
-<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>col_missing_values <span class="ot">&lt;-</span> <span class="fu">colSums</span>(<span class="fu">is.na</span>(airquality))</span>
-<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>col_missing_values</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  Ozone Solar.R    Wind    Temp   Month     Day 
-     37       7       0       0       0       0 </code></pre>
-</div>
-</div>
-<p>function colSums() is used to count the number of missing values in each column of the dataset.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Counting the number of columns with missing values</span></span>
-<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>num_cols_missing <span class="ot">&lt;-</span> <span class="fu">sum</span>(col_missing_values <span class="sc">&gt;</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><strong>Counting missing values in each row</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Counting missing values in each row of the dataset</span></span>
-<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>row_missing_values <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(<span class="fu">is.na</span>(airquality))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>function rowSums() is used to count the number of missing values in each row of the dataset.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(row_missing_values)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 0 0 0 0 2 1</code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Counting the number of rows with missing values</span></span>
-<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a>num_rows_missing <span class="ot">&lt;-</span> <span class="fu">sum</span>(row_missing_values <span class="sc">&gt;</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>num_rows_missing</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 42</code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Counting the number of rows with no missing values</span></span>
-<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>num_rows_complete <span class="ot">&lt;-</span> <span class="fu">sum</span>(row_missing_values <span class="sc">==</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a>num_rows_complete</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 111</code></pre>
-</div>
-</div>
-</section>
-<section id="handling-missing-data" class="level3" data-number="7.3.2">
-<h3 data-number="7.3.2" class="anchored" data-anchor-id="handling-missing-data"><span class="header-section-number">7.3.2</span> Handling Missing Data</h3>
-<p>After identifying missing data, you can decide how to handle it. These are the common strategies.</p>
-<p>1 <strong>Removing Rows or Columns.</strong> If a column or row has too many missing values, it might be best to exclude it from analysis.</p>
-<p>2 <strong>Imputing Values.</strong> You can fill in missing values with estimates, such as the mean or median of the column.</p>
-<p>When a column or row in your dataset has too many missing values, it might be impractical to impute them. In such cases, you might choose to remove these rows or columns from your analysis.</p>
-<p><strong>Removing Rows</strong></p>
-<p>This removes all rows that have any missing values.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Removing rows with any missing values</span></span>
-<span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a>airquality_clean <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(airquality)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><strong>Removing Columns</strong> This removes columns where half or more of the values are missing.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Define a threshold for removal (e.g., 50% missing values)</span></span>
-<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>threshold <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">nrow</span>(airquality)</span>
-<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Removing columns with missing values above the threshold</span></span>
-<span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a>airquality_clean <span class="ot">&lt;-</span> airquality[, <span class="fu">colSums</span>(<span class="fu">is.na</span>(airquality)) <span class="sc">&lt;</span> threshold]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><strong>Imputing Values</strong> Instead of removing missing data, another approach is to fill in the missing values with estimates. This process is known as imputation. Common methods include using the mean, median, or a predictive model to estimate the missing values.</p>
-<p>Each method below works on its own copy of the data. This keeps the original <code>airquality</code> unchanged, so you can compare the results at the end.</p>
-<p><strong>Imputing with Mean or Median</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Impute missing values in the Ozone column with the mean</span></span>
-<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a>airquality_mean <span class="ot">&lt;-</span> airquality</span>
-<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a>airquality_mean<span class="sc">$</span>Ozone[<span class="fu">is.na</span>(airquality_mean<span class="sc">$</span>Ozone)] <span class="ot">&lt;-</span> <span class="fu">mean</span>(airquality<span class="sc">$</span>Ozone, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Alternatively, you can use the median, which is less sensitive to outliers.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Impute missing values in the Ozone column with the median</span></span>
-<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a>airquality_median <span class="ot">&lt;-</span> airquality</span>
-<span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a>airquality_median<span class="sc">$</span>Ozone[<span class="fu">is.na</span>(airquality_median<span class="sc">$</span>Ozone)] <span class="ot">&lt;-</span> <span class="fu">median</span>(airquality<span class="sc">$</span>Ozone, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><strong>Imputing with a Predictive Model</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit a model that predicts Ozone from Wind and Temp</span></span>
-<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a>ozone_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(Ozone <span class="sc">~</span> Wind <span class="sc">+</span> Temp, <span class="at">data =</span> airquality)</span>
-<span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb73-4"><a href="#cb73-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Find the rows where Ozone is missing</span></span>
-<span id="cb73-5"><a href="#cb73-5" aria-hidden="true" tabindex="-1"></a>missing_ozone <span class="ot">&lt;-</span> <span class="fu">is.na</span>(airquality<span class="sc">$</span>Ozone)</span>
-<span id="cb73-6"><a href="#cb73-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb73-7"><a href="#cb73-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Replace only the missing values with the predicted values</span></span>
-<span id="cb73-8"><a href="#cb73-8" aria-hidden="true" tabindex="-1"></a>airquality_model <span class="ot">&lt;-</span> airquality</span>
-<span id="cb73-9"><a href="#cb73-9" aria-hidden="true" tabindex="-1"></a>airquality_model<span class="sc">$</span>Ozone[missing_ozone] <span class="ot">&lt;-</span> <span class="fu">predict</span>(ozone_model, <span class="at">newdata =</span> airquality[missing_ozone, ])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>The code above uses a linear regression model to predict the missing Ozone values. The <code>lm()</code> function fits the model. Its first argument is a formula, here Ozone predicted from Wind and Temp, and <code>data</code> is the dataset. We use Wind and Temp because they have no missing values. If a predictor is missing in a row, the model cannot predict Ozone for that row. The <code>predict()</code> function then gives the predicted values for the rows in <code>newdata</code>.</p>
-<p><strong>Comparing the Methods</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Average and spread of Ozone before and after imputation</span></span>
-<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
-<span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Method =</span> <span class="fu">c</span>(<span class="st">"Original"</span>, <span class="st">"Mean"</span>, <span class="st">"Median"</span>, <span class="st">"Model"</span>),</span>
-<span id="cb74-4"><a href="#cb74-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Missing =</span> <span class="fu">c</span>(<span class="fu">sum</span>(<span class="fu">is.na</span>(airquality<span class="sc">$</span>Ozone)), <span class="fu">sum</span>(<span class="fu">is.na</span>(airquality_mean<span class="sc">$</span>Ozone)),</span>
-<span id="cb74-5"><a href="#cb74-5" aria-hidden="true" tabindex="-1"></a>              <span class="fu">sum</span>(<span class="fu">is.na</span>(airquality_median<span class="sc">$</span>Ozone)), <span class="fu">sum</span>(<span class="fu">is.na</span>(airquality_model<span class="sc">$</span>Ozone))),</span>
-<span id="cb74-6"><a href="#cb74-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">Average =</span> <span class="fu">c</span>(<span class="fu">mean</span>(airquality<span class="sc">$</span>Ozone, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="fu">mean</span>(airquality_mean<span class="sc">$</span>Ozone),</span>
-<span id="cb74-7"><a href="#cb74-7" aria-hidden="true" tabindex="-1"></a>              <span class="fu">mean</span>(airquality_median<span class="sc">$</span>Ozone), <span class="fu">mean</span>(airquality_model<span class="sc">$</span>Ozone)),</span>
-<span id="cb74-8"><a href="#cb74-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">SD =</span> <span class="fu">c</span>(<span class="fu">sd</span>(airquality<span class="sc">$</span>Ozone, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="fu">sd</span>(airquality_mean<span class="sc">$</span>Ozone),</span>
-<span id="cb74-9"><a href="#cb74-9" aria-hidden="true" tabindex="-1"></a>         <span class="fu">sd</span>(airquality_median<span class="sc">$</span>Ozone), <span class="fu">sd</span>(airquality_model<span class="sc">$</span>Ozone))</span>
-<span id="cb74-10"><a href="#cb74-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>    Method Missing  Average       SD
-1 Original      37 42.12931 32.98788
-2     Mean       0 42.12931 28.69337
-3   Median       0 39.55882 29.05445
-4    Model       0 41.85913 30.75840</code></pre>
-</div>
-</div>
-<p>All three methods fill in the 37 missing values, but none of them gives back the real data. Filling every gap with the same number makes Ozone look less spread out than it is, which you can see in the lower SD. The model keeps more of the spread, but it predicts a negative Ozone value for 3 days, which is not possible in real life. Always check imputed values before you use them, and report how you handled missing data.</p>
-</section>
-</section>
-<section id="summary-self-check" class="level2" data-number="7.4">
-<h2 data-number="7.4" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">7.4</span> Summary &amp; Self-Check</h2>
+<section id="summary-self-check" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">7.3</span> Summary &amp; Self-Check</h2>
 <p><strong>Main points</strong></p>
 <ul>
 <li><code>read_csv()</code> (from <code>readr</code>) imports a CSV file from a local path or a web URL into a data frame; <code>write_csv()</code> saves a data frame back to a CSV file.</li>
 <li>File paths can be <strong>absolute</strong> (start from the root, e.g. <code>C:/...</code>) or <strong>relative</strong> (start from the working directory, e.g. <code>../data/file.csv</code>). Check <code>getwd()</code> if R can’t find your file.</li>
 <li><code>head()</code>, <code>tail()</code>, <code>summary()</code>, <code>str()</code>, <code>dim()</code>, <code>names()</code>, and <code>class()</code> all help you understand a newly imported dataset.</li>
-<li><code>is.na()</code> flags missing values (<code>NA</code>); <code>na.omit()</code> removes rows with missing values, while imputation (mean, median, or a model) fills them in instead.</li>
 </ul>
 <p><strong>Check your understanding</strong></p>
 <p>Which <code>readr</code> function would you use to read a CSV file located at <code>../data/fruit_data.csv</code>? <input class="webex-solveme nospaces ignorecase" size="10" data-answer="[&quot;read_csv()&quot;,&quot;read_csv&quot;]"></p>
 <p>True or false? <code>"../data/file.csv"</code> is an example of an absolute file path. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
-<p>Which function would you use to count the number of missing values in each column of a data frame? <select class="webex-select"><option value="blank"></option><option value="">is.na()</option><option value="answer">colSums(is.na(df))</option><option value="">na.omit()</option><option value="">summary()</option></select></p>
-<p><strong>What’s next.</strong> Continue to <a href="../sessions/basic-visualization.html">Basic Data Visualization</a>, where you’ll plot the <code>fruit_data</code> you just saved and reloaded.</p>
+<p>Which function shows the type and first values of every column in a data frame? <select class="webex-select"><option value="blank"></option><option value="">dim()</option><option value="answer">str()</option><option value="">names()</option><option value="">class()</option></select></p>
+<p><strong>What’s next.</strong> Continue to <a href="../sessions/data-wrangling.html">Data Wrangling with dplyr</a>, where you’ll filter, sort and summarise the penguin data.</p>
 
 
 </section>
@@ -1756,8 +1583,8 @@ window.onload = function() {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../sessions/basic-visualization.html" class="pagination-link" aria-label="Basic Data Visualization">
-        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Basic Data Visualization</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../sessions/data-wrangling.html" class="pagination-link" aria-label="Data Wrangling with dplyr">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Data Wrangling with dplyr</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
