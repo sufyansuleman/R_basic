@@ -1,0 +1,513 @@
+# Data Wrangling with dplyr {#sec-data-wrangling}
+
+```{r setup}
+#| include: false
+#| eval: true
+source(here::here("R/functions.R"))
+source(here::here("R/load-packages.R"))
+```
+
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
+
+**Estimated time.** About 60 minutes
+
+**By the end of this session you'll be able to**
+
+-   Read and write code that uses the pipe `|>`.
+-   Pick rows with `filter()` and columns with `select()`.
+-   Sort data with `arrange()` and create new columns with `mutate()`.
+-   Calculate summaries for each group with `group_by()` and
+    `summarise()`.
+-   Find missing values and decide how to handle them.
+
+**Before you start.** Complete [Basic Data Import](basic-import.qmd). Make
+sure `dplyr`, `tidyr` and `readr` are installed. You get all three with
+`install.packages("tidyverse")`.
+
+**Self-paced tip.** Run each example and look at the result before you
+read on. After every step, ask yourself how many rows and columns you
+expect to see.
+:::
+
+## Why Do We Need to Wrangle Data?
+
+Data is rarely ready to use when you get it. You may only need some of the
+rows, the columns may be in the wrong unit, or you may want an average for
+each group. Getting the data into the shape you need is called data
+wrangling.
+
+In [Data Frames and Lists](df-lists.qmd) you did some of this with `$`,
+`[ ]` and `subset()`. The `dplyr` package does the same jobs with functions
+that are named after what they do, so the code is easier to read.
+
+| Function | What it does |
+|---|---|
+| `filter()` | Keeps the rows you want |
+| `select()` | Keeps the columns you want |
+| `arrange()` | Sorts the rows |
+| `mutate()` | Adds or changes a column |
+| `summarise()` | Turns many rows into one summary |
+| `group_by()` | Does the work separately for each group |
+
+### The Data
+
+We use measurements of 344 penguins from three islands in Antarctica. You
+met this dataset in the previous session. Load the packages and read the
+data again.
+
+```{r}
+library(dplyr)
+library(tidyr)
+library(readr)
+
+url <- "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv"
+penguins <- read_csv(url, show_col_types = FALSE)
+
+glimpse(penguins)
+```
+
+`glimpse()` works like `str()`. It shows every column, its type and the
+first few values.
+
+::: callout-note
+When you load `dplyr`, R tells you that some objects are masked, for
+example `filter` from `stats`. This is not an error. It means that
+`filter()` now refers to the `dplyr` version, which is the one we want.
+
+R version 4.5 and later also has its own `penguins` dataset with shorter
+column names. If you get an error about a column that doesn't exist, check
+that you ran the `read_csv()` line above.
+:::
+
+## The Pipe
+
+The pipe `|>` takes what is on its left and gives it to the function on
+its right. You can read it as "and then". These two lines do the same
+thing.
+
+```{r}
+head(penguins, 3)
+```
+
+```{r}
+penguins |> head(3)
+```
+
+With one step there is little difference. With several steps, the pipe lets
+you write them in the order they happen, one per line.
+
+::: callout-tip
+The keyboard shortcut for the pipe is `Ctrl + Shift + M` on Windows and
+Linux, and `Cmd + Shift + M` on a Mac. If you get `%>%` instead, go to
+Tools, Global Options, Code, and tick "Use native pipe operator". The older
+`%>%` pipe is common in code you find online, and it works the same way in
+all the examples in this course.
+:::
+
+## Working with Rows and Columns
+
+### Keep Rows with `filter()`
+
+`filter()` keeps the rows where a condition is `TRUE`. Here we keep only
+the Gentoo penguins.
+
+```{r}
+penguins |>
+  filter(species == "Gentoo")
+```
+
+You can give more than one condition. With a comma between them, a row must
+meet all of them. This keeps Gentoo penguins that weigh more than 5500
+grams.
+
+```{r}
+penguins |>
+  filter(species == "Gentoo", body_mass_g > 5500)
+```
+
+These are the operators you will use most.
+
+| Operator | Meaning | Example |
+|---|---|---|
+| `==` | equal to | `species == "Adelie"` |
+| `!=` | not equal to | `island != "Dream"` |
+| `>` and `>=` | greater than, greater than or equal to | `body_mass_g >= 4000` |
+| `<` and `<=` | less than, less than or equal to | `year < 2009` |
+| `%in%` | is one of | `island %in% c("Dream", "Biscoe")` |
+
+To keep rows that meet at least one of two conditions, write `|` between
+them. It means "or", as in `island == "Dream" | year == 2007`.
+
+### Keep Columns with `select()`
+
+`select()` keeps the columns you name, in the order you write them.
+
+```{r}
+penguins |>
+  select(species, island, body_mass_g)
+```
+
+Put a minus sign in front of a column to drop it and keep the rest.
+
+```{r}
+penguins |>
+  select(-year)
+```
+
+### Sort Rows with `arrange()`
+
+`arrange()` sorts from smallest to largest. Use `desc()` to sort from
+largest to smallest.
+
+```{r}
+penguins |>
+  select(species, sex, body_mass_g) |>
+  arrange(desc(body_mass_g))
+```
+
+### Create Columns with `mutate()`
+
+`mutate()` adds a new column. The new name goes on the left of `=` and the
+calculation goes on the right.
+
+```{r}
+penguins |>
+  select(species, body_mass_g) |>
+  mutate(body_mass_kg = body_mass_g / 1000)
+```
+
+Use `if_else()` inside `mutate()` to create a column with two groups. You
+give it a condition, the value if it is true, and the value if it is false.
+
+```{r}
+penguins |>
+  select(species, body_mass_g) |>
+  mutate(size = if_else(body_mass_g > 4500, "Large", "Small"))
+```
+
+### Save the Result
+
+None of the code above has changed `penguins`. `dplyr` functions give you a
+new data frame and leave the original alone. To keep a result, assign it to
+a name with `<-`.
+
+```{r}
+gentoo <- penguins |>
+  filter(species == "Gentoo") |>
+  select(island, sex, body_mass_g) |>
+  mutate(body_mass_kg = body_mass_g / 1000)
+
+dim(gentoo)
+```
+
+::: {.callout-tip title="Try it yourself"}
+Change the code above to keep the Adelie penguins instead. How many rows do
+you get?
+:::
+
+::: {.callout-warning title="Common Mistakes"}
+-   **Using `=` instead of `==` in `filter()`.** `filter(species = "Gentoo")`
+    gives an error. Use `==` to compare.
+-   **Forgetting the quotes around text.** Write `species == "Gentoo"`.
+    Column names have no quotes, but text values do.
+-   **Putting the pipe at the start of a line.** The `|>` must be at the
+    end of a line, so that R knows there is more to come.
+-   **Forgetting to save the result.** If your new column is missing later,
+    check that you used `<-`.
+:::
+
+## Summarising Data
+
+### Count Rows with `count()`
+
+`count()` tells you how many rows there are of each kind. It is a good
+first check of any new dataset.
+
+```{r}
+penguins |>
+  count(species)
+```
+
+### Calculate Summaries with `summarise()`
+
+`summarise()` turns all the rows into one row. Here we calculate the mean
+and the standard deviation of body mass.
+
+```{r}
+penguins |>
+  summarise(
+    mean_mass = mean(body_mass_g, na.rm = TRUE),
+    sd_mass = sd(body_mass_g, na.rm = TRUE)
+  )
+```
+
+`na.rm = TRUE` tells R to leave out the missing values. We come back to
+this below.
+
+### Summaries for Each Group with `group_by()`
+
+Add `group_by()` before `summarise()` to get one row for each group.
+
+```{r}
+penguins |>
+  group_by(species) |>
+  summarise(
+    n = sum(!is.na(body_mass_g)),
+    mean_mass = mean(body_mass_g, na.rm = TRUE),
+    sd_mass = sd(body_mass_g, na.rm = TRUE)
+  )
+```
+
+Gentoo penguins are clearly the heaviest. The column `n` counts the
+penguins that were weighed. Always show how many observations a mean is
+based on, because a mean from 5 penguins is much less certain than a mean
+from 150.
+
+## Missing Data
+
+Real data often has gaps. An instrument fails, someone forgets to write
+down a number, or a person leaves a study. R marks a missing value as `NA`.
+
+### Find Missing Values
+
+`is.na()` returns `TRUE` for every missing value. Put it inside `colSums()`
+to count the missing values in each column.
+
+```{r}
+colSums(is.na(penguins))
+```
+
+Two penguins were not measured, and the sex is unknown for 11. You can look
+at the rows with a missing value using `filter()`.
+
+```{r}
+penguins |>
+  filter(is.na(body_mass_g))
+```
+
+### Missing Values in Calculations
+
+If one value is missing, R cannot know the mean, so the answer is `NA`.
+
+```{r}
+mean(penguins$body_mass_g)
+```
+
+Add `na.rm = TRUE` to leave out the missing values.
+
+```{r}
+mean(penguins$body_mass_g, na.rm = TRUE)
+```
+
+### Remove Rows with Missing Values
+
+`drop_na()` from `tidyr` removes every row that has a missing value in any
+column.
+
+```{r}
+penguins_complete <- penguins |>
+  drop_na()
+
+nrow(penguins)
+nrow(penguins_complete)
+```
+
+Name a column to check only that one. This keeps more of your data.
+
+```{r}
+penguins |>
+  drop_na(body_mass_g) |>
+  nrow()
+```
+
+::: callout-important
+Removing rows can change your results if the missing values are not random.
+If the heaviest animals were hardest to weigh, for example, the mean of the
+rest would be too low. Always count what you remove and say so when you
+report your results.
+:::
+
+### Fill In Missing Values
+
+Instead of removing missing data, you can fill the gaps with estimates.
+This is called imputation. Common methods use the mean, the median, or a
+model that predicts the missing values.
+
+For this part we use `airquality`, a dataset that comes with R. It has
+daily air quality measurements from New York, May to September 1973. The
+Ozone column has 37 missing values out of 153 days, which makes it a better
+example than the penguins.
+
+```{r}
+colSums(is.na(airquality))
+```
+
+Each method below works on its own copy of the data. This keeps the
+original `airquality` unchanged, so you can compare the results at the end.
+
+**Imputing with Mean or Median**
+
+```{r}
+# Impute missing values in the Ozone column with the mean
+airquality_mean <- airquality
+airquality_mean$Ozone[is.na(airquality_mean$Ozone)] <- mean(airquality$Ozone, na.rm = TRUE)
+```
+
+Alternatively, you can use the median, which is less sensitive to
+outliers.
+
+```{r}
+# Impute missing values in the Ozone column with the median
+airquality_median <- airquality
+airquality_median$Ozone[is.na(airquality_median$Ozone)] <- median(airquality$Ozone, na.rm = TRUE)
+```
+
+**Imputing with a Predictive Model**
+
+```{r}
+# Fit a model that predicts Ozone from Wind and Temp
+ozone_model <- lm(Ozone ~ Wind + Temp, data = airquality)
+
+# Find the rows where Ozone is missing
+missing_ozone <- is.na(airquality$Ozone)
+
+# Replace only the missing values with the predicted values
+airquality_model <- airquality
+airquality_model$Ozone[missing_ozone] <- predict(ozone_model, newdata = airquality[missing_ozone, ])
+```
+
+The code above uses a linear regression model to predict the missing
+Ozone values. The `lm()` function fits the model. Its first argument is a
+formula, here Ozone predicted from Wind and Temp, and `data` is the
+dataset. We use Wind and Temp because they have no missing values. If a
+predictor is missing in a row, the model cannot predict Ozone for that
+row. The `predict()` function then gives the predicted values for the rows
+in `newdata`.
+
+**Comparing the Methods**
+
+```{r}
+# Average and spread of Ozone before and after imputation
+data.frame(
+  Method = c("Original", "Mean", "Median", "Model"),
+  Missing = c(sum(is.na(airquality$Ozone)), sum(is.na(airquality_mean$Ozone)),
+              sum(is.na(airquality_median$Ozone)), sum(is.na(airquality_model$Ozone))),
+  Average = c(mean(airquality$Ozone, na.rm = TRUE), mean(airquality_mean$Ozone),
+              mean(airquality_median$Ozone), mean(airquality_model$Ozone)),
+  SD = c(sd(airquality$Ozone, na.rm = TRUE), sd(airquality_mean$Ozone),
+         sd(airquality_median$Ozone), sd(airquality_model$Ozone))
+)
+```
+
+All three methods fill in the 37 missing values, but none of them gives
+back the real data. Filling every gap with the same number makes Ozone
+look less spread out than it is, which you can see in the lower SD. The
+model keeps more of the spread, but it predicts a negative Ozone value for
+3 days, which is not possible in real life. Always check imputed values
+before you use them, and report how you handled missing data.
+
+## Exercise 9
+
+Use the `penguins` data and write each answer in your workbook.
+
+1.  Keep the penguins from Dream island with flippers longer than 200 mm.
+    How many are there?
+2.  Show only the columns `species`, `sex` and `flipper_length_mm`, sorted
+    from the longest flipper to the shortest.
+3.  Add a column called `flipper_length_cm` with the flipper length in
+    centimetres.
+4.  Count how many penguins there are of each species on each island. Which
+    species lives on all three islands?
+5.  Calculate the number of measured penguins and the mean flipper length
+    for each island.
+6.  Bonus. Remove the penguins with unknown sex, then calculate the mean
+    body mass for each combination of species and sex.
+
+::: {.callout-tip collapse="true" title="Exercise 9, click to see solution"}
+**1.** There are 22 penguins.
+
+```{r}
+penguins |>
+  filter(island == "Dream", flipper_length_mm > 200) |>
+  nrow()
+```
+
+**2.** The longest flippers belong to Gentoo penguins.
+
+```{r}
+penguins |>
+  select(species, sex, flipper_length_mm) |>
+  arrange(desc(flipper_length_mm))
+```
+
+**3.** There are 10 millimetres in a centimetre.
+
+```{r}
+penguins |>
+  mutate(flipper_length_cm = flipper_length_mm / 10) |>
+  select(species, flipper_length_mm, flipper_length_cm)
+```
+
+**4.** Adelie penguins live on all three islands.
+
+```{r}
+penguins |>
+  count(species, island)
+```
+
+**5.** Penguins on Biscoe have the longest flippers on average. Most of
+them are Gentoo penguins, so this is a difference between species more than
+a difference between islands.
+
+```{r}
+penguins |>
+  group_by(island) |>
+  summarise(
+    n = sum(!is.na(flipper_length_mm)),
+    mean_flipper = mean(flipper_length_mm, na.rm = TRUE)
+  )
+```
+
+**6.** Males are heavier than females in all three species. With two
+grouping columns, `.groups = "drop"` removes the grouping when you are done.
+
+```{r}
+penguins |>
+  filter(!is.na(sex)) |>
+  group_by(species, sex) |>
+  summarise(
+    n = n(),
+    mean_mass = mean(body_mass_g),
+    .groups = "drop"
+  )
+```
+:::
+
+## Summary & Self-Check
+
+**Main points**
+
+-   The pipe `|>` passes a result on to the next function. Read it as "and
+    then".
+-   `filter()` works on rows and `select()` works on columns.
+-   `arrange()` sorts the rows, and `mutate()` adds or changes columns.
+-   `group_by()` followed by `summarise()` gives one summary row for each
+    group.
+-   The original data does not change unless you save the result with `<-`.
+-   Count the missing values before you remove or fill them, and report what
+    you did.
+
+**Check your understanding**
+
+Which function keeps only the rows that meet a condition?
+`r mcq(c("select()", answer = "filter()", "arrange()", "mutate()"))`
+
+True or false? `penguins |> filter(year == 2007)` changes the `penguins`
+data frame. `r torf(FALSE)`
+
+Which function do you put before `summarise()` to get one row for each
+species? `r fitb(c("group_by()", "group_by", "group_by(species)"), ignore_case = TRUE)`
+
+**What's next.** Continue to [Basic Data
+Visualization](basic-visualization.qmd), where you'll turn data into plots.

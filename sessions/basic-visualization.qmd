@@ -22,8 +22,9 @@ source(here::here("R/load-packages.R"))
 -   Combine importing, wrangling, and plotting a dataset from start to
     finish.
 
-**Before you start.** Complete [Importing Data](basic-import.qmd). Make sure
-`ggplot2` is installed and loaded with `library(ggplot2)`.
+**Before you start.** Complete [Data Wrangling](data-wrangling.qmd). Make sure
+`ggplot2` and `dplyr` are installed. Load them with `library(ggplot2)`
+and `library(dplyr)`.
 
 **Self-paced tip.** Don't just read the code. Run each plot yourself
 and try tweaking one argument (a color, a column name, a label) to see
@@ -182,7 +183,7 @@ ggplot(iris, aes(x = Species, y = Sepal.Width)) +
 
 These examples illustrate the basic types of plots you can create using `ggplot2` and the `iris` dataset. Each type of plot has a different purpose, so choose the one that fits your data and what you want to show.
 
-## Exercise 9
+## Exercise 10
 
 **Tasks**
 
@@ -208,7 +209,7 @@ These examples illustrate the basic types of plots you can create using `ggplot2
 
 - Experiment with customizing your plots. Try changing the color of the points in the scatter plot or the fill color of the box plot. Use color or fill arguments within geom_point() or geom_boxplot()
 
-:::{.callout-tip collapse="true" title="Exercise 9, click to see solution"}
+:::{.callout-tip collapse="true" title="Exercise 10, click to see solution"}
 
 1. 
 ```{r}
@@ -279,7 +280,11 @@ fruit_data
 or more as `"High"` stock, and the rest as `"Low"`.
 
 ```{r}
-fruit_data$Stock_Level <- ifelse(fruit_data$Count >= 15, "High", "Low")
+library(dplyr)
+
+fruit_data <- fruit_data |>
+  mutate(Stock_Level = if_else(Count >= 15, "High", "Low"))
+
 fruit_data
 ```
 
@@ -313,7 +318,7 @@ again and again in R.
     `y`, `color`, and `fill`.
 -   `labs(title = ..., x = ..., y = ...)` adds titles and axis labels, while arguments like `color =` or `fill =` inside `geom_*()` set a fixed
     appearance.
--   Most data analysis in R follows the same **import, wrangle and plot** workflow. You read data with `read_csv()`, change it with simple column operations, then visualize it with `ggplot()`.
+-   Most data analysis in R follows the same **import, wrangle and plot** workflow. You read data with `read_csv()`, change it with `dplyr`, then visualize it with `ggplot()`.
 
 **Check your understanding**
 

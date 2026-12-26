@@ -12,7 +12,7 @@ iris <- read_csv(here::here("data/iris.csv"))
 ::: {.callout-note appearance="default" icon="false"}
 ## Session Overview
 
-**Estimated time.** About 60 minutes
+**Estimated time.** About 45 minutes
 
 **By the end of this session you'll be able to**
 
@@ -22,8 +22,6 @@ iris <- read_csv(here::here("data/iris.csv"))
     in.
 -   Use `head()`, `tail()`, `summary()`, `str()`, `dim()`, `names()`, and
     `class()` to explore an imported dataset.
--   Identify and handle missing values (`NA`) using `is.na()`,
-    `na.omit()`, and simple imputation.
 
 **Before you start.** Complete [R Packages and
 Libraries](packages-libraries.qmd). Make sure `readr` is installed and loaded with `library(readr)`.
@@ -496,208 +494,6 @@ mean(mtcars$mpg)
 ```
 :::
 
-## Missing Data
-
-Missing data is a prevalent issue in real-world datasets, arising from
-various sources like data entry errors, equipment malfunctions, or
-participant dropout in studies. It poses challenges for many machine
-learning algorithms, which often require complete datasets. Thus,
-identifying and handling missing data is an important step in data
-analysis.
-
-We will demonstrate how to identify missing data in R using the
-`airquality` dataset, which records daily air quality measurements in
-New York from May to September 1973.
-
-::: callout-tip
-To begin, load the `airquality` dataset into your R environment using
-the `data(airquality)` function.
-:::
-
-### Identifying Missing Data
-
-**Using the is.na() Function**
-
-The `is.na()` function in R helps in checking for missing values. It
-returns a logical vector where each value is `TRUE` if it's missing
-(`NA`), and `FALSE` otherwise.
-
-```{r}
-# Check for missing values in the airquality dataset
-missing_values <- is.na(airquality)
-```
-
-```{r}
-head(missing_values)
-```
-
-**Counting missing values in a specific column**
-
-```{r}
-# Counting missing values in specific columns of the airquality dataset
-num_missing_ozone <- sum(is.na(airquality$Ozone))
-num_missing_ozone
-```
-
-function sum() is used to count the number of missing values in the
-Ozone column.
-
-```{r}
-num_missing_solarR <- sum(is.na(airquality$Solar.R))
-num_missing_solarR
-```
-
-**Counting missing values in each column**
-
-```{r}
-# Counting missing values in each column of the dataset
-col_missing_values <- colSums(is.na(airquality))
-col_missing_values
-```
-
-function colSums() is used to count the number of missing values in each
-column of the dataset.
-
-```{r}
-# Counting the number of columns with missing values
-num_cols_missing <- sum(col_missing_values > 0)
-```
-
-**Counting missing values in each row**
-
-```{r}
-# Counting missing values in each row of the dataset
-row_missing_values <- rowSums(is.na(airquality))
-```
-
-function rowSums() is used to count the number of missing values in each
-row of the dataset.
-
-```{r}
-head(row_missing_values)
-```
-
-```{r}
-# Counting the number of rows with missing values
-num_rows_missing <- sum(row_missing_values > 0)
-```
-
-```{r}
-num_rows_missing
-
-```
-
-```{r}
-# Counting the number of rows with no missing values
-num_rows_complete <- sum(row_missing_values == 0)
-```
-
-```{r}
-num_rows_complete
-```
-
-### Handling Missing Data
-
-After identifying missing data, you can decide how to handle it. These are the common strategies.
-
-1 **Removing Rows or Columns.** If a column or row has too many missing
-values, it might be best to exclude it from analysis.
-
-2 **Imputing Values.** You can fill in missing values with estimates,
-such as the mean or median of the column.
-
-When a column or row in your dataset has too many missing values, it
-might be impractical to impute them. In such cases, you might choose to
-remove these rows or columns from your analysis.
-
-**Removing Rows**
-
-This removes all rows that have any missing values.
-
-```{r}
-# Removing rows with any missing values
-airquality_clean <- na.omit(airquality)
-```
-
-**Removing Columns** This removes columns where half or more of the values are missing.
-
-```{r}
-# Define a threshold for removal (e.g., 50% missing values)
-threshold <- 0.5 * nrow(airquality)
-
-# Removing columns with missing values above the threshold
-airquality_clean <- airquality[, colSums(is.na(airquality)) < threshold]
-```
-
-**Imputing Values** Instead of removing missing data, another approach
-is to fill in the missing values with estimates. This process is known
-as imputation. Common methods include using the mean, median, or a
-predictive model to estimate the missing values.
-
-Each method below works on its own copy of the data. This keeps the
-original `airquality` unchanged, so you can compare the results at the end.
-
-**Imputing with Mean or Median**
-
-```{r}
-# Impute missing values in the Ozone column with the mean
-airquality_mean <- airquality
-airquality_mean$Ozone[is.na(airquality_mean$Ozone)] <- mean(airquality$Ozone, na.rm = TRUE)
-```
-
-Alternatively, you can use the median, which is less sensitive to
-outliers.
-
-```{r}
-# Impute missing values in the Ozone column with the median
-airquality_median <- airquality
-airquality_median$Ozone[is.na(airquality_median$Ozone)] <- median(airquality$Ozone, na.rm = TRUE)
-```
-
-**Imputing with a Predictive Model**
-
-```{r}
-# Fit a model that predicts Ozone from Wind and Temp
-ozone_model <- lm(Ozone ~ Wind + Temp, data = airquality)
-
-# Find the rows where Ozone is missing
-missing_ozone <- is.na(airquality$Ozone)
-
-# Replace only the missing values with the predicted values
-airquality_model <- airquality
-airquality_model$Ozone[missing_ozone] <- predict(ozone_model, newdata = airquality[missing_ozone, ])
-```
-
-The code above uses a linear regression model to predict the missing
-Ozone values. The `lm()` function fits the model. Its first argument is a
-formula, here Ozone predicted from Wind and Temp, and `data` is the
-dataset. We use Wind and Temp because they have no missing values. If a
-predictor is missing in a row, the model cannot predict Ozone for that
-row. The `predict()` function then gives the predicted values for the rows
-in `newdata`.
-
-**Comparing the Methods**
-
-```{r}
-# Average and spread of Ozone before and after imputation
-data.frame(
-  Method = c("Original", "Mean", "Median", "Model"),
-  Missing = c(sum(is.na(airquality$Ozone)), sum(is.na(airquality_mean$Ozone)),
-              sum(is.na(airquality_median$Ozone)), sum(is.na(airquality_model$Ozone))),
-  Average = c(mean(airquality$Ozone, na.rm = TRUE), mean(airquality_mean$Ozone),
-              mean(airquality_median$Ozone), mean(airquality_model$Ozone)),
-  SD = c(sd(airquality$Ozone, na.rm = TRUE), sd(airquality_mean$Ozone),
-         sd(airquality_median$Ozone), sd(airquality_model$Ozone))
-)
-```
-
-All three methods fill in the 37 missing values, but none of them gives
-back the real data. Filling every gap with the same number makes Ozone
-look less spread out than it is, which you can see in the lower SD. The
-model keeps more of the spread, but it predicts a negative Ozone value for
-3 days, which is not possible in real life. Always check imputed values
-before you use them, and report how you handled missing data.
-
 ## Summary & Self-Check
 
 **Main points**
@@ -710,9 +506,6 @@ before you use them, and report how you handled missing data.
     `../data/file.csv`). Check `getwd()` if R can't find your file.
 -   `head()`, `tail()`, `summary()`, `str()`, `dim()`, `names()`, and
     `class()` all help you understand a newly imported dataset.
--   `is.na()` flags missing values (`NA`); `na.omit()` removes rows with
-    missing values, while imputation (mean, median, or a model) fills
-    them in instead.
 
 **Check your understanding**
 
@@ -723,11 +516,10 @@ Which `readr` function would you use to read a CSV file located at
 True or false? `"../data/file.csv"` is an example of an absolute file
 path. `r torf(FALSE)`
 
-Which function would you use to count the number of missing values in
-each column of a data frame?
-`r mcq(c("is.na()", answer = "colSums(is.na(df))", "na.omit()", "summary()"))`
+Which function shows the type and first values of every column in a data frame?
+`r mcq(c("dim()", answer = "str()", "names()", "class()"))`
 
-**What's next.** Continue to [Basic Data
-Visualization](basic-visualization.qmd), where you'll plot the
-`fruit_data` you just saved and reloaded.
+**What's next.** Continue to [Data Wrangling with
+dplyr](data-wrangling.qmd), where you'll filter, sort and summarise the
+penguin data.
 

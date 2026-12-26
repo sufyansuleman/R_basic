@@ -24,6 +24,7 @@ book:
     - sessions/df-lists.qmd
     - sessions/packages-libraries.qmd
     - sessions/basic-import.qmd
+    - sessions/data-wrangling.qmd
     - sessions/basic-visualization.qmd
     - sessions/help-docs.qmd
 

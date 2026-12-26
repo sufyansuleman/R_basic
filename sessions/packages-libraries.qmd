@@ -25,7 +25,7 @@ objects are required, but a working RStudio setup is.
 
 **Self-paced tip.** You only need to install a package once, but you
 need to `library()` it every time you start a new R session. Installing
-`ggplot2` and `readr` here sets you up for the next two sessions.
+`ggplot2` and `readr` here sets you up for the sessions that follow.
 :::
 
 ## Understanding R Packages and Libraries

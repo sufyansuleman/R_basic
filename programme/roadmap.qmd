@@ -25,7 +25,7 @@ flowchart TD
 
     subgraph M3["Module 3, Data in Action"]
         direction LR
-        S7["7. Basic Data Import"] --> S8["8. Basic Data Visualization"] --> S9["9. Help & Documentation"]
+        S7["7. Data Import"] --> S8["8. Data Wrangling"] --> S9["9. Visualization"] --> S10["10. Help & Documentation"]
     end
 
     M3 --> Finish(["You're done!"])
@@ -62,16 +62,17 @@ session assumes you already have open.
 
 | # | Session | Estimated time | What you'll be able to do |
 |---|---------|:---:|---|
-| 7 | [Basic Data Import](../sessions/basic-import.qmd) | ~60 min | Import data from a file or the web, and explore its structure. |
-| 8 | [Basic Data Visualization](../sessions/basic-visualization.qmd) | ~45 min | Create and customise plots with `ggplot2`. |
-| 9 | [Help and Documentation](../sessions/help-docs.qmd) | ~15 min | Find and read R's built-in help files when you get stuck. |
+| 7 | [Basic Data Import](../sessions/basic-import.qmd) | ~45 min | Import data from a file or the web, and explore its structure. |
+| 8 | [Data Wrangling with dplyr](../sessions/data-wrangling.qmd) | ~60 min | Filter, sort and summarise data, and handle missing values. |
+| 9 | [Basic Data Visualization](../sessions/basic-visualization.qmd) | ~45 min | Create and customise plots with `ggplot2`. |
+| 10 | [Help and Documentation](../sessions/help-docs.qmd) | ~15 min | Find and read R's built-in help files when you get stuck. |
 
 **Module 3 reflection checkpoint** [Pause & Reflect after Module 3](../appendix/reflection.qmd#reflect-module-3)
 
 ## Pacing Ideas
 
-The estimates above (~6 hours total) cover reading and following along.
-Add extra time for exercises and the self-check questions. Most learners spend **6-9 hours** on the whole course. Here are some ways to spread that out.
+The estimates above (~7 hours total) cover reading and following along.
+Add extra time for exercises and the self-check questions. Most learners spend **7-10 hours** on the whole course. Here are some ways to spread that out.
 
 ::: {.callout-note title="Pick a pace that suits you"}
 -   **Sprint.** Two focused days, e.g. Module 1 + 2 on day one, Module

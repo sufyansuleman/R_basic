@@ -102,7 +102,7 @@ To see all the help files for an installed package called `dplyr`, you
 would type
 `r fitb(c('help(package = "dplyr")', "help(package=\"dplyr\")"), ignore_case = TRUE)`.
 
-**What's next.** Congratulations, you've completed all 9 sessions!
+**What's next.** Congratulations, you've completed all 10 sessions!
 Revisit the [Course Roadmap](../programme/roadmap.qmd) for a recap of
 everything you've covered, and take a few minutes for [Pause &
 Reflect](../appendix/reflection.qmd#reflect-module-3) to consolidate

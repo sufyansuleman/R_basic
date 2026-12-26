@@ -12,9 +12,9 @@ visualising their own data.
 
 ## About
 
-This course is organised into **3 modules** made up of **9 sessions**,
+This course is organised into **3 modules** made up of **10 sessions**,
 designed to be worked through independently at your own pace (roughly
-6-9 hours in total). Each session follows the same pattern, with a short
+7-10 hours in total). Each session follows the same pattern, with a short
 "Session Overview" with learning goals and a time estimate, worked
 examples, hands-on exercises, and a "Summary & Self-Check" with
 interactive quiz questions.
@@ -26,7 +26,7 @@ and suggested pacing options.
 | --- | --- |
 | **1 - Getting Started** | [Overview of R and RStudio](sessions/introduction.qmd), [Basic R Syntax and Operations](sessions/basic-syntax.qmd), [R Markdown Basics](sessions/rmarkdown-basics.qmd) |
 | **2 - Working with Data** | [Vectors and Factors](sessions/vectors.qmd), [Data Frames and Lists](sessions/df-lists.qmd), [R Packages and Libraries](sessions/packages-libraries.qmd) |
-| **3 - Data in Action** | [Importing Data](sessions/basic-import.qmd), [Data Visualization](sessions/basic-visualization.qmd), [Help and Documentation](sessions/help-docs.qmd) |
+| **3 - Data in Action** | [Importing Data](sessions/basic-import.qmd), [Data Wrangling with dplyr](sessions/data-wrangling.qmd), [Data Visualization](sessions/basic-visualization.qmd), [Help and Documentation](sessions/help-docs.qmd) |
 
 Additional reference material is available in the appendices.
 [Glossary](appendix/glossary.qmd),
@@ -61,7 +61,7 @@ The rendered site is written to `_book/`.
 
 | Path | Description |
 | --- | --- |
-| `sessions/` | The 9 course session files (`.qmd`) |
+| `sessions/` | The 10 course session files (`.qmd`) |
 | `programme/` | Course roadmap |
 | `appendix/` | Glossary, troubleshooting, reflection, references, acknowledgements |
 | `includes/` | Shared assets (bibliography, CSL style, webexercises CSS/JS) |
