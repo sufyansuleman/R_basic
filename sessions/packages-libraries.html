@@ -476,7 +476,8 @@ Tip
 <p><code>install.packages("ggplot2")</code></p>
 <p><code>install.packages("readr")</code></p>
 <p>OR install in one go</p>
-<p><code>install.packages("ggplot2", "readr")</code></p>
+<p><code>install.packages(c("ggplot2", "readr"))</code></p>
+<p>The <code>c()</code> is needed here. Without it, R only treats the first name as a package.</p>
 <p>When you run the above codes you will see the following text (or something similar) in your console It may take sometime if it is also installing the dependencies (other packages required for ggplot2)</p>
 <p><code>trying URL 'https://cran.rstudio.com/bin/windows/contrib/3.6/ggplot2_3.2.1.zip</code> <code>Content type 'application/zip' length 3976166 bytes (3.8 MB)</code> <code>downloaded 3.8 MB</code></p>
 <p><code>package ‘ggplot2’ successfully unpacked and MD5 sums checked</code></p>

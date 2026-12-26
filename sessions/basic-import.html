@@ -976,22 +976,53 @@ Tip
 <span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a>airquality_clean <span class="ot">&lt;-</span> airquality[, <span class="fu">colSums</span>(<span class="fu">is.na</span>(airquality)) <span class="sc">&lt;</span> threshold]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Imputing Values</strong> Instead of removing missing data, another approach is to fill in the missing values with estimates. This process is known as imputation. Common methods include using the mean, median, or a predictive model to estimate the missing values.</p>
-<p>Imputing with Mean or Median</p>
+<p>Each method below works on its own copy of the data. This keeps the original <code>airquality</code> unchanged, so you can compare the results at the end.</p>
+<p><strong>Imputing with Mean or Median</strong></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Impute missing values in the Ozone column with the mean</span></span>
-<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a>airquality<span class="sc">$</span>Ozone[<span class="fu">is.na</span>(airquality<span class="sc">$</span>Ozone)] <span class="ot">&lt;-</span> <span class="fu">mean</span>(airquality<span class="sc">$</span>Ozone, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a>airquality_mean <span class="ot">&lt;-</span> airquality</span>
+<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a>airquality_mean<span class="sc">$</span>Ozone[<span class="fu">is.na</span>(airquality_mean<span class="sc">$</span>Ozone)] <span class="ot">&lt;-</span> <span class="fu">mean</span>(airquality<span class="sc">$</span>Ozone, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Alternatively, you can use the median, which is less sensitive to outliers.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Impute missing values in the Ozone column with the median</span></span>
-<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a>airquality<span class="sc">$</span>Ozone[<span class="fu">is.na</span>(airquality<span class="sc">$</span>Ozone)] <span class="ot">&lt;-</span> <span class="fu">median</span>(airquality<span class="sc">$</span>Ozone, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a>airquality_median <span class="ot">&lt;-</span> airquality</span>
+<span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a>airquality_median<span class="sc">$</span>Ozone[<span class="fu">is.na</span>(airquality_median<span class="sc">$</span>Ozone)] <span class="ot">&lt;-</span> <span class="fu">median</span>(airquality<span class="sc">$</span>Ozone, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Imputing with a Predictive Model</strong></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Impute missing values in the Ozone column with a predictive model</span></span>
-<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a>airquality<span class="sc">$</span>Ozone[<span class="fu">is.na</span>(airquality<span class="sc">$</span>Ozone)] <span class="ot">&lt;-</span> <span class="fu">predict</span>(<span class="fu">lm</span>(Ozone <span class="sc">~</span> ., <span class="at">data =</span> airquality), airquality)[<span class="fu">is.na</span>(airquality<span class="sc">$</span>Ozone)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit a model that predicts Ozone from Wind and Temp</span></span>
+<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a>ozone_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(Ozone <span class="sc">~</span> Wind <span class="sc">+</span> Temp, <span class="at">data =</span> airquality)</span>
+<span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb73-4"><a href="#cb73-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Find the rows where Ozone is missing</span></span>
+<span id="cb73-5"><a href="#cb73-5" aria-hidden="true" tabindex="-1"></a>missing_ozone <span class="ot">&lt;-</span> <span class="fu">is.na</span>(airquality<span class="sc">$</span>Ozone)</span>
+<span id="cb73-6"><a href="#cb73-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb73-7"><a href="#cb73-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Replace only the missing values with the predicted values</span></span>
+<span id="cb73-8"><a href="#cb73-8" aria-hidden="true" tabindex="-1"></a>airquality_model <span class="ot">&lt;-</span> airquality</span>
+<span id="cb73-9"><a href="#cb73-9" aria-hidden="true" tabindex="-1"></a>airquality_model<span class="sc">$</span>Ozone[missing_ozone] <span class="ot">&lt;-</span> <span class="fu">predict</span>(ozone_model, <span class="at">newdata =</span> airquality[missing_ozone, ])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The above code uses a linear regression model to predict the missing Ozone values based on the other variables in the dataset. The lm() function is used to fit the linear regression model, and the predict() function is used to predict the missing values. The lm() function takes two arguments. The first is a formula specifying the model, and the second is the dataset. The predict() function takes two arguments. The first is the model, and the second is the dataset. The [is.na(airquality$Ozone)] argument is used to specify that only the missing values should be predicted. The predict() function returns a vector of predicted values, which is then used to replace the missing values in the Ozone column.</p>
+<p>The code above uses a linear regression model to predict the missing Ozone values. The <code>lm()</code> function fits the model. Its first argument is a formula, here Ozone predicted from Wind and Temp, and <code>data</code> is the dataset. We use Wind and Temp because they have no missing values. If a predictor is missing in a row, the model cannot predict Ozone for that row. The <code>predict()</code> function then gives the predicted values for the rows in <code>newdata</code>.</p>
+<p><strong>Comparing the Methods</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Average and spread of Ozone before and after imputation</span></span>
+<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
+<span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Method =</span> <span class="fu">c</span>(<span class="st">"Original"</span>, <span class="st">"Mean"</span>, <span class="st">"Median"</span>, <span class="st">"Model"</span>),</span>
+<span id="cb74-4"><a href="#cb74-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Missing =</span> <span class="fu">c</span>(<span class="fu">sum</span>(<span class="fu">is.na</span>(airquality<span class="sc">$</span>Ozone)), <span class="fu">sum</span>(<span class="fu">is.na</span>(airquality_mean<span class="sc">$</span>Ozone)),</span>
+<span id="cb74-5"><a href="#cb74-5" aria-hidden="true" tabindex="-1"></a>              <span class="fu">sum</span>(<span class="fu">is.na</span>(airquality_median<span class="sc">$</span>Ozone)), <span class="fu">sum</span>(<span class="fu">is.na</span>(airquality_model<span class="sc">$</span>Ozone))),</span>
+<span id="cb74-6"><a href="#cb74-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">Average =</span> <span class="fu">c</span>(<span class="fu">mean</span>(airquality<span class="sc">$</span>Ozone, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="fu">mean</span>(airquality_mean<span class="sc">$</span>Ozone),</span>
+<span id="cb74-7"><a href="#cb74-7" aria-hidden="true" tabindex="-1"></a>              <span class="fu">mean</span>(airquality_median<span class="sc">$</span>Ozone), <span class="fu">mean</span>(airquality_model<span class="sc">$</span>Ozone)),</span>
+<span id="cb74-8"><a href="#cb74-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">SD =</span> <span class="fu">c</span>(<span class="fu">sd</span>(airquality<span class="sc">$</span>Ozone, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="fu">sd</span>(airquality_mean<span class="sc">$</span>Ozone),</span>
+<span id="cb74-9"><a href="#cb74-9" aria-hidden="true" tabindex="-1"></a>         <span class="fu">sd</span>(airquality_median<span class="sc">$</span>Ozone), <span class="fu">sd</span>(airquality_model<span class="sc">$</span>Ozone))</span>
+<span id="cb74-10"><a href="#cb74-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    Method Missing  Average       SD
+1 Original      37 42.12931 32.98788
+2     Mean       0 42.12931 28.69337
+3   Median       0 39.55882 29.05445
+4    Model       0 41.85913 30.75840</code></pre>
+</div>
+</div>
+<p>All three methods fill in the 37 missing values, but none of them gives back the real data. Filling every gap with the same number makes Ozone look less spread out than it is, which you can see in the lower SD. The model keeps more of the spread, but it predicts a negative Ozone value for 3 days, which is not possible in real life. Always check imputed values before you use them, and report how you handled missing data.</p>
 </section>
 </section>
 <section id="summary-self-check" class="level2" data-number="7.4">
