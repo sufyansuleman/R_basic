@@ -57,9 +57,9 @@ The diagram below summarises what happens when you click "Knit" (or
 
 ```{mermaid}
 flowchart LR
-    A["workbook.Rmd\n(text + code chunks)"] -- "Knit / Render" --> B["knitr runs\nthe R code"]
-    B --> C["Markdown (.md)\nwith code + output"]
-    C --> D["Final document\n(HTML, PDF, Word, ...)"]
+    A["workbook.Rmd<br/>(text + code chunks)"] -- "Knit / Render" --> B["knitr runs<br/>the R code"]
+    B --> C["Markdown (.md)<br/>with code + output"]
+    C --> D["Final document<br/>(HTML, PDF, Word, ...)"]
 ```
 
 ## What is R Script?

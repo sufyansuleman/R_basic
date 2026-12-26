@@ -72,15 +72,15 @@ applications.
 
 RStudio is an integrated development environment (IDE) for R. It
 provides a user-friendly interface to R, making it easier for
-individuals to interact with and learn R. Lets understand this with and
-example, R and RStudio are like a car and its dashboard respectively. R
+individuals to interact with and learn R. Let's understand this with an
+example. R and RStudio are like a car and its dashboard respectively. R
 is the engine that powers your data analysis tasks, while RStudio is the
 dashboard that helps you interact with that engine more easily.
 
 ```{mermaid}
 flowchart LR
-    You(["You"]) -- "1. write code in" --> RStudio["RStudio\n(the dashboard)"]
-    RStudio -- "2. sends code to" --> R["R\n(the engine)"]
+    You(["You"]) -- "1. write code in" --> RStudio["RStudio<br/>(the dashboard)"]
+    RStudio -- "2. sends code to" --> R["R<br/>(the engine)"]
     R -- "3. returns results to" --> RStudio
     RStudio -- "4. displays results to" --> You
 ```

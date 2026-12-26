@@ -5,6 +5,7 @@ below shows the suggested order, how long each session takes, and what
 you'll be able to do once you finish it.
 
 ```{mermaid}
+%%{init: {"flowchart": {"wrappingWidth": 400, "subGraphTitleMargin": {"top": 4, "bottom": 22}}}}%%
 flowchart TD
     Start(["Start here"]) --> M1
 

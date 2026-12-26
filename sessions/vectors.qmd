@@ -85,7 +85,7 @@ The diagram below shows how indexing works for `numeric_vector <- c(1,
 flowchart LR
     subgraph numeric_vector
         direction LR
-        A["[1]\n1"] --- B["[2]\n3"] --- C["[3]\n5"] --- D["[4]\n7"] --- E["[5]\n9"]
+        A["[1]<br/>1"] --- B["[2]<br/>3"] --- C["[3]<br/>5"] --- D["[4]<br/>7"] --- E["[5]<br/>9"]
     end
     Q["numeric_vector[2]"] -.-> B
 ```

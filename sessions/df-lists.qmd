@@ -59,10 +59,10 @@ observation.
 
 ```{mermaid}
 flowchart TD
-    DF["Data frame"] --> C1["Column: Name\n(character)"]
-    DF --> C2["Column: Color\n(character)"]
-    DF --> C3["Column: Price_Per_Pound\n(numeric)"]
-    DF --> R["Each row = one observation\n(e.g. one fruit)"]
+    DF["Data frame"] --> C1["Column: Name<br/>(character)"]
+    DF --> C2["Column: Color<br/>(character)"]
+    DF --> C3["Column: Price_Per_Pound<br/>(numeric)"]
+    DF --> R["Each row = one observation<br/>(e.g. one fruit)"]
 ```
 
 ## Example of a dataframe
@@ -319,8 +319,8 @@ with a smaller bag inside it, which itself has its own pockets.
 
 ```{mermaid}
 flowchart TD
-    L["my_nested_list"] --> A["course\n(a list)"]
-    L --> B["participants\n(a list)"]
+    L["my_nested_list"] --> A["course<br/>(a list)"]
+    L --> B["participants<br/>(a list)"]
     A --> A1["name"]
     A --> A2["sections"]
     A --> A3["medium"]

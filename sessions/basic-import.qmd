@@ -634,11 +634,15 @@ is to fill in the missing values with estimates. This process is known
 as imputation. Common methods include using the mean, median, or a
 predictive model to estimate the missing values.
 
-Imputing with Mean or Median
+Each method below works on its own copy of the data. This keeps the
+original `airquality` unchanged, so you can compare the results at the end.
+
+**Imputing with Mean or Median**
 
 ```{r}
 # Impute missing values in the Ozone column with the mean
-airquality$Ozone[is.na(airquality$Ozone)] <- mean(airquality$Ozone, na.rm = TRUE)
+airquality_mean <- airquality
+airquality_mean$Ozone[is.na(airquality_mean$Ozone)] <- mean(airquality$Ozone, na.rm = TRUE)
 ```
 
 Alternatively, you can use the median, which is less sensitive to
@@ -646,27 +650,53 @@ outliers.
 
 ```{r}
 # Impute missing values in the Ozone column with the median
-airquality$Ozone[is.na(airquality$Ozone)] <- median(airquality$Ozone, na.rm = TRUE)
+airquality_median <- airquality
+airquality_median$Ozone[is.na(airquality_median$Ozone)] <- median(airquality$Ozone, na.rm = TRUE)
 ```
 
 **Imputing with a Predictive Model**
 
 ```{r}
-# Impute missing values in the Ozone column with a predictive model
-airquality$Ozone[is.na(airquality$Ozone)] <- predict(lm(Ozone ~ ., data = airquality), airquality)[is.na(airquality$Ozone)]
+# Fit a model that predicts Ozone from Wind and Temp
+ozone_model <- lm(Ozone ~ Wind + Temp, data = airquality)
+
+# Find the rows where Ozone is missing
+missing_ozone <- is.na(airquality$Ozone)
+
+# Replace only the missing values with the predicted values
+airquality_model <- airquality
+airquality_model$Ozone[missing_ozone] <- predict(ozone_model, newdata = airquality[missing_ozone, ])
 ```
 
-The above code uses a linear regression model to predict the missing
-Ozone values based on the other variables in the dataset. The lm()
-function is used to fit the linear regression model, and the predict()
-function is used to predict the missing values. The lm() function takes
-two arguments. The first is a formula specifying the model, and the
-second is the dataset. The predict() function takes two arguments. The
-first is the model, and the second is the dataset. The
-\[is.na(airquality\$Ozone)\] argument is used to specify that only the
-missing values should be predicted. The predict() function returns a
-vector of predicted values, which is then used to replace the missing
-values in the Ozone column.
+The code above uses a linear regression model to predict the missing
+Ozone values. The `lm()` function fits the model. Its first argument is a
+formula, here Ozone predicted from Wind and Temp, and `data` is the
+dataset. We use Wind and Temp because they have no missing values. If a
+predictor is missing in a row, the model cannot predict Ozone for that
+row. The `predict()` function then gives the predicted values for the rows
+in `newdata`.
+
+**Comparing the Methods**
+
+```{r}
+# Average and spread of Ozone before and after imputation
+data.frame(
+  Method = c("Original", "Mean", "Median", "Model"),
+  Missing = c(sum(is.na(airquality$Ozone)), sum(is.na(airquality_mean$Ozone)),
+              sum(is.na(airquality_median$Ozone)), sum(is.na(airquality_model$Ozone))),
+  Average = c(mean(airquality$Ozone, na.rm = TRUE), mean(airquality_mean$Ozone),
+              mean(airquality_median$Ozone), mean(airquality_model$Ozone)),
+  SD = c(sd(airquality$Ozone, na.rm = TRUE), sd(airquality_mean$Ozone),
+         sd(airquality_median$Ozone), sd(airquality_model$Ozone))
+)
+```
+
+All three methods fill in the 37 missing values, but none of them gives
+back the real data. Filling every gap with the same number makes Ozone
+look less spread out than it is, which you can see in the lower SD. The
+model keeps more of the spread, but it predicts a negative Ozone value for
+3 days, which is not possible in real life. Always check imputed values
+before you use them, and report how you handled missing data.
 
 ## Summary & Self-Check
 

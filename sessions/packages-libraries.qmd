@@ -261,7 +261,10 @@ Install one by one
 
 OR install in one go
 
-`install.packages("ggplot2", "readr")`
+`install.packages(c("ggplot2", "readr"))`
+
+The `c()` is needed here. Without it, R only treats the first name as
+a package.
 
 When you run the above codes you will see the following text (or
 something similar) in your console It may take sometime if it is also
