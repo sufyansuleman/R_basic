@@ -333,16 +333,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Estimated time:</strong> ~30 minutes</p>
-<p><strong>By the end of this session you’ll be able to:</strong></p>
+<p><strong>Estimated time.</strong> About 30 minutes</p>
+<p><strong>By the end of this session you’ll be able to</strong></p>
 <ul>
 <li>Explain the difference between an R Markdown document and an R Script.</li>
 <li>Create an organised project folder and a new R Markdown file (<code>workbook.Rmd</code>).</li>
 <li>Insert and run R code chunks inside an R Markdown document.</li>
 <li>Use the <code>class()</code> function to check the data type of an object.</li>
 </ul>
-<p><strong>Before you start:</strong> <a href="../sessions/basic-syntax.html">Basic R Syntax and Operations</a> – you’ll reuse the <code>num1</code>, <code>char1</code>, and <code>log1</code> variables created there.</p>
-<p><strong>Self-paced tip:</strong> The <code>workbook.Rmd</code> file you create in this session is used throughout the rest of the course, so follow the folder and file-naming steps carefully – it’ll save you confusion later.</p>
+<p><strong>Before you start.</strong> Complete <a href="../sessions/basic-syntax.html">Basic R Syntax and Operations</a>. You’ll reuse the <code>num1</code>, <code>char1</code>, and <code>log1</code> variables created there.</p>
+<p><strong>Self-paced tip.</strong> The <code>workbook.Rmd</code> file you create in this session is used throughout the rest of the course, so follow the folder and file-naming steps carefully. It’ll save you confusion later.</p>
 </div>
 </div>
 <section id="what-is-r-markdown" class="level2" data-number="3.1">
@@ -350,10 +350,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><p>R Markdown is a file format for making dynamic documents with R. An R Markdown document is written in markdown (an easy-to-write plain text format) and contains chunks of embedded R code.</p></li>
 <li><p>The R Markdown is then processed by the knitr package, which executes all of the R code chunks and creates a new markdown (.md) document which includes the code and its output. This markdown document can then be rendered into a variety of formats including HTML, PDF, MS Word, scientific articles, websites, and more. You can even use R Markdown to build interactive documents and slideshows.</p></li>
-<li><p>R Markdown documents are fully reproducible and support dozens of static and dynamic output formats. When you use R Markdown, you’ll have the opportunity to flex your creativity and your technical skills. The possibilities are nearly endless.</p></li>
+<li><p>R Markdown documents are fully reproducible and support dozens of static and dynamic output formats.</p></li>
 <li><p>R Markdown is a variant of Markdown that has embedded R code chunks, to be used with knitr to make it easy to create reproducible web-based reports. R Markdown files are designed to be used with the RStudio IDE, allowing you to quickly create documents and presentations that are fully reproducible.</p></li>
 </ul>
-<p>The diagram below summarises what happens when you click “Knit” (or “Render”):</p>
+<p>The diagram below summarises what happens when you click “Knit” (or “Render”).</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -374,7 +374,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="what-is-r-script" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="what-is-r-script"><span class="header-section-number">3.2</span> What is R Script?</h2>
 <ul>
-<li>R Script is a plain-text file that contains R code that you intend to use again later - to run the same analysis, to re-create a plot, etc. Unlike an R Markdown document, an R Script does not contain text in addition to the R code. It’s simply a list of commands that you would otherwise enter at the R command prompt. R Scripts are a great way to ensure that your analyses are reproducible. They also make it easy to re-use your code in other projects and share your code with others. R script files are designed to be used with the RStudio IDE, allowing you to quickly create documents and presentations that are fully reproducible. In this course we will work with R Markdown files.</li>
+<li>R Script is a plain-text file that contains R code that you intend to use again later, for example to run the same analysis, to re-create a plot, etc. Unlike an R Markdown document, an R Script does not contain text in addition to the R code. It’s simply a list of commands that you would otherwise enter at the R command prompt. R Scripts are a great way to ensure that your analyses are reproducible. They also make it easy to re-use your code in other projects and share your code with others. R script files are designed to be used with the RStudio IDE, allowing you to quickly create documents and presentations that are fully reproducible. In this course we will work with R Markdown files.</li>
 </ul>
 </section>
 <section id="create-an-r-markdown-file" class="level2" data-number="3.3">
@@ -384,17 +384,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Instructions</strong></li>
 </ul>
 <ol type="1">
-<li><strong>Launch RStudio</strong>:
+<li><strong>Launch RStudio</strong>
 <ul>
 <li>Now that the RStudio is open on your computer.</li>
 </ul></li>
-<li><strong>Create a New Directory</strong>:
+<li><strong>Create a New Directory</strong>
 <ul>
 <li>In the Files pane (bottom-right by default), navigate to a location on your computer where you’d like to save your work.</li>
 <li>Click on the “New Folder” icon, and name the new folder <code>learning_R</code>.</li>
 <li>Please try to avoid creating the folder on a remote drive as it will make it much slower to work with. Make folder on your computer in Documents or Drive of choice.</li>
 </ul></li>
-<li><strong>Set Working Directory</strong>:
+<li><strong>Set Working Directory</strong>
 <ul>
 <li>Once the folder is created, set it as your working directory by clicking on “Session” on top pane, then “Set As Working Directory” -&gt; Choose directory and locate the directory <code>learning_R</code> and press OK.</li>
 </ul></li>
@@ -404,19 +404,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># setwd("Drive:/path/to_your/directory/learning_R")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ol start="4" type="1">
-<li><strong>Create a New R Markdown file</strong>:
+<li><strong>Create a New R Markdown file</strong>
 <ul>
 <li>Go to the toolbar at the top of the RStudio window.</li>
 <li>Click on “File”, then “New File”, and select “R Markdown”.</li>
 </ul></li>
-<li><strong>Save the R Markdown file</strong>:
+<li><strong>Save the R Markdown file</strong>
 <ul>
 <li>Now, save the new R Markdown by clicking on “File” in the toolbar, then “Save” (or by pressing <code>Ctrl + S</code> on your keyboard).</li>
 <li>In the dialog box that appears, navigate to the <code>learning_R</code> directory that you created.</li>
 <li>Name your file <code>workbook</code> and click “Save”.</li>
 <li>It will be saved with file extension <code>.Rmd</code></li>
 </ul></li>
-<li><strong>Verify the file is created</strong>:
+<li><strong>Verify the file is created</strong>
 <ul>
 <li>In the Files pane, navigate to the <code>learning R</code> directory.</li>
 <li>Confirm that your <code>workbook.Rmd</code> file is saved there.</li>
@@ -436,7 +436,7 @@ Note
 <li>When working with R, it’s important to develop the habit of using underscores (_) instead of spaces when naming files and folders.</li>
 <li>In this module, we will work in a R Markdown file. We won’t be creating an R Script at this stage.</li>
 <li>R Markdown is incredibly useful at this point, functioning much like a notebook where you can explore and play around with data.</li>
-<li>Going forward, ensure you follow the steps and exercises in order, as each step typically builds upon the previous one. Skipping ahead may result in missing crucial information and getting errors.</li>
+<li>Going forward, ensure you follow the steps and exercises in order, as each step typically builds upon the previous one. Skipping ahead may mean that you miss something important and get errors.</li>
 </ul>
 </div>
 </div>
@@ -477,7 +477,7 @@ Note
 </div>
 <div class="callout-body-container callout-body">
 <p>Want to learn more about the naming conventions in R?</p>
-<p>Check out this for naming: <a href="https://style.tidyverse.org/files.html#:~:text=File%20names%20should%20be%20meaningful,letters%2C%20%2D%20%2C%20and%20_%20.&amp;text=If%20you%20later%20realise%20that,use%2002a%20%2C%2002b%20%2C%20etc">files and directories</a> and this for <a href="https://bookdown.org/content/d1e53ac9-28ce-472f-bc2c-f499f18264a3/names.html">Objects</a></p>
+<p>Check out this for naming <a href="https://style.tidyverse.org/files.html#:~:text=File%20names%20should%20be%20meaningful,letters%2C%20%2D%20%2C%20and%20_%20.&amp;text=If%20you%20later%20realise%20that,use%2002a%20%2C%2002b%20%2C%20etc">files and directories</a> and this for <a href="https://bookdown.org/content/d1e53ac9-28ce-472f-bc2c-f499f18264a3/names.html">Objects</a></p>
 </div>
 </div>
 </section>
@@ -514,7 +514,7 @@ Note
 <li><p>Inside the opened workbook place your cursor below the ## R Markdown</p></li>
 <li><p>To insert a code chunk, press <code>Ctrl + Alt + I</code>, or alternatively, you can click on “Code” at the top “on the Toolbar” and then select “Insert Chunk”.</p></li>
 </ul>
-<p>Use the class() function to discover the data type of a variable:</p>
+<p>Use the class() function to discover the data type of a variable.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -525,7 +525,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>In R, the class() function is used to determine the data type of an object. This function is particularly useful when working with different types of data structures in R, such as vectors, matrices, data frames, and lists. It helps you understand how R is interpreting your data, which is crucial for effective data manipulation and analysis</p>
+<p>In R, the class() function is used to determine the data type of an object. This function is particularly useful when working with different types of data structures in R, such as vectors, matrices, data frames, and lists. It helps you understand how R is interpreting your data, which matters when you work with and analyze it.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -580,7 +580,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>You have the flexibility to choose any name for your variables. However, it is recommended to refrain from utilizing names of functions and objects from base R to prevent any potential conflicts or unexpected behavior. Here are some examples to consider:</p>
+<p>You have the flexibility to choose any name for your variables. However, it is recommended not to use names of functions and objects from base R to prevent any potential conflicts or unexpected behavior. Here are some examples to consider.</p>
 <ol type="1">
 <li><code>c</code></li>
 <li><code>df</code></li>
@@ -602,7 +602,7 @@ Note
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 2: Click to see solution
+<span class="screen-reader-only">Tip</span>Exercise 2, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -628,7 +628,7 @@ Note
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>comparison_variable <span class="ot">&lt;-</span> (<span class="dv">10</span> <span class="sc">&gt;</span> <span class="dv">5</span>)  <span class="co"># Checking if 10 is greater than 5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li><strong>In this solution:</strong></li>
+<li><strong>In this solution</strong></li>
 </ul>
 <ol type="1">
 <li>A numeric variable named <code>numeric_variable</code> is created and assigned a value of 10. A basic arithmetic operation (addition) is then performed on this variable.</li>
@@ -641,25 +641,47 @@ Note
 </section>
 <section id="summary-self-check" class="level2" data-number="3.8">
 <h2 data-number="3.8" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">3.8</span> Summary &amp; Self-Check</h2>
-<p><strong>Key takeaways:</strong></p>
+<p><strong>Main points</strong></p>
 <ul>
-<li>An <strong>R Markdown</strong> document (<code>.Rmd</code>) mixes narrative text with R code chunks; an <strong>R Script</strong> (<code>.R</code>) contains only code.</li>
+<li>An <strong>R Markdown</strong> document (<code>.Rmd</code>) mixes narrative text with R code chunks. An <strong>R Script</strong> (<code>.R</code>) contains only code.</li>
 <li>“Knitting” or “Rendering” runs all the code chunks with knitr and weaves the results into a final document (HTML, PDF, Word, …).</li>
 <li>Keep your work organised in a project folder (e.g.&nbsp;<code>learning_R</code>) with your working directory set to that folder, and save your workbook as <code>workbook.Rmd</code>.</li>
-<li>Insert a new code chunk with <code>Ctrl + Alt + I</code>; run a chunk with the green arrow, or run a single line with <code>Ctrl + Enter</code>.</li>
+<li>Insert a new code chunk with <code>Ctrl + Alt + I</code>. Run a chunk with the green arrow, or run a single line with <code>Ctrl + Enter</code>.</li>
 <li>The <code>class()</code> function tells you the data type of an object (e.g. <code>"numeric"</code>, <code>"character"</code>, <code>"logical"</code>).</li>
 </ul>
-<p><strong>Check your understanding:</strong></p>
+<p><strong>Check your understanding</strong></p>
 <p>Which file type lets you combine narrative text and R code chunks in the same document? <select class="webex-select"><option value="blank"></option><option value="">R Script (.R)</option><option value="answer">R Markdown (.Rmd)</option><option value="">CSV file (.csv)</option><option value="">Plain text file (.txt)</option></select></p>
-<p>True or false: like an R Markdown file, an R Script (<code>.R</code>) can contain headings, paragraphs of text, and code chunks. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
+<p>True or false? Like an R Markdown file, an R Script (<code>.R</code>) can contain headings, paragraphs of text, and code chunks. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
 <p>Which function would you use to check whether a variable is numeric, character, or logical? <input class="webex-solveme nospaces ignorecase" size="7" data-answer="[&quot;class()&quot;,&quot;class&quot;]"></p>
-<p><strong>What’s next:</strong> Continue to <a href="../sessions/vectors.html">Vectors and Factors</a>, where you’ll start storing and working with collections of values inside your <code>workbook.Rmd</code>.</p>
+<p><strong>What’s next.</strong> Continue to <a href="../sessions/vectors.html">Vectors and Factors</a>, where you’ll start storing and working with collections of values inside your <code>workbook.Rmd</code>.</p>
 
 
 </section>
 
 </main> <!-- /main -->
-<script data-goatcounter="https://easy-r.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://easy-r.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+<script>
+  // Footer visitor count: homepage visits on GitHub Pages plus the
+  // visits recorded at the site's previous address (path "/").
+  // Waits for the page: Quarto places this script before the footer.
+  document.addEventListener("DOMContentLoaded", function () {
+    var el = document.getElementById("visitor-count");
+    if (!el) return;
+    var base = "https://easy-r.goatcounter.com/counter/";
+    Promise.all(["/", "/R_basic/"].map(function (path) {
+      return fetch(base + encodeURIComponent(path) + ".json")
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (d) {
+          return Number(String(d.count).replace(/\D/g, ""));
+        });
+    })).then(function (n) {
+      el.textContent = "Visitors: " + (n[0] + n[1]);
+    }).catch(function () { /* leave the footer blank */ });
+  });
+</script>
 <script>
 
 /* update total correct if #webex-total_correct exists */
@@ -939,7 +961,7 @@ window.onload = function() {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/sufyansuleman\.github\.io\/R_basic\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1370,8 +1392,8 @@ window.onload = function() {
 </ul>
     </div>
     <div class="nav-footer-right">
-      &nbsp;
-    </div>
+<p><span id="visitor-count"></span></p>
+</div>
   </div>
 </footer>
 

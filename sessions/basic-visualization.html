@@ -289,7 +289,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#introduction-to-ggplot2" id="toc-introduction-to-ggplot2" class="nav-link active" data-scroll-target="#introduction-to-ggplot2"><span class="header-section-number">8.1</span> Introduction to ggplot2</a>
   <ul class="collapse">
   <li><a href="#what-is-ggplot2" id="toc-what-is-ggplot2" class="nav-link" data-scroll-target="#what-is-ggplot2"><span class="header-section-number">8.1.1</span> What is ggplot2?</a></li>
-  <li><a href="#key-features-of-ggplot2" id="toc-key-features-of-ggplot2" class="nav-link" data-scroll-target="#key-features-of-ggplot2"><span class="header-section-number">8.1.2</span> Key Features of ggplot2</a></li>
+  <li><a href="#main-features-of-ggplot2" id="toc-main-features-of-ggplot2" class="nav-link" data-scroll-target="#main-features-of-ggplot2"><span class="header-section-number">8.1.2</span> Main Features of ggplot2</a></li>
   </ul></li>
   <li><a href="#creating-simple-plots" id="toc-creating-simple-plots" class="nav-link" data-scroll-target="#creating-simple-plots"><span class="header-section-number">8.2</span> Creating Simple Plots</a>
   <ul class="collapse">
@@ -342,28 +342,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Estimated time:</strong> ~45 minutes</p>
-<p><strong>By the end of this session you’ll be able to:</strong></p>
+<p><strong>Estimated time.</strong> About 45 minutes</p>
+<p><strong>By the end of this session you’ll be able to</strong></p>
 <ul>
-<li>Explain the three building blocks of a <code>ggplot2</code> plot: data, aesthetics (<code>aes</code>), and geometries (<code>geom_</code>).</li>
+<li>Explain the three building blocks of a <code>ggplot2</code> plot, which are data, aesthetics (<code>aes</code>), and geometries (<code>geom_</code>).</li>
 <li>Create scatter plots, line plots, bar plots, histograms, and boxplots with <code>ggplot2</code>.</li>
 <li>Customize a plot with titles, axis labels, colors, and fill.</li>
 <li>Combine importing, wrangling, and plotting a dataset from start to finish.</li>
 </ul>
-<p><strong>Before you start:</strong> <a href="../sessions/basic-import.html">Importing Data</a> – make sure <code>ggplot2</code> is installed and loaded with <code>library(ggplot2)</code>.</p>
-<p><strong>Self-paced tip:</strong> Don’t just read the code – run each plot yourself and try tweaking one argument (a color, a column name, a label) to see what changes.</p>
+<p><strong>Before you start.</strong> Complete <a href="../sessions/basic-import.html">Importing Data</a>. Make sure <code>ggplot2</code> is installed and loaded with <code>library(ggplot2)</code>.</p>
+<p><strong>Self-paced tip.</strong> Don’t just read the code. Run each plot yourself and try tweaking one argument (a color, a column name, a label) to see what changes.</p>
 </div>
 </div>
-<p>In this section, we focus on the fundamentals of data visualization in R using <code>ggplot2</code>. Data visualization is crucial in data analysis for understanding and communicating patterns, trends, and insights effectively.</p>
+<p>In this section, we focus on the fundamentals of data visualization in R using <code>ggplot2</code>. Plots help you see patterns in your data and show them to others.</p>
 <section id="introduction-to-ggplot2" class="level2" data-number="8.1">
 <h2 data-number="8.1" class="anchored" data-anchor-id="introduction-to-ggplot2"><span class="header-section-number">8.1</span> Introduction to ggplot2</h2>
 <section id="what-is-ggplot2" class="level3" data-number="8.1.1">
 <h3 data-number="8.1.1" class="anchored" data-anchor-id="what-is-ggplot2"><span class="header-section-number">8.1.1</span> What is ggplot2?</h3>
-<p>ggplot2 is one of the most powerful and flexible tools for data visualization in R. Part of the tidyverse collection of packages, ggplot2 is based on the Grammar of Graphics, a framework for creating graphics in a structured and intuitive manner. With ggplot2, you can create a wide range of static and interactive plots, from simple scatter plots to complex multi-layered graphics.</p>
+<p>ggplot2 is one of the most widely used packages for data visualization in R. Part of the tidyverse collection of packages, ggplot2 is based on the Grammar of Graphics, a framework for creating graphics in a structured way. With ggplot2, you can create a wide range of static and interactive plots, from simple scatter plots to complex multi-layered graphics.</p>
 </section>
-<section id="key-features-of-ggplot2" class="level3" data-number="8.1.2">
-<h3 data-number="8.1.2" class="anchored" data-anchor-id="key-features-of-ggplot2"><span class="header-section-number">8.1.2</span> Key Features of ggplot2</h3>
-<p>1- Layered Approach: ggplot2 uses a layering system, allowing you to add elements to a plot incrementally. Each layer can consist of data points, statistical summaries, axes, legends, and more. 2- Aesthetic Mappings: You can map variables in your data to visual properties (aesthetics) like color, size, and shape. 3- Extensible: ggplot2 can be easily extended with numerous add-on packages, making it adaptable to a wide range of visualization needs. 4- Theme System: Customize the appearance of your plots with adjustable themes.</p>
+<section id="main-features-of-ggplot2" class="level3" data-number="8.1.2">
+<h3 data-number="8.1.2" class="anchored" data-anchor-id="main-features-of-ggplot2"><span class="header-section-number">8.1.2</span> Main Features of ggplot2</h3>
+<p>1- Layered Approach. ggplot2 uses a layering system, allowing you to add elements to a plot incrementally. Each layer can consist of data points, statistical summaries, axes, legends, and more. 2- Aesthetic Mappings. You can map variables in your data to visual properties (aesthetics) like color, size, and shape. 3- Extensible. ggplot2 can be easily extended with numerous add-on packages, making it adaptable to a wide range of visualization needs. 4- Theme System. Customize the appearance of your plots with adjustable themes.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -383,12 +383,12 @@ Note
 <h2 data-number="8.2" class="anchored" data-anchor-id="creating-simple-plots"><span class="header-section-number">8.2</span> Creating Simple Plots</h2>
 <section id="understanding-the-basic-plot-structure-in-ggplot2" class="level3" data-number="8.2.1">
 <h3 data-number="8.2.1" class="anchored" data-anchor-id="understanding-the-basic-plot-structure-in-ggplot2"><span class="header-section-number">8.2.1</span> Understanding the Basic Plot Structure in <code>ggplot2</code></h3>
-<p>In this section, we delve into the basics of data visualization using <code>ggplot2</code> in R. <code>ggplot2</code> allows us to transform data into informative and compelling visual narratives, similar to how a painter brings a canvas to life.</p>
-<p><strong>The Three Pillars of a <code>ggplot2</code> Plot:</strong></p>
+<p>In this section, we go through the basics of making a plot with <code>ggplot2</code>.</p>
+<p><strong>The Three Parts of a <code>ggplot2</code> Plot</strong></p>
 <ol type="1">
-<li><p><strong>Data</strong>: The foundation of every <code>ggplot2</code> plot is your data. This is akin to the canvas for a painter, where your dataset provides the variables to be visualized.</p></li>
-<li><p><strong>Aesthetics (<code>aes</code>)</strong>: Aesthetics are the visual properties that represent your data, such as color, size, and shape. Think of these as the palette of colors you choose to represent different aspects of your data.</p></li>
-<li><p><strong>Geometries (<code>geom_</code>)</strong>: These are the types of plots you can create, like scatter plots, bar charts, etc. Each <code>geom_</code> function in <code>ggplot2</code> is a different way to visually represent your data.</p></li>
+<li><p><strong>Data.</strong> The foundation of every <code>ggplot2</code> plot is your data. Your dataset provides the variables to be visualized.</p></li>
+<li><p><strong>Aesthetics (<code>aes</code>).</strong> Aesthetics are the visual properties that represent your data, such as color, size, and shape.</p></li>
+<li><p><strong>Geometries (<code>geom_</code>).</strong> These are the types of plots you can create, like scatter plots, bar charts, etc. Each <code>geom_</code> function in <code>ggplot2</code> is a different way to visually represent your data.</p></li>
 </ol>
 </section>
 <section id="making-a-scatter-plot" class="level3" data-number="8.2.2">
@@ -540,7 +540,7 @@ Note
 </div>
 </div>
 </div>
-<p>These examples illustrate the basic types of plots you can create using <code>ggplot2</code> and the <code>iris</code> dataset. Each type of plot serves a different purpose and can provide various insights into your data. Remember, the key to effective data visualization is choosing the right type of plot for your data and the story you want to tell.</p>
+<p>These examples illustrate the basic types of plots you can create using <code>ggplot2</code> and the <code>iris</code> dataset. Each type of plot has a different purpose, so choose the one that fits your data and what you want to show.</p>
 </section>
 </section>
 <section id="exercise-9" class="level2" data-number="8.4">
@@ -549,7 +549,7 @@ Note
 <ol type="1">
 <li><p>Load the ggplot2 package using the command library(ggplot2).</p></li>
 <li><p>Explore the mtcars dataset by viewing the first few rows using head(mtcars). Understand the variables like mpg (miles per gallon), cyl (number of cylinders), hp (horsepower), etc.</p></li>
-<li><p>Create a Scatter Plot:</p></li>
+<li><p>Create a Scatter Plot</p></li>
 </ol>
 <ul>
 <li>Plot mpg against hp (miles per gallon vs.&nbsp;horsepower).</li>
@@ -558,7 +558,7 @@ Note
 <li>Optionally, add labs(title = “MPG vs Horsepower”, x = “Horsepower”, y = “Miles per Gallon”) to add labels and a title to your plot.</li>
 </ul>
 <ol start="4" type="1">
-<li>Create a Box Plot:</li>
+<li>Create a Box Plot</li>
 </ol>
 <ul>
 <li>Create a box plot to visualize the distribution of mpg across different numbers of cyl (cylinders).</li>
@@ -567,7 +567,7 @@ Note
 <li>Optionally, add labels and a title as in the previous step.</li>
 </ul>
 <ol start="5" type="1">
-<li>Bonus Task:</li>
+<li>Bonus Task</li>
 </ol>
 <ul>
 <li>Experiment with customizing your plots. Try changing the color of the points in the scatter plot or the fill color of the box plot. Use color or fill arguments within geom_point() or geom_boxplot()</li>
@@ -578,7 +578,7 @@ Note
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 9: Click to see solution
+<span class="screen-reader-only">Tip</span>Exercise 9, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -677,8 +677,8 @@ Valiant           18.1   6  225 105 2.76 3.460 20.22  1  0    3    1</code></pre
 </section>
 <section id="putting-it-all-together" class="level2" data-number="8.5">
 <h2 data-number="8.5" class="anchored" data-anchor-id="putting-it-all-together"><span class="header-section-number">8.5</span> Putting It All Together</h2>
-<p>This is the final stop for our “fruit shop” data, and a chance to practice the whole <strong>import -&gt; wrangle -&gt; plot</strong> workflow in one go.</p>
-<p><strong>1. Import</strong> the <code>fruit_data.csv</code> file you created in the <a href="../sessions/basic-import.html">Importing Data</a> session:</p>
+<p>This is the final stop for our “fruit shop” data, and a chance to practice the whole <strong>import, wrangle and plot</strong> workflow in one go.</p>
+<p><strong>1. Import</strong> the <code>fruit_data.csv</code> file you created in the <a href="../sessions/basic-import.html">Importing Data</a> session.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>fruit_data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"../data/fruit_data.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
@@ -703,7 +703,7 @@ dbl (1): Count
 5 Elderberry     5</code></pre>
 </div>
 </div>
-<p><strong>2. Wrangle</strong>: add a new column that flags fruits with a count of 15 or more as <code>"High"</code> stock, and the rest as <code>"Low"</code>:</p>
+<p><strong>2. Wrangle.</strong> Add a new column that flags fruits with a count of 15 or more as <code>"High"</code> stock, and the rest as <code>"Low"</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>fruit_data<span class="sc">$</span>Stock_Level <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(fruit_data<span class="sc">$</span>Count <span class="sc">&gt;=</span> <span class="dv">15</span>, <span class="st">"High"</span>, <span class="st">"Low"</span>)</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>fruit_data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -718,7 +718,7 @@ dbl (1): Count
 5 Elderberry     5 Low        </code></pre>
 </div>
 </div>
-<p><strong>3. Plot</strong>: create a bar chart of fruit counts, coloured by stock level:</p>
+<p><strong>3. Plot.</strong> Create a bar chart of fruit counts, coloured by stock level.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(fruit_data, <span class="fu">aes</span>(<span class="at">x =</span> Fruit, <span class="at">y =</span> Count, <span class="at">fill =</span> Stock_Level)) <span class="sc">+</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>) <span class="sc">+</span></span>
@@ -744,30 +744,52 @@ dbl (1): Count
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Using your own small dataset (or the <code>fruit_data</code> above), try the same three steps: import a CSV with <code>read_csv()</code>, add or change a column, and create a plot with <code>ggplot()</code>. This is the core workflow you’ll use again and again in R.</p>
+<p>Using your own small dataset (or the <code>fruit_data</code> above), try the same three steps. Import a CSV with <code>read_csv()</code>, add or change a column, and create a plot with <code>ggplot()</code>. This is the core workflow you’ll use again and again in R.</p>
 </div>
 </div>
 </section>
 <section id="summary-self-check" class="level2" data-number="8.6">
 <h2 data-number="8.6" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">8.6</span> Summary &amp; Self-Check</h2>
-<p><strong>Key takeaways:</strong></p>
+<p><strong>Main points</strong></p>
 <ul>
 <li>Every <code>ggplot2</code> plot starts with <code>ggplot(data, aes(...))</code>, then adds one or more <code>geom_</code> layers (e.g.&nbsp;<code>geom_point()</code>, <code>geom_bar()</code>, <code>geom_boxplot()</code>, <code>geom_histogram()</code>).</li>
 <li><code>aes()</code> maps columns in your data to visual properties like <code>x</code>, <code>y</code>, <code>color</code>, and <code>fill</code>.</li>
-<li><code>labs(title = ..., x = ..., y = ...)</code> adds titles and axis labels; arguments like <code>color =</code> or <code>fill =</code> inside <code>geom_*()</code> set a fixed appearance.</li>
-<li>The <strong>import -&gt; wrangle -&gt; plot</strong> workflow – read data with <code>read_csv()</code>, transform it with simple column operations, then visualize it with <code>ggplot()</code> – is the backbone of most data analysis in R.</li>
+<li><code>labs(title = ..., x = ..., y = ...)</code> adds titles and axis labels, while arguments like <code>color =</code> or <code>fill =</code> inside <code>geom_*()</code> set a fixed appearance.</li>
+<li>Most data analysis in R follows the same <strong>import, wrangle and plot</strong> workflow. You read data with <code>read_csv()</code>, change it with simple column operations, then visualize it with <code>ggplot()</code>.</li>
 </ul>
-<p><strong>Check your understanding:</strong></p>
+<p><strong>Check your understanding</strong></p>
 <p>Which <code>ggplot2</code> function would you add to a plot to create a bar chart? <select class="webex-select"><option value="blank"></option><option value="">geom_point()</option><option value="answer">geom_bar()</option><option value="">geom_line()</option><option value="">geom_boxplot()</option></select></p>
 <p>In <code>ggplot(fruit_data, aes(x = Fruit, y = Count, fill = Stock_Level))</code>, which argument controls the fill color of the bars? <input class="webex-solveme nospaces ignorecase" size="18" data-answer="[&quot;fill&quot;,&quot;fill = Stock_Level&quot;]"></p>
-<p>True or false: <code>labs()</code> is used to add a title and axis labels to a <code>ggplot2</code> plot. <select class="webex-select"><option value="blank"></option><option value="answer">TRUE</option><option value="">FALSE</option></select></p>
-<p><strong>What’s next:</strong> Continue to <a href="../sessions/help-docs.html">Help and Documentation</a> to learn how to find documentation and troubleshoot on your own – the final session of the course.</p>
+<p>True or false? <code>labs()</code> is used to add a title and axis labels to a <code>ggplot2</code> plot. <select class="webex-select"><option value="blank"></option><option value="answer">TRUE</option><option value="">FALSE</option></select></p>
+<p><strong>What’s next.</strong> Continue to <a href="../sessions/help-docs.html">Help and Documentation</a> to learn how to find documentation and troubleshoot on your own. It is the final session of the course.</p>
 
 
 </section>
 
 </main> <!-- /main -->
-<script data-goatcounter="https://easy-r.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://easy-r.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+<script>
+  // Footer visitor count: homepage visits on GitHub Pages plus the
+  // visits recorded at the site's previous address (path "/").
+  // Waits for the page: Quarto places this script before the footer.
+  document.addEventListener("DOMContentLoaded", function () {
+    var el = document.getElementById("visitor-count");
+    if (!el) return;
+    var base = "https://easy-r.goatcounter.com/counter/";
+    Promise.all(["/", "/R_basic/"].map(function (path) {
+      return fetch(base + encodeURIComponent(path) + ".json")
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (d) {
+          return Number(String(d.count).replace(/\D/g, ""));
+        });
+    })).then(function (n) {
+      el.textContent = "Visitors: " + (n[0] + n[1]);
+    }).catch(function () { /* leave the footer blank */ });
+  });
+</script>
 <script>
 
 /* update total correct if #webex-total_correct exists */
@@ -1047,7 +1069,7 @@ window.onload = function() {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/sufyansuleman\.github\.io\/R_basic\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1478,8 +1500,8 @@ window.onload = function() {
 </ul>
     </div>
     <div class="nav-footer-right">
-      &nbsp;
-    </div>
+<p><span id="visitor-count"></span></p>
+</div>
   </div>
 </footer>
 

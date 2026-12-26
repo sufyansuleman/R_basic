@@ -282,7 +282,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Errors are a normal part of writing R code – even experienced programmers see them every day. This page collects the errors and issues that beginners run into most often, with tips for fixing them yourself.</p>
+<p>Errors are a normal part of writing R code. Even experienced programmers see them every day. This page collects the errors and issues that beginners run into most often, with tips for fixing them yourself.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -293,13 +293,13 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Read error messages from the top down, and look for the <strong>last</strong> line first – it usually summarises the problem. Then check whether you can find the line of code mentioned in the error. If you’re stuck, search for the exact error message online (e.g.&nbsp;on Stack Overflow), or check the <a href="../appendix/glossary.html">Glossary</a> for unfamiliar terms.</p>
+<p>Read error messages from the top down, and look for the <strong>last</strong> line first. It usually summarises the problem. Then check whether you can find the line of code mentioned in the error. If you’re stuck, search for the exact error message online (e.g.&nbsp;on Stack Overflow), or check the <a href="../appendix/glossary.html">Glossary</a> for unfamiliar terms.</p>
 </div>
 </div>
 <section id="could-not-find-function-..." class="level2" data-number="C.1">
 <h2 data-number="C.1" class="anchored" data-anchor-id="could-not-find-function-..."><span class="header-section-number">C.1</span> <code>could not find function "..."</code></h2>
-<p><strong>What it means:</strong> R doesn’t recognise the function name you typed.</p>
-<p><strong>Common causes:</strong></p>
+<p><strong>What it means.</strong> R doesn’t recognise the function name you typed.</p>
+<p><strong>Common causes</strong></p>
 <ul>
 <li><strong>Typo in the function name.</strong> R is case-sensitive, so <code>Read_csv()</code> is not the same as <code>read_csv()</code>.</li>
 <li><strong>The package isn’t loaded yet.</strong> Functions like <code>read_csv()</code> (from <code>readr</code>) or <code>ggplot()</code> (from <code>ggplot2</code>) only become available after you run <code>library(readr)</code> or <code>library(ggplot2)</code>. See <a href="../sessions/packages-libraries.html">R Packages and Libraries</a>.</li>
@@ -308,33 +308,33 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="object-...-not-found" class="level2" data-number="C.2">
 <h2 data-number="C.2" class="anchored" data-anchor-id="object-...-not-found"><span class="header-section-number">C.2</span> <code>object '...' not found</code></h2>
-<p><strong>What it means:</strong> R doesn’t recognise the variable (object) name you used.</p>
-<p><strong>Common causes:</strong></p>
+<p><strong>What it means.</strong> R doesn’t recognise the variable (object) name you used.</p>
+<p><strong>Common causes</strong></p>
 <ul>
 <li><strong>Typo or different capitalisation.</strong> <code>my_data</code> and <code>My_Data</code> are different objects in R. See the “Common Mistakes” box in <a href="../sessions/basic-syntax.html">Basic R Syntax and Operations</a>.</li>
-<li><strong>The object hasn’t been created yet (or the chunk wasn’t run).</strong> In R Markdown / Quarto documents, code chunks must be run in order – if you skipped an earlier chunk, objects it created won’t exist yet.</li>
+<li><strong>The object hasn’t been created yet (or the chunk wasn’t run).</strong> In R Markdown / Quarto documents, code chunks must be run in order. If you skipped an earlier chunk, objects it created won’t exist yet.</li>
 <li><strong>The object was removed.</strong> If you ran <code>rm(my_data)</code> or <code>my_data &lt;- NULL</code>, the object (or its contents) is gone and needs to be recreated.</li>
 </ul>
 </section>
 <section id="mismatched-quotes-parentheses-or-brackets" class="level2" data-number="C.3">
 <h2 data-number="C.3" class="anchored" data-anchor-id="mismatched-quotes-parentheses-or-brackets"><span class="header-section-number">C.3</span> Mismatched quotes, parentheses, or brackets</h2>
-<p><strong>What it means:</strong> R is still waiting for you to “close” something you opened – often shown as a <code>+</code> prompt in the console instead of the usual <code>&gt;</code>, or an error like <code>unexpected end of input</code> or <code>unexpected ')'</code>.</p>
-<p><strong>Common causes and fixes:</strong></p>
+<p><strong>What it means.</strong> R is still waiting for you to “close” something you opened. This is often shown as a <code>+</code> prompt in the console instead of the usual <code>&gt;</code>, or an error like <code>unexpected end of input</code> or <code>unexpected ')'</code>.</p>
+<p><strong>Common causes and fixes</strong></p>
 <ul>
-<li><strong>Count your brackets.</strong> Every <code>(</code>, <code>[</code>, and <code>{</code> needs a matching <code>)</code>, <code>]</code>, or <code>}</code>. RStudio highlights matching brackets when your cursor is next to one – use this to spot the mismatch.</li>
+<li><strong>Count your brackets.</strong> Every <code>(</code>, <code>[</code>, and <code>{</code> needs a matching <code>)</code>, <code>]</code>, or <code>}</code>. RStudio highlights matching brackets when your cursor is next to one. Use this to spot the mismatch.</li>
 <li><strong>Check your quotes.</strong> A string must start and end with the same type of quote (<code>"..."</code> or <code>'...'</code>). A stray <code>"</code> partway through your code will make R think the string continues onto the next line.</li>
 <li><strong>Stuck at a <code>+</code> prompt?</strong> Press <code>Esc</code> in the console to cancel the incomplete command, then fix and re-run it.</li>
 </ul>
 </section>
 <section id="package-not-found-before-library" class="level2" data-number="C.4">
 <h2 data-number="C.4" class="anchored" data-anchor-id="package-not-found-before-library"><span class="header-section-number">C.4</span> <code>package not found</code> before <code>library()</code></h2>
-<p><strong>What it means:</strong> You tried to <code>library(packageName)</code> a package that hasn’t been installed on this computer yet.</p>
-<p><strong>Fix:</strong> Run <code>install.packages("packageName")</code> once (it needs an internet connection), then <code>library(packageName)</code> will work for the rest of this session and every future session. See <a href="../sessions/packages-libraries.html">R Packages and Libraries</a>.</p>
+<p><strong>What it means.</strong> You tried to <code>library(packageName)</code> a package that hasn’t been installed on this computer yet.</p>
+<p><strong>Fix.</strong> Run <code>install.packages("packageName")</code> once (it needs an internet connection), then <code>library(packageName)</code> will work for the rest of this session and every future session. See <a href="../sessions/packages-libraries.html">R Packages and Libraries</a>.</p>
 </section>
 <section id="working-directory-and-file-path-issues" class="level2" data-number="C.5">
 <h2 data-number="C.5" class="anchored" data-anchor-id="working-directory-and-file-path-issues"><span class="header-section-number">C.5</span> Working directory and file path issues</h2>
-<p><strong>What it means:</strong> <code>read_csv()</code> (or another import function) gives an error like <code>cannot open file</code> or <code>No such file or directory</code>.</p>
-<p><strong>Common causes and fixes:</strong></p>
+<p><strong>What it means.</strong> <code>read_csv()</code> (or another import function) gives an error like <code>cannot open file</code> or <code>No such file or directory</code>.</p>
+<p><strong>Common causes and fixes</strong></p>
 <ul>
 <li><strong>Check your working directory</strong> with <code>getwd()</code>. Relative paths (like <code>"data/fruit_data.csv"</code>) are interpreted relative to this folder.</li>
 <li><strong>Check the path is relative to the right place.</strong> If your file is in <code>data/</code> but your script is in <code>sessions/</code>, you may need <code>"../data/fruit_data.csv"</code> (the <code>../</code> means “go up one folder first”). See “Different Scenarios for Importing Data” in <a href="../sessions/basic-import.html">Importing Data</a>.</li>
@@ -345,7 +345,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="still-stuck" class="level2" data-number="C.6">
 <h2 data-number="C.6" class="anchored" data-anchor-id="still-stuck"><span class="header-section-number">C.6</span> Still stuck?</h2>
 <ul>
-<li>Use <code>?functionName</code> or <code>help(functionName)</code> to check a function’s arguments – see <a href="../sessions/help-docs.html">Help and Documentation</a>.</li>
+<li>Use <code>?functionName</code> or <code>help(functionName)</code> to check a function’s arguments. See <a href="../sessions/help-docs.html">Help and Documentation</a>.</li>
 <li>Search for the exact error message on <a href="https://stackoverflow.com/questions/tagged/r">Stack Overflow</a> or the <a href="https://community.rstudio.com/">RStudio Community</a>.</li>
 <li>Take a break! A surprising number of bugs become obvious after stepping away for a few minutes.</li>
 </ul>
@@ -354,7 +354,29 @@ ul.task-list li input[type="checkbox"] {
 </section>
 
 </main> <!-- /main -->
-<script data-goatcounter="https://easy-r.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://easy-r.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+<script>
+  // Footer visitor count: homepage visits on GitHub Pages plus the
+  // visits recorded at the site's previous address (path "/").
+  // Waits for the page: Quarto places this script before the footer.
+  document.addEventListener("DOMContentLoaded", function () {
+    var el = document.getElementById("visitor-count");
+    if (!el) return;
+    var base = "https://easy-r.goatcounter.com/counter/";
+    Promise.all(["/", "/R_basic/"].map(function (path) {
+      return fetch(base + encodeURIComponent(path) + ".json")
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (d) {
+          return Number(String(d.count).replace(/\D/g, ""));
+        });
+    })).then(function (n) {
+      el.textContent = "Visitors: " + (n[0] + n[1]);
+    }).catch(function () { /* leave the footer blank */ });
+  });
+</script>
 <script>
 
 /* update total correct if #webex-total_correct exists */
@@ -634,7 +656,7 @@ window.onload = function() {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/sufyansuleman\.github\.io\/R_basic\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1065,8 +1087,8 @@ window.onload = function() {
 </ul>
     </div>
     <div class="nav-footer-right">
-      &nbsp;
-    </div>
+<p><span id="visitor-count"></span></p>
+</div>
   </div>
 </footer>
 

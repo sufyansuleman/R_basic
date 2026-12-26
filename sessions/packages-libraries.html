@@ -260,7 +260,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#installing-loading-and-managing-r-packages" id="toc-installing-loading-and-managing-r-packages" class="nav-link" data-scroll-target="#installing-loading-and-managing-r-packages"><span class="header-section-number">6.2</span> Installing, Loading, and Managing R Packages</a>
   <ul class="collapse">
   <li><a href="#what-are-the-sources-of-r-packages" id="toc-what-are-the-sources-of-r-packages" class="nav-link" data-scroll-target="#what-are-the-sources-of-r-packages"><span class="header-section-number">6.2.1</span> What Are the Sources of R Packages?</a></li>
-  <li><a href="#section-installing-and-loading-r-packages" id="toc-section-installing-and-loading-r-packages" class="nav-link" data-scroll-target="#section-installing-and-loading-r-packages"><span class="header-section-number">6.2.2</span> Section: Installing and Loading R Packages</a></li>
+  <li><a href="#installing-and-loading-r-packages" id="toc-installing-and-loading-r-packages" class="nav-link" data-scroll-target="#installing-and-loading-r-packages"><span class="header-section-number">6.2.2</span> Installing and Loading R Packages</a></li>
   <li><a href="#installing-r-packages-from-cran" id="toc-installing-r-packages-from-cran" class="nav-link" data-scroll-target="#installing-r-packages-from-cran"><span class="header-section-number">6.2.3</span> Installing R Packages from CRAN</a></li>
   <li><a href="#installing-packages-from-github" id="toc-installing-packages-from-github" class="nav-link" data-scroll-target="#installing-packages-from-github"><span class="header-section-number">6.2.4</span> Installing Packages from GitHub</a></li>
   <li><a href="#installing-packages-from-bioconductor" id="toc-installing-packages-from-bioconductor" class="nav-link" data-scroll-target="#installing-packages-from-bioconductor"><span class="header-section-number">6.2.5</span> Installing Packages from Bioconductor</a></li>
@@ -304,16 +304,16 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Estimated time:</strong> ~30 minutes</p>
-<p><strong>By the end of this session you’ll be able to:</strong></p>
+<p><strong>Estimated time.</strong> About 30 minutes</p>
+<p><strong>By the end of this session you’ll be able to</strong></p>
 <ul>
 <li>Explain the difference between an R <strong>package</strong> and a <strong>library</strong>.</li>
 <li>Install a package from CRAN with <code>install.packages()</code>.</li>
 <li>Load an installed package into your session with <code>library()</code>.</li>
 <li>Use RStudio’s Help tab to look up a package or function’s documentation.</li>
 </ul>
-<p><strong>Before you start:</strong> <a href="../sessions/df-lists.html">Data Frames and Lists</a> – no new objects are required, but a working RStudio setup is.</p>
-<p><strong>Self-paced tip:</strong> You only need to install a package once, but you need to <code>library()</code> it every time you start a new R session. Installing <code>ggplot2</code> and <code>readr</code> here sets you up for the next two sessions.</p>
+<p><strong>Before you start.</strong> Complete <a href="../sessions/df-lists.html">Data Frames and Lists</a>. No new objects are required, but a working RStudio setup is.</p>
+<p><strong>Self-paced tip.</strong> You only need to install a package once, but you need to <code>library()</code> it every time you start a new R session. Installing <code>ggplot2</code> and <code>readr</code> here sets you up for the next two sessions.</p>
 </div>
 </div>
 <section id="understanding-r-packages-and-libraries" class="level2" data-number="6.1">
@@ -322,7 +322,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="what-are-r-packages" class="level3" data-number="6.1.1">
 <h3 data-number="6.1.1" class="anchored" data-anchor-id="what-are-r-packages"><span class="header-section-number">6.1.1</span> What Are R Packages?</h3>
 <p>Think of a package as a toolbox that contains a set of tools (functions), materials (data sets), and an instruction manual (documentation). Just as you might have different toolboxes for different types of work (like electrical work or carpentry), in R, you have different packages for different types of tasks, like creating graphs, analyzing statistical data, or manipulating text.</p>
-<p>Packages in R are created by the community: people like you and me who need a set of functions and decide to bundle them together for everyone to use. Once a package is created, it can be shared with others.</p>
+<p>Packages in R are created by the community, by people like you and me who need a set of functions and decide to bundle them together for everyone to use. Once a package is created, it can be shared with others.</p>
 </section>
 <section id="what-are-r-libraries" class="level3" data-number="6.1.2">
 <h3 data-number="6.1.2" class="anchored" data-anchor-id="what-are-r-libraries"><span class="header-section-number">6.1.2</span> What Are R Libraries?</h3>
@@ -350,32 +350,32 @@ Tip
 <h2 data-number="6.2" class="anchored" data-anchor-id="installing-loading-and-managing-r-packages"><span class="header-section-number">6.2</span> Installing, Loading, and Managing R Packages</h2>
 <section id="what-are-the-sources-of-r-packages" class="level3" data-number="6.2.1">
 <h3 data-number="6.2.1" class="anchored" data-anchor-id="what-are-the-sources-of-r-packages"><span class="header-section-number">6.2.1</span> What Are the Sources of R Packages?</h3>
-<p>Packages can come from several places:</p>
+<p>Packages can come from several places.</p>
 <ol type="1">
-<li><p><strong>CRAN (Comprehensive R Archive Network):</strong> This is the main repository where R packages are stored. Think of it as the official app store for R. When you use install.packages(), you’re usually downloading from CRAN.</p></li>
-<li><p><strong>Bioconductor:</strong> This is a repository that’s focused on bioinformatics packages.</p></li>
-<li><p><strong>GitHub:</strong> Some developers choose to put their packages on GitHub, a platform for developers to share code. These aren’t always officially released on CRAN, but you can still install them using tools like devtools. This requires first install devtools from <code>CRAN website</code>, load its libraries before using it install packages from Github</p></li>
-<li><p><strong>Local Files:</strong> Sometimes, you might have a package file (with a .tar.gz extension for Mac/Linux or .zip for Windows) on your computer that you can install directly.</p></li>
+<li><p><strong>CRAN (Comprehensive R Archive Network).</strong> This is the main repository where R packages are stored. Think of it as the official app store for R. When you use install.packages(), you’re usually downloading from CRAN.</p></li>
+<li><p><strong>Bioconductor.</strong> This is a repository that’s focused on bioinformatics packages.</p></li>
+<li><p><strong>GitHub.</strong> Some developers choose to put their packages on GitHub, a platform for developers to share code. These aren’t always officially released on CRAN, but you can still install them using tools like devtools. This requires first install devtools from <code>CRAN website</code>, load its libraries before using it install packages from Github</p></li>
+<li><p><strong>Local Files.</strong> Sometimes, you might have a package file (with a .tar.gz extension for Mac/Linux or .zip for Windows) on your computer that you can install directly.</p></li>
 </ol>
 <p><strong>Summary</strong></p>
 <ul>
 <li>A package is a collection of functions, data, and documentation that extends R’s capabilities.</li>
 <li>A library is a place on your computer where R packages are stored.</li>
 <li>You can get packages from places like CRAN, Bioconductor, GitHub, or even local files on your computer.</li>
-<li>Once you get the hold of installing and loading packages, you’ll have access to a vast world of tools that can help you do almost anything you can imagine with R.</li>
+<li>Once you get the hold of installing and loading packages, you’ll have access to many more tools in R.</li>
 </ul>
 </section>
-<section id="section-installing-and-loading-r-packages" class="level3" data-number="6.2.2">
-<h3 data-number="6.2.2" class="anchored" data-anchor-id="section-installing-and-loading-r-packages"><span class="header-section-number">6.2.2</span> Section: Installing and Loading R Packages</h3>
-<p>In this section, we’ll cover the essential skills of installing and loading packages in R, a crucial step in leveraging the vast array of tools available for data analysis in R. R packages are collections of functions, data, and compiled code that extend the basic functionality of R.</p>
-<p>By the end of this section, students will be able to: 1. Install R packages from CRAN and other repositories. 2. Load packages into an R session. 3. Troubleshoot common issues related to package installation.</p>
+<section id="installing-and-loading-r-packages" class="level3" data-number="6.2.2">
+<h3 data-number="6.2.2" class="anchored" data-anchor-id="installing-and-loading-r-packages"><span class="header-section-number">6.2.2</span> Installing and Loading R Packages</h3>
+<p>In this section, we’ll cover how to install and load packages in R. R packages are collections of functions, data, and compiled code that extend the basic functionality of R.</p>
+<p>By the end of this section, students will be able to 1. Install R packages from CRAN and other repositories. 2. Load packages into an R session. 3. Troubleshoot common issues related to package installation.</p>
 </section>
 <section id="installing-r-packages-from-cran" class="level3" data-number="6.2.3">
 <h3 data-number="6.2.3" class="anchored" data-anchor-id="installing-r-packages-from-cran"><span class="header-section-number">6.2.3</span> Installing R Packages from CRAN</h3>
-<p><strong>Accessing CRAN</strong> - CRAN (Comprehensive R Archive Network) is the main repository for R packages. - To install a package from CRAN, use the <code>install.packages()</code> function in R.</p>
-<p><strong>Example Command</strong> - For example, to install the package <code>ggplot2</code>, you would use the command: <code>install.packages("ggplot2")</code>.</p>
-<p><strong>Internet Connection</strong> - Ensure you have an active internet connection, as R will need to download the package files.</p>
-<p><strong>Dependencies</strong> - When installing a package, R automatically installs any other packages (dependencies) that are required.</p>
+<p><strong>Accessing CRAN.</strong> CRAN (Comprehensive R Archive Network) is the main repository for R packages. To install a package from CRAN, use the <code>install.packages()</code> function in R.</p>
+<p><strong>Example Command.</strong> For example, to install the package <code>ggplot2</code>, you would use the command <code>install.packages("ggplot2")</code>.</p>
+<p><strong>Internet Connection.</strong> Ensure you have an active internet connection, as R will need to download the package files.</p>
+<p><strong>Dependencies.</strong> When installing a package, R automatically installs any other packages (dependencies) that are required.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -395,29 +395,29 @@ Note
 </section>
 <section id="installing-packages-from-github" class="level3" data-number="6.2.4">
 <h3 data-number="6.2.4" class="anchored" data-anchor-id="installing-packages-from-github"><span class="header-section-number">6.2.4</span> Installing Packages from GitHub</h3>
-<p>*<strong>Using DevTools</strong> - The <code>devtools</code> package in R is designed to facilitate package development and installation from sources like GitHub. - First, install <code>devtools</code> from CRAN using <code>install.packages("devtools")</code>. - Then load the package using <code>library(devtools)</code>.</p>
-<p><strong>Install from GitHub</strong> - With <code>devtools</code> installed, and loaded you can use the <code>install_github()</code> function to install packages directly from GitHub. - The syntax is <code>devtools::install_github("username/repository")</code>, where <code>username</code> is the GitHub username and <code>repository</code> is the name of the repository.</p>
-<p><strong>Example Command</strong> - For instance, if you want to install a package named <code>leaflet</code> from a GitHub user <code>rstudio</code>, use: <code>devtools::install_github("rstudio/leaflet")</code>.</p>
-<p><strong>Note on Private Repositories</strong> - For private repositories, you may need to configure additional authentication settings.</p>
+<p><strong>Using DevTools.</strong> The <code>devtools</code> package in R is designed to facilitate package development and installation from sources like GitHub. First, install <code>devtools</code> from CRAN using <code>install.packages("devtools")</code>. Then load the package using <code>library(devtools)</code>.</p>
+<p><strong>Install from GitHub.</strong> With <code>devtools</code> installed, and loaded you can use the <code>install_github()</code> function to install packages directly from GitHub. The syntax is <code>devtools::install_github("username/repository")</code>, where <code>username</code> is the GitHub username and <code>repository</code> is the name of the repository.</p>
+<p><strong>Example Command.</strong> For instance, if you want to install a package named <code>leaflet</code> from a GitHub user <code>rstudio</code>, use <code>devtools::install_github("rstudio/leaflet")</code>.</p>
+<p><strong>Note on Private Repositories.</strong> For private repositories, you may need to configure additional authentication settings.</p>
 </section>
 <section id="installing-packages-from-bioconductor" class="level3" data-number="6.2.5">
 <h3 data-number="6.2.5" class="anchored" data-anchor-id="installing-packages-from-bioconductor"><span class="header-section-number">6.2.5</span> Installing Packages from Bioconductor</h3>
-<p><strong>Bioconductor for Bioinformatics</strong> - Bioconductor is a project providing tools for the analysis and comprehension of high-throughput genomic data in R. - It has its own set of packages, particularly focused on bioinformatics.</p>
-<p><strong>Install Bioconductor Packages</strong> - To install packages from Bioconductor, first install the <code>BiocManager</code> package from CRAN using <code>install.packages("BiocManager")</code>. - Then, use <code>BiocManager::install()</code> to install packages from Bioconductor.</p>
-<p><strong>Example Command</strong> - For example, to install the <code>GenomicFeatures</code> package from Bioconductor, use: <code>BiocManager::install("GenomicFeatures")</code>.</p>
-<p><strong>Bioconductor Versioning</strong> - Bioconductor releases are semi-annual and tied to specific versions of R. Ensure that your version of R is compatible with the version of Bioconductor you are using.</p>
+<p><strong>Bioconductor for Bioinformatics.</strong> Bioconductor is a project providing tools for the analysis and comprehension of high-throughput genomic data in R. It has its own set of packages, particularly focused on bioinformatics.</p>
+<p><strong>Install Bioconductor Packages.</strong> To install packages from Bioconductor, first install the <code>BiocManager</code> package from CRAN using <code>install.packages("BiocManager")</code>. Then, use <code>BiocManager::install()</code> to install packages from Bioconductor.</p>
+<p><strong>Example Command.</strong> For example, to install the <code>GenomicFeatures</code> package from Bioconductor, use <code>BiocManager::install("GenomicFeatures")</code>.</p>
+<p><strong>Bioconductor Versioning.</strong> Bioconductor releases are semi-annual and tied to specific versions of R. Ensure that your version of R is compatible with the version of Bioconductor you are using.</p>
 </section>
 <section id="loading-packages-into-r-session" class="level3" data-number="6.2.6">
 <h3 data-number="6.2.6" class="anchored" data-anchor-id="loading-packages-into-r-session"><span class="header-section-number">6.2.6</span> Loading Packages into R Session</h3>
-<p><strong>Using <code>library()</code></strong> - Once a package is installed, load it into your R session using the <code>library()</code> function. - For example, to load <code>ggplot2</code>, use: <code>library(ggplot2)</code>.</p>
-<p><strong>Checking Installed Packages</strong> - Use <code>installed.packages()</code> to get a list of all packages installed in your R environment.</p>
+<p><strong>Using <code>library()</code>.</strong> Once a package is installed, load it into your R session using the <code>library()</code> function. For example, to load <code>ggplot2</code>, use <code>library(ggplot2)</code>.</p>
+<p><strong>Checking Installed Packages.</strong> Use <code>installed.packages()</code> to get a list of all packages installed in your R environment.</p>
 </section>
 <section id="troubleshooting-package-installation" class="level3" data-number="6.2.7">
 <h3 data-number="6.2.7" class="anchored" data-anchor-id="troubleshooting-package-installation"><span class="header-section-number">6.2.7</span> Troubleshooting Package Installation</h3>
-<p><strong>Error Messages</strong> - Pay close attention to any error messages during installation; they often provide clues about the issue.</p>
-<p><strong>Dependency Issues</strong> - If there are missing dependencies, try installing those packages separately.</p>
-<p><strong>Compatibility with R Version</strong> - Some packages may not be compatible with your current version of R. Check the package documentation for version requirements.</p>
-<p><strong>Internet Connection and Firewalls</strong> - Ensure a stable internet connection. Firewalls or network policies may sometimes block R from accessing external servers.</p>
+<p><strong>Error Messages.</strong> Pay close attention to any error messages during installation. They often provide clues about the issue.</p>
+<p><strong>Dependency Issues.</strong> If there are missing dependencies, try installing those packages separately.</p>
+<p><strong>Compatibility with R Version.</strong> Some packages may not be compatible with your current version of R. Check the package documentation for version requirements.</p>
+<p><strong>Internet Connection and Firewalls.</strong> Ensure a stable internet connection. Firewalls or network policies may sometimes block R from accessing external servers.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -428,7 +428,7 @@ Tip
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Additional Resources</strong> - Type the following commands into your R console and hit enter. This will open an R documentation window in the Files pane, specifically in the Help Tab. This window provides detailed information about these commands. At this stage, it’s not necessary to delve deeply into understanding every aspect of these commands. However, this method is a valuable tool for learning more about packages and functions in R as you progress. - For R documentation, use: <code>?install.packages</code> and <code>?library</code></p>
+<p><strong>Additional Resources.</strong> Type the following commands into your R console and hit enter. This will open an R documentation window in the Files pane, specifically in the Help Tab. This window provides detailed information about these commands. At this stage, you don’t need to understand every part of these commands. It is still a good way of learning more about packages and functions in R as you progress. For R documentation, use <code>?install.packages</code> and <code>?library</code></p>
 </div>
 </div>
 </section>
@@ -437,9 +437,9 @@ Tip
 <h2 data-number="6.3" class="anchored" data-anchor-id="exercise-7"><span class="header-section-number">6.3</span> Exercise 7</h2>
 <p>This exercise is designed to familiarize you with the process of installing and loading R packages, and exploring their functions. You’ll get hands-on experience with some of the basic data analysis packages in R.</p>
 <ol type="1">
-<li><strong>Install Package</strong>:
+<li><strong>Install Package</strong>
 <ul>
-<li>Install the following popular R packages for data analysis:
+<li>Install the following popular R packages for data analysis.
 <ul>
 <li><code>ggplot2</code> for data visualization.</li>
 <li><code>readr</code> for reading rectangular data.</li>
@@ -447,14 +447,14 @@ Tip
 <li>Install your chosen package using the command <code>install.packages("packageName")</code>, replacing <code>"packageName"</code> with the name of the package.</li>
 <li>We will use these two packages in next two sections</li>
 </ul></li>
-<li><strong>Load the Package</strong>:
+<li><strong>Load the Package</strong>
 <ul>
 <li>Load the package into your R session using <code>library(packageName)</code>.</li>
 </ul></li>
-<li><strong>Explore Package Functions</strong>:</li>
+<li><strong>Explore Package Functions</strong></li>
 </ol>
 <ul>
-<li>Using RStudio’s Help Tab:</li>
+<li>Use RStudio’s Help tab.</li>
 </ul>
 <p>In RStudio, locate the Help tab, which is typically found in the lower right panel in the File pane. Type the name of the package or a specific function from the package in the search bar. Press enter, and a new page will open, displaying detailed information about the package or function.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -463,7 +463,7 @@ Tip
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 7: Click to see solution
+<span class="screen-reader-only">Tip</span>Exercise 7, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -494,11 +494,11 @@ Tip
 </ol>
 <p>Using RStudio’s Help Tab</p>
 <ol type="1">
-<li><strong>Locating the Help Tab</strong>:
+<li><strong>Locating the Help Tab</strong>
 <ul>
 <li>In RStudio, find the Help tab in the lower right panel, typically under the File pane.</li>
 </ul></li>
-<li><strong>Searching for Package or Function Documentation</strong>:
+<li><strong>Searching for Package or Function Documentation</strong>
 <ul>
 <li><p>In the search bar, type <code>ggplot2</code> and press enter. A new documentation page opens, showing detailed information about the <code>ggplot2</code> package. It has its own webpage and GitHub page please click on link <code>https://ggplot2.tidyverse.org</code> to explore more about ggplot usage.</p></li>
 <li><p>In the search bar, type <code>ggplot</code>, which is a function in the <code>ggplot2</code>, package and press enter. A new documentation page opens with Description, Usage, Arguments, Details and Examples on information page.</p></li>
@@ -521,24 +521,46 @@ Tip
 </section>
 <section id="summary-self-check" class="level2" data-number="6.4">
 <h2 data-number="6.4" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">6.4</span> Summary &amp; Self-Check</h2>
-<p><strong>Key takeaways:</strong></p>
+<p><strong>Main points</strong></p>
 <ul>
-<li>A <strong>package</strong> is a bundle of functions, data, and documentation; a <strong>library</strong> is the folder on your computer where installed packages are stored.</li>
-<li><code>install.packages("name")</code> downloads and installs a package (usually from CRAN) – you only need to do this once per computer.</li>
-<li><code>library(name)</code> loads an already-installed package into your current R session – you need to do this every time you start a new session.</li>
+<li>A <strong>package</strong> is a bundle of functions, data and documentation. A <strong>library</strong> is the folder on your computer where installed packages are stored.</li>
+<li><code>install.packages("name")</code> downloads and installs a package (usually from CRAN). You only need to do this once per computer.</li>
+<li><code>library(name)</code> loads an already-installed package into your current R session. You need to do this every time you start a new session.</li>
 <li>The Help tab (or <code>?function_name</code>) shows a function’s description, arguments, and examples.</li>
 </ul>
-<p><strong>Check your understanding:</strong></p>
+<p><strong>Check your understanding</strong></p>
 <p>Which function downloads and installs a package from CRAN? <select class="webex-select"><option value="blank"></option><option value="answer">install.packages()</option><option value="">library()</option><option value="">require()</option><option value="">download.packages()</option></select></p>
-<p>True or false: once you’ve installed a package, you need to run <code>library()</code> again at the start of every new R session to use it. <select class="webex-select"><option value="blank"></option><option value="answer">TRUE</option><option value="">FALSE</option></select></p>
+<p>True or false? Once you’ve installed a package, you need to run <code>library()</code> again at the start of every new R session to use it. <select class="webex-select"><option value="blank"></option><option value="answer">TRUE</option><option value="">FALSE</option></select></p>
 <p>To open the help page for the <code>read_csv</code> function, you can type <input class="webex-solveme nospaces ignorecase" size="9" data-answer="[&quot;?read_csv&quot;]"> in the console.</p>
-<p><strong>What’s next:</strong> Continue to <a href="../sessions/basic-import.html">Importing Data</a>, where you’ll use the <code>readr</code> package you just installed to load real data into R.</p>
+<p><strong>What’s next.</strong> Continue to <a href="../sessions/basic-import.html">Importing Data</a>, where you’ll use the <code>readr</code> package you just installed to load real data into R.</p>
 
 
 </section>
 
 </main> <!-- /main -->
-<script data-goatcounter="https://easy-r.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://easy-r.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+<script>
+  // Footer visitor count: homepage visits on GitHub Pages plus the
+  // visits recorded at the site's previous address (path "/").
+  // Waits for the page: Quarto places this script before the footer.
+  document.addEventListener("DOMContentLoaded", function () {
+    var el = document.getElementById("visitor-count");
+    if (!el) return;
+    var base = "https://easy-r.goatcounter.com/counter/";
+    Promise.all(["/", "/R_basic/"].map(function (path) {
+      return fetch(base + encodeURIComponent(path) + ".json")
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (d) {
+          return Number(String(d.count).replace(/\D/g, ""));
+        });
+    })).then(function (n) {
+      el.textContent = "Visitors: " + (n[0] + n[1]);
+    }).catch(function () { /* leave the footer blank */ });
+  });
+</script>
 <script>
 
 /* update total correct if #webex-total_correct exists */
@@ -818,7 +840,7 @@ window.onload = function() {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/sufyansuleman\.github\.io\/R_basic\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1249,8 +1271,8 @@ window.onload = function() {
 </ul>
     </div>
     <div class="nav-footer-right">
-      &nbsp;
-    </div>
+<p><span id="visitor-count"></span></p>
+</div>
   </div>
 </footer>
 

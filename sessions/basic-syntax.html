@@ -349,16 +349,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Estimated time:</strong> ~45 minutes</p>
-<p><strong>By the end of this session you’ll be able to:</strong></p>
+<p><strong>Estimated time.</strong> About 45 minutes</p>
+<p><strong>By the end of this session you’ll be able to</strong></p>
 <ul>
 <li>Perform arithmetic calculations in R and predict the order in which operations are evaluated.</li>
 <li>Create variables (objects) using the assignment operator <code>&lt;-</code> and reuse them in later calculations.</li>
 <li>Apply R’s variable naming rules, including why R is case-sensitive.</li>
-<li>Create simple vectors with <code>c()</code> and identify R’s three basic data types: numeric, character, and logical.</li>
+<li>Create simple vectors with <code>c()</code> and identify R’s three basic data types (numeric, character and logical).</li>
 </ul>
-<p><strong>Before you start:</strong> <a href="../sessions/introduction.html">Overview of R and RStudio</a> – make sure R and RStudio are installed and you know how to find the Console pane.</p>
-<p><strong>Self-paced tip:</strong> Work directly in the RStudio Console for this session. Type each example yourself rather than copy-pasting – it’s the fastest way to build muscle memory for R syntax.</p>
+<p><strong>Before you start.</strong> Complete <a href="../sessions/introduction.html">Overview of R and RStudio</a>. Make sure R and RStudio are installed and you know how to find the Console pane.</p>
+<p><strong>Self-paced tip.</strong> Work directly in the RStudio Console for this session. Type each example yourself rather than copy-pasting. It’s the fastest way to build muscle memory for R syntax.</p>
 </div>
 </div>
 <section id="arithmetic-mathematical-operations" class="level2" data-number="2.1">
@@ -379,7 +379,7 @@ Note
 </div>
 <section id="operators" class="level3" data-number="2.1.1">
 <h3 data-number="2.1.1" class="anchored" data-anchor-id="operators"><span class="header-section-number">2.1.1</span> Operators</h3>
-<p>Here are the basic arithmetic operators in R:</p>
+<p>Here are the basic arithmetic operators in R.</p>
 <ul>
 <li>Addition (<code>+</code>)</li>
 <li>Subtraction (<code>-</code>)</li>
@@ -402,7 +402,7 @@ Note
 <pre><code>[1] 7</code></pre>
 </div>
 </div>
-<p>Hooray! You’ve just taken your first step into the world of coding with R. When you input “3 + 4”, R calculates that the sum is 7. You might have noticed the [1] preceding your output in the console; don’t worry, this simply indicates that 7 is the first (and only) element in the output. The index, [1], is particularly helpful when you’re dealing with lengthy outputs, as it marks the position of the first element in each line, making it easier to track elements.</p>
+<p>Hooray! You’ve just taken your first step in coding with R. When you input “3 + 4”, R calculates that the sum is 7. You might have noticed the [1] preceding your output in the console. Don’t worry, this simply indicates that 7 is the first (and only) element in the output. The index, [1], is particularly helpful when you’re dealing with lengthy outputs, as it marks the position of the first element in each line, making it easier to track elements.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -441,12 +441,13 @@ Tip
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># and then print the stored object (random_numbers in this case)</span></span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(random_numbers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code> [1] -0.34785839  0.55732878 -0.58957045  0.39121640 -1.07102712  0.56319058
- [7]  0.32168602 -1.95637103 -0.47447911 -0.19298509 -0.05816089  2.00096263
-[13]  0.16503103 -1.68838672  0.99412020  0.52289328  0.23277550  1.05794863
-[19]  0.10472192 -0.18158364 -0.99711134 -1.53067762  1.73886287 -0.75947775
-[25]  2.00300553 -0.58265296  0.37795381 -1.55326419  1.18613825  1.25609078
-[31] -1.36234647  2.29947067 -0.28710116 -0.22803866 -0.33692955</code></pre>
+<pre><code> [1]  0.299836727 -0.812025436 -0.083867826  0.086591677  0.948520424
+ [6] -0.741076124 -1.029805434 -0.006103883  0.756158417 -1.229027702
+[11]  0.202197600 -0.803643276  2.466810464  1.657603540 -0.952070739
+[16] -1.007546860  0.718856587 -0.739851114 -0.125818793 -0.704766751
+[21] -0.636856485  0.763222500  0.534575881  0.298318991  0.971241798
+[26] -0.423558130  0.816585901  1.163607183  1.233360608 -1.955289604
+[31] -2.184382171  1.996053125 -0.075664829 -1.555771266 -1.292446499</code></pre>
 </div>
 </div>
 <p>In this R output, the numbers in square brackets, represent the index position of the first number on each line. However, the alignment of numbers and their respective positions may vary for each individual, depending on the size of the console pane in use and every time you run this code.</p>
@@ -497,15 +498,15 @@ Tip
 </section>
 <section id="order-of-operations-in-r" class="level3" data-number="2.2.6">
 <h3 data-number="2.2.6" class="anchored" data-anchor-id="order-of-operations-in-r"><span class="header-section-number">2.2.6</span> Order of Operations in R</h3>
-<p>In R, like in most programming languages, when a line of code contains multiple operations, it’s crucial to understand how these operations are prioritized and executed. This prioritization is governed by the “Order of Operations.” This concept, sometimes known as operator precedence, dictates the rules R follows to evaluate expressions.</p>
-<p>The order of operations in R is as follows:</p>
+<p>In R, like in most programming languages, when a line of code contains multiple operations, it’s important to understand how these operations are prioritized and executed. This prioritization is governed by the “Order of Operations.” This concept, sometimes known as operator precedence, dictates the rules R follows to evaluate expressions.</p>
+<p>The order of operations in R is as follows.</p>
 <ol type="1">
-<li><p><strong>Parentheses <code>()</code></strong>: Operations inside parentheses are performed first. This allows you to override the default order of operations. For example, in <code>2 * (3 + 4)</code>, the addition inside the parentheses is performed before the multiplication.</p></li>
-<li><p><strong>Exponents <code>^</code></strong>: Next, R performs exponentiation. For instance, in <code>3 ^ 2 * 4</code>, the exponentiation <code>3 ^ 2</code> is evaluated before the multiplication.</p></li>
-<li><p><strong>Divide <code>/</code> and Multiply <code>*</code></strong>: These operations are on the same level of precedence and are performed from left to right. For example, in the expression <code>10 / 2 * 3</code>, R first divides 10 by 2, and then multiplies the result by 3.</p></li>
-<li><p><strong>Add <code>+</code> and Subtract <code>-</code></strong>: These also share the same level of precedence and are executed from left to right. In <code>5 + 3 - 2</code>, R first adds 5 and 3, then subtracts 2 from their sum.</p></li>
+<li><p><strong>Parentheses <code>()</code>.</strong> Operations inside parentheses are performed first. This allows you to override the default order of operations. For example, in <code>2 * (3 + 4)</code>, the addition inside the parentheses is performed before the multiplication.</p></li>
+<li><p><strong>Exponents <code>^</code>.</strong> Next, R performs exponentiation. For instance, in <code>3 ^ 2 * 4</code>, the exponentiation <code>3 ^ 2</code> is evaluated before the multiplication.</p></li>
+<li><p><strong>Divide <code>/</code> and Multiply <code>*</code>.</strong> These operations are on the same level of precedence and are performed from left to right. For example, in the expression <code>10 / 2 * 3</code>, R first divides 10 by 2, and then multiplies the result by 3.</p></li>
+<li><p><strong>Add <code>+</code> and Subtract <code>-</code>.</strong> These also share the same level of precedence and are executed from left to right. In <code>5 + 3 - 2</code>, R first adds 5 and 3, then subtracts 2 from their sum.</p></li>
 </ol>
-<p>Remember, R follows these rules strictly. However, you can always use parentheses to structure your expressions in a way that reflects the intended calculations. Understanding and utilizing the order of operations is essential for writing accurate and efficient R code.</p>
+<p>R follows these rules strictly. However, you can always use parentheses to structure your expressions in a way that reflects the intended calculations. Knowing the order of operations helps you write correct R code.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -517,7 +518,7 @@ Tip
 </div>
 <div class="callout-body-container callout-body">
 <p>Activity basic operators and order of operations in R</p>
-<p>Type each of the following expressions into the console and press enter to execute:</p>
+<p>Type each of the following expressions into the console and press enter to execute.</p>
 <ul>
 <li><code>8 + 2 * 5</code></li>
 <li><code>(8 + 2) * 5</code></li>
@@ -550,7 +551,7 @@ Tip
 <li><code>3 ^ 2 + 4</code> = 13 (Exponentiation before addition)</li>
 <li><code>3 ^ (2 + 4)</code> = 729 (Parentheses first, then exponentiation)</li>
 </ul>
-<p>Understanding the order of operations is essential for accurate computations in R</p>
+<p>Knowing the order of operations helps you get correct results in R.</p>
 </div>
 </div>
 </div>
@@ -559,17 +560,17 @@ Tip
 <section id="objects-variables-and-vectors" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="objects-variables-and-vectors"><span class="header-section-number">2.3</span> Objects, Variables and Vectors</h2>
 <p>In R, think of an “object” as a box where you can store all kinds of things. This box could contain a single item, like a marble, or many items, like a bunch of marbles lined up in a row. In R, everything is stored in these kinds of boxes, and each one is called an ‘object.’</p>
-<p>Now, imagine that inside one of these boxes, you have a tray of eggs. This tray is a bit like a “vector” in R. It holds items (the eggs) that are all the same kind, neatly in a row. If you replace eggs with numbers, that’s what a numeric vector is – a line-up of numbers.</p>
+<p>Now, imagine that inside one of these boxes, you have a tray of eggs. This tray is a bit like a “vector” in R. It holds items (the eggs) that are all the same kind, neatly in a row. If you replace eggs with numbers, that’s what a numeric vector is, a line-up of numbers.</p>
 <p>And when you talk about a “variable,” it’s like having a name tag on your box. It’s the name you give to your box so you can find it easily among other boxes. For instance, if you put a name tag that says ‘x’ on a box with the number 10 inside, ‘x’ is your way of saying, “This is where I keep my number 10.”</p>
-<p>Let’s simplify that:</p>
+<p>Let’s simplify that.</p>
 <ul>
-<li><strong>Object:</strong> A box for keeping any item or set of items in R.</li>
-<li><strong>Vector:</strong> A tray inside the box that holds items of the same type in a neat line.</li>
-<li><strong>Variable:</strong> The name tag on the box, telling you what’s inside without having to open it.</li>
+<li><strong>Object.</strong> A box for keeping any item or set of items in R.</li>
+<li><strong>Vector.</strong> A tray inside the box that holds items of the same type in a neat line.</li>
+<li><strong>Variable.</strong> The name tag on the box, telling you what’s inside without having to open it.</li>
 </ul>
 <section id="vectors-in-r" class="level3" data-number="2.3.1">
 <h3 data-number="2.3.1" class="anchored" data-anchor-id="vectors-in-r"><span class="header-section-number">2.3.1</span> Vectors in R</h3>
-<p>Vectors are one of the most fundamental data types in R. They are collections of elements that are all of the same type. You can create a vector using the <code>c()</code> function, which stands for ‘combine’:</p>
+<p>Vectors are one of the most fundamental data types in R. They are collections of elements that are all of the same type. You can create a vector using the <code>c()</code> function, which stands for ‘combine’.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Creating a numeric vector</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>numbers <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>)</span>
@@ -580,7 +581,7 @@ Tip
 </section>
 <section id="manipulating-vectors" class="level3" data-number="2.3.2">
 <h3 data-number="2.3.2" class="anchored" data-anchor-id="manipulating-vectors"><span class="header-section-number">2.3.2</span> Manipulating Vectors</h3>
-<p>Once you have a vector, you can perform operations on all its elements at once:</p>
+<p>Once you have a vector, you can perform operations on all its elements at once.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Adding 2 to each element</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>numbers <span class="sc">+</span> <span class="dv">2</span>  <span class="co"># Output: 3, 4, 5, 6, 7</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -599,28 +600,28 @@ Tip
 <section id="variables-in-r" class="level3" data-number="2.3.3">
 <h3 data-number="2.3.3" class="anchored" data-anchor-id="variables-in-r"><span class="header-section-number">2.3.3</span> Variables in R</h3>
 <p>In R, to assign a value to a variable, we use the <strong>assignment operator</strong> <code>&lt;-</code>.</p>
-<p>The <code>&lt;-</code> assignment operator is one of the most utilized operator in R. In RStudio, the keyboard shortcut for the assignment operator <code>&lt;-</code> is Alt + - (Alt and hyphen) on Windows and Linux. On a Mac, you can use Option + - (Option and hyphen) to type the assignment operator <code>&lt;-</code>. So, you would hold down the Alt or Option key and press the hyphen key at the same time.</p>
+<p>The <code>&lt;-</code> assignment operator is one of the most used operators in R. In RStudio, the keyboard shortcut for the assignment operator <code>&lt;-</code> is Alt + - (Alt and hyphen) on Windows and Linux. On a Mac, you can use Option + - (Option and hyphen) to type the assignment operator <code>&lt;-</code>. So, you would hold down the Alt or Option key and press the hyphen key at the same time.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>my_number <span class="ot">&lt;-</span> <span class="dv">10</span>  <span class="co"># 'my_number' is now 10</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>my_text <span class="ot">&lt;-</span> <span class="st">"Hello, world!"</span>  <span class="co"># 'my_text' is now "Hello, world!"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>In these examples:</p>
+<p>In these examples</p>
 <ul>
-<li><p><strong>my_number and my_text</strong>: are the names of the variables.</p></li>
-<li><p><strong>10 and “Hello, world!”</strong>: are the values we’re storing in the variables.</p></li>
-<li><p><strong>&lt;-</strong>: is the assignment operator that stores/assigns the values into the variables.</p></li>
+<li><p><strong>my_number and my_text</strong> are the names of the variables.</p></li>
+<li><p><strong>10 and “Hello, world!”</strong> are the values we’re storing in the variables.</p></li>
+<li><p><strong>&lt;-</strong> is the assignment operator that stores/assigns the values into the variables.</p></li>
 </ul>
 </section>
 <section id="using-variables" class="level3" data-number="2.3.4">
 <h3 data-number="2.3.4" class="anchored" data-anchor-id="using-variables"><span class="header-section-number">2.3.4</span> Using Variables</h3>
-<p>Once a value is stored in a variable, you can use the variable name to access the value:</p>
+<p>Once a value is stored in a variable, you can use the variable name to access the value.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>my_number <span class="sc">+</span> <span class="dv">5</span>  <span class="co"># Output: 15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 15</code></pre>
 </div>
 </div>
-<p>You can also change the value stored in a variable by assigning a new value to it (older value will be overwritten and will not be available anymore):</p>
+<p>You can also change the value stored in a variable by assigning a new value to it (older value will be overwritten and will not be available anymore).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>my_number <span class="ot">&lt;-</span> <span class="dv">20</span>  <span class="co"># 'my_number' is now 20</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -634,13 +635,13 @@ Tip
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Create a variable called <code>my_age</code> and set it to your age. Then, on a new line, use it in a calculation, e.g.&nbsp;<code>my_age * 2</code>. Finally, reassign <code>my_age</code> to a different number and run the calculation again – notice how the result updates.</p>
+<p>Create a variable called <code>my_age</code> and set it to your age. Then, on a new line, use it in a calculation, e.g.&nbsp;<code>my_age * 2</code>. Finally, reassign <code>my_age</code> to a different number and run the calculation again. Notice how the result updates.</p>
 </div>
 </div>
 </section>
 <section id="variable-naming-rules" class="level3" data-number="2.3.5">
 <h3 data-number="2.3.5" class="anchored" data-anchor-id="variable-naming-rules"><span class="header-section-number">2.3.5</span> Variable Naming Rules</h3>
-<p>When naming your variables, keep in mind the following rules:</p>
+<p>When naming your variables, keep in mind the following rules.</p>
 <ul>
 <li>Variable names should start with a letter.</li>
 <li>They can contain letters, numbers, underscores (_), and periods (.).</li>
@@ -667,7 +668,7 @@ Tip
 <ul>
 <li><strong>Spaces in names.</strong> <code>not valid &lt;- 30</code> fails because R reads <code>not</code>, <code>valid</code>, and <code>&lt;- 30</code> as separate pieces. Use <code>not_valid</code> instead.</li>
 <li><strong>R is case-sensitive.</strong> <code>my_number</code> and <code>My_Number</code> are two completely different objects. If R says <code>object not found</code>, check that you’ve typed the name with exactly the same capitalisation as when you created it.</li>
-<li><strong><code>&lt;-</code> vs <code>=</code> vs <code>==</code>.</strong> Use <code>&lt;-</code> to assign a value to a variable (e.g.&nbsp;<code>x &lt;- 5</code>). A single <code>=</code> can also assign at the top level, but <code>&lt;-</code> is the convention used throughout this course. A double <code>==</code> is different again – it <em>compares</em> two values (you’ll meet this in <a href="../sessions/df-lists.html">Data Frames and Lists</a>).</li>
+<li><strong><code>&lt;-</code> vs <code>=</code> vs <code>==</code>.</strong> Use <code>&lt;-</code> to assign a value to a variable (e.g.&nbsp;<code>x &lt;- 5</code>). A single <code>=</code> can also assign at the top level, but <code>&lt;-</code> is the convention used throughout this course. A double <code>==</code> is different again. It <em>compares</em> two values (you’ll meet this in <a href="../sessions/df-lists.html">Data Frames and Lists</a>).</li>
 </ul>
 </div>
 </div>
@@ -675,10 +676,10 @@ Tip
 </section>
 <section id="basic-data-types" class="level2" data-number="2.4">
 <h2 data-number="2.4" class="anchored" data-anchor-id="basic-data-types"><span class="header-section-number">2.4</span> Basic Data Types</h2>
-<p>Understanding data types is crucial as they form the foundation upon which we build our data analysis. In R, the main data types you will encounter are numeric, character, and logical.</p>
+<p>It is important to know the data types, because all data analysis in R builds on them. In R, the main data types you will encounter are numeric, character, and logical.</p>
 <section id="numeric-data-type" class="level3" data-number="2.4.1">
 <h3 data-number="2.4.1" class="anchored" data-anchor-id="numeric-data-type"><span class="header-section-number">2.4.1</span> Numeric Data Type</h3>
-<p>Numeric data types include both integers and floating-point numbers. Here’s how you can work with numeric data in R:</p>
+<p>Numeric data types include both integers and floating-point numbers. Here’s how you can work with numeric data in R.</p>
 <ul>
 <li>Numeric Examples</li>
 </ul>
@@ -689,7 +690,7 @@ Tip
 </section>
 <section id="character-data-type" class="level3" data-number="2.4.2">
 <h3 data-number="2.4.2" class="anchored" data-anchor-id="character-data-type"><span class="header-section-number">2.4.2</span> Character Data Type</h3>
-<p>Character data type is used to store text. Here’s how you can work with character data in R:</p>
+<p>Character data type is used to store text. Here’s how you can work with character data in R.</p>
 <ul>
 <li>Character Examples</li>
 </ul>
@@ -700,7 +701,7 @@ Tip
 </section>
 <section id="logical-data-type" class="level3" data-number="2.4.3">
 <h3 data-number="2.4.3" class="anchored" data-anchor-id="logical-data-type"><span class="header-section-number">2.4.3</span> Logical Data Type</h3>
-<p>Logical data type represents TRUE or FALSE values, which are often the result of comparisons. Here’s how you can work with logical data in R:</p>
+<p>Logical data type represents TRUE or FALSE values, which are often the result of comparisons. Here’s how you can work with logical data in R.</p>
 <ul>
 <li>Logical Examples</li>
 </ul>
@@ -712,25 +713,47 @@ Tip
 </section>
 <section id="summary-self-check" class="level2" data-number="2.5">
 <h2 data-number="2.5" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">2.5</span> Summary &amp; Self-Check</h2>
-<p><strong>Key takeaways:</strong></p>
+<p><strong>Main points</strong></p>
 <ul>
-<li>R follows the standard order of operations: parentheses first, then exponents, then multiplication/division (left to right), then addition/subtraction (left to right).</li>
-<li>An <strong>object</strong> is a box for storing values; a <strong>variable</strong> is the name tag on that box; a <strong>vector</strong> (created with <code>c()</code>) is a row of values of the same type stored in one object.</li>
-<li>The assignment operator <code>&lt;-</code> (shortcut: Alt + - on Windows/Linux, Option + - on Mac) stores a value in a variable. Reassigning a variable overwrites its old value.</li>
+<li>R follows the standard order of operations, with parentheses first, then exponents, then multiplication/division (left to right), then addition/subtraction (left to right).</li>
+<li>An <strong>object</strong> is a box for storing values. A <strong>variable</strong> is the name tag on that box. A <strong>vector</strong> (created with <code>c()</code>) is a row of values of the same type stored in one object.</li>
+<li>The assignment operator <code>&lt;-</code> (shortcut Alt + - on Windows/Linux, Option + - on Mac) stores a value in a variable. Reassigning a variable overwrites its old value.</li>
 <li>Variable names start with a letter, can contain letters, numbers, <code>_</code> and <code>.</code>, cannot contain spaces, and are case-sensitive.</li>
 <li>R’s three basic data types are <strong>numeric</strong> (numbers), <strong>character</strong> (text, in quotes), and <strong>logical</strong> (<code>TRUE</code>/<code>FALSE</code>).</li>
 </ul>
-<p><strong>Check your understanding:</strong></p>
+<p><strong>Check your understanding</strong></p>
 <p>What is the result of <code>2 + 3 * 4</code>? <input class="webex-solveme nospaces" size="2" data-answer="[&quot;14&quot;]"></p>
 <p>Which of these is the conventional assignment operator used throughout this course? <select class="webex-select"><option value="blank"></option><option value="">=</option><option value="answer">&lt;-</option><option value="">-&gt;</option><option value="">==</option></select></p>
-<p>True or false: in R, <code>my_var</code> and <code>My_Var</code> refer to the same object. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
-<p><strong>What’s next:</strong> Continue to <a href="../sessions/rmarkdown-basics.html">R Markdown Basics</a> to start saving your code in a workbook instead of just the console.</p>
+<p>True or false? In R, <code>my_var</code> and <code>My_Var</code> refer to the same object. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
+<p><strong>What’s next.</strong> Continue to <a href="../sessions/rmarkdown-basics.html">R Markdown Basics</a> to start saving your code in a workbook instead of just the console.</p>
 
 
 </section>
 
 </main> <!-- /main -->
-<script data-goatcounter="https://easy-r.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://easy-r.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+<script>
+  // Footer visitor count: homepage visits on GitHub Pages plus the
+  // visits recorded at the site's previous address (path "/").
+  // Waits for the page: Quarto places this script before the footer.
+  document.addEventListener("DOMContentLoaded", function () {
+    var el = document.getElementById("visitor-count");
+    if (!el) return;
+    var base = "https://easy-r.goatcounter.com/counter/";
+    Promise.all(["/", "/R_basic/"].map(function (path) {
+      return fetch(base + encodeURIComponent(path) + ".json")
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (d) {
+          return Number(String(d.count).replace(/\D/g, ""));
+        });
+    })).then(function (n) {
+      el.textContent = "Visitors: " + (n[0] + n[1]);
+    }).catch(function () { /* leave the footer blank */ });
+  });
+</script>
 <script>
 
 /* update total correct if #webex-total_correct exists */
@@ -1010,7 +1033,7 @@ window.onload = function() {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/sufyansuleman\.github\.io\/R_basic\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1441,8 +1464,8 @@ window.onload = function() {
 </ul>
     </div>
     <div class="nav-footer-right">
-      &nbsp;
-    </div>
+<p><span id="visitor-count"></span></p>
+</div>
   </div>
 </footer>
 

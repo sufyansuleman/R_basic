@@ -253,12 +253,12 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#accessing-help-files" id="toc-accessing-help-files" class="nav-link active" data-scroll-target="#accessing-help-files"><span class="header-section-number">9.1</span> Accessing Help Files</a>
   <ul class="collapse">
-  <li><a href="#how-to-access-help-files" id="toc-how-to-access-help-files" class="nav-link" data-scroll-target="#how-to-access-help-files"><span class="header-section-number">9.1.1</span> How to Access Help Files:</a></li>
-  <li><a href="#tips-for-navigating-help-files" id="toc-tips-for-navigating-help-files" class="nav-link" data-scroll-target="#tips-for-navigating-help-files"><span class="header-section-number">9.1.2</span> Tips for Navigating Help Files:</a></li>
+  <li><a href="#how-to-access-help-files" id="toc-how-to-access-help-files" class="nav-link" data-scroll-target="#how-to-access-help-files"><span class="header-section-number">9.1.1</span> How to Access Help Files</a></li>
+  <li><a href="#tips-for-navigating-help-files" id="toc-tips-for-navigating-help-files" class="nav-link" data-scroll-target="#tips-for-navigating-help-files"><span class="header-section-number">9.1.2</span> Tips for Navigating Help Files</a></li>
   </ul></li>
   <li><a href="#searching-for-r-documentation" id="toc-searching-for-r-documentation" class="nav-link" data-scroll-target="#searching-for-r-documentation"><span class="header-section-number">9.2</span> Searching for R Documentation</a>
   <ul class="collapse">
-  <li><a href="#tips-for-effective-searching" id="toc-tips-for-effective-searching" class="nav-link" data-scroll-target="#tips-for-effective-searching"><span class="header-section-number">9.2.1</span> Tips for Effective Searching:</a></li>
+  <li><a href="#tips-for-effective-searching" id="toc-tips-for-effective-searching" class="nav-link" data-scroll-target="#tips-for-effective-searching"><span class="header-section-number">9.2.1</span> Tips for Effective Searching</a></li>
   </ul></li>
   <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">9.3</span> Summary &amp; Self-Check</a></li>
   </ul>
@@ -296,55 +296,55 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Estimated time:</strong> ~15 minutes</p>
-<p><strong>By the end of this session you’ll be able to:</strong></p>
+<p><strong>Estimated time.</strong> About 15 minutes</p>
+<p><strong>By the end of this session you’ll be able to</strong></p>
 <ul>
 <li>Open a function’s help file using <code>?</code> or <code>help()</code>.</li>
 <li>View all the documentation for an installed package with <code>help(package = "packageName")</code>.</li>
 <li>Search across R’s documentation with <code>??</code> or <code>help.search()</code> when you don’t know a function’s exact name.</li>
 <li>Know where to look (online communities, the <a href="../appendix/troubleshooting.html">Troubleshooting &amp; FAQ</a> appendix) when you get stuck.</li>
 </ul>
-<p><strong>Before you start:</strong> <a href="../sessions/basic-visualization.html">Basic Data Visualization</a> – no new objects are required for this session.</p>
-<p><strong>Self-paced tip:</strong> This is the shortest session in the course, but one of the most useful – the skills here are how you’ll keep learning R long after this course ends.</p>
+<p><strong>Before you start.</strong> Complete <a href="../sessions/basic-visualization.html">Basic Data Visualization</a>. No new objects are required for this session.</p>
+<p><strong>Self-paced tip.</strong> This is the shortest session in the course, but one of the most useful. The skills here are how you’ll keep learning R long after this course ends.</p>
 </div>
 </div>
-<p>Understanding how to access help and documentation in R is crucial for both beginners and experienced users. This section will guide you through two essential skills: accessing help files and searching for R documentation. These tools will empower you to find solutions and understand functions or packages better as you progress in your R journey.</p>
+<p>Both beginners and experienced users look things up in R all the time. In this section you will learn how to open help files and how to search the R documentation.</p>
 <section id="accessing-help-files" class="level2" data-number="9.1">
 <h2 data-number="9.1" class="anchored" data-anchor-id="accessing-help-files"><span class="header-section-number">9.1</span> Accessing Help Files</h2>
-<p>In R, every function and package comes with a help file that explains its usage, arguments, and provides examples. These files are invaluable for learning how to use different functions correctly.</p>
+<p>In R, every function and package comes with a help file that explains its usage, arguments, and provides examples. These files are the best place to learn how to use a function correctly.</p>
 <section id="how-to-access-help-files" class="level3" data-number="9.1.1">
-<h3 data-number="9.1.1" class="anchored" data-anchor-id="how-to-access-help-files"><span class="header-section-number">9.1.1</span> How to Access Help Files:</h3>
+<h3 data-number="9.1.1" class="anchored" data-anchor-id="how-to-access-help-files"><span class="header-section-number">9.1.1</span> How to Access Help Files</h3>
 <ol type="1">
-<li><p><strong>Using <code>?</code> Operator</strong>: The simplest way to access help for a function is by using the <code>?</code> operator followed by the function name. For example, <code>?mean</code> will open the help file for the mean function.</p></li>
-<li><p><strong>Using <code>help()</code> Function</strong>: Alternatively, you can use the <code>help()</code> function. For example, <code>help(mean)</code> achieves the same as <code>?mean</code>.</p></li>
-<li><p><strong>Help for Packages</strong>: To view documentation for a whole package, use <code>help(package = "packageName")</code>. Replace <code>"packageName"</code> with the name of the package you’re interested in.</p></li>
+<li><p><strong>Using <code>?</code> Operator.</strong> The simplest way to access help for a function is by using the <code>?</code> operator followed by the function name. For example, <code>?mean</code> will open the help file for the mean function.</p></li>
+<li><p><strong>Using <code>help()</code> Function.</strong> Alternatively, you can use the <code>help()</code> function. For example, <code>help(mean)</code> achieves the same as <code>?mean</code>.</p></li>
+<li><p><strong>Help for Packages.</strong> To view documentation for a whole package, use <code>help(package = "packageName")</code>. Replace <code>"packageName"</code> with the name of the package you’re interested in.</p></li>
 </ol>
 </section>
 <section id="tips-for-navigating-help-files" class="level3" data-number="9.1.2">
-<h3 data-number="9.1.2" class="anchored" data-anchor-id="tips-for-navigating-help-files"><span class="header-section-number">9.1.2</span> Tips for Navigating Help Files:</h3>
+<h3 data-number="9.1.2" class="anchored" data-anchor-id="tips-for-navigating-help-files"><span class="header-section-number">9.1.2</span> Tips for Navigating Help Files</h3>
 <ul>
-<li><strong>Arguments</strong>: Pay attention to the ‘Arguments’ section to understand what inputs the function accepts.</li>
-<li><strong>Examples</strong>: The ‘Examples’ section is great for seeing how the function works in practice.</li>
-<li><strong>See Also</strong>: This section provides links to related functions and documentation.</li>
+<li><strong>Arguments.</strong> Pay attention to the ‘Arguments’ section to understand what inputs the function accepts.</li>
+<li><strong>Examples.</strong> The ‘Examples’ section is great for seeing how the function works in practice.</li>
+<li><strong>See Also.</strong> This section provides links to related functions and documentation.</li>
 </ul>
 </section>
 </section>
 <section id="searching-for-r-documentation" class="level2" data-number="9.2">
 <h2 data-number="9.2" class="anchored" data-anchor-id="searching-for-r-documentation"><span class="header-section-number">9.2</span> Searching for R Documentation</h2>
-<p>Sometimes you might not remember the exact name of a function or you’re looking for functions related to a specific task. Here’s how to search effectively:</p>
+<p>Sometimes you might not remember the exact name of a function or you’re looking for functions related to a specific task. Here’s how to search effectively.</p>
 <ol type="1">
-<li><p><strong>Using <code>??</code> Operator</strong>: This is a broader search than <code>?</code>. For example, <code>??regression</code> will return a list of help files related to regression.</p></li>
-<li><p><strong>Using <code>help.search()</code> Function</strong>: This works similarly to <code>??</code>. For example, <code>help.search("regression")</code> will search for “regression” in the R documentation.</p></li>
-<li><p><strong>Online Resources</strong>: Websites like <a href="https://www.rdocumentation.org/">RDocumentation</a> or <a href="https://cran.r-project.org/">CRAN</a> provide searchable databases of R documentation.</p></li>
+<li><p><strong>Using <code>??</code> Operator.</strong> This is a broader search than <code>?</code>. For example, <code>??regression</code> will return a list of help files related to regression.</p></li>
+<li><p><strong>Using <code>help.search()</code> Function.</strong> This works similarly to <code>??</code>. For example, <code>help.search("regression")</code> will search for “regression” in the R documentation.</p></li>
+<li><p><strong>Online Resources.</strong> Websites like <a href="https://www.rdocumentation.org/">RDocumentation</a> or <a href="https://cran.r-project.org/">CRAN</a> provide searchable databases of R documentation.</p></li>
 </ol>
 <section id="tips-for-effective-searching" class="level3" data-number="9.2.1">
-<h3 data-number="9.2.1" class="anchored" data-anchor-id="tips-for-effective-searching"><span class="header-section-number">9.2.1</span> Tips for Effective Searching:</h3>
+<h3 data-number="9.2.1" class="anchored" data-anchor-id="tips-for-effective-searching"><span class="header-section-number">9.2.1</span> Tips for Effective Searching</h3>
 <ul>
-<li><strong>Use Keywords</strong>: Think about the keywords related to what you’re trying to find.</li>
-<li><strong>Explore Related Functions</strong>: Often, searching will lead you to related functions that might be useful.</li>
-<li><strong>Check Online Communities</strong>: Forums like Stack Overflow have a wealth of information and examples.</li>
+<li><strong>Use Keywords.</strong> Think about the keywords related to what you’re trying to find.</li>
+<li><strong>Explore Related Functions.</strong> Often, searching will lead you to related functions that might be useful.</li>
+<li><strong>Check Online Communities.</strong> Forums like Stack Overflow have a lot of information and examples.</li>
 </ul>
-<p>Mastering the use of help files and knowing how to search the R documentation effectively will significantly enhance your ability to learn and solve problems in R. Remember, seeking help is an integral part of the learning process, and these tools are there to assist you every step of the way.</p>
+<p>Looking for help is a normal part of learning R, and it gets easier with practice.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -355,31 +355,53 @@ Tip
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Always explore the examples given in the help files, as they often provide practical insights into how functions can be used.</p>
+<p>Always explore the examples given in the help files, as they often show how a function is used in practice.</p>
 </div>
 </div>
 </section>
 </section>
 <section id="summary-self-check" class="level2" data-number="9.3">
 <h2 data-number="9.3" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">9.3</span> Summary &amp; Self-Check</h2>
-<p><strong>Key takeaways:</strong></p>
+<p><strong>Main points</strong></p>
 <ul>
-<li><code>?function_name</code> (or <code>help(function_name)</code>) opens the help file for a specific function – check the <strong>Arguments</strong> and <strong>Examples</strong> sections first.</li>
+<li><code>?function_name</code> (or <code>help(function_name)</code>) opens the help file for a specific function. Check the <strong>Arguments</strong> and <strong>Examples</strong> sections first.</li>
 <li><code>help(package = "packageName")</code> lists all the help files for an entire package.</li>
 <li><code>??keyword</code> (or <code>help.search("keyword")</code>) searches R’s documentation when you don’t know the exact function name.</li>
 <li>When R’s built-in help isn’t enough, the <a href="../appendix/troubleshooting.html">Troubleshooting &amp; FAQ</a> appendix and communities like Stack Overflow and the RStudio Community are great next steps.</li>
 </ul>
-<p><strong>Check your understanding:</strong></p>
+<p><strong>Check your understanding</strong></p>
 <p>Which command opens the help file for the <code>mean()</code> function? <select class="webex-select"><option value="blank"></option><option value="answer">?mean</option><option value="">??mean</option><option value="">library(mean)</option><option value="">mean(help)</option></select></p>
-<p>True or false: <code>??regression</code> searches R’s documentation for anything related to “regression”, even if you don’t know the exact function name. <select class="webex-select"><option value="blank"></option><option value="answer">TRUE</option><option value="">FALSE</option></select></p>
+<p>True or false? <code>??regression</code> searches R’s documentation for anything related to “regression”, even if you don’t know the exact function name. <select class="webex-select"><option value="blank"></option><option value="answer">TRUE</option><option value="">FALSE</option></select></p>
 <p>To see all the help files for an installed package called <code>dplyr</code>, you would type <input class="webex-solveme nospaces ignorecase" size="23" data-answer="[&quot;help(package = \&quot;dplyr\&quot;)&quot;,&quot;help(package=\&quot;dplyr\&quot;)&quot;]">.</p>
-<p><strong>What’s next:</strong> Congratulations – you’ve completed all 9 sessions! Revisit the <a href="../programme/roadmap.html">Course Roadmap</a> for a recap of everything you’ve covered, and take a few minutes for <a href="../appendix/reflection.html#reflect-module-3">Pause &amp; Reflect</a> to consolidate what you’ve learned.</p>
+<p><strong>What’s next.</strong> Congratulations, you’ve completed all 9 sessions! Revisit the <a href="../programme/roadmap.html">Course Roadmap</a> for a recap of everything you’ve covered, and take a few minutes for <a href="../appendix/reflection.html#reflect-module-3">Pause &amp; Reflect</a> to consolidate what you’ve learned.</p>
 
 
 </section>
 
 </main> <!-- /main -->
-<script data-goatcounter="https://easy-r.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://easy-r.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+<script>
+  // Footer visitor count: homepage visits on GitHub Pages plus the
+  // visits recorded at the site's previous address (path "/").
+  // Waits for the page: Quarto places this script before the footer.
+  document.addEventListener("DOMContentLoaded", function () {
+    var el = document.getElementById("visitor-count");
+    if (!el) return;
+    var base = "https://easy-r.goatcounter.com/counter/";
+    Promise.all(["/", "/R_basic/"].map(function (path) {
+      return fetch(base + encodeURIComponent(path) + ".json")
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (d) {
+          return Number(String(d.count).replace(/\D/g, ""));
+        });
+    })).then(function (n) {
+      el.textContent = "Visitors: " + (n[0] + n[1]);
+    }).catch(function () { /* leave the footer blank */ });
+  });
+</script>
 <script>
 
 /* update total correct if #webex-total_correct exists */
@@ -659,7 +681,7 @@ window.onload = function() {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/sufyansuleman\.github\.io\/R_basic\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1090,8 +1112,8 @@ window.onload = function() {
 </ul>
     </div>
     <div class="nav-footer-right">
-      &nbsp;
-    </div>
+<p><span id="visitor-count"></span></p>
+</div>
   </div>
 </footer>
 

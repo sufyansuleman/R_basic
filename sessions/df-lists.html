@@ -343,16 +343,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Estimated time:</strong> ~45 minutes</p>
-<p><strong>By the end of this session you’ll be able to:</strong></p>
+<p><strong>Estimated time.</strong> About 45 minutes</p>
+<p><strong>By the end of this session you’ll be able to</strong></p>
 <ul>
 <li>Explain what a data frame is, in terms of rows (observations) and columns (variables).</li>
 <li>Create, access, modify, and subset a data frame.</li>
 <li>Explain the difference between <code>$</code>/<code>[[ ]]</code> (extract one element) and <code>[ ]</code> (extract a subset).</li>
 <li>Create a list, including a nested list, and access elements by position or by name.</li>
 </ul>
-<p><strong>Before you start:</strong> <a href="../sessions/vectors.html">Vectors and Factors</a> – you should be comfortable creating vectors with <code>c()</code> and indexing them with <code>[ ]</code>.</p>
-<p><strong>Self-paced tip:</strong> This session turns the <code>fruits</code> and <code>counts</code> vectors from the previous session into a proper data frame – the same “fruit shop” data, just organised differently.</p>
+<p><strong>Before you start.</strong> Complete <a href="../sessions/vectors.html">Vectors and Factors</a>. You should be comfortable creating vectors with <code>c()</code> and indexing them with <code>[ ]</code>.</p>
+<p><strong>Self-paced tip.</strong> This session turns the <code>fruits</code> and <code>counts</code> vectors from the previous session into a proper data frame. It is the same “fruit shop” data, just organised differently.</p>
 </div>
 </div>
 <section id="introduction-to-data-frames" class="level2" data-number="5.1">
@@ -361,19 +361,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="why-do-we-need-data-frames" class="level3" data-number="5.1.1">
 <h3 data-number="5.1.1" class="anchored" data-anchor-id="why-do-we-need-data-frames"><span class="header-section-number">5.1.1</span> Why Do We Need Data Frames?</h3>
 <ol type="1">
-<li><strong>Organized Storage</strong>: Data frames allow for the organized storage of data where you can have different types of variables (e.g., numeric, character, logical) all in one place.</li>
-<li><strong>Easy Manipulation</strong>: They provide a structured way to manipulate data, making it easier to perform operations on groups of data.</li>
-<li><strong>Compatibility</strong>: Many R functions and packages are designed to work with data frames, making them a standard for working with data in R.</li>
+<li><strong>Organized Storage.</strong> Data frames allow for the organized storage of data where you can have different types of variables (e.g., numeric, character, logical) all in one place.</li>
+<li><strong>Easy Manipulation.</strong> They provide a structured way to manipulate data, making it easier to perform operations on groups of data.</li>
+<li><strong>Compatibility.</strong> Many R functions and packages are designed to work with data frames, making them a standard for working with data in R.</li>
 </ol>
 </section>
 <section id="how-does-r-handle-data-frames" class="level3" data-number="5.1.2">
 <h3 data-number="5.1.2" class="anchored" data-anchor-id="how-does-r-handle-data-frames"><span class="header-section-number">5.1.2</span> How Does R Handle Data Frames?</h3>
 <ul>
-<li><strong>Column-Based Structure</strong>: R stores data frames in a column-based structure, which makes it efficient to access and manipulate entire columns of data.</li>
-<li><strong>Different Data Types</strong>: Unlike matrices, data frames can have columns of different data types.</li>
-<li><strong>Named Columns and Rows</strong>: The columns and rows in a data frame can have names, which is useful for data indexing and retrieval.</li>
+<li><strong>Column-Based Structure.</strong> R stores data frames in a column-based structure, which makes it efficient to access and manipulate entire columns of data.</li>
+<li><strong>Different Data Types.</strong> Unlike matrices, data frames can have columns of different data types.</li>
+<li><strong>Named Columns and Rows.</strong> The columns and rows in a data frame can have names, which is useful for data indexing and retrieval.</li>
 </ul>
-<p>The diagram below shows the basic shape of a data frame: each <strong>column</strong> is a variable (and can be a different type), and each <strong>row</strong> is one observation:</p>
+<p>The diagram below shows the basic shape of a data frame. Each <strong>column</strong> is a variable (and can be a different type), and each <strong>row</strong> is one observation.</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -395,7 +395,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="example-of-a-dataframe" class="level2" data-number="5.2">
 <h2 data-number="5.2" class="anchored" data-anchor-id="example-of-a-dataframe"><span class="header-section-number">5.2</span> Example of a dataframe</h2>
-<p>In the previous session you created <code>fruits</code> and <code>counts</code> vectors and combined them into a <code>fruit_data</code> data frame for plotting. Here’s another <code>fruits</code> data frame for our fruit shop, this time with extra columns describing each fruit’s color, price, and origin:</p>
+<p>In the previous session you created <code>fruits</code> and <code>counts</code> vectors and combined them into a <code>fruit_data</code> data frame for plotting. Here’s another <code>fruits</code> data frame for our fruit shop, this time with extra columns describing each fruit’s color, price, and origin.</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
 <pre><code>          Name    Color Price_Per_Pound   origin
@@ -410,7 +410,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="working-with-data-frames" class="level2" data-number="5.3">
 <h2 data-number="5.3" class="anchored" data-anchor-id="working-with-data-frames"><span class="header-section-number">5.3</span> Working with Data Frames</h2>
-<p>Working with data frames in R is straightforward. You can:</p>
+<p>Working with data frames in R is straightforward. You can do the following.</p>
 <ul>
 <li><p><strong>Create</strong> a data frame using the <code>data.frame()</code> function.</p></li>
 <li><p><strong>Access</strong> columns using the <code>$</code> operator or by indexing with <code>[]</code>.</p></li>
@@ -501,8 +501,8 @@ Tip
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li><strong><code>$</code> vs <code>[[ ]]</code>.</strong> <code>students$Name</code> and <code>students[["Name"]]</code> both extract the <code>Name</code> column – <code>$</code> is shorthand for <code>[[ ]]</code> with a column name. Single brackets <code>[ ]</code>, e.g.&nbsp;<code>students["Name"]</code>, return a data frame (still wrapped in columns) rather than the column’s values directly.</li>
-<li><strong><code>df$col &lt;- NULL</code> permanently deletes the column.</strong> As soon as you run it, that column is gone from <code>students</code> – there’s no undo short of re-creating the data frame. Double-check the column name before running it.</li>
+<li><strong><code>$</code> vs <code>[[ ]]</code>.</strong> <code>students$Name</code> and <code>students[["Name"]]</code> both extract the <code>Name</code> column. <code>$</code> is shorthand for <code>[[ ]]</code> with a column name. Single brackets <code>[ ]</code>, e.g.&nbsp;<code>students["Name"]</code>, return a data frame (still wrapped in columns) rather than the column’s values directly.</li>
+<li><strong><code>df$col &lt;- NULL</code> permanently deletes the column.</strong> As soon as you run it, that column is gone from <code>students</code>, and there’s no undo short of re-creating the data frame. Double-check the column name before running it.</li>
 <li><strong><code>=</code> vs <code>==</code> in <code>subset()</code>.</strong> <code>subset(students, Major == "Biology")</code> uses <code>==</code> to <em>compare</em>. Writing <code>Major = "Biology"</code> (a single <code>=</code>) would try to <em>assign</em> instead, which is not what <code>subset()</code> expects here.</li>
 </ul>
 </div>
@@ -511,39 +511,39 @@ Tip
 <section id="exercise-5" class="level2" data-number="5.4">
 <h2 data-number="5.4" class="anchored" data-anchor-id="exercise-5"><span class="header-section-number">5.4</span> Exercise 5</h2>
 <p>Countries Analysis</p>
-<p><strong>Objective:</strong> Gain hands-on experience with creating, modifying, and querying data frames in R.</p>
-<p><strong>Background:</strong> Data frames are one of the most commonly used data structures in R. They are used to store tabular data and are similar to matrices but can contain different types of data.</p>
-<p><strong>Tasks:</strong></p>
+<p><strong>Objective</strong> Gain hands-on experience with creating, modifying, and querying data frames in R.</p>
+<p><strong>Background</strong> Data frames are one of the most commonly used data structures in R. They are used to store tabular data and are similar to matrices but can contain different types of data.</p>
+<p><strong>Tasks</strong></p>
 <ol type="1">
-<li><strong>Create a Data Frame:</strong></li>
+<li><strong>Create a Data Frame</strong></li>
 </ol>
 <ul>
-<li>Create a data frame named <code>countries_df</code> with the following columns: <code>Country</code>, <code>Continent</code>, <code>Population</code>, and <code>UN_Member</code> with following information.</li>
+<li>Create a data frame named <code>countries_df</code> with the columns <code>Country</code>, <code>Continent</code>, <code>Population</code>, and <code>UN_Member</code>, using the following information.</li>
 <li>Countries= Brazil, Sweden, India, Canada, Nigeria</li>
 <li>Continent = South America, Europe, Asia, North America, Africa</li>
 <li>Population_in_M = 212.6, 10.3, 1380, 37.7, 206</li>
 <li>UN_Member = TRUE, TRUE, TRUE, TRUE, TRUE</li>
 </ul>
 <ol start="2" type="1">
-<li><strong>Add New Information:</strong>
+<li><strong>Add New Information</strong>
 <ul>
 <li>Add a new column to <code>countries_df</code> named <code>GDP_Per_Capita</code> (in USD).</li>
 <li>Populate this column with fictional or real GDP per capita figures for each country.</li>
 </ul></li>
-<li><strong>Data Cleanup:</strong>
+<li><strong>Data Cleanup</strong>
 <ul>
 <li>Suppose you no longer need the <code>UN_Member</code> column. Remove this column from <code>countries_df</code>.</li>
 </ul></li>
-<li><strong>Analysis &amp; Filtering:</strong>
+<li><strong>Analysis &amp; Filtering</strong>
 <ul>
 <li>Create a new data frame named <code>high_gdp_df</code> that only includes countries with a GDP per capita greater than $20,000.</li>
 </ul></li>
-<li><strong>Sorting:</strong>
+<li><strong>Sorting</strong>
 <ul>
 <li>Sort <code>high_gdp_df</code> in descending order based on the <code>GDP_Per_Capita</code> column.</li>
 </ul></li>
 </ol>
-<p><strong>Questions for Further Analysis:</strong></p>
+<p><strong>Questions for Further Analysis</strong></p>
 <ol type="1">
 <li>Which continent is represented most among the countries with a high GDP per capita?</li>
 <li>Is there a correlation between the population of a country and its GDP per capita in your dataset? Hypothesize why this might be the case.</li>
@@ -554,7 +554,7 @@ Tip
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 5: Click to see solution
+<span class="screen-reader-only">Tip</span>Exercise 5, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -587,20 +587,20 @@ Tip
 </section>
 <section id="working-with-lists" class="level2" data-number="5.5">
 <h2 data-number="5.5" class="anchored" data-anchor-id="working-with-lists"><span class="header-section-number">5.5</span> Working with Lists</h2>
-<p>Lists in R are a powerful data structure that allows you to create a collection of elements under a single variable. These elements can be of any type, including numbers, strings, vectors, and even other lists. This flexibility makes lists particularly useful for organizing and managing complex data sets.</p>
+<p>A list in R is a data structure that allows you to create a collection of elements under a single variable. These elements can be of any type, including numbers, strings, vectors, and even other lists. This flexibility makes lists particularly useful for organizing and managing complex data sets.</p>
 <p>Before we start creating lists lets first understand what are lists.</p>
-<p>Imagine you have a backpack where you can put all sorts of things: a water bottle, some books, a sandwich, and even another smaller bag with your gym clothes. In R, a list is like that backpack. You can put different things in it, like numbers, words, or even other backpacks (lists). And just like you can take things out of your backpack one at a time, you can do the same with a list in R.</p>
+<p>Imagine you have a backpack where you can put all sorts of things, like a water bottle, some books, a sandwich, and even another smaller bag with your gym clothes. In R, a list is like that backpack. You can put different things in it, like numbers, words, or even other backpacks (lists). And just like you can take things out of your backpack one at a time, you can do the same with a list in R.</p>
 <section id="why-do-we-need-lists" class="level3" data-number="5.5.1">
 <h3 data-number="5.5.1" class="anchored" data-anchor-id="why-do-we-need-lists"><span class="header-section-number">5.5.1</span> Why Do We Need Lists?</h3>
-<p><strong>Mix and Match:</strong> You can have different types of things in a list. So if you’re collecting different kinds of information, you can keep them all in one place.</p>
-<p><strong>Keep Things Organized:</strong> Sometimes, you have stuff that belongs together, like a pair of socks. Lists let you keep things that belong together, close together.</p>
-<p><strong>They’re Flexible:</strong> You might have just a few things to carry one day, and a lot the next day. Lists can grow with you and can hold just a few things or lots of things, and it’s easy to add or take away.</p>
-<p><strong>They Remember:</strong> In a list, each spot has a name, like a pocket in your backpack. You can find what you need by remembering the pocket’s name, so you don’t have to dig through everything.</p>
-<p>In simple terms: Let’s say you’re going on a treasure hunt, and you have a map, a compass, some snacks, and a camera to take pictures of the treasure. You put all these in your backpack. In R, you would put all these into a list, and when you want to use your camera, you just say “Hey list, give me the camera!” and you’re ready to snap photos.</p>
+<p><strong>Mix and Match.</strong> You can have different types of things in a list. So if you’re collecting different kinds of information, you can keep them all in one place.</p>
+<p><strong>Keep Things Organized.</strong> Sometimes, you have stuff that belongs together, like a pair of socks. Lists let you keep things that belong together, close together.</p>
+<p><strong>They’re Flexible.</strong> You might have just a few things to carry one day, and a lot the next day. Lists can grow with you and can hold just a few things or lots of things, and it’s easy to add or take away.</p>
+<p><strong>They Remember.</strong> In a list, each spot has a name, like a pocket in your backpack. You can find what you need by remembering the pocket’s name, so you don’t have to dig through everything.</p>
+<p>Let’s say you’re going on a treasure hunt, and you have a map, a compass, some snacks, and a camera to take pictures of the treasure. You put all these in your backpack. In R, you would put all these into a list, and when you want to use your camera, you just say “Hey list, give me the camera!” and you’re ready to snap photos.</p>
 </section>
 <section id="creating-lists" class="level3" data-number="5.5.2">
 <h3 data-number="5.5.2" class="anchored" data-anchor-id="creating-lists"><span class="header-section-number">5.5.2</span> Creating Lists</h3>
-<p>To create a list, you can use the list() function. Here’s an example:</p>
+<p>To create a list, you can use the list() function. Here’s an example.</p>
 <p>Notice that in the list we can add different types of data for example in the above example we added characters, numeric and logical data</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>my_list <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">name =</span> <span class="st">"Statistics"</span>, <span class="at">sections =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="at">medium =</span> <span class="st">"online"</span>, <span class="at">data =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -675,7 +675,7 @@ Note
 <section id="nested-lists" class="level3" data-number="5.5.5">
 <h3 data-number="5.5.5" class="anchored" data-anchor-id="nested-lists"><span class="header-section-number">5.5.5</span> Nested Lists</h3>
 <p>Lists can contain other lists. This allows for the creation of complex structures known as nested lists.</p>
-<p>Going back to the backpack analogy: a nested list is like a backpack with a smaller bag inside it, which itself has its own pockets:</p>
+<p>Going back to the backpack analogy, a nested list is like a backpack with a smaller bag inside it, which itself has its own pockets.</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -746,13 +746,13 @@ $participants$count
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 6: Click to see solution
+<span class="screen-reader-only">Tip</span>Exercise 6, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Step 1: Create a List</p>
+<p>Step 1. Create a List</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a list with a numeric vector, a character vector, and a logical vector</span></span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>my_list <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
@@ -761,17 +761,17 @@ $participants$count
 <span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">logical_vector =</span> <span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>)</span>
 <span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Step 2: Access and Modify the Second Element of the List</p>
+<p>Step 2. Access and Modify the Second Element of the List</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Modify the second element of the list</span></span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>my_list<span class="sc">$</span>character_vector <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"grape"</span>, <span class="st">"watermelon"</span>, <span class="st">"kiwi"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Step 3: Add a New Boolean Element to the List To add a new boolean element (TRUE or FALSE), you can simply assign it to a new element in the list:</p>
+<p>Step 3. Add a New Boolean Element to the List To add a new boolean element (TRUE or FALSE), you can simply assign it to a new element in the list.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Add a new boolean element to the list</span></span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>my_list<span class="sc">$</span>new_boolean <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Step 4: Create a Nested List and Access an Element A nested list is a list within a list. Here’s how you can create one and then access an element from the inner list:</p>
+<p>Step 4. Create a Nested List and Access an Element A nested list is a list within a list. Here’s how you can create one and then access an element from the inner list.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a nested list</span></span>
 <span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>my_list<span class="sc">$</span>nested_list <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
@@ -779,7 +779,7 @@ $participants$count
 <span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">inner_character =</span> <span class="fu">c</span>(<span class="st">"red"</span>, <span class="st">"green"</span>, <span class="st">"blue"</span>)</span>
 <span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Step 5: Access inner elements</p>
+<p>Step 5. Access inner elements</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Access the first element of the inner numeric vector of the nested list</span></span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>inner_element <span class="ot">&lt;-</span> my_list<span class="sc">$</span>nested_list<span class="sc">$</span>inner_numeric[<span class="dv">1</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -820,25 +820,47 @@ $nested_list$inner_character
 </section>
 <section id="summary-self-check" class="level2" data-number="5.7">
 <h2 data-number="5.7" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">5.7</span> Summary &amp; Self-Check</h2>
-<p><strong>Key takeaways:</strong></p>
+<p><strong>Main points</strong></p>
 <ul>
-<li>A <strong>data frame</strong> stores tabular data: each <strong>column</strong> is a variable (its own type), and each <strong>row</strong> is one observation.</li>
-<li><code>$</code> and <code>[[ ]]</code> extract a single column’s values; <code>[ ]</code> (e.g. <code>students["Name"]</code>) keeps the result as a data frame.</li>
-<li>Add a column with <code>df$new_col &lt;- ...</code>; remove one with <code>df$col &lt;- NULL</code> (this cannot be undone).</li>
-<li><code>subset(df, condition)</code> filters rows – remember <code>==</code> for comparison, not <code>=</code>.</li>
+<li>A <strong>data frame</strong> stores tabular data. Each <strong>column</strong> is a variable (its own type), and each <strong>row</strong> is one observation.</li>
+<li><code>$</code> and <code>[[ ]]</code> extract a single column’s values, while <code>[ ]</code> (e.g. <code>students["Name"]</code>) keeps the result as a data frame.</li>
+<li>Add a column with <code>df$new_col &lt;- ...</code> and remove one with <code>df$col &lt;- NULL</code> (this cannot be undone).</li>
+<li><code>subset(df, condition)</code> filters rows. Remember <code>==</code> for comparison, not <code>=</code>.</li>
 <li>A <strong>list</strong> (created with <code>list()</code>) can hold elements of different types and sizes, including other lists (a <em>nested list</em>). Access elements with <code>[[ ]]</code> (by position) or <code>$</code> (by name).</li>
 </ul>
-<p><strong>Check your understanding:</strong></p>
-<p>Which operator extracts a single column from a data frame as a vector of values – <code>students$Name</code> or <code>students["Name"]</code>? <select class="webex-select"><option value="blank"></option><option value="answer">students$Name</option><option value="">students[“Name”]</option></select></p>
+<p><strong>Check your understanding</strong></p>
+<p>Which operator extracts a single column from a data frame as a vector of values, <code>students$Name</code> or <code>students["Name"]</code>? <select class="webex-select"><option value="blank"></option><option value="answer">students$Name</option><option value="">students[“Name”]</option></select></p>
 <p>If <code>students$Age &lt;- NULL</code> has been run, what happens to the <code>Age</code> column? <select class="webex-select"><option value="blank"></option><option value="">It is hidden but can be restored</option><option value="answer">It is permanently removed from students</option><option value="">It is set to NA for every row</option><option value="">Nothing changes until you save the file</option></select></p>
 <p>After running <code>biology_students &lt;- subset(students, Major == "Biology")</code>, what type of object is <code>biology_students</code>? <input class="webex-solveme nospaces ignorecase" size="10" data-answer="[&quot;data frame&quot;,&quot;data.frame&quot;,&quot;dataframe&quot;]"></p>
-<p><strong>What’s next:</strong> Continue to <a href="../sessions/packages-libraries.html">Packages and Libraries</a>, where you’ll install and load extra tools that make working with data frames like <code>fruits</code> even easier.</p>
+<p><strong>What’s next.</strong> Continue to <a href="../sessions/packages-libraries.html">Packages and Libraries</a>, where you’ll install and load extra tools that make working with data frames like <code>fruits</code> even easier.</p>
 
 
 </section>
 
 </main> <!-- /main -->
-<script data-goatcounter="https://easy-r.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://easy-r.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+<script>
+  // Footer visitor count: homepage visits on GitHub Pages plus the
+  // visits recorded at the site's previous address (path "/").
+  // Waits for the page: Quarto places this script before the footer.
+  document.addEventListener("DOMContentLoaded", function () {
+    var el = document.getElementById("visitor-count");
+    if (!el) return;
+    var base = "https://easy-r.goatcounter.com/counter/";
+    Promise.all(["/", "/R_basic/"].map(function (path) {
+      return fetch(base + encodeURIComponent(path) + ".json")
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (d) {
+          return Number(String(d.count).replace(/\D/g, ""));
+        });
+    })).then(function (n) {
+      el.textContent = "Visitors: " + (n[0] + n[1]);
+    }).catch(function () { /* leave the footer blank */ });
+  });
+</script>
 <script>
 
 /* update total correct if #webex-total_correct exists */
@@ -1118,7 +1140,7 @@ window.onload = function() {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/sufyansuleman\.github\.io\/R_basic\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1549,8 +1571,8 @@ window.onload = function() {
 </ul>
     </div>
     <div class="nav-footer-right">
-      &nbsp;
-    </div>
+<p><span id="visitor-count"></span></p>
+</div>
   </div>
 </footer>
 

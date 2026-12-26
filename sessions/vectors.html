@@ -350,16 +350,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Estimated time:</strong> ~45 minutes</p>
-<p><strong>By the end of this session you’ll be able to:</strong></p>
+<p><strong>Estimated time.</strong> About 45 minutes</p>
+<p><strong>By the end of this session you’ll be able to</strong></p>
 <ul>
 <li>Create numeric, character, and logical vectors using <code>c()</code>.</li>
 <li>Access, add, remove, and change elements of a vector using square bracket <code>[ ]</code> indexing.</li>
 <li>Explain what a <em>factor</em> is and how its <em>levels</em> relate to categorical data.</li>
 <li>Create an ordered factor and convert between factors, characters, and numbers.</li>
 </ul>
-<p><strong>Before you start:</strong> <a href="../sessions/rmarkdown-basics.html">R Markdown Basics</a> – you should have a <code>workbook.Rmd</code> file ready to type your code into.</p>
-<p><strong>Self-paced tip:</strong> This session introduces a small “fruit shop” dataset that we’ll keep coming back to in later sessions – as a data frame, a CSV file, and a chart. Take your time getting comfortable with it here.</p>
+<p><strong>Before you start.</strong> Complete <a href="../sessions/rmarkdown-basics.html">R Markdown Basics</a>. You should have a <code>workbook.Rmd</code> file ready to type your code into.</p>
+<p><strong>Self-paced tip.</strong> This session introduces a small “fruit shop” dataset that we’ll keep coming back to in later sessions as a data frame, a CSV file, and a chart. Take your time getting comfortable with it here.</p>
 </div>
 </div>
 <section id="creating-and-manipulating-vectors" class="level2" data-number="4.1">
@@ -380,7 +380,7 @@ Important
 </div>
 <section id="creating-vectors" class="level3" data-number="4.1.1">
 <h3 data-number="4.1.1" class="anchored" data-anchor-id="creating-vectors"><span class="header-section-number">4.1.1</span> Creating Vectors</h3>
-<p>You can create a vector using the <code>c()</code> function, which stands for concatenate. Here’s how:</p>
+<p>You can create a vector using the <code>c()</code> function, which stands for concatenate. Here’s how.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Creating a numeric vector</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>numeric_vector <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">9</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -406,7 +406,7 @@ Important
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># here we asked R what element is at index 2</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"># the answer is  3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The diagram below shows how indexing works for <code>numeric_vector &lt;- c(1, 3, 5, 7, 9)</code>. Notice that R starts counting from <strong>1</strong>, not 0:</p>
+<p>The diagram below shows how indexing works for <code>numeric_vector &lt;- c(1, 3, 5, 7, 9)</code>. Notice that R starts counting from <strong>1</strong>, not 0.</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -435,24 +435,24 @@ Important
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Using the same <code>numeric_vector</code>, try <code>numeric_vector[1]</code> and <code>numeric_vector[5]</code> in your console. What do you get? Now try <code>numeric_vector[6]</code> – what happens when you ask for an index that doesn’t exist?</p>
+<p>Using the same <code>numeric_vector</code>, try <code>numeric_vector[1]</code> and <code>numeric_vector[5]</code> in your console. What do you get? Now try <code>numeric_vector[6]</code>. What happens when you ask for an index that doesn’t exist?</p>
 </div>
 </div>
 </section>
 <section id="manipulating-vectors" class="level3" data-number="4.1.3">
 <h3 data-number="4.1.3" class="anchored" data-anchor-id="manipulating-vectors"><span class="header-section-number">4.1.3</span> Manipulating Vectors</h3>
-<p>There are various ways to manipulate vectors in R. Some of them include:</p>
-<p>Adding Elements: You can add elements to a vector using the c() function.</p>
+<p>There are various ways to manipulate vectors in R. Some of them are shown below.</p>
+<p><strong>Adding elements.</strong> You can add elements to a vector using the c() function.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Adding an element to numeric_vector</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>numeric_vector <span class="ot">&lt;-</span> <span class="fu">c</span>(numeric_vector, <span class="dv">11</span>)  <span class="co"># numeric_vector is now c(1, 3, 5, 7, 9, 11)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Removing Elements: A common way to remove elements is by using [ ] and giving the index of the element in the vector.</p>
+<p><strong>Removing elements.</strong> A common way to remove elements is by using [ ] and giving the index of the element in the vector.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Removing the first element from numeric_vector</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>numeric_vector <span class="ot">&lt;-</span> numeric_vector[<span class="sc">-</span><span class="dv">1</span>]  <span class="co"># numeric_vector is now c(3, 5, 7, 9, 11)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Changing Elements: You can change the value of a vector element by assigning a new value to it.</p>
+<p><strong>Changing elements.</strong> You can change the value of a vector element by assigning a new value to it.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Changing the third element of numeric_vector</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>numeric_vector[<span class="dv">3</span>] <span class="ot">&lt;-</span> <span class="dv">10</span>  <span class="co"># numeric_vector is now c(2, 3, 10, 5, 6)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -468,8 +468,8 @@ Important
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li><strong>Forgetting <code>c()</code>.</strong> <code>my_vector &lt;- 1, 2, 3</code> is invalid R – you must write <code>my_vector &lt;- c(1, 2, 3)</code>. <code>c()</code> is what <em>combines</em> the individual values into one vector.</li>
-<li><strong>Indexing from 0.</strong> Unlike some other languages, R’s first element is at position <code>[1]</code>, not <code>[0]</code>. <code>my_vector[0]</code> doesn’t give you the first element – it returns an empty vector.</li>
+<li><strong>Forgetting <code>c()</code>.</strong> <code>my_vector &lt;- 1, 2, 3</code> is invalid R. You must write <code>my_vector &lt;- c(1, 2, 3)</code>. <code>c()</code> is what <em>combines</em> the individual values into one vector.</li>
+<li><strong>Indexing from 0.</strong> Unlike some other languages, R’s first element is at position <code>[1]</code>, not <code>[0]</code>. <code>my_vector[0]</code> doesn’t give you the first element. It returns an empty vector.</li>
 <li><strong>Mixing types without realising it.</strong> <code>c(1, 2, "3")</code> silently converts everything to character (<code>"1" "2" "3"</code>), because all elements of a vector must share the same type.</li>
 </ul>
 </div>
@@ -493,7 +493,7 @@ Important
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 3: Click to see solution
+<span class="screen-reader-only">Tip</span>Exercise 3, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -539,8 +539,8 @@ Important
 <p>When working with data in R, we often deal with categorical variables, which are variables that can be divided into different categories, such as “Yes” or “No”, or “Small”, “Medium”, “Large”. In R, we use a special type of variable called a <em>factor</em> to handle these categories. Think of factors as containers that hold and manage these categories, which we call <em>levels</em>.</p>
 <section id="understanding-factors" class="level3" data-number="4.3.1">
 <h3 data-number="4.3.1" class="anchored" data-anchor-id="understanding-factors"><span class="header-section-number">4.3.1</span> Understanding Factors</h3>
-<p>Imagine you’re sorting fruits into baskets. Each basket is labeled with the name of a fruit. In R, each basket is like a <em>level</em> of a factor. The factor is the concept of “fruit types”. If you have three types of fruits—apples, bananas, and cherries—then your factor has three levels: “Apple”, “Banana”, and “Cherry”.</p>
-<p>The diagram below shows this relationship: the <em>factor</em> “fruit type” is the overall container, and “Apple”, “Banana”, and “Cherry” are its <em>levels</em> – the distinct categories it can hold:</p>
+<p>Imagine you’re sorting fruits into baskets. Each basket is labeled with the name of a fruit. In R, each basket is like a <em>level</em> of a factor. The factor is the concept of “fruit types”. If you have three types of fruits (apples, bananas and cherries), then your factor has three levels, “Apple”, “Banana”, and “Cherry”.</p>
+<p>The diagram below shows this relationship. The <em>factor</em> “fruit type” is the overall container, and “Apple”, “Banana”, and “Cherry” are its <em>levels</em>, the distinct categories it can hold.</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -559,13 +559,13 @@ Important
 </div>
 <p><strong>Why Use Factors?</strong></p>
 <ul>
-<li><strong>Organization for Analysis:</strong> Just as baskets help us organize fruits, factors help organize our data, making it easier to analyze.</li>
-<li><strong>Clear Categories:</strong> Even if we didn’t collect any cherries, our “fruit type” factor still knows cherries exist as a category, keeping our data consistent.</li>
-<li><strong>Order Matters:</strong> We can order our factors (like saying small, medium, and large sizes), which is important for analysis that depends on ranking.</li>
-<li><strong>Visualization:</strong> Factors help R know how to group and label data in charts, which makes our visualizations clear and accurate.</li>
+<li><strong>Organization for Analysis.</strong> Just as baskets help us organize fruits, factors help organize our data, making it easier to analyze.</li>
+<li><strong>Clear Categories.</strong> Even if we didn’t collect any cherries, our “fruit type” factor still knows cherries exist as a category, keeping our data consistent.</li>
+<li><strong>Order Matters.</strong> We can order our factors (like saying small, medium, and large sizes), which is important for analysis that depends on ranking.</li>
+<li><strong>Visualization.</strong> Factors help R know how to group and label data in charts, which makes our visualizations clear and accurate.</li>
 </ul>
-<p><strong>Practical Example: Fruit Count Chart with factor levels</strong></p>
-<p>Let’s relate this to our fruit count chart below. We categorized the count of different fruits. In our chart, each fruit type is a level in our factor. This allows us to make a clear and organized bar chart, showing us how many of each fruit type we have. Remember, factors are there to make our data analysis and visualization tasks easier and more accurate, much like baskets help keep fruits organized in real life!</p>
+<p><strong>Practical Example, Fruit Count Chart with factor levels</strong></p>
+<p>Let’s relate this to our fruit count chart below. We categorized the count of different fruits. In our chart, each fruit type is a level in our factor. This allows us to make a clear and organized bar chart, showing us how many of each fruit type we have. Factors are there to make our data analysis and visualization tasks easier and more accurate, much like baskets help keep fruits organized in real life!</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -584,21 +584,21 @@ Note
 <pre><code>Warning: package 'plotly' was built under R version 4.4.3</code></pre>
 </div>
 <div class="cell-output-display">
-<div class="plotly html-widget html-fill-item" id="htmlwidget-4e861b0eb9db491964e7" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-4e861b0eb9db491964e7">{"x":{"data":[{"orientation":"v","width":0.89999999999999991,"base":0,"x":[1],"y":[23],"text":"Fruit:  Apple <br>Count:  23 <br>Total Count:  72","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(141,211,199,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Apple","legendgroup":"Apple","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":0.90000000000000013,"base":0,"x":[2],"y":[15],"text":"Fruit:  Banana <br>Count:  15 <br>Total Count:  72","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(255,255,179,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Banana","legendgroup":"Banana","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":0.90000000000000036,"base":0,"x":[3],"y":[19],"text":"Fruit:  Cherry <br>Count:  19 <br>Total Count:  72","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(190,186,218,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Cherry","legendgroup":"Cherry","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":0.90000000000000036,"base":0,"x":[4],"y":[10],"text":"Fruit:  Date <br>Count:  10 <br>Total Count:  72","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(251,128,114,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Date","legendgroup":"Date","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":0.90000000000000036,"base":0,"x":[5],"y":[5],"text":"Fruit:  Elderberry <br>Count:  5 <br>Total Count:  72","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(128,177,211,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Elderberry","legendgroup":"Elderberry","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":40.840182648401829,"r":7.3059360730593621,"b":37.260273972602747,"l":37.260273972602747},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"Fruits Count by factors","font":{"color":"rgba(0,0,0,1)","family":"","size":17.534246575342465},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,5.5999999999999996],"tickmode":"array","ticktext":["Apple","Banana","Cherry","Date","Elderberry"],"tickvals":[1,2,3,4,5],"categoryorder":"array","categoryarray":["Apple","Banana","Cherry","Date","Elderberry"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"Fruit Type","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-1.1500000000000001,24.149999999999999],"tickmode":"array","ticktext":["0","5","10","15","20"],"tickvals":[0,5,10,14.999999999999998,20],"categoryorder":"array","categoryarray":["0","5","10","15","20"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"Count","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"ae3435112f57":{"x":{},"y":{},"fill":{},"text":{},"type":"bar"}},"cur_data":"ae3435112f57","visdat":{"ae3435112f57":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="plotly html-widget html-fill-item" id="htmlwidget-366c9d0405aaf948bf35" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-366c9d0405aaf948bf35">{"x":{"data":[{"orientation":"v","width":0.89999999999999991,"base":0,"x":[1],"y":[23],"text":"Fruit:  Apple <br>Count:  23 <br>Total Count:  72","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(141,211,199,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Apple","legendgroup":"Apple","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":0.90000000000000013,"base":0,"x":[2],"y":[15],"text":"Fruit:  Banana <br>Count:  15 <br>Total Count:  72","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(255,255,179,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Banana","legendgroup":"Banana","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":0.90000000000000036,"base":0,"x":[3],"y":[19],"text":"Fruit:  Cherry <br>Count:  19 <br>Total Count:  72","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(190,186,218,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Cherry","legendgroup":"Cherry","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":0.90000000000000036,"base":0,"x":[4],"y":[10],"text":"Fruit:  Date <br>Count:  10 <br>Total Count:  72","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(251,128,114,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Date","legendgroup":"Date","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":0.90000000000000036,"base":0,"x":[5],"y":[5],"text":"Fruit:  Elderberry <br>Count:  5 <br>Total Count:  72","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(128,177,211,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Elderberry","legendgroup":"Elderberry","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":40.840182648401829,"r":7.3059360730593621,"b":37.260273972602747,"l":37.260273972602747},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"Fruits Count by factors","font":{"color":"rgba(0,0,0,1)","family":"","size":17.534246575342465},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,5.5999999999999996],"tickmode":"array","ticktext":["Apple","Banana","Cherry","Date","Elderberry"],"tickvals":[1,2,3,4,5],"categoryorder":"array","categoryarray":["Apple","Banana","Cherry","Date","Elderberry"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"Fruit Type","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-1.1500000000000001,24.149999999999999],"tickmode":"array","ticktext":["0","5","10","15","20"],"tickvals":[0,5,10,14.999999999999998,20],"categoryorder":"array","categoryarray":["0","5","10","15","20"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"Count","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"7178583c470":{"x":{},"y":{},"fill":{},"text":{},"type":"bar"}},"cur_data":"7178583c470","visdat":{"7178583c470":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
-<p><strong>Practical Example: Fruit Count Chart without factor levels</strong> In this example, we didn’t specify to R that our data should be treated as categorical with distinct factor levels. Instead, we’ve labeled all entries simply as “All Fruits,” akin to placing various fruits into one basket. This approach makes it challenging to discern the quantity of each individual fruit type because we’re presented with a combined total rather than a detailed breakdown.</p>
+<p><strong>Practical Example, Fruit Count Chart without factor levels</strong> In this example, we didn’t specify to R that our data should be treated as categorical with distinct factor levels. Instead, we’ve labeled all entries simply as “All Fruits,” akin to placing various fruits into one basket. This approach makes it challenging to discern the quantity of each individual fruit type because we’re presented with a combined total rather than a detailed breakdown.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="plotly html-widget html-fill-item" id="htmlwidget-1e3d7717bfd756fdc61d" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-1e3d7717bfd756fdc61d">{"x":{"data":[{"orientation":"v","width":[0.89999999999999991,0.89999999999999991,0.89999999999999991,0.89999999999999991,0.89999999999999991],"base":[0,72,144,216,288],"x":[1,1,1,1,1],"y":[72,72,72,72,72],"text":"Total Count:  72","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(141,211,199,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Apple Banana Cherry Date Elderberry","legendgroup":"Apple Banana Cherry Date Elderberry","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":40.840182648401829,"r":7.3059360730593621,"b":22.648401826484022,"l":43.105022831050235},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"Fruits count without factors","font":{"color":"rgba(0,0,0,1)","family":"","size":17.534246575342465},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,1.6000000000000001],"tickmode":"array","ticktext":["Apple Banana Cherry Date Elderberry"],"tickvals":[1],"categoryorder":"array","categoryarray":["Apple Banana Cherry Date Elderberry"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-18,378],"tickmode":"array","ticktext":["0","100","200","300"],"tickvals":[0,99.999999999999986,200,300],"categoryorder":"array","categoryarray":["0","100","200","300"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"Total Count","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"ae345b5f7937":{"x":{},"y":{},"fill":{},"text":{},"type":"bar"}},"cur_data":"ae345b5f7937","visdat":{"ae345b5f7937":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="plotly html-widget html-fill-item" id="htmlwidget-333fad3828676a918d46" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-333fad3828676a918d46">{"x":{"data":[{"orientation":"v","width":[0.89999999999999991,0.89999999999999991,0.89999999999999991,0.89999999999999991,0.89999999999999991],"base":[0,72,144,216,288],"x":[1,1,1,1,1],"y":[72,72,72,72,72],"text":"Total Count:  72","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(141,211,199,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Apple Banana Cherry Date Elderberry","legendgroup":"Apple Banana Cherry Date Elderberry","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":40.840182648401829,"r":7.3059360730593621,"b":22.648401826484022,"l":43.105022831050235},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"Fruits count without factors","font":{"color":"rgba(0,0,0,1)","family":"","size":17.534246575342465},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,1.6000000000000001],"tickmode":"array","ticktext":["Apple Banana Cherry Date Elderberry"],"tickvals":[1],"categoryorder":"array","categoryarray":["Apple Banana Cherry Date Elderberry"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-18,378],"tickmode":"array","ticktext":["0","100","200","300"],"tickvals":[0,99.999999999999986,200,300],"categoryorder":"array","categoryarray":["0","100","200","300"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"Total Count","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"717873a22990":{"x":{},"y":{},"fill":{},"text":{},"type":"bar"}},"cur_data":"717873a22990","visdat":{"717873a22990":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
 <section id="creating-and-converting-factors" class="level3" data-number="4.3.2">
 <h3 data-number="4.3.2" class="anchored" data-anchor-id="creating-and-converting-factors"><span class="header-section-number">4.3.2</span> Creating and converting Factors</h3>
-<p>You can create a factor from a vector using the <code>factor()</code> function. Here’s how:</p>
+<p>You can create a factor from a vector using the <code>factor()</code> function. Here’s how.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a vector of fruit names</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>fruit_vector <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Apple"</span>, <span class="st">"Banana"</span>, <span class="st">"Cherry"</span>, <span class="st">"Apple"</span>, <span class="st">"Cherry"</span>, <span class="st">"Banana"</span>, <span class="st">"Banana"</span>, <span class="st">"Cherry"</span>, <span class="st">"Apple"</span>,<span class="st">"Apple"</span>,<span class="st">"Apple"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -660,17 +660,17 @@ Note
 <p><strong>Why Ordered Factors Matter</strong></p>
 <p>Think about lining up for a race. The order matters, right? First, second, third. If we mix it up, it would be confusing. It’s the same with our data. If we don’t use ordered factors when the order is important, we might get mixed up results.</p>
 <p><strong>How to Make Ordered Factors</strong></p>
-<p>Here’s how we make ordered factors in R:</p>
+<p>Here’s how we make ordered factors in R.</p>
 <ol type="1">
 <li>We tell R which labels we have, like “Small,” “Medium,” “Large.”</li>
 <li>We tell R to remember the order by saying <code>TRUE</code> to “ordered.”</li>
 </ol>
 <p><strong>Example with T-Shirt Sizes</strong></p>
-<p>Let’s say we’re sorting T-shirts by size:</p>
+<p>Let’s say we’re sorting T-shirts by size.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>sizes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Small"</span>, <span class="st">"Medium"</span>, <span class="st">"Large"</span>, <span class="st">"Medium"</span>, <span class="st">"Small"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>To keep the sizes in order, we make an ordered factor:</p>
+<p>To keep the sizes in order, we make an ordered factor.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>ordered_sizes <span class="ot">&lt;-</span> <span class="fu">factor</span>(sizes, <span class="at">ordered =</span> <span class="cn">TRUE</span>, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Small"</span>, <span class="st">"Medium"</span>, <span class="st">"Large"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -680,31 +680,31 @@ Note
 </section>
 <section id="converting-factors" class="level3" data-number="4.3.4">
 <h3 data-number="4.3.4" class="anchored" data-anchor-id="converting-factors"><span class="header-section-number">4.3.4</span> Converting Factors</h3>
-<p>Let’s use a fruit basket again as an example to illustrate this concept:</p>
-<p>Suppose you have a basket filled with an assortment of fruits: apples, bananas, and cherries. You decide to organize them by putting a little sticker on each that says “apple”, “banana”, or “cherry”. In R, this is like creating a factor for your fruits.</p>
-<p>Here’s some R code that might represent our fruit basket as a factor:</p>
+<p>Let’s use a fruit basket again as an example to illustrate this concept.</p>
+<p>Suppose you have a basket filled with an assortment of fruits (apples, bananas and cherries). You decide to organize them by putting a little sticker on each that says “apple”, “banana”, or “cherry”. In R, this is like creating a factor for your fruits.</p>
+<p>Here’s some R code that might represent our fruit basket as a factor.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>fruits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"apple"</span>, <span class="st">"banana"</span>, <span class="st">"cherry"</span>, <span class="st">"apple"</span>, <span class="st">"cherry"</span>)</span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>fruit_factor <span class="ot">&lt;-</span> <span class="fu">factor</span>(fruits)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Now, let’s explore the conversions and understand why and when you might need them:</p>
+<p>Now, let’s explore the conversions and understand why and when you might need them.</p>
 <ol type="1">
-<li><p><strong>To Character:</strong></p>
+<li><p><strong>To Character</strong></p>
 <p>Sometimes, you want to check the stickers without sorting the fruits. This is like converting your factor to a character vector. You’re not interested in how many apples or cherries you have, just what’s in the basket.</p></li>
 </ol>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>fruit_labels <span class="ot">&lt;-</span> <span class="fu">as.character</span>(fruit_factor)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><strong>Why and when you need this:</strong> You might need to do this when you’re only interested in the names of the fruits for a task like labeling a shelf, where the count doesn’t matter.</p>
+<p><strong>Why and when you need this.</strong> You might need to do this when you’re only interested in the names of the fruits for a task like labeling a shelf, where the count doesn’t matter.</p>
 <ol start="2" type="1">
-<li><strong>To Numeric:</strong></li>
+<li><strong>To Numeric</strong></li>
 </ol>
-<p>On other occasions, you might decide to assign a number to each type of fruit: apples = 1, bananas = 2, cherries = 4. This is like converting your factor to a numeric vector. Instead of names, each fruit is represented by a number.</p>
+<p>On other occasions, you might decide to assign a number to each type of fruit, such as apples = 1, bananas = 2, cherries = 4. This is like converting your factor to a numeric vector. Instead of names, each fruit is represented by a number.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>fruit_numbers <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(fruit_factor)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><strong>Why and when you need this:</strong> This is useful when you’re entering your fruit data into a system that requires numbers instead of names, maybe for a stocktaking system that tracks inventory with codes instead of fruit names.</p>
-<p>In summary, whether you convert a factor into characters or numbers depends on what you need at the moment:</p>
+<p><strong>Why and when you need this.</strong> This is useful when you’re entering your fruit data into a system that requires numbers instead of names, maybe for a stocktaking system that tracks inventory with codes instead of fruit names.</p>
+<p>Whether you convert a factor into characters or numbers depends on what you need at the moment.</p>
 <ul>
 <li>Use characters when you want to work with the names or labels directly.</li>
 <li>Use numbers when you need to enter data into a numerical system or do some sort of calculation where categories are represented by numbers.</li>
@@ -726,7 +726,7 @@ Note
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 4: Click to see solution
+<span class="screen-reader-only">Tip</span>Exercise 4, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -768,26 +768,48 @@ Note
 </section>
 <section id="summary-self-check" class="level2" data-number="4.4">
 <h2 data-number="4.4" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">4.4</span> Summary &amp; Self-Check</h2>
-<p><strong>Key takeaways:</strong></p>
+<p><strong>Main points</strong></p>
 <ul>
 <li>A <strong>vector</strong> is created with <code>c()</code> and stores multiple values of the same type in a specific order.</li>
-<li>R uses <strong>1-based indexing</strong>: <code>my_vector[1]</code> is the first element, not the second.</li>
+<li>R uses <strong>1-based indexing.</strong> <code>my_vector[1]</code> is the first element, not the second.</li>
 <li>Square brackets <code>[ ]</code> let you access, add, remove (<code>[-1]</code>), and change elements of a vector.</li>
-<li>A <strong>factor</strong> stores categorical data; its <strong>levels</strong> are the set of distinct categories it can take, even if some levels don’t appear in the data.</li>
+<li>A <strong>factor</strong> stores categorical data. Its <strong>levels</strong> are the set of distinct categories it can take, even if some levels don’t appear in the data.</li>
 <li>An <strong>ordered factor</strong> (<code>ordered = TRUE</code>) remembers the ranking of its levels (e.g.&nbsp;“Low” &lt; “Medium” &lt; “High”), which matters for sorting and analysis.</li>
 <li>Factors can be converted to characters (<code>as.character()</code>) or numbers (<code>as.numeric()</code>) depending on what you need to do next.</li>
 </ul>
-<p><strong>Check your understanding:</strong></p>
+<p><strong>Check your understanding</strong></p>
 <p>For <code>numeric_vector &lt;- c(1, 3, 5, 7, 9)</code>, what does <code>numeric_vector[3]</code> return? <input class="webex-solveme nospaces" size="1" data-answer="[&quot;5&quot;]"></p>
 <p>What is the term for the distinct categories that a factor can take (e.g.&nbsp;“Apple”, “Banana”, “Cherry”)? <select class="webex-select"><option value="blank"></option><option value="">indices</option><option value="">vectors</option><option value="answer">levels</option><option value="">objects</option></select></p>
-<p>True or false: in R, <code>my_vector[0]</code> returns the first element of <code>my_vector</code>. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
-<p><strong>What’s next:</strong> Continue to <a href="../sessions/df-lists.html">Data Frames and Lists</a>, where you’ll combine vectors like <code>fruits</code> and <code>counts</code> into a single <code>fruit_data</code> data frame.</p>
+<p>True or false? In R, <code>my_vector[0]</code> returns the first element of <code>my_vector</code>. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
+<p><strong>What’s next.</strong> Continue to <a href="../sessions/df-lists.html">Data Frames and Lists</a>, where you’ll combine vectors like <code>fruits</code> and <code>counts</code> into a single <code>fruit_data</code> data frame.</p>
 
 
 </section>
 
 </main> <!-- /main -->
-<script data-goatcounter="https://easy-r.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://easy-r.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+<script>
+  // Footer visitor count: homepage visits on GitHub Pages plus the
+  // visits recorded at the site's previous address (path "/").
+  // Waits for the page: Quarto places this script before the footer.
+  document.addEventListener("DOMContentLoaded", function () {
+    var el = document.getElementById("visitor-count");
+    if (!el) return;
+    var base = "https://easy-r.goatcounter.com/counter/";
+    Promise.all(["/", "/R_basic/"].map(function (path) {
+      return fetch(base + encodeURIComponent(path) + ".json")
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (d) {
+          return Number(String(d.count).replace(/\D/g, ""));
+        });
+    })).then(function (n) {
+      el.textContent = "Visitors: " + (n[0] + n[1]);
+    }).catch(function () { /* leave the footer blank */ });
+  });
+</script>
 <script>
 
 /* update total correct if #webex-total_correct exists */
@@ -1067,7 +1089,7 @@ window.onload = function() {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/sufyansuleman\.github\.io\/R_basic\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1498,8 +1520,8 @@ window.onload = function() {
 </ul>
     </div>
     <div class="nav-footer-right">
-      &nbsp;
-    </div>
+<p><span id="visitor-count"></span></p>
+</div>
   </div>
 </footer>
 

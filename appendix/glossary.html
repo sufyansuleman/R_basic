@@ -283,7 +283,7 @@ The main online repository of R packages. When you run <code>install.packages()<
 </dd>
 <dt><strong>Data frame</strong></dt>
 <dd>
-A table-like data structure where each column is a variable (and can be a different type) and each row is an observation – similar to a spreadsheet. See <a href="../sessions/df-lists.html">Data Frames and Lists</a>.
+A table-like data structure where each column is a variable (and can be a different type) and each row is an observation, similar to a spreadsheet. See <a href="../sessions/df-lists.html">Data Frames and Lists</a>.
 </dd>
 <dt><strong>Environment</strong></dt>
 <dd>
@@ -307,11 +307,11 @@ The folder on your computer where installed R packages are stored. Load a packag
 </dd>
 <dt><strong>List</strong></dt>
 <dd>
-A flexible data structure that can hold elements of different types and lengths – including other lists (a <em>nested list</em>). Access elements with <code>[[ ]]</code> or <code>$</code>. See <a href="../sessions/df-lists.html">Data Frames and Lists</a>.
+A flexible data structure that can hold elements of different types and lengths, including other lists (a <em>nested list</em>). Access elements with <code>[[ ]]</code> or <code>$</code>. See <a href="../sessions/df-lists.html">Data Frames and Lists</a>.
 </dd>
 <dt><strong>Object</strong></dt>
 <dd>
-A general term for anything stored in R’s environment – a number, a vector, a data frame, a function, and so on. Every object has a name (its <em>variable</em>) and a value.
+A general term for anything stored in R’s environment, such as a number, a vector, a data frame, a function, and so on. Every object has a name (its <em>variable</em>) and a value.
 </dd>
 <dt><strong>Package</strong></dt>
 <dd>
@@ -331,14 +331,36 @@ An ordered collection of values that are all the same type (e.g. all numeric, or
 </dd>
 <dt><strong>Working directory</strong></dt>
 <dd>
-The folder on your computer that R treats as its “home base” for the current session – relative file paths (like <code>"data/file.csv"</code>) are interpreted relative to this folder. Check it with <code>getwd()</code> and set it with <code>setwd()</code>. See <a href="../sessions/rmarkdown-basics.html">R Markdown Basics</a>.
+The folder on your computer that R treats as its “home base” for the current session. Relative file paths (like <code>"data/file.csv"</code>) are interpreted relative to this folder. Check it with <code>getwd()</code> and set it with <code>setwd()</code>. See <a href="../sessions/rmarkdown-basics.html">R Markdown Basics</a>.
 </dd>
 </dl>
 
 
 
 </main> <!-- /main -->
-<script data-goatcounter="https://easy-r.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://easy-r.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+<script>
+  // Footer visitor count: homepage visits on GitHub Pages plus the
+  // visits recorded at the site's previous address (path "/").
+  // Waits for the page: Quarto places this script before the footer.
+  document.addEventListener("DOMContentLoaded", function () {
+    var el = document.getElementById("visitor-count");
+    if (!el) return;
+    var base = "https://easy-r.goatcounter.com/counter/";
+    Promise.all(["/", "/R_basic/"].map(function (path) {
+      return fetch(base + encodeURIComponent(path) + ".json")
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (d) {
+          return Number(String(d.count).replace(/\D/g, ""));
+        });
+    })).then(function (n) {
+      el.textContent = "Visitors: " + (n[0] + n[1]);
+    }).catch(function () { /* leave the footer blank */ });
+  });
+</script>
 <script>
 
 /* update total correct if #webex-total_correct exists */
@@ -618,7 +640,7 @@ window.onload = function() {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/sufyansuleman\.github\.io\/R_basic\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1049,8 +1071,8 @@ window.onload = function() {
 </ul>
     </div>
     <div class="nav-footer-right">
-      &nbsp;
-    </div>
+<p><span id="visitor-count"></span></p>
+</div>
   </div>
 </footer>
 
