@@ -1,8 +1,7 @@
 # Pause & Reflect {#sec-reflection}
 
 Learning R is as much about building habits and confidence as it is
-about memorising functions. These short reflection breaks -- one after
-each module -- are a chance to pause, notice what's clicking (and what
+about memorising functions. These short reflection breaks, one after each module, are a chance to pause, notice what's clicking (and what
 isn't), and connect the material back to your own work.
 
 There are no right or wrong answers here, and nothing to submit. Some
@@ -10,11 +9,10 @@ learners like to jot down their answers in their `workbook.Rmd` (perhaps
 in a final "Reflections" section), in a separate notebook, or just think
 them through. If you'd like to discuss any of these questions with
 others, the R community links in [Overview of R and
-RStudio](../sessions/introduction.qmd#community-and-support) -- Stack
-Overflow, the RStudio Community, and R-bloggers -- are a great place to
+RStudio](../sessions/introduction.qmd#community-and-support) (Stack Overflow, the RStudio Community and R-bloggers) are a great place to
 connect.
 
-## After Module 1: Getting Started {#reflect-module-1}
+## After Module 1, Getting Started {#reflect-module-1}
 
 You've installed R and RStudio, written your first lines of R code, and
 created a `workbook.Rmd` to keep working in.
@@ -28,24 +26,23 @@ created a `workbook.Rmd` to keep working in.
     the console versus writing it in `workbook.Rmd`? Is there anything
     from this module you want to revisit before moving on?
 
-## After Module 2: Working with Data {#reflect-module-2}
+## After Module 2, Working with Data {#reflect-module-2}
 
-You've worked with vectors, factors, data frames, and lists -- the core
+You've worked with vectors, factors, data frames and lists, which are the core
 building blocks for storing data in R.
 
 -   Think about a dataset from your own work or studies. How might you
     represent it as a data frame? What would the columns be?
--   Which concept in this module felt most natural -- vectors, factors,
+-   Which concept in this module felt most natural? Was it vectors, factors,
     or data frames and lists? Which one do you think you'll need to
     revisit (the [Glossary](glossary.qmd) is a good place to start)?
 -   `$`, `[ ]`, and `[[ ]]` all do slightly different things. Can you
     explain, in your own words, when you'd use each one?
 
-## After Module 3: Data in Action {#reflect-module-3}
+## After Module 3, Data in Action {#reflect-module-3}
 
 You've imported data, visualised it with `ggplot2`, and learned how to
-find help when you're stuck -- completing the full
-**import -\> wrangle -\> plot** workflow.
+find help when you're stuck. That completes the full **import, wrangle and plot** workflow.
 
 -   Now that you've seen R applied end-to-end on the "fruit shop" data,
     do you think R could help with your own work? Why or why not?

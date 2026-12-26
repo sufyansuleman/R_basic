@@ -10,9 +10,9 @@ source(here::here("R/load-packages.R"))
 ::: {.callout-note appearance="default" icon="false"}
 ## Session Overview
 
-**Estimated time:** ~30 minutes
+**Estimated time.** About 30 minutes
 
-**By the end of this session you'll be able to:**
+**By the end of this session you'll be able to**
 
 -   Explain the difference between an R Markdown document and an R
     Script.
@@ -21,13 +21,13 @@ source(here::here("R/load-packages.R"))
 -   Insert and run R code chunks inside an R Markdown document.
 -   Use the `class()` function to check the data type of an object.
 
-**Before you start:** [Basic R Syntax and
-Operations](basic-syntax.qmd) -- you'll reuse the `num1`, `char1`, and
+**Before you start.** Complete [Basic R Syntax
+and Operations](basic-syntax.qmd). You'll reuse the `num1`, `char1`, and
 `log1` variables created there.
 
-**Self-paced tip:** The `workbook.Rmd` file you create in this session
+**Self-paced tip.** The `workbook.Rmd` file you create in this session
 is used throughout the rest of the course, so follow the folder and
-file-naming steps carefully -- it'll save you confusion later.
+file-naming steps carefully. It'll save you confusion later.
 :::
 
 ## What is R Markdown?
@@ -44,9 +44,7 @@ file-naming steps carefully -- it'll save you confusion later.
     even use R Markdown to build interactive documents and slideshows.
 
 -   R Markdown documents are fully reproducible and support dozens of
-    static and dynamic output formats. When you use R Markdown, you'll
-    have the opportunity to flex your creativity and your technical
-    skills. The possibilities are nearly endless.
+    static and dynamic output formats. 
 
 -   R Markdown is a variant of Markdown that has embedded R code chunks,
     to be used with knitr to make it easy to create reproducible
@@ -55,7 +53,7 @@ file-naming steps carefully -- it'll save you confusion later.
     presentations that are fully reproducible.
 
 The diagram below summarises what happens when you click "Knit" (or
-"Render"):
+"Render").
 
 ```{mermaid}
 flowchart LR
@@ -66,8 +64,7 @@ flowchart LR
 
 ## What is R Script?
 
--   R Script is a plain-text file that contains R code that you intend
-    to use again later - to run the same analysis, to re-create a plot,
+-   R Script is a plain-text file that contains R code that you intend to use again later, for example to run the same analysis, to re-create a plot,
     etc. Unlike an R Markdown document, an R Script does not contain
     text in addition to the R code. It's simply a list of commands that
     you would otherwise enter at the R command prompt. R Scripts are a
@@ -87,9 +84,9 @@ learn R.
 
 -   **Instructions**
 
-1.  **Launch RStudio**:
+1.  **Launch RStudio**
     -   Now that the RStudio is open on your computer.
-2.  **Create a New Directory**:
+2.  **Create a New Directory**
     -   In the Files pane (bottom-right by default), navigate to a
         location on your computer where you'd like to save your work.
     -   Click on the "New Folder" icon, and name the new folder
@@ -97,7 +94,7 @@ learn R.
     -   Please try to avoid creating the folder on a remote drive as it
         will make it much slower to work with. Make folder on your
         computer in Documents or Drive of choice.
-3.  **Set Working Directory**:
+3.  **Set Working Directory**
     -   Once the folder is created, set it as your working directory by
         clicking on "Session" on top pane, then "Set As Working
         Directory" -\> Choose directory and locate the directory
@@ -109,10 +106,10 @@ OR by typing in the console without \#
 # setwd("Drive:/path/to_your/directory/learning_R")
 ```
 
-4.  **Create a New R Markdown file**:
+4.  **Create a New R Markdown file**
     -   Go to the toolbar at the top of the RStudio window.
     -   Click on "File", then "New File", and select "R Markdown".
-5.  **Save the R Markdown file**:
+5.  **Save the R Markdown file**
     -   Now, save the new R Markdown by clicking on "File" in the
         toolbar, then "Save" (or by pressing `Ctrl + S` on your
         keyboard).
@@ -120,7 +117,7 @@ OR by typing in the console without \#
         directory that you created.
     -   Name your file `workbook` and click "Save".
     -   It will be saved with file extension `.Rmd`
-6.  **Verify the file is created**:
+6.  **Verify the file is created**
     -   In the Files pane, navigate to the `learning R` directory.
     -   Confirm that your `workbook.Rmd` file is saved there.
 
@@ -133,7 +130,7 @@ OR by typing in the console without \#
     a notebook where you can explore and play around with data.
 -   Going forward, ensure you follow the steps and exercises in order,
     as each step typically builds upon the previous one. Skipping ahead
-    may result in missing crucial information and getting errors.
+    may mean that you miss something important and get errors.
 :::
 
 ::: {.callout-warning title="Common Mistakes"}
@@ -164,7 +161,7 @@ maintaining an organized workspace will become increasingly important.
 ::: callout-note
 Want to learn more about the naming conventions in R?
 
-Check out this for naming: [files and
+Check out this for naming [files and
 directories](https://style.tidyverse.org/files.html#:~:text=File%20names%20should%20be%20meaningful,letters%2C%20%2D%20%2C%20and%20_%20.&text=If%20you%20later%20realise%20that,use%2002a%20%2C%2002b%20%2C%20etc)
 and this for
 [Objects](https://bookdown.org/content/d1e53ac9-28ce-472f-bc2c-f499f18264a3/names.html)
@@ -201,14 +198,14 @@ When the file is open, the RStudio interface looks like this.
     you can click on "Code" at the top "on the Toolbar" and then select
     "Insert Chunk".
 
-Use the class() function to discover the data type of a variable:
+Use the class() function to discover the data type of a variable.
 
 ::: callout-note
 In R, the class() function is used to determine the data type of an
 object. This function is particularly useful when working with different
 types of data structures in R, such as vectors, matrices, data frames,
 and lists. It helps you understand how R is interpreting your data,
-which is crucial for effective data manipulation and analysis
+which matters when you work with and analyze it.
 :::
 
 ```{r}
@@ -255,9 +252,9 @@ class(log1)  # Output: "logical"
 
 ::: {.callout-warning title="Variable names to avoid"}
 You have the flexibility to choose any name for your variables. However,
-it is recommended to refrain from utilizing names of functions and
+it is recommended not to use names of functions and
 objects from base R to prevent any potential conflicts or unexpected
-behavior. Here are some examples to consider:
+behavior. Here are some examples to consider.
 
 1.  `c`
 2.  `df`
@@ -276,7 +273,7 @@ generally a good practice to choose descriptive and unique names for
 your variables to avoid any issues.
 :::
 
-::: {.callout-tip collapse="true" title="Exercise 2: Click to see solution"}
+::: {.callout-tip collapse="true" title="Exercise 2, click to see solution"}
 1.  
 
 ```{r}
@@ -296,7 +293,7 @@ name_variable <- "Your Name"
 comparison_variable <- (10 > 5)  # Checking if 10 is greater than 5
 ```
 
--   **In this solution:**
+-   **In this solution**
 
 1.  A numeric variable named `numeric_variable` is created and assigned
     a value of 10. A basic arithmetic operation (addition) is then
@@ -309,32 +306,32 @@ comparison_variable <- (10 > 5)  # Checking if 10 is greater than 5
 
 ## Summary & Self-Check
 
-**Key takeaways:**
+**Main points**
 
 -   An **R Markdown** document (`.Rmd`) mixes narrative text with R code
-    chunks; an **R Script** (`.R`) contains only code.
+    chunks. An **R Script** (`.R`) contains only code.
 -   "Knitting" or "Rendering" runs all the code chunks with knitr and
     weaves the results into a final document (HTML, PDF, Word, ...).
 -   Keep your work organised in a project folder (e.g. `learning_R`)
     with your working directory set to that folder, and save your
     workbook as `workbook.Rmd`.
--   Insert a new code chunk with `Ctrl + Alt + I`; run a chunk with the
+-   Insert a new code chunk with `Ctrl + Alt + I`. Run a chunk with the
     green arrow, or run a single line with `Ctrl + Enter`.
 -   The `class()` function tells you the data type of an object (e.g.
     `"numeric"`, `"character"`, `"logical"`).
 
-**Check your understanding:**
+**Check your understanding**
 
 Which file type lets you combine narrative text and R code chunks in
 the same document?
 `r mcq(c("R Script (.R)", answer = "R Markdown (.Rmd)", "CSV file (.csv)", "Plain text file (.txt)"))`
 
-True or false: like an R Markdown file, an R Script (`.R`) can contain
+True or false? Like an R Markdown file, an R Script (`.R`) can contain
 headings, paragraphs of text, and code chunks. `r torf(FALSE)`
 
 Which function would you use to check whether a variable is numeric,
 character, or logical? `r fitb(c("class()", "class"), ignore_case = TRUE)`
 
-**What's next:** Continue to [Vectors and Factors](vectors.qmd), where
+**What's next.** Continue to [Vectors and Factors](vectors.qmd), where
 you'll start storing and working with collections of values inside your
 `workbook.Rmd`.

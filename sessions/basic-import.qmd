@@ -12,9 +12,9 @@ iris <- read_csv(here::here("data/iris.csv"))
 ::: {.callout-note appearance="default" icon="false"}
 ## Session Overview
 
-**Estimated time:** ~60 minutes
+**Estimated time.** About 60 minutes
 
-**By the end of this session you'll be able to:**
+**By the end of this session you'll be able to**
 
 -   Import a CSV file into R from your computer or directly from the
     web using `readr::read_csv()`.
@@ -25,10 +25,10 @@ iris <- read_csv(here::here("data/iris.csv"))
 -   Identify and handle missing values (`NA`) using `is.na()`,
     `na.omit()`, and simple imputation.
 
-**Before you start:** [R Packages and Libraries](packages-libraries.qmd)
--- make sure `readr` is installed and loaded with `library(readr)`.
+**Before you start.** Complete [R Packages and
+Libraries](packages-libraries.qmd). Make sure `readr` is installed and loaded with `library(readr)`.
 
-**Self-paced tip:** File paths are one of the most common stumbling
+**Self-paced tip.** File paths are one of the most common stumbling
 blocks for beginners. Take your time with the "Different Scenarios for
 Importing Data" section below, and check `getwd()` if a `read_csv()`
 call can't find your file.
@@ -44,7 +44,7 @@ many packages designed for specific type of data import. For example,
 designed to read SAS, SPSS and Stata files. We will explore only `readr`
 package in the next section.
 
-We will focus on the following topics:
+We will focus on the following topics.
 
 1.  Understanding the basics of the `readr` package.
 2.  Import data into R using `readr` functions.
@@ -56,12 +56,11 @@ have not done so already please follow the instructions in the previous
 session's [Exercise 7](packages-libraries.qmd#exercise-7).
 :::
 
-### Key Features of `readr` package
+### Main Features of `readr` package
 
 `readr` is part of the tidyverse suite in R and is designed to
 efficiently read and write tabular data. It is known for its simplicity
-and speed compared to base R functions. The key features of `readr`
-package are:
+and speed compared to base R functions. These are its main features.
 
 -   Fast and user-friendly reading of CSV, TSV, and other delimited
     files.
@@ -74,7 +73,7 @@ package are:
 
 **Methods of importing data**
 
-There are two primary methods for importing data into R:
+There are two primary methods for importing data into R.
 
 1 - From local file on a computer 2 - From the Web directly
 
@@ -87,7 +86,7 @@ in R, OR read in any data in CSV or TSV file format.
 It is a data set that contains information about iris. It contains 150
 observations and 5 variables. The variables are sepal length, sepal
 width, petal length, petal width, and species. The species variable has
-three levels: setosa, versicolor, and virginica. The data set is
+three levels, setosa, versicolor, and virginica. The data set is
 available in R and can be loaded using the data() function. The data set
 is also available in CSV format on the internet.
 :::
@@ -114,7 +113,7 @@ Important things to know before importing data from a local file
     function
 -   You can change the working directory using the setwd() function
 
-In this example, we'll use the variable name iris. Remember, you'll need
+In this example, we'll use the variable name iris. You'll need
 to provide the file path on your computer. By doing this, the data will
 be loaded into R and assigned to the variable iris. You also get a brief
 summary of the data set.
@@ -146,8 +145,8 @@ file.
 Below are a few examples of different scenarios for importing data from a
 local file.
 
-1.  Script and Data File in the Same Directory If script.R and
-    data_file.csv are in the same directory:
+1.  Script and Data File in the Same Directory. Here script.R and
+    data_file.csv are in the same directory.
 
 ``` plaintext
 project/
@@ -155,11 +154,11 @@ project/
 └── script.R
 ```
 
-Import using:
+Import it like this.
 
 `data <- read_csv("./data_file.csv")`
 
-2.  Data File in a Subdirectory If data_file.csv is in a subdirectory:
+2.  Data File in a Subdirectory. Here data_file.csv is in a subdirectory.
 
 ``` plaintext
 project/
@@ -168,12 +167,12 @@ project/
 └── script.R
 ```
 
-Import using:
+Import it like this.
 
 `data <- read_csv("./data/data_file.csv")`
 
-3.  Script in a Subdirectory If script.R is in a subdirectory, and
-    data_file.csv is in the parent directory:
+3.  Script in a Subdirectory. Here script.R is in a subdirectory, and
+    data_file.csv is in the parent directory.
 
 ``` plaintext
 project/
@@ -182,12 +181,12 @@ project/
     └── script.R
 ```
 
-Import using:
+Import it like this.
 
 `data <- read_csv("../data_file.csv")`
 
-4.  Both in Different Subdirectories If both are in different
-    subdirectories of the same parent directory:
+4.  Both in Different Subdirectories. Here both are in different
+    subdirectories of the same parent directory.
 
 ``` plaintext
 project/
@@ -197,11 +196,11 @@ project/
     └── script.R
 ```
 
-Import using:
+Import it like this.
 
 `data <- read_csv("../../data/data_file.csv")`
 
-5.  Nested Subdirectories If your script is in a nested subdirectory:
+5.  Nested Subdirectories. Here your script is in a nested subdirectory.
 
 ``` plaintext
 project/
@@ -212,7 +211,7 @@ project/
         └── script.R
 ```
 
-Import using:
+Import it like this.
 
 `data <- read_csv("../../../data/data_file.csv")`
 
@@ -263,10 +262,10 @@ head(penguins_data)
 **3- Saving and reloading your own data**
 
 So far we've imported data that already existed as a file. But you can
-also go the other way: take a data frame you've built in R and save it
+also go the other way and take a data frame you've built in R and save it
 as a CSV file with `write_csv()`, ready to share or reopen later. Let's
 do this with the `fruit_data` data frame from the [Vectors and
-Factors](vectors.qmd) session:
+Factors](vectors.qmd) session.
 
 ```{r}
 # Recreate the fruit_data data frame from the Vectors and Factors session
@@ -279,7 +278,7 @@ write_csv(fruit_data, "../data/fruit_data.csv")
 ```
 
 ```{r}
-# Now read it back in -- this is exactly what you'd do if a
+# Now read it back in. This is exactly what you'd do if a
 # colleague sent you this CSV file
 fruit_data_reloaded <- read_csv("../data/fruit_data.csv")
 fruit_data_reloaded
@@ -294,18 +293,13 @@ it?
 
 ### Exploring the structure of imported data
 
-Understanding your dataset's structure is vital in data analysis. R
-offers essential functions to examine and comprehend this structure.
-This guide will introduce these tools, crucial for familiarizing
-yourself with your data before proceeding with analysis or
-visualization. R's functions enable effective data summarization and
-structural inspection.
+Before you analyze or plot a dataset, you need to know how it is structured. R has several functions for this, and we go through the most common ones here.
 
 **Basic Functions for Data Exploration**
 
 **Viewing Data**
 
-head() and tail(): These functions show the first and last parts of your
+**head() and tail().** These functions show the first and last parts of your
 data, respectively.
 
 ```{r}
@@ -319,7 +313,7 @@ tail(iris)
 
 **Summarizing Data**
 
-summary(): This function gives a quick summary of the data in each
+**summary().** This function gives a quick summary of the data in each
 column, such as mean, median, min, max for numeric data, and frequency
 for categorical data.
 
@@ -328,35 +322,29 @@ summary(iris)
 ```
 
 ::: {.callout-tip collapse="true" title="Want to know what the summary output means?"}
-These are the numerical columns of the dataset.
-
-Sepal.Length, Sepal.Width, Petal.Length, Petal.Width:
-
-For each of these columns, the summary output shows:
-
-Min.: The smallest value in the column. 1st Qu.: The first quartile
+The numerical columns of the dataset are Sepal.Length, Sepal.Width, Petal.Length and Petal.Width. For each of these columns, the summary output shows the following. **Min.** The smallest value in the column. **1st Qu.** The first quartile
 (25th percentile), meaning 25% of the values in the column are below
-this number. Median: The middle value of the column when the values are
-sorted in ascending order. It divides the data into two halves. Mean:
-The average of all the values in the column. 3rd Qu.: The third quartile
+this number. **Median.** The middle value of the column when the values are
+sorted in ascending order. It divides the data into two halves. **Mean.**
+The average of all the values in the column. **3rd Qu.** The third quartile
 (75th percentile), indicating 75% of the values are below this number.
-Max.: The largest value in the column. For example, for Sepal.Length,
+**Max.** The largest value in the column. For example, for Sepal.Length,
 the smallest value is 4.3, the median is 6.0, and the largest value is
 7.9.
 
-species: This is a categorical column, as indicated by the data types
+**species.** This is a categorical column, as indicated by the data types
 Class :character and Mode :character. The summary for this kind of
-column is different:
+column is different.
 
-Length: The total number of entries in the column. In this case, there
-are 150 species entries. Class and Mode: These indicate the data type of
+**Length.** The total number of entries in the column. In this case, there
+are 150 species entries. **Class and Mode.** These indicate the data type of
 the column, which is character in this case, suggesting that the species
 names are text data.
 :::
 
 **Understanding Data Structure**
 
-str(): This function displays the structure of your data, including the
+**str().** This function displays the structure of your data, including the
 type of each column, the first few entries in each column, and the total
 number of observations.
 
@@ -364,20 +352,20 @@ number of observations.
 str(iris)
 ```
 
-dim(): Use this to find out the dimensions of your data (number of rows
+**dim().** Use this to find out the dimensions of your data (number of rows
 and columns).
 
 ```{r}
 dim(iris)
 ```
 
-names(): This returns the names of the columns in your data.
+**names().** This returns the names of the columns in your data.
 
 ```{r}
 names(iris)
 ```
 
-class(): This function tells you the class of the data object (e.g.,
+**class().** This function tells you the class of the data object (e.g.,
 data.frame, matrix).
 
 ```{r}
@@ -427,7 +415,7 @@ design and performance for 32 automobiles.
 -   What is the average (mean) value of the mpg (miles per gallon)
     column?
 
-::: {.callout-tip collapse="true" title="Exercise 8: Click to see solution"}
+::: {.callout-tip collapse="true" title="Exercise 8, click to see solution"}
 Solution
 
 Load the Data
@@ -486,12 +474,12 @@ class(mtcars)
 
 Questions for Reflection
 
-Dimensions of the mtcars Dataset:
+**Dimensions of the mtcars Dataset**
 
 Use dim(mtcars) to find the dimensions. The mtcars dataset has 32 rows
 (cars) and 11 columns (variables).
 
-Categorical Variables:
+**Categorical Variables**
 
 By examining the dataset using str(mtcars) or summary(mtcars), you can
 identify that the mtcars dataset does not explicitly contain categorical
@@ -499,7 +487,7 @@ variables as all columns are either integer or numeric. However, some
 variables like gear and cyl (number of gears and cylinders,
 respectively) can be considered as categorical in certain contexts.
 
-Average Value of MPG:
+**Average Value of MPG**
 
 To find the average value of the mpg column, use the mean() function.
 
@@ -514,7 +502,7 @@ Missing data is a prevalent issue in real-world datasets, arising from
 various sources like data entry errors, equipment malfunctions, or
 participant dropout in studies. It poses challenges for many machine
 learning algorithms, which often require complete datasets. Thus,
-identifying and handling missing data is a crucial step in data
+identifying and handling missing data is an important step in data
 analysis.
 
 We will demonstrate how to identify missing data in R using the
@@ -610,13 +598,12 @@ num_rows_complete
 
 ### Handling Missing Data
 
-After identifying missing data, you can decide how to handle it. Common
-strategies include:
+After identifying missing data, you can decide how to handle it. These are the common strategies.
 
-1 **Removing Rows or Columns:** If a column or row has too many missing
+1 **Removing Rows or Columns.** If a column or row has too many missing
 values, it might be best to exclude it from analysis.
 
-2 **Imputing Values:** You can fill in missing values with estimates,
+2 **Imputing Values.** You can fill in missing values with estimates,
 such as the mean or median of the column.
 
 When a column or row in your dataset has too many missing values, it
@@ -625,14 +612,14 @@ remove these rows or columns from your analysis.
 
 **Removing Rows**
 
-To remove rows with any missing values:
+This removes all rows that have any missing values.
 
 ```{r}
 # Removing rows with any missing values
 airquality_clean <- na.omit(airquality)
 ```
 
-**Removing Columns** To remove columns with any missing values:
+**Removing Columns** This removes columns where half or more of the values are missing.
 
 ```{r}
 # Define a threshold for removal (e.g., 50% missing values)
@@ -655,7 +642,7 @@ airquality$Ozone[is.na(airquality$Ozone)] <- mean(airquality$Ozone, na.rm = TRUE
 ```
 
 Alternatively, you can use the median, which is less sensitive to
-outliers:
+outliers.
 
 ```{r}
 # Impute missing values in the Ozone column with the median
@@ -673,8 +660,8 @@ The above code uses a linear regression model to predict the missing
 Ozone values based on the other variables in the dataset. The lm()
 function is used to fit the linear regression model, and the predict()
 function is used to predict the missing values. The lm() function takes
-two arguments: the first is a formula specifying the model, and the
-second is the dataset. The predict() function takes two arguments: the
+two arguments. The first is a formula specifying the model, and the
+second is the dataset. The predict() function takes two arguments. The
 first is the model, and the second is the dataset. The
 \[is.na(airquality\$Ozone)\] argument is used to specify that only the
 missing values should be predicted. The predict() function returns a
@@ -683,34 +670,34 @@ values in the Ozone column.
 
 ## Summary & Self-Check
 
-**Key takeaways:**
+**Main points**
 
 -   `read_csv()` (from `readr`) imports a CSV file from a local path or
     a web URL into a data frame; `write_csv()` saves a data frame back
     to a CSV file.
 -   File paths can be **absolute** (start from the root, e.g.
     `C:/...`) or **relative** (start from the working directory, e.g.
-    `../data/file.csv`) -- check `getwd()` if R can't find your file.
+    `../data/file.csv`). Check `getwd()` if R can't find your file.
 -   `head()`, `tail()`, `summary()`, `str()`, `dim()`, `names()`, and
     `class()` all help you understand a newly imported dataset.
 -   `is.na()` flags missing values (`NA`); `na.omit()` removes rows with
     missing values, while imputation (mean, median, or a model) fills
     them in instead.
 
-**Check your understanding:**
+**Check your understanding**
 
 Which `readr` function would you use to read a CSV file located at
 `../data/fruit_data.csv`?
 `r fitb(c("read_csv()", "read_csv"), ignore_case = TRUE)`
 
-True or false: `"../data/file.csv"` is an example of an absolute file
+True or false? `"../data/file.csv"` is an example of an absolute file
 path. `r torf(FALSE)`
 
 Which function would you use to count the number of missing values in
 each column of a data frame?
 `r mcq(c("is.na()", answer = "colSums(is.na(df))", "na.omit()", "summary()"))`
 
-**What's next:** Continue to [Basic Data
+**What's next.** Continue to [Basic Data
 Visualization](basic-visualization.qmd), where you'll plot the
 `fruit_data` you just saved and reloaded.
 

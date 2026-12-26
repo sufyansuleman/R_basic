@@ -10,19 +10,19 @@ source(here::here("R/load-packages.R"))
 ::: {.callout-note appearance="default" icon="false"}
 ## Session Overview
 
-**Estimated time:** ~45 minutes (plus time to download and install R and
+**Estimated time.** About 45 minutes (plus time to download and install R and
 RStudio)
 
-**By the end of this session you'll be able to:**
+**By the end of this session you'll be able to**
 
 -   Explain what R and RStudio are, and how they work together.
 -   Install R and RStudio on your computer.
 -   Identify the four main panes of the RStudio interface.
 -   Know where to look if something goes wrong during installation.
 
-**Before you start:** Nothing -- this is the first session!
+**Before you start.** Nothing is needed, this is the first session!
 
-**Self-paced tip:** Downloading and installing software can take a
+**Self-paced tip.** Downloading and installing software can take a
 while, depending on your internet connection. If R and RStudio are
 already installed on your computer, skim the installation steps to make
 sure your versions are reasonably up to date, then focus on the
@@ -31,51 +31,40 @@ interface tour.
 
 ## Introduction to R
 
-R is a powerful programming language primarily used for statistical
+R is a programming language primarily used for statistical
 computing and graphics. It's a popular choice among statisticians, data
 analysts, and researchers for data analysis, statistical modeling, and
-data visualization. In today's research landscape, the ability to
-analyze data is an essential skill regardless of your scientific field,
-whether it's health and medical science, other life sciences, physical
-sciences, technology, business or humanities. This is because each
-experiment and observation generates data that must be processed,
-visualized and interpreted to facilitate informed decision-making and
-enhance human understanding. In this regard, R emerges as an excellent
-tool for data analysis, offering a multitude of benefits that make it a
-preferred choice among various programming languages. In this chapter,
-we will learn about the key features of R and RStudio, and how to
-install and navigate the RStudio interface.
+data visualization. Being able to analyze data is useful in almost every scientific field, from health and life sciences to physical sciences, technology, business and humanities. Experiments and observations produce data that must be processed, visualized and interpreted, and R is a good tool for this. In this chapter, we will learn what R and RStudio can do, how to install them, and how to find your way around the RStudio interface.
 
-### Key Features of R:
+### Main Features of R
 
-R is an excellent option for data analysis, and there are several
-reasons to choose this software:
+There are several reasons to choose R for data analysis.
 
-**Comprehensive**: - R provides a wide range of statistical and
+**Comprehensive.** R provides a wide range of statistical and
 graphical techniques needed for data handling, analysis and
 visualization, and more.
 
-**Open Source**: - Most importantly, as a free, open-source software, R
+**Open Source.** Most importantly, as a free, open-source software, R
 is accessible to anyone and can be customized to meet specific research
 needs.
 
-**Community Support**: - R has a vast community of users and developers
+**Community Support.** R has a large community of users and developers
 who contribute to its growth by sharing code, creating packages, and
 providing support through forums and social media platforms (That's also
 free, isn't it amazing!!).
 
-**Versatility**: - R is versatile and can handle data from various
+**Versatility.** R is versatile and can handle data from various
 formats, including CSV, Excel, SQL, and more.
 
-**Integration**: - R can be integrated with other software and
+**Integration.** R can be integrated with other software and
 programming languages, such as Python, C++, and Java, to enhance its
 capabilities.
 
-**Visualization**: - R excels at data visualization, providing numerous
+**Visualization.** R excels at data visualization, providing numerous
 options for creating graphs, charts, and plots that can help to better
 understand and communicate data insights.
 
-**Extensibility**: - R can be extended with over 18,000 packages
+**Extensibility.** R can be extended with over 18,000 packages
 available on CRAN, which cover a wide range of disciplines and
 applications.
 
@@ -96,45 +85,45 @@ flowchart LR
     RStudio -- "4. displays results to" --> You
 ```
 
-### R: The Engine
+### R, the Engine
 
 R is a programming language designed for statistical analysis, graphics,
 and data visualization. When you write and run a script in R, the R
 software processes your commands and returns the results. However, R by
 itself doesn't provide a very user-friendly interface.
 
-### RStudio: The Dashboard
+### RStudio, the Dashboard
 
 RStudio is an Integrated Development Environment (IDE) for R. It
 provides a user-friendly interface to interact with R. It doesn't
 replace R, but rather, it complements R to make data analysis tasks
 easier and more interactive.
 
-Here's how they work together:
+Here's how they work together.
 
-**Writing Code**: - In RStudio, you write your R code in an R script or
+**Writing Code.** In RStudio, you write your R code in an R script or
 R Markdown file (we will learn shortly). This is like having a notepad
 where you write down the instructions you want the R engine to execute.
 
-**Running Code**: - Once you've written your code, you can run it within
+**Running Code.** Once you've written your code, you can run it within
 RStudio. When you do this, RStudio sends your code to the R engine for
 execution.
 
-**Viewing Results**: - The results of your code are then displayed
+**Viewing Results.** The results of your code are then displayed
 within RStudio, either in the console (we will learn shortly), in plots,
-or within your R Markdown. document. **Interactive Features**: - RStudio
+or within your R Markdown document. **Interactive Features.** RStudio
 provides various interactive features like the ability to inspect data
 objects, view plots, manage your R packages, and even debug your code.
 
-**Additional Tools**: - RStudio also provides additional tools that make
+**Additional Tools.** RStudio also provides additional tools that make
 working with R easier, such as auto-completion of code, integrated help
 and documentation, and support for version control systems like Git.
-**Learning and Debugging**: - With its user-friendly interface, RStudio
+**Learning and Debugging.** With its user-friendly interface, RStudio
 makes it easier to learn R and debug your code. It provides helpful
 error messages and debugging tools to help you find and fix errors in
 your code.
 
-In summary, R is the core engine where all your data analysis happens,
+R is the core engine where all your data analysis happens,
 and RStudio is the friendly dashboard that helps you interact with R
 efficiently. By using RStudio, you can focus more on your data analysis
 tasks and less on managing the technicalities of the R language.
@@ -144,17 +133,17 @@ tasks and less on managing the technicalities of the R language.
 ### Installing R
 
 To start using R, you first need to install it on your computer. Here's
-how to do it:
+how to do it.
 
-1.  **Visit the CRAN website**: Go to the [Official CRAN
+1.  **Visit the CRAN website.** Go to the [Official CRAN
     website](https://cran.r-project.org/) to download R. CRAN is the
     Comprehensive R Archive Network, which hosts the R software.
 
-2.  **Choose your Operating System**: On the CRAN website, select the
+2.  **Choose your Operating System.** On the CRAN website, select the
     version of R suitable for your operating system (Linux, macOS, or
     Windows).
 
-3.  **Download and Install for Windows**:
+3.  **Download and Install for Windows**
 
     -   If you're using Windows, click on "Download R for Windows."
 
@@ -181,47 +170,46 @@ how to do it:
 
     -   You'll find R in your start menu.
 
-4.  **Verify Installation**: Once installed, R can be found in the start
+4.  **Verify Installation.** Once installed, R can be found in the start
     menu of your computer. However, we'll primarily use RStudio for
     interacting with R.
 
 ### Installing RStudio
 
 RStudio provides a user-friendly interface for working with R. Here's
-how to install it:
+how to install it.
 
-1.  **Visit the RStudio website**: Navigate to the [Official RStudio
+1.  **Visit the RStudio website.** Navigate to the [Official RStudio
     website](https://posit.co/download/rstudio-desktop/) to download
     RStudio.
 
-2.  **Download and Install**: Scroll down and click on the blue button
+2.  **Download and Install.** Scroll down and click on the blue button
     that says `DOWNLOAD RSTUDIO DESKTOP FOR WINDOWS` / OR Scroll down
     more and Select the version of RStudio that matches your operating
     system and follow the installation instructions.
     ![Rstudio](../images/posit-page.PNG)
 
-3.  **Accessing RStudio**: After installation, you can find RStudio in
+3.  **Accessing RStudio.** After installation, you can find RStudio in
     your computer's start menu. Open RStudio by navigating to the start
     button (or searching in the search bar) and selecting the RStudio
     app.
 
-4.  **Integration with R**: Now that both R and RStudio are installed,
+4.  **Integration with R.** Now that both R and RStudio are installed,
     they will work together, as explained in Section 1.2.
 
 This setup ensures you have both R and RStudio ready for use, providing
-a complete environment for your R programming journey.
+everything you need for the rest of this course.
 
 ::: {.callout-warning title="Common Mistakes"}
 -   **Installing RStudio without installing R first.** RStudio is just
-    the dashboard -- it needs R (the engine) to actually run. Always
+    the dashboard and needs R (the engine) to actually run. Always
     install R first, then RStudio.
 -   **Downloading from an unofficial site.** Only download R from
     [CRAN](https://cran.r-project.org/) and RStudio from
     [posit.co](https://posit.co/download/rstudio-desktop/). Other sites
     may host outdated or modified versions.
 -   **Opening "R" instead of "RStudio".** Windows installs both as
-    separate programs. For this course, always open **RStudio** -- it
-    will use the R engine in the background automatically.
+    separate programs. For this course, always open **RStudio**. It will use the R engine in the background automatically.
 :::
 
 ## Navigating the RStudio Interface
@@ -230,16 +218,16 @@ When you open RStudio it looks like this
 
 ![RStudio Interface on Start](../images/RStudio_interface.PNG)
 
--   **RStudio's interface comprises four main panes:**
+-   **RStudio's interface has four main panes**
 
-**Console Pane**: The console is the area where R code is run (we will
+**Console Pane.** The console is the area where R code is run (we will
 work in console shortly, in Section 2). By default, it is located at the
 bottom left of the screen, but this can be adjusted in the settings.
 However, we will keep it in its default position for this demonstration.
 
 ![Console](../images/Console.PNG)
 
-**Script Pane**: Compose and preserve scripts of R code, which will be
+**Script Pane.** Compose and preserve scripts of R code, which will be
 your primary works pace. Here, you can perform various tasks such as
 opening files, writing and executing code, and saving your files,
 including R scripts and R Markdown documents. Additionally, this area
@@ -254,7 +242,7 @@ appear once you open a file or script.
 
 ![Script pane](../images/Script_pane.PNG)
 
-**Environment/History Pane**: The Environment pane in RStudio displays
+**Environment/History Pane.** The Environment pane in RStudio displays
 the current working environment, listing data objects, variables, and
 functions in the R Section. It provides an easy way to track, interact
 with, and manage data sets and variables, as well as options to import
@@ -265,7 +253,7 @@ Environment pane, and how can we interact with them.
 
 ![Environment pane](../images/Env_pane.PNG)
 
-**Files/Plots/Packages/Help Pane**: Access files, view plots, manage
+**Files/Plots/Packages/Help Pane.** Access files, view plots, manage
 packages, and access R help documentation. The Files pane in RStudio
 helps you navigate and manage project files directly within the
 interface. The History pane, on the other hand, logs your past R console
@@ -288,7 +276,7 @@ layout of RStudio.
 
 ## Common Troubleshooting Tips
 
-If you encounter issues, here are some tips:
+If you encounter issues, here are some tips.
 
 -   Ensure that you have the latest version of R and RStudio. You can
     check the latest version of R [here](https://cran.r-project.org/)
@@ -302,7 +290,7 @@ If you encounter issues, here are some tips:
 
 ## Community and Support
 
-The R community is vibrant and supportive. Engage with it through:
+The R community is large and supportive. You can find it in these places.
 
 Stack Overflow for programming questions and answers
 [stackoverflow](https://stackoverflow.com/questions/tagged/r) RStudio
@@ -314,31 +302,31 @@ and updates [Twitter](https://twitter.com/rstats)
 
 ## Summary & Self-Check
 
-**Key takeaways:**
+**Main points**
 
--   R is the engine that does the calculations; RStudio is the dashboard
-    you use to control it -- you write code in RStudio, which sends it
+-   R is the engine that does the calculations, and RStudio is the
+    dashboard you use to control it. You write code in RStudio, which sends it
     to R and displays the results back to you.
 -   You install R first, then RStudio, always from their official sites
     (CRAN and posit.co).
--   RStudio's interface has four main panes: **Console** (run code
+-   RStudio's interface has four main panes, **Console** (run code
     directly), **Script/Source** (write and save code), **Environment/
     History** (see your objects), and **Files/Plots/Packages/Help**.
 -   If something doesn't look right, the [Troubleshooting &
     FAQ](../appendix/troubleshooting.qmd) appendix and the R community
     links above are good places to ask for help.
 
-**Check your understanding:**
+**Check your understanding**
 
 Which of these best describes the relationship between R and RStudio?
 `r mcq(c("They are two unrelated programming languages", "RStudio replaces R entirely and you no longer need R", answer = "RStudio is an interface (IDE) that makes R easier to use", "R is a package installed inside RStudio"))`
 
-True or false: you must have RStudio installed before you can use R at
+True or false? You must have RStudio installed before you can use R at
 all. `r torf(FALSE)`
 
 The pane where you can type R code directly and see results immediately
 is called the `r fitb(c("console", "Console"), ignore_case = TRUE)`
 pane.
 
-**What's next:** Head to [Basic R Syntax and
+**What's next.** Head to [Basic R Syntax and
 Operations](basic-syntax.qmd) to write your first lines of R code.

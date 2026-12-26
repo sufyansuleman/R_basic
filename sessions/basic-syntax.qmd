@@ -10,9 +10,9 @@ source(here::here("R/load-packages.R"))
 ::: {.callout-note appearance="default" icon="false"}
 ## Session Overview
 
-**Estimated time:** ~45 minutes
+**Estimated time.** About 45 minutes
 
-**By the end of this session you'll be able to:**
+**By the end of this session you'll be able to**
 
 -   Perform arithmetic calculations in R and predict the order in which
     operations are evaluated.
@@ -20,14 +20,14 @@ source(here::here("R/load-packages.R"))
     reuse them in later calculations.
 -   Apply R's variable naming rules, including why R is case-sensitive.
 -   Create simple vectors with `c()` and identify R's three basic data
-    types: numeric, character, and logical.
+    types (numeric, character and logical).
 
-**Before you start:** [Overview of R and
-RStudio](introduction.qmd) -- make sure R and RStudio are installed and
+**Before you start.** Complete [Overview of R
+and RStudio](introduction.qmd). Make sure R and RStudio are installed and
 you know how to find the Console pane.
 
-**Self-paced tip:** Work directly in the RStudio Console for this
-session. Type each example yourself rather than copy-pasting -- it's
+**Self-paced tip.** Work directly in the RStudio Console for this
+session. Type each example yourself rather than copy-pasting. It's
 the fastest way to build muscle memory for R syntax.
 :::
 
@@ -47,7 +47,7 @@ where we will write and save our code.
 
 ### Operators
 
-Here are the basic arithmetic operators in R:
+Here are the basic arithmetic operators in R.
 
 -   Addition (`+`)
 -   Subtraction (`-`)
@@ -74,9 +74,8 @@ hit enter
 3 + 4  # Output: 7
 ```
 
-Hooray! You've just taken your first step into the world of coding with
-R. When you input "3 + 4", R calculates that the sum is 7. You might
-have noticed the \[1\] preceding your output in the console; don't
+Hooray! You've just taken your first step in coding with R. When you input "3 + 4", R calculates that the sum is 7. You might
+have noticed the \[1\] preceding your output in the console. Don't
 worry, this simply indicates that 7 is the first (and only) element in
 the output. The index, \[1\], is particularly helpful when you're
 dealing with lengthy outputs, as it marks the position of the first
@@ -162,41 +161,40 @@ type is to develop muscles memory.
 ### Order of Operations in R
 
 In R, like in most programming languages, when a line of code contains
-multiple operations, it's crucial to understand how these operations are
+multiple operations, it's important to understand how these operations are
 prioritized and executed. This prioritization is governed by the "Order
 of Operations." This concept, sometimes known as operator precedence,
 dictates the rules R follows to evaluate expressions.
 
-The order of operations in R is as follows:
+The order of operations in R is as follows.
 
-1.  **Parentheses `()`**: Operations inside parentheses are performed
+1.  **Parentheses `()`.** Operations inside parentheses are performed
     first. This allows you to override the default order of operations.
     For example, in `2 * (3 + 4)`, the addition inside the parentheses
     is performed before the multiplication.
 
-2.  **Exponents `^`**: Next, R performs exponentiation. For instance, in
+2.  **Exponents `^`.** Next, R performs exponentiation. For instance, in
     `3 ^ 2 * 4`, the exponentiation `3 ^ 2` is evaluated before the
     multiplication.
 
-3.  **Divide `/` and Multiply `*`**: These operations are on the same
+3.  **Divide `/` and Multiply `*`.** These operations are on the same
     level of precedence and are performed from left to right. For
     example, in the expression `10 / 2 * 3`, R first divides 10 by 2,
     and then multiplies the result by 3.
 
-4.  **Add `+` and Subtract `-`**: These also share the same level of
+4.  **Add `+` and Subtract `-`.** These also share the same level of
     precedence and are executed from left to right. In `5 + 3 - 2`, R
     first adds 5 and 3, then subtracts 2 from their sum.
 
-Remember, R follows these rules strictly. However, you can always use
+R follows these rules strictly. However, you can always use
 parentheses to structure your expressions in a way that reflects the
-intended calculations. Understanding and utilizing the order of
-operations is essential for writing accurate and efficient R code.
+intended calculations. Knowing the order of operations helps you write correct R code.
 
 ::: {.callout-tip title="Activity"}
 Activity basic operators and order of operations in R
 
 Type each of the following expressions into the console and press enter
-to execute:
+to execute.
 
 -   `8 + 2 * 5`
 -   `(8 + 2) * 5`
@@ -219,8 +217,8 @@ Do your numbers match with these?
 -   `3 ^ 2 + 4` = 13 (Exponentiation before addition)
 -   `3 ^ (2 + 4)` = 729 (Parentheses first, then exponentiation)
 
-Understanding the order of operations is essential for accurate
-computations in R
+Knowing the order of operations helps you get correct
+results in R.
 :::
 
 ## Objects, Variables and Vectors
@@ -233,7 +231,7 @@ stored in these kinds of boxes, and each one is called an 'object.'
 Now, imagine that inside one of these boxes, you have a tray of eggs.
 This tray is a bit like a "vector" in R. It holds items (the eggs) that
 are all the same kind, neatly in a row. If you replace eggs with
-numbers, that's what a numeric vector is -- a line-up of numbers.
+numbers, that's what a numeric vector is, a line-up of numbers.
 
 And when you talk about a "variable," it's like having a name tag on
 your box. It's the name you give to your box so you can find it easily
@@ -241,19 +239,19 @@ among other boxes. For instance, if you put a name tag that says 'x' on
 a box with the number 10 inside, 'x' is your way of saying, "This is
 where I keep my number 10."
 
-Let's simplify that:
+Let's simplify that.
 
--   **Object:** A box for keeping any item or set of items in R.
--   **Vector:** A tray inside the box that holds items of the same type
+-   **Object.** A box for keeping any item or set of items in R.
+-   **Vector.** A tray inside the box that holds items of the same type
     in a neat line.
--   **Variable:** The name tag on the box, telling you what's inside
+-   **Variable.** The name tag on the box, telling you what's inside
     without having to open it.
 
 ### Vectors in R
 
 Vectors are one of the most fundamental data types in R. They are
 collections of elements that are all of the same type. You can create a
-vector using the `c()` function, which stands for 'combine':
+vector using the `c()` function, which stands for 'combine'.
 
 ```{r}
 # Creating a numeric vector
@@ -266,7 +264,7 @@ words <- c("apple", "banana", "cherry")
 ### Manipulating Vectors
 
 Once you have a vector, you can perform operations on all its elements
-at once:
+at once.
 
 ```{r}
 # Adding 2 to each element
@@ -283,7 +281,7 @@ paste(words, "fruit")
 In R, to assign a value to a variable, we use the **assignment
 operator** `<-`.
 
-The `<-` assignment operator is one of the most utilized operator in R.
+The `<-` assignment operator is one of the most used operators in R.
 In RStudio, the keyboard shortcut for the assignment operator `<-` is
 Alt + - (Alt and hyphen) on Windows and Linux. On a Mac, you can use
 Option + - (Option and hyphen) to type the assignment operator `<-`. So,
@@ -296,20 +294,20 @@ my_number <- 10  # 'my_number' is now 10
 my_text <- "Hello, world!"  # 'my_text' is now "Hello, world!"
 ```
 
-In these examples:
+In these examples
 
--   **my_number and my_text**: are the names of the variables.
+-   **my_number and my_text** are the names of the variables.
 
--   **10 and "Hello, world!"**: are the values we're storing in the
+-   **10 and "Hello, world!"** are the values we're storing in the
     variables.
 
--   **\<-**: is the assignment operator that stores/assigns the values
+-   **\<-** is the assignment operator that stores/assigns the values
     into the variables.
 
 ### Using Variables
 
 Once a value is stored in a variable, you can use the variable name to
-access the value:
+access the value.
 
 ```{r}
 my_number + 5  # Output: 15
@@ -317,7 +315,7 @@ my_number + 5  # Output: 15
 
 You can also change the value stored in a variable by assigning a new
 value to it (older value will be overwritten and will not be available
-anymore):
+anymore).
 
 ```{r}
 my_number <- 20  # 'my_number' is now 20
@@ -327,13 +325,13 @@ my_number <- 20  # 'my_number' is now 20
 ::: {.callout-tip title="Try it yourself"}
 Create a variable called `my_age` and set it to your age. Then, on a new
 line, use it in a calculation, e.g. `my_age * 2`. Finally, reassign
-`my_age` to a different number and run the calculation again -- notice
+`my_age` to a different number and run the calculation again. Notice
 how the result updates.
 :::
 
 ### Variable Naming Rules
 
-When naming your variables, keep in mind the following rules:
+When naming your variables, keep in mind the following rules.
 
 -   Variable names should start with a letter.
 -   They can contain letters, numbers, underscores (\_), and periods
@@ -362,20 +360,20 @@ Type the code in console without \# and see the error message
 -   **`<-` vs `=` vs `==`.** Use `<-` to assign a value to a variable
     (e.g. `x <- 5`). A single `=` can also assign at the top level, but
     `<-` is the convention used throughout this course. A double `==` is
-    different again -- it *compares* two values (you'll meet this in
+    different again. It *compares* two values (you'll meet this in
     [Data Frames and Lists](df-lists.qmd)).
 :::
 
 ## Basic Data Types
 
-Understanding data types is crucial as they form the foundation upon
-which we build our data analysis. In R, the main data types you will
+It is important to know the data types, because all data
+analysis in R builds on them. In R, the main data types you will
 encounter are numeric, character, and logical.
 
 ### Numeric Data Type
 
 Numeric data types include both integers and floating-point numbers.
-Here's how you can work with numeric data in R:
+Here's how you can work with numeric data in R.
 
 -   Numeric Examples
 
@@ -387,7 +385,7 @@ num2 <- 5.5      # floating-point number
 ### Character Data Type
 
 Character data type is used to store text. Here's how you can work with
-character data in R:
+character data in R.
 
 -   Character Examples
 
@@ -400,7 +398,7 @@ char2 <- "Hello, world!"  # a sentence
 ### Logical Data Type
 
 Logical data type represents TRUE or FALSE values, which are often the
-result of comparisons. Here's how you can work with logical data in R:
+result of comparisons. Here's how you can work with logical data in R.
 
 -   Logical Examples
 
@@ -412,15 +410,15 @@ log2 <- (5 > 3)         # TRUE, because 5 is greater than 3
 
 ## Summary & Self-Check
 
-**Key takeaways:**
+**Main points**
 
--   R follows the standard order of operations: parentheses first, then
+-   R follows the standard order of operations, with parentheses first, then
     exponents, then multiplication/division (left to right), then
     addition/subtraction (left to right).
--   An **object** is a box for storing values; a **variable** is the
-    name tag on that box; a **vector** (created with `c()`) is a row of
+-   An **object** is a box for storing values. A **variable** is the
+    name tag on that box. A **vector** (created with `c()`) is a row of
     values of the same type stored in one object.
--   The assignment operator `<-` (shortcut: Alt + - on Windows/Linux,
+-   The assignment operator `<-` (shortcut Alt + - on Windows/Linux,
     Option + - on Mac) stores a value in a variable. Reassigning a
     variable overwrites its old value.
 -   Variable names start with a letter, can contain letters, numbers,
@@ -428,15 +426,15 @@ log2 <- (5 > 3)         # TRUE, because 5 is greater than 3
 -   R's three basic data types are **numeric** (numbers), **character**
     (text, in quotes), and **logical** (`TRUE`/`FALSE`).
 
-**Check your understanding:**
+**Check your understanding**
 
 What is the result of `2 + 3 * 4`? `r fitb(c("14"))`
 
 Which of these is the conventional assignment operator used throughout
 this course? `r mcq(c("=", answer = "<-", "->", "=="))`
 
-True or false: in R, `my_var` and `My_Var` refer to the same object.
+True or false? In R, `my_var` and `My_Var` refer to the same object.
 `r torf(FALSE)`
 
-**What's next:** Continue to [R Markdown Basics](rmarkdown-basics.qmd)
+**What's next.** Continue to [R Markdown Basics](rmarkdown-basics.qmd)
 to start saving your code in a workbook instead of just the console.

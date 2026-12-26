@@ -16,7 +16,7 @@ through a session, check here first.
 
 **Data frame**
 :   A table-like data structure where each column is a variable (and
-    can be a different type) and each row is an observation -- similar
+    can be a different type) and each row is an observation, similar
     to a spreadsheet. See [Data Frames and
     Lists](../sessions/df-lists.qmd).
 
@@ -50,12 +50,12 @@ through a session, check here first.
 
 **List**
 :   A flexible data structure that can hold elements of different types
-    and lengths -- including other lists (a *nested list*). Access
+    and lengths, including other lists (a *nested list*). Access
     elements with `[[ ]]` or `$`. See [Data Frames and
     Lists](../sessions/df-lists.qmd).
 
 **Object**
-:   A general term for anything stored in R's environment -- a number,
+:   A general term for anything stored in R's environment, such as a number,
     a vector, a data frame, a function, and so on. Every object has a
     name (its *variable*) and a value.
 
@@ -84,7 +84,7 @@ through a session, check here first.
 
 **Working directory**
 :   The folder on your computer that R treats as its "home base" for
-    the current session -- relative file paths (like `"data/file.csv"`)
+    the current session. Relative file paths (like `"data/file.csv"`)
     are interpreted relative to this folder. Check it with `getwd()`
     and set it with `setwd()`. See [R Markdown
     Basics](../sessions/rmarkdown-basics.qmd).

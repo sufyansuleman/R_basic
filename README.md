@@ -8,13 +8,13 @@ A free, self-paced Quarto book that takes complete beginners from
 installing R and RStudio through to importing, exploring, and
 visualising their own data.
 
-**Live site:** https://easy-r-basic.netlify.app
+**Live site** https://sufyansuleman.github.io/R_basic/
 
 ## About
 
 This course is organised into **3 modules** made up of **9 sessions**,
 designed to be worked through independently at your own pace (roughly
-6-9 hours in total). Each session follows the same pattern: a short
+6-9 hours in total). Each session follows the same pattern, with a short
 "Session Overview" with learning goals and a time estimate, worked
 examples, hands-on exercises, and a "Summary & Self-Check" with
 interactive quiz questions.
@@ -28,7 +28,7 @@ and suggested pacing options.
 | **2 - Working with Data** | [Vectors and Factors](sessions/vectors.qmd), [Data Frames and Lists](sessions/df-lists.qmd), [R Packages and Libraries](sessions/packages-libraries.qmd) |
 | **3 - Data in Action** | [Importing Data](sessions/basic-import.qmd), [Data Visualization](sessions/basic-visualization.qmd), [Help and Documentation](sessions/help-docs.qmd) |
 
-Additional reference material is available in the appendices:
+Additional reference material is available in the appendices.
 [Glossary](appendix/glossary.qmd),
 [Troubleshooting & FAQ](appendix/troubleshooting.qmd),
 [Pause & Reflect](appendix/reflection.qmd), and
@@ -37,7 +37,7 @@ Additional reference material is available in the appendices:
 ## Running the Book Locally
 
 1. Clone this repository and open `R_basic.Rproj` in RStudio.
-2. Install the required packages:
+2. Install the required packages.
 
    ```r
    install.packages(c(
@@ -47,7 +47,7 @@ Additional reference material is available in the appendices:
    ```
 
 3. Make sure you have [Quarto](https://quarto.org/docs/get-started/)
-   installed, then render or preview the book:
+   installed, then render or preview the book.
 
    ```sh
    quarto render
@@ -85,7 +85,7 @@ This work is licensed under a
 
 ## Citation
 
-If you use this course, please cite it as:
+If you use this course, please cite it as below.
 
 > Suleman, S., & Ullah, A. (2026). *Getting Started with R: An
 > Introduction to R and RStudio for beginners*.

@@ -16,9 +16,9 @@ source(here::here("R/load-packages.R"))
 ::: {.callout-note appearance="default" icon="false"}
 ## Session Overview
 
-**Estimated time:** ~45 minutes
+**Estimated time.** About 45 minutes
 
-**By the end of this session you'll be able to:**
+**By the end of this session you'll be able to**
 
 -   Explain what a data frame is, in terms of rows (observations) and
     columns (variables).
@@ -28,12 +28,12 @@ source(here::here("R/load-packages.R"))
 -   Create a list, including a nested list, and access elements by
     position or by name.
 
-**Before you start:** [Vectors and Factors](vectors.qmd) -- you should
+**Before you start.** Complete [Vectors and Factors](vectors.qmd). You should
 be comfortable creating vectors with `c()` and indexing them with
 `[ ]`.
 
-**Self-paced tip:** This session turns the `fruits` and `counts` vectors
-from the previous session into a proper data frame -- the same "fruit
+**Self-paced tip.** This session turns the `fruits` and `counts` vectors
+from the previous session into a proper data frame. It is the same "fruit
 shop" data, just organised differently.
 :::
 
@@ -43,19 +43,19 @@ Data frames are one of the most important data structures in R, especially for d
 
 ### Why Do We Need Data Frames?
 
-1. **Organized Storage**: Data frames allow for the organized storage of data where you can have different types of variables (e.g., numeric, character, logical) all in one place.
-2. **Easy Manipulation**: They provide a structured way to manipulate data, making it easier to perform operations on groups of data.
-3. **Compatibility**: Many R functions and packages are designed to work with data frames, making them a standard for working with data in R.
+1. **Organized Storage.** Data frames allow for the organized storage of data where you can have different types of variables (e.g., numeric, character, logical) all in one place.
+2. **Easy Manipulation.** They provide a structured way to manipulate data, making it easier to perform operations on groups of data.
+3. **Compatibility.** Many R functions and packages are designed to work with data frames, making them a standard for working with data in R.
 
 ### How Does R Handle Data Frames?
 
-- **Column-Based Structure**: R stores data frames in a column-based structure, which makes it efficient to access and manipulate entire columns of data.
-- **Different Data Types**: Unlike matrices, data frames can have columns of different data types.
-- **Named Columns and Rows**: The columns and rows in a data frame can have names, which is useful for data indexing and retrieval.
+- **Column-Based Structure.** R stores data frames in a column-based structure, which makes it efficient to access and manipulate entire columns of data.
+- **Different Data Types.** Unlike matrices, data frames can have columns of different data types.
+- **Named Columns and Rows.** The columns and rows in a data frame can have names, which is useful for data indexing and retrieval.
 
-The diagram below shows the basic shape of a data frame: each **column**
+The diagram below shows the basic shape of a data frame. Each **column**
 is a variable (and can be a different type), and each **row** is one
-observation:
+observation.
 
 ```{mermaid}
 flowchart TD
@@ -70,7 +70,7 @@ flowchart TD
 In the previous session you created `fruits` and `counts` vectors and
 combined them into a `fruit_data` data frame for plotting. Here's
 another `fruits` data frame for our fruit shop, this time with extra
-columns describing each fruit's color, price, and origin:
+columns describing each fruit's color, price, and origin.
 ```{r echo=FALSE}
 # Example data frame
 fruits <- data.frame(
@@ -89,7 +89,7 @@ A dataframe of [5 rows × 4 columns]
 
 ## Working with Data Frames
 
-Working with data frames in R is straightforward. You can:
+Working with data frames in R is straightforward. You can do the following.
 
 - **Create** a data frame using the `data.frame()` function.
 
@@ -151,12 +151,12 @@ biology_students
 
 ::: {.callout-warning title="Common Mistakes"}
 -   **`$` vs `[[ ]]`.** `students$Name` and `students[["Name"]]` both
-    extract the `Name` column -- `$` is shorthand for `[[ ]]` with a
+    extract the `Name` column. `$` is shorthand for `[[ ]]` with a
     column name. Single brackets `[ ]`, e.g. `students["Name"]`, return
     a data frame (still wrapped in columns) rather than the column's
     values directly.
 -   **`df$col <- NULL` permanently deletes the column.** As soon as you
-    run it, that column is gone from `students` -- there's no undo
+    run it, that column is gone from `students`, and there's no undo
     short of re-creating the data frame. Double-check the column name
     before running it.
 -   **`=` vs `==` in `subset()`.** `subset(students, Major == "Biology")`
@@ -169,43 +169,43 @@ biology_students
 
 Countries Analysis
 
-**Objective:**
+**Objective**
 Gain hands-on experience with creating, modifying, and querying data frames in R.
 
-**Background:**
+**Background**
 Data frames are one of the most commonly used data structures in R. They are used to store tabular data and are similar to matrices but can contain different types of data.
 
-**Tasks:**
+**Tasks**
 
-1. **Create a Data Frame:**
+1. **Create a Data Frame**
 
-- Create a data frame named `countries_df` with the following columns: `Country`, `Continent`, `Population`, and `UN_Member` with following information.
+- Create a data frame named `countries_df` with the columns `Country`, `Continent`, `Population`, and `UN_Member`, using the following information.
 - Countries= Brazil, Sweden, India, Canada, Nigeria
 - Continent = South America, Europe, Asia, North America, Africa
 - Population_in_M = 212.6, 10.3, 1380, 37.7, 206
 - UN_Member = TRUE, TRUE, TRUE, TRUE, TRUE
 
-2. **Add New Information:**
+2. **Add New Information**
    - Add a new column to `countries_df` named `GDP_Per_Capita` (in USD).
    - Populate this column with fictional or real GDP per capita figures for each country.
 
-3. **Data Cleanup:**
+3. **Data Cleanup**
    - Suppose you no longer need the `UN_Member` column. Remove this column from `countries_df`.
 
-4. **Analysis & Filtering:**
+4. **Analysis & Filtering**
    - Create a new data frame named `high_gdp_df` that only includes countries with a GDP per capita greater than $20,000.
 
-5. **Sorting:**
+5. **Sorting**
    - Sort `high_gdp_df` in descending order based on the `GDP_Per_Capita` column.
 
 
-**Questions for Further Analysis:**
+**Questions for Further Analysis**
 
 1. Which continent is represented most among the countries with a high GDP per capita?
 2. Is there a correlation between the population of a country and its GDP per capita in your dataset? Hypothesize why this might be the case.
 
 
-:::{.callout-tip collapse="true" title="Exercise 5: Click to see solution"}
+:::{.callout-tip collapse="true" title="Exercise 5, click to see solution"}
 
 ```{r}
 countries_df <- data.frame(
@@ -238,29 +238,28 @@ high_gdp_df <- high_gdp_df[order(-high_gdp_df$GDP_Per_Capita),]
 
 ## Working with Lists
 
-Lists in R are a powerful data structure that allows you to create a collection of elements under a single variable. These elements can be of any type, including numbers, strings, vectors, and even other lists. This flexibility makes lists particularly useful for organizing and managing complex data sets.
+A list in R is a data structure that allows you to create a collection of elements under a single variable. These elements can be of any type, including numbers, strings, vectors, and even other lists. This flexibility makes lists particularly useful for organizing and managing complex data sets.
 
 
 Before we start creating lists lets first understand what are lists.
 
-Imagine you have a backpack where you can put all sorts of things: a water bottle, some books, a sandwich, and even another smaller bag with your gym clothes. In R, a list is like that backpack. You can put different things in it, like numbers, words, or even other backpacks (lists). And just like you can take things out of your backpack one at a time, you can do the same with a list in R.
+Imagine you have a backpack where you can put all sorts of things, like a water bottle, some books, a sandwich, and even another smaller bag with your gym clothes. In R, a list is like that backpack. You can put different things in it, like numbers, words, or even other backpacks (lists). And just like you can take things out of your backpack one at a time, you can do the same with a list in R.
 
 ### Why Do We Need Lists?
 
-**Mix and Match:** You can have different types of things in a list. So if you're collecting different kinds of information, you can keep them all in one place.
+**Mix and Match.** You can have different types of things in a list. So if you're collecting different kinds of information, you can keep them all in one place.
 
-**Keep Things Organized:** Sometimes, you have stuff that belongs together, like a pair of socks. Lists let you keep things that belong together, close together.
+**Keep Things Organized.** Sometimes, you have stuff that belongs together, like a pair of socks. Lists let you keep things that belong together, close together.
 
-**They're Flexible:** You might have just a few things to carry one day, and a lot the next day. Lists can grow with you and can hold just a few things or lots of things, and it's easy to add or take away.
+**They're Flexible.** You might have just a few things to carry one day, and a lot the next day. Lists can grow with you and can hold just a few things or lots of things, and it's easy to add or take away.
 
-**They Remember:** In a list, each spot has a name, like a pocket in your backpack. You can find what you need by remembering the pocket's name, so you don't have to dig through everything.
+**They Remember.** In a list, each spot has a name, like a pocket in your backpack. You can find what you need by remembering the pocket's name, so you don't have to dig through everything.
 
-In simple terms:
 Let's say you're going on a treasure hunt, and you have a map, a compass, some snacks, and a camera to take pictures of the treasure. You put all these in your backpack. In R, you would put all these into a list, and when you want to use your camera, you just say "Hey list, give me the camera!" and you're ready to snap photos.
 
 ### Creating Lists
 
-To create a list, you can use the list() function. Here's an example:
+To create a list, you can use the list() function. Here's an example.
 
 
 Notice that in the list we can add different types of data for example in the above example we added characters, numeric and logical data
@@ -315,8 +314,8 @@ my_list$data <- NULL
 ### Nested Lists
 Lists can contain other lists. This allows for the creation of complex structures known as nested lists.
 
-Going back to the backpack analogy: a nested list is like a backpack
-with a smaller bag inside it, which itself has its own pockets:
+Going back to the backpack analogy, a nested list is like a backpack
+with a smaller bag inside it, which itself has its own pockets.
 
 ```{mermaid}
 flowchart TD
@@ -352,9 +351,9 @@ Lists are an incredibly versatile and important data structure in R. They can st
 4. Create a nested list 
 5. Access one of the inner list's elements 
 
-:::{.callout-tip collapse="true" title="Exercise 6: Click to see solution"}
+:::{.callout-tip collapse="true" title="Exercise 6, click to see solution"}
 
-Step 1: Create a List
+Step 1. Create a List
 
 ```{r}
 # Create a list with a numeric vector, a character vector, and a logical vector
@@ -367,7 +366,7 @@ my_list <- list(
 ```
 
 
-Step 2: Access and Modify the Second Element of the List
+Step 2. Access and Modify the Second Element of the List
 ```{r}
 # Modify the second element of the list
 my_list$character_vector <- c("grape", "watermelon", "kiwi")
@@ -375,15 +374,15 @@ my_list$character_vector <- c("grape", "watermelon", "kiwi")
 ```
 
 
-Step 3: Add a New Boolean Element to the List
-To add a new boolean element (TRUE or FALSE), you can simply assign it to a new element in the list:
+Step 3. Add a New Boolean Element to the List
+To add a new boolean element (TRUE or FALSE), you can simply assign it to a new element in the list.
 ```{r}
 # Add a new boolean element to the list
 my_list$new_boolean <- TRUE
 ```
 
-Step 4: Create a Nested List and Access an Element
-A nested list is a list within a list. Here's how you can create one and then access an element from the inner list:
+Step 4. Create a Nested List and Access an Element
+A nested list is a list within a list. Here's how you can create one and then access an element from the inner list.
 ```{r}
 # Create a nested list
 my_list$nested_list <- list(
@@ -392,7 +391,7 @@ my_list$nested_list <- list(
 )
 ```
 
-Step 5: Access inner elements
+Step 5. Access inner elements
 ```{r}
 # Access the first element of the inner numeric vector of the nested list
 inner_element <- my_list$nested_list$inner_numeric[1]
@@ -412,24 +411,23 @@ print(inner_element)
 
 ## Summary & Self-Check
 
-**Key takeaways:**
+**Main points**
 
--   A **data frame** stores tabular data: each **column** is a variable
+-   A **data frame** stores tabular data. Each **column** is a variable
     (its own type), and each **row** is one observation.
--   `$` and `[[ ]]` extract a single column's values; `[ ]` (e.g.
+-   `$` and `[[ ]]` extract a single column's values, while `[ ]` (e.g.
     `students["Name"]`) keeps the result as a data frame.
--   Add a column with `df$new_col <- ...`; remove one with
+-   Add a column with `df$new_col <- ...` and remove one with
     `df$col <- NULL` (this cannot be undone).
--   `subset(df, condition)` filters rows -- remember `==` for
+-   `subset(df, condition)` filters rows. Remember `==` for
     comparison, not `=`.
 -   A **list** (created with `list()`) can hold elements of different
     types and sizes, including other lists (a *nested list*). Access
     elements with `[[ ]]` (by position) or `$` (by name).
 
-**Check your understanding:**
+**Check your understanding**
 
-Which operator extracts a single column from a data frame as a vector
-of values -- `students$Name` or `students["Name"]`?
+Which operator extracts a single column from a data frame as a vector of values, `students$Name` or `students["Name"]`?
 `r mcq(c(answer = "students$Name", "students[\"Name\"]"))`
 
 If `students$Age <- NULL` has been run, what happens to the `Age`
@@ -439,7 +437,7 @@ After running
 `biology_students <- subset(students, Major == "Biology")`, what type
 of object is `biology_students`? `r fitb(c("data frame", "data.frame", "dataframe"), ignore_case = TRUE)`
 
-**What's next:** Continue to [Packages and
+**What's next.** Continue to [Packages and
 Libraries](packages-libraries.qmd), where you'll install and load extra
 tools that make working with data frames like `fruits` even easier.
 

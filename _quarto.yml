@@ -4,6 +4,7 @@ project:
 book:
   title: "Getting Started with R"
   subtitle: "An Introduction to R and RStudio for beginners"
+  site-url: "https://sufyansuleman.github.io/R_basic/"
   author:
     - name: "Sufyan Suleman"
       affiliation: "Novo Nordisk Foundation Center for Basic Metabolic Research, University of Copenhagen Denmark"
@@ -37,6 +38,7 @@ book:
     center:
       - text: "License: CC BY 4.0"
         href: LICENSE.html
+    right: '<span id="visitor-count"></span>'
 
 bibliography:
   - includes/references.bib
