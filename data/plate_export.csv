@@ -1,0 +1,9 @@
+Plate reader export;;
+Date 2024-05-14;;
+well;treatment;absorbance
+A1;Control;1,25
+A2;Control;1,31
+B1;Low;0,98
+B2;Low;n.d.
+C1;High;0,42
+C2;High;0,39
