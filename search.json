@@ -14,7 +14,7 @@
     "href": "index.html#how-to-use-this-course",
     "title": "Getting Started with R",
     "section": "How to Use This Course",
-    "text": "How to Use This Course\nThis is a self-paced course with no instructor, no fixed schedule and no deadline. You decide when to start, when to pause, and when to continue. Most learners complete Part 1 in roughly 8-11 hours, but take whatever pace feels comfortable. Little and often (e.g. one session a day) tends to work better than cramming.\n\nThe course at a glance\nThe course has two parts. Part 1, R for Beginners has 10 sessions in 3 modules, and it is a complete course on its own. Part 2, R for Your Research builds on it. We are writing Part 2 now and add new sessions as they are ready. Head to the Course Roadmap for the full breakdown, time estimates, and a few suggested pacing plans.\n\nModule 1, Getting Started. Install R and RStudio, set up a project and a Quarto workbook, and learn the basic building blocks of the language.\nModule 2, Working with Data. Store and manipulate data using vectors, factors, data frames, and lists, and learn how to extend R with packages and find help.\nModule 3, Data in Action. Import real data, clean and summarise it, plot it, and bring it all together in a mini project.\nPart 2, R for Your Research. Set up, clean and check data from your own experiments, and put tables together. More topics will follow.\n\n\n\nWhat every session looks like\nEvery session follows the same pattern, so you always know what to expect.\n\nSession Overview. A box at the top telling you the estimated time, what you’ll be able to do by the end, and what you should already know before starting.\nLesson content. Explanations, analogies, and code examples you can follow along with in RStudio.\n“Try it yourself” prompts. Small, ungraded tweaks to try immediately after an example, before moving on.\nExercises. Numbered practice tasks with a click-to-reveal solution, so you can attempt them yourself first.\nSummary & Self-Check. A recap of the key points plus a couple of short self-check questions to confirm the ideas have landed, finishing with a link to what’s next.\n\n\n\nTips for learning on your own\n\n\n\n\n\n\nTip\n\n\n\n\nType the code yourself rather than copy-pasting. It builds muscle memory and helps errors stick in your memory too.\nAttempt exercises before checking the solution. Getting it “wrong” first is part of how you learn.\nUse the self-check questions at the end of each session as a signal. If something doesn’t click, re-read that section before moving on.\nDon’t panic about errors. They’re a normal part of coding. The Troubleshooting & FAQ appendix covers the errors beginners hit most often.\nLook up unfamiliar terms in the Glossary at any time. You don’t need to memorise definitions before moving on.\nStill stuck? The R community is large and friendly. See Community and Support in the first session.",
+    "text": "How to Use This Course\nThis is a self-paced course with no instructor, no fixed schedule and no deadline. You decide when to start, when to pause, and when to continue. Most learners complete Part 1 in roughly 8-11 hours, but take whatever pace feels comfortable. Little and often (e.g. one session a day) tends to work better than cramming.\n\nThe course at a glance\nThe course has two parts. Part 1, R for Beginners has 10 sessions in 3 modules, and it is a complete course on its own. Part 2, R for Your Research builds on it. We are writing Part 2 now and add new sessions as they are ready. Head to the Course Roadmap for the full breakdown, time estimates, and a few suggested pacing plans.\n\nModule 1, Getting Started. Install R and RStudio, set up a project and a Quarto workbook, and learn the basic building blocks of the language.\nModule 2, Working with Data. Store and manipulate data using vectors, factors, data frames, and lists, and learn how to extend R with packages and find help.\nModule 3, Data in Action. Import real data, clean and summarise it, plot it, and bring it all together in a mini project.\nPart 2, R for Your Research. Set up, clean and check data from your own experiments, put tables together and make figures for papers. More topics will follow.\n\n\n\nWhat every session looks like\nEvery session follows the same pattern, so you always know what to expect.\n\nSession Overview. A box at the top telling you the estimated time, what you’ll be able to do by the end, and what you should already know before starting.\nLesson content. Explanations, analogies, and code examples you can follow along with in RStudio.\n“Try it yourself” prompts. Small, ungraded tweaks to try immediately after an example, before moving on.\nExercises. Numbered practice tasks with a click-to-reveal solution, so you can attempt them yourself first.\nSummary & Self-Check. A recap of the key points plus a couple of short self-check questions to confirm the ideas have landed, finishing with a link to what’s next.\n\n\n\nTips for learning on your own\n\n\n\n\n\n\nTip\n\n\n\n\nType the code yourself rather than copy-pasting. It builds muscle memory and helps errors stick in your memory too.\nAttempt exercises before checking the solution. Getting it “wrong” first is part of how you learn.\nUse the self-check questions at the end of each session as a signal. If something doesn’t click, re-read that section before moving on.\nDon’t panic about errors. They’re a normal part of coding. The Troubleshooting & FAQ appendix covers the errors beginners hit most often.\nLook up unfamiliar terms in the Glossary at any time. You don’t need to memorise definitions before moving on.\nStill stuck? The R community is large and friendly. See Community and Support in the first session.",
     "crumbs": [
       "Course Overview"
     ]
@@ -98,7 +98,7 @@
     "href": "programme/roadmap.html#part-2-r-for-your-research",
     "title": "Course Roadmap",
     "section": "Part 2, R for Your Research",
-    "text": "Part 2, R for Your Research\nYou can stop after Part 1 and have a complete beginner course. Part 2 is for those who want to use R in a research project. We add new sessions as they are ready.\n\n\n\n#\nSession\nEstimated time\nWhat you’ll be able to do\n\n\n\n\n11\nOrganising Research Data\n~60 min\nSet up good spreadsheets, clean a messy Excel file with code, and check your data.\n\n\n12\nReshaping and Joining Data\n~60 min\nJoin tables by ID, change between wide and long data, and analyse a plate layout.",
+    "text": "Part 2, R for Your Research\nYou can stop after Part 1 and have a complete beginner course. Part 2 is for those who want to use R in a research project. We add new sessions as they are ready.\n\n\n\n#\nSession\nEstimated time\nWhat you’ll be able to do\n\n\n\n\n11\nOrganising Research Data\n~60 min\nSet up good spreadsheets, clean a messy Excel file with code, and check your data.\n\n\n12\nReshaping and Joining Data\n~60 min\nJoin tables by ID, change between wide and long data, and analyse a plate layout.\n\n\n13\nPlots for Papers\n~75 min\nChoose the right error bars, combine plots, and save figures for a journal.",
     "crumbs": [
       "Course Roadmap",
       "Course Roadmap"
@@ -1253,10 +1253,120 @@
     "href": "sessions/reshape-join.html#summary-self-check",
     "title": "12  Reshaping and Joining Data",
     "section": "12.7 Summary & Self-Check",
-    "text": "12.7 Summary & Self-Check\nMain points\n\nA key is a column that connects two tables, such as a sample ID.\nleft_join() keeps all the rows in the first table and adds columns from the second.\nUse anti_join() to find rows with no match, and relationship to make R check for IDs that are there twice.\nLong data has one row for each measurement. Most plots and analyses in R need it.\npivot_longer() makes data long and pivot_wider() makes it wide.\nCount the rows before and after.\n\nCheck your understanding\nYou have a table with measurements and want to add the genotype from another table. Which function do you use? bind_rows()left_join()pivot_longer()anti_join()\nWhich function shows the samples that have no measurement? full_join()inner_join()anti_join()pivot_wider()\nA wide table has 10 patients and 3 visits, with one column for each visit. How many rows does the long table have? \nTrue or false? If a join gives no error, the result is correct. TRUEFALSE\nWhat’s next. The next session is about making plots for papers. It is being written and will be added here soon.",
+    "text": "12.7 Summary & Self-Check\nMain points\n\nA key is a column that connects two tables, such as a sample ID.\nleft_join() keeps all the rows in the first table and adds columns from the second.\nUse anti_join() to find rows with no match, and relationship to make R check for IDs that are there twice.\nLong data has one row for each measurement. Most plots and analyses in R need it.\npivot_longer() makes data long and pivot_wider() makes it wide.\nCount the rows before and after.\n\nCheck your understanding\nYou have a table with measurements and want to add the genotype from another table. Which function do you use? bind_rows()left_join()pivot_longer()anti_join()\nWhich function shows the samples that have no measurement? full_join()inner_join()anti_join()pivot_wider()\nA wide table has 10 patients and 3 visits, with one column for each visit. How many rows does the long table have? \nTrue or false? If a join gives no error, the result is correct. TRUEFALSE\nWhat’s next. Continue to Plots for Papers, where you make figures that are ready for a journal.",
     "crumbs": [
       "Part 2, R for Your Research",
       "<span class='chapter-number'>12</span>  <span class='chapter-title'>Reshaping and Joining Data</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/paper-plots.html",
+    "href": "sessions/paper-plots.html",
+    "title": "13  Plots for Papers",
+    "section": "",
+    "text": "13.1 Error Bars\nWe use PlantGrowth, which comes with R. It has the dried weight of plants from a control group and two treatments, with 10 plants in each. First give the groups names that a reader understands.\nlabels gives each level a new name, in the same order as levels.\nAn error bar can show three different things. They look the same in a plot, so you must always write which one you use.\nThe SE is the SD divided by the square root of the number of samples. The 95% CI is about two SEs on each side of the mean, and more than that when you have few samples. qt() gives the exact number.\nplant_summary &lt;- plants |&gt;\n  group_by(group) |&gt;\n  summarise(\n    n = n(),\n    mean = mean(weight),\n    sd = sd(weight),\n    se = sd / sqrt(n),\n    ci = qt(0.975, df = n - 1) * se\n  )\n\nplant_summary\n\n# A tibble: 3 × 6\n  group           n  mean    sd    se    ci\n  &lt;fct&gt;       &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;\n1 Control        10  5.03 0.583 0.184 0.417\n2 Treatment 1    10  4.66 0.794 0.251 0.568\n3 Treatment 2    10  5.53 0.443 0.140 0.317\nHere is the same data with each kind of error bar.\nThe SE bars are the shortest, so they make the result look most certain. This is why some people choose them, and why a reader needs to know which one you used.",
+    "crumbs": [
+      "Part 2, R for Your Research",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Plots for Papers</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/paper-plots.html#error-bars",
+    "href": "sessions/paper-plots.html#error-bars",
+    "title": "13  Plots for Papers",
+    "section": "",
+    "text": "Error bar\nWhat it tells the reader\nWhen to use it\n\n\n\n\nSD, standard deviation\nHow much the samples differ from each other\nTo describe your samples\n\n\nSE, standard error\nHow precise the mean is\nOften used, but easy to misunderstand\n\n\n95% CI, confidence interval\nA range of values for the true mean that fit well with your data\nTo compare groups\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nImportant\n\n\n\nDon’t judge a difference by looking at the bars. If two 95% confidence intervals don’t overlap, the groups are different at the 5% level. If they do overlap a little, the groups can still be different. Use a test or a confidence interval for the difference. You will learn this in the statistics sessions.",
+    "crumbs": [
+      "Part 2, R for Your Research",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Plots for Papers</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/paper-plots.html#show-the-data-and-the-summary",
+    "href": "sessions/paper-plots.html#show-the-data-and-the-summary",
+    "title": "13  Plots for Papers",
+    "section": "13.2 Show the Data and the Summary",
+    "text": "13.2 Show the Data and the Summary\nThe best plot shows both. The small points are the plants. The large point is the mean, and the line is the 95% CI.\n\nggplot(plants, aes(x = group, y = weight)) +\n  geom_jitter(width = 0.08, height = 0, color = \"grey60\") +\n  geom_pointrange(\n    data = plant_summary,\n    aes(y = mean, ymin = mean - ci, ymax = mean + ci),\n    position = position_nudge(x = 0.25)\n  ) +\n  labs(x = NULL, y = \"Dried weight\") +\n  theme_classic()\n\n\n\n\n\n\n\n\n\ngeom_pointrange() draws a point with a line. It uses its own data, the summary table.\nposition_nudge() moves the mean a little to the side, so it doesn’t cover the plants.\nx = NULL removes the axis title. The names of the groups say enough.\n\nThe help page for PlantGrowth doesn’t give the unit. In your own figure, always write it, for example Dried weight (g).\n\n13.2.1 Why Not a Bar Plot?\nA bar with an error bar is common in biology, but it hides a lot.\n\nYou can’t see how many samples there are.\nYou can’t see if one sample is very different from the others.\nVery different data can give the same bar.\n\nIf you do use bars, for example for counts, the axis must start at 0. The reader compares the length of the bars, so cutting the axis is misleading. With points, the axis doesn’t have to start at 0.",
+    "crumbs": [
+      "Part 2, R for Your Research",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Plots for Papers</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/paper-plots.html#one-style-for-all-your-figures",
+    "href": "sessions/paper-plots.html#one-style-for-all-your-figures",
+    "title": "13  Plots for Papers",
+    "section": "13.3 One Style for All Your Figures",
+    "text": "13.3 One Style for All Your Figures\nFigures in a paper should look like they belong together. Save your style once and add it to every plot.\n\npaper_theme &lt;- theme_classic(base_size = 9) +\n  theme(\n    axis.text = element_text(color = \"black\"),\n    legend.position = \"top\",\n    plot.tag = element_text(face = \"bold\")\n  )\n\nbase_size is the size of the text in points. Most journals want text between 6 and 9 points in the printed figure.\n\n13.3.1 Colors Everyone Can Read\nAbout 1 in 12 men and 1 in 200 women have reduced color vision, and red and green are the most common problem. Some of your readers will be among them.\n\nDon’t use red and green to show a contrast.\nUse a palette made for this, such as Okabe-Ito.\nAlso use shape, line type or a label, so color isn’t the only difference.\nUse the same color for the same group in all your figures.\n\n\ngroup_colors &lt;- c(\"Control\" = \"#000000\",\n                  \"Treatment 1\" = \"#E69F00\",\n                  \"Treatment 2\" = \"#0072B2\")\n\nThese are three colors from the Okabe-Ito palette. With the names in the vector, each group always gets the same color.",
+    "crumbs": [
+      "Part 2, R for Your Research",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Plots for Papers</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/paper-plots.html#several-plots-in-one-figure",
+    "href": "sessions/paper-plots.html#several-plots-in-one-figure",
+    "title": "13  Plots for Papers",
+    "section": "13.4 Several Plots in One Figure",
+    "text": "13.4 Several Plots in One Figure\nGive each plot a name.\n\nplot_a &lt;- ggplot(plants, aes(x = group, y = weight, color = group)) +\n  geom_jitter(width = 0.08, height = 0, alpha = 0.5, size = 1) +\n  geom_pointrange(\n    data = plant_summary,\n    aes(y = mean, ymin = mean - ci, ymax = mean + ci),\n    position = position_nudge(x = 0.25), size = 0.3\n  ) +\n  scale_color_manual(values = group_colors) +\n  scale_x_discrete(labels = c(\"Control\", \"Tr. 1\", \"Tr. 2\")) +\n  labs(x = NULL, y = \"Dried weight\") +\n  paper_theme +\n  theme(legend.position = \"none\")\n\nplot_b &lt;- ggplot(plants, aes(x = weight, color = group, linetype = group)) +\n  stat_ecdf() +\n  scale_color_manual(values = group_colors) +\n  labs(x = \"Dried weight\", y = \"Proportion of plants\",\n       color = NULL, linetype = NULL) +\n  paper_theme\n\nstat_ecdf() draws a line that goes up one step for each plant. It shows how many of the plants weigh less than a given value.\nWith patchwork you put plots together with +. plot_annotation() adds the letters.\n\nfigure_1 &lt;- plot_a + plot_b +\n  plot_annotation(tag_levels = \"A\")\n\nfigure_1\n\n\n\n\n\n\n\n\n\nplot_a + plot_b puts them next to each other.\nplot_a / plot_b puts one above the other.\n(plot_a + plot_b) / plot_c puts two on top and one below.",
+    "crumbs": [
+      "Part 2, R for Your Research",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Plots for Papers</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/paper-plots.html#save-it-for-a-journal",
+    "href": "sessions/paper-plots.html#save-it-for-a-journal",
+    "title": "13  Plots for Papers",
+    "section": "13.5 Save It for a Journal",
+    "text": "13.5 Save It for a Journal\nLook at the author guidelines of the journal before you start. They tell you the width, the file type and the smallest text. These are common values.\n\n\n\n\n\n\n\nWhat\nCommon value\n\n\n\n\nWidth, one column\n85 to 90 mm\n\n\nWidth, two columns\n170 to 180 mm\n\n\nText size\n6 to 9 points\n\n\nResolution for PNG or TIFF\n300 dpi for photos, 600 dpi or more for plots\n\n\nFile type\nPDF or EPS for plots, TIFF for photos\n\n\n\n\nggsave(\"results/figure_1.pdf\", figure_1,\n       width = 170, height = 75, units = \"mm\")\n\nggsave(\"results/figure_1.tiff\", figure_1,\n       width = 170, height = 75, units = \"mm\",\n       dpi = 600, compression = \"lzw\")\n\nA PDF is a vector file. It stores lines and text, so it is sharp at any size, and you can edit it in a program such as Inkscape or Illustrator. PNG and TIFF are made of dots and get blurred if you make them larger.\n\n\n\n\n\n\nTip\n\n\n\nMake the figure in its final size from the start. If you make it large and shrink it later, the text becomes too small to read. Open the saved file at 100% to check.",
+    "crumbs": [
+      "Part 2, R for Your Research",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Plots for Papers</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/paper-plots.html#write-the-figure-legend",
+    "href": "sessions/paper-plots.html#write-the-figure-legend",
+    "title": "13  Plots for Papers",
+    "section": "13.6 Write the Figure Legend",
+    "text": "13.6 Write the Figure Legend\nA reader should understand the figure without reading the rest of the paper. Say what is shown, the number of samples, what the points are, and what the error bars are.\n\nFigure 1. Dried weight of plants after two treatments. (A) Each small point is one plant (n = 10 in each group). Large points show the mean and lines show the 95% confidence interval. (B) Cumulative distribution of the weights. Tr., treatment.\n\nSay what n counts. Ten plants are 10 samples. One plant measured ten times is still one sample.\n\n\n\n\n\n\nWarningCommon Mistakes\n\n\n\n\nNot saying what the error bars are. “Mean ± error” tells the reader nothing. Write SD, SE or 95% CI.\nn that counts repeated measurements. Three readings of the same tube are not three samples.\nTaking a screenshot of the plot. It is blurred in print. Use ggsave().\nChanging data points in a drawing program. You can move labels, but never the data.\nShowing only the best experiment. Show all of them, or say how you chose.\nThe results folder doesn’t exist. Create it before you use ggsave().",
+    "crumbs": [
+      "Part 2, R for Your Research",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Plots for Papers</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/paper-plots.html#exercise-14",
+    "href": "sessions/paper-plots.html#exercise-14",
+    "title": "13  Plots for Papers",
+    "section": "13.7 Exercise 14",
+    "text": "13.7 Exercise 14\nMake a figure for a paper from ToothGrowth, which you used in Basic Data Visualization. Sixty guinea pigs got one of three doses of vitamin C, as orange juice (OJ) or ascorbic acid (VC).\n\nGive supp the names Orange juice and Ascorbic acid.\nMake a summary table with n, the mean and the 95% CI for each combination of supp and dose.\nPlot the mean and the 95% CI against the dose, with a line for each supplement. Use different colors and shapes.\nUse paper_theme and write good axis titles.\nSave the figure as a PDF that fits in one column.\nWrite the legend.\n\n\n\n\n\n\n\nTipExercise 14, click to see solution\n\n\n\n\n\n\n# 1\ntooth &lt;- ToothGrowth |&gt;\n  mutate(supp = factor(supp, levels = c(\"OJ\", \"VC\"),\n                       labels = c(\"Orange juice\", \"Ascorbic acid\")))\n\n# 2\ntooth_summary &lt;- tooth |&gt;\n  group_by(supp, dose) |&gt;\n  summarise(\n    n = n(),\n    mean = mean(len),\n    ci = qt(0.975, df = n - 1) * sd(len) / sqrt(n),\n    .groups = \"drop\"\n  )\ntooth_summary\n\n# A tibble: 6 × 5\n  supp           dose     n  mean    ci\n  &lt;fct&gt;         &lt;dbl&gt; &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt;\n1 Orange juice    0.5    10 13.2   3.19\n2 Orange juice    1      10 22.7   2.80\n3 Orange juice    2      10 26.1   1.90\n4 Ascorbic acid   0.5    10  7.98  1.96\n5 Ascorbic acid   1      10 16.8   1.80\n6 Ascorbic acid   2      10 26.1   3.43\n\n# 3 and 4\ntooth_plot &lt;- ggplot(tooth_summary,\n                     aes(x = dose, y = mean, color = supp, shape = supp)) +\n  geom_line(position = position_dodge(width = 0.08)) +\n  geom_pointrange(aes(ymin = mean - ci, ymax = mean + ci),\n                  position = position_dodge(width = 0.08), size = 0.4) +\n  scale_color_manual(values = c(\"Orange juice\" = \"#E69F00\",\n                                \"Ascorbic acid\" = \"#0072B2\")) +\n  labs(x = \"Vitamin C (mg per day)\", y = \"Cell length\",\n       color = NULL, shape = NULL) +\n  paper_theme\n\ntooth_plot\n\n\n\n\n\n\n\n\n\n# 5\nggsave(\"results/figure_2.pdf\", tooth_plot,\n       width = 85, height = 80, units = \"mm\")\n\n\nFigure 2. Vitamin C and the length of tooth cells in guinea pigs. Animals got vitamin C as orange juice or as ascorbic acid. Points show the mean and lines show the 95% confidence interval (n = 10 animals in each group, 60 in total).\n\nposition_dodge() moves the two groups a little apart, so the error bars don’t cover each other.",
+    "crumbs": [
+      "Part 2, R for Your Research",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Plots for Papers</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/paper-plots.html#checklist-for-a-figure",
+    "href": "sessions/paper-plots.html#checklist-for-a-figure",
+    "title": "13  Plots for Papers",
+    "section": "13.8 Checklist for a Figure",
+    "text": "13.8 Checklist for a Figure\n\nThe data points are shown, or there is a good reason not to.\nThe axes have titles and units.\nThe legend says what the error bars are and what n counts.\nThe colors work for people with reduced color vision.\nThe same group has the same color in every figure.\nBars start at 0.\nThe text can be read in the final size.\nThe size and file type follow the author guidelines.\nThe code that made the figure is saved.",
+    "crumbs": [
+      "Part 2, R for Your Research",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Plots for Papers</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/paper-plots.html#summary-self-check",
+    "href": "sessions/paper-plots.html#summary-self-check",
+    "title": "13  Plots for Papers",
+    "section": "13.9 Summary & Self-Check",
+    "text": "13.9 Summary & Self-Check\nMain points\n\nSD shows how much the samples differ. SE and the 95% CI show how precise the mean is. Always write which one you use.\nShow the data points together with the summary.\nSave your theme and colors once and use them in all your figures.\npatchwork puts plots together in one figure.\nSave figures with ggsave() in their final size, as PDF if you can.\n\nCheck your understanding\nYou want to show how much the patients in your study differ from each other. Which error bar do you use? SDSE95% CI\nYou measure each of 5 mice three times. What is n? \nWhich file type stays sharp at any size? PNGTIFFPDFJPEG\nTrue or false? If two 95% confidence intervals overlap a little, there is no difference between the groups. TRUEFALSE\nWhat’s next. The next session is the first about statistics. It is being written and will be added here soon.",
+    "crumbs": [
+      "Part 2, R for Your Research",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Plots for Papers</span>"
     ]
   },
   {
