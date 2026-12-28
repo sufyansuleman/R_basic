@@ -15,6 +15,11 @@ through a session, check here first.
     See [Packages and Getting
     Help](../sessions/packages-libraries.qmd).
 
+**Data dictionary**
+:   A small table that explains every column in a dataset, with units and
+    allowed values. See [Organising Research
+    Data](../sessions/research-data.qmd).
+
 **Data frame**
 :   A table-like data structure where each column is a variable (and
     can be a different type) and each row is an observation, similar

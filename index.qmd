@@ -13,14 +13,16 @@ expression, patient data, plant growth and penguins in Antarctica.
 
 This is a **self-paced course** with no instructor, no fixed
 schedule and no deadline. You decide when to start, when to pause, and
-when to continue. Most learners complete the whole course in roughly
+when to continue. Most learners complete Part 1 in roughly
 **8-11 hours**, but take whatever pace feels comfortable. Little and
 often (e.g. one session a day) tends to work better than cramming.
 
 ### The course at a glance
 
-The course is organised into **3 modules** made up of **10 sessions**.
-Head to the [Course Roadmap](programme/roadmap.qmd) for the full
+The course has two parts. **Part 1, R for Beginners** has **10 sessions** in
+**3 modules**, and it is a complete course on its own. **Part 2, R for Your
+Research** builds on it. We are writing Part 2 now and add new sessions as they
+are ready. Head to the [Course Roadmap](programme/roadmap.qmd) for the full
 breakdown, time estimates, and a few suggested pacing plans.
 
 -   **Module 1, Getting Started.** Install R and RStudio, set up a
@@ -31,6 +33,8 @@ breakdown, time estimates, and a few suggested pacing plans.
     with packages and find help.
 -   **Module 3, Data in Action.** Import real data, clean and summarise
     it, plot it, and bring it all together in a mini project.
+-   **Part 2, R for Your Research.** Set up, clean and check data from your
+    own experiments. More topics will follow.
 
 ### What every session looks like
 

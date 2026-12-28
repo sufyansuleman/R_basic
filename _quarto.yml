@@ -15,7 +15,7 @@ book:
   - part: "Course Roadmap"
     chapters:
     - programme/roadmap.qmd
-  - part: "Sessions"
+  - part: "Part 1, R for Beginners"
     chapters:
     - sessions/introduction.qmd
     - sessions/projects-quarto.qmd
@@ -27,6 +27,9 @@ book:
     - sessions/data-wrangling.qmd
     - sessions/basic-visualization.qmd
     - sessions/mini-project.qmd
+  - part: "Part 2, R for Your Research"
+    chapters:
+    - sessions/research-data.qmd
 
   appendices:
     - LICENSE.md

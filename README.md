@@ -12,7 +12,7 @@ installing R to turning a raw data file into a finished report.
 
 ## About
 
-This course is organised into **3 modules** made up of **10 sessions**,
+Part 1 is organised into **3 modules** made up of **10 sessions**,
 designed to be worked through independently at your own pace (roughly
 8-11 hours in total). Each session follows the same pattern, with a short
 "Session Overview" with learning goals and a time estimate, worked
@@ -27,6 +27,7 @@ and suggested pacing options.
 | **1 - Getting Started** | [Overview of R and RStudio](sessions/introduction.qmd), [Projects and Quarto](sessions/projects-quarto.qmd), [Basic R Syntax and Operations](sessions/basic-syntax.qmd) |
 | **2 - Working with Data** | [Vectors and Factors](sessions/vectors.qmd), [Data Frames and Lists](sessions/df-lists.qmd), [Packages and Getting Help](sessions/packages-libraries.qmd) |
 | **3 - Data in Action** | [Importing Data](sessions/basic-import.qmd), [Data Wrangling with dplyr](sessions/data-wrangling.qmd), [Data Visualization](sessions/basic-visualization.qmd), [Mini Project](sessions/mini-project.qmd) |
+| **Part 2 - R for Your Research** (in progress) | [Organising Research Data](sessions/research-data.qmd) |
 
 Additional reference material is available in the appendices.
 [Glossary](appendix/glossary.qmd),
@@ -42,7 +43,8 @@ Additional reference material is available in the appendices.
    ```r
    install.packages(c(
      "here", "tidyverse", "dplyr", "ggplot2", "readr",
-     "usethis", "webexercises", "plotly", "knitr", "rmarkdown"
+     "usethis", "webexercises", "plotly", "knitr", "rmarkdown",
+     "readxl", "janitor"
    ))
    ```
 
@@ -61,7 +63,7 @@ The rendered site is written to `_book/`.
 
 | Path | Description |
 | --- | --- |
-| `sessions/` | The 10 course session files (`.qmd`) |
+| `sessions/` | The course session files (`.qmd`) |
 | `programme/` | Course roadmap |
 | `appendix/` | Glossary, troubleshooting, reflection, references, acknowledgements |
 | `includes/` | Shared assets (bibliography, CSL style, webexercises CSS/JS) |

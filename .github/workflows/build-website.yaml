@@ -40,6 +40,8 @@ jobs:
             any::plotly
             any::knitr
             any::rmarkdown
+            any::readxl
+            any::janitor
 
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2

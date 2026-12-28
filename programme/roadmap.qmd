@@ -28,7 +28,12 @@ flowchart TD
         S7["7. Data Import"] --> S8["8. Data Wrangling"] --> S9["9. Visualization"] --> S10["10. Mini Project"]
     end
 
-    M3 --> Finish(["You're done!"])
+    M3 --> M4
+
+    subgraph M4["Part 2, R for Your Research"]
+        direction LR
+        S11["11. Organising Research Data"] --> S12["More sessions coming"]
+    end
 ```
 
 ::: callout-tip
@@ -69,10 +74,20 @@ session assumes you already have open.
 
 **Module 3 reflection checkpoint** [Pause & Reflect after Module 3](../appendix/reflection.qmd#reflect-module-3)
 
+## Part 2, R for Your Research
+
+You can stop after Part 1 and have a complete beginner course. Part 2 is for
+those who want to use R in a research project. We add new sessions as they are
+ready.
+
+| # | Session | Estimated time | What you'll be able to do |
+|---|---------|:---:|---|
+| 11 | [Organising Research Data](../sessions/research-data.qmd) | ~60 min | Set up good spreadsheets, clean a messy Excel file with code, and check your data. |
+
 ## Pacing Ideas
 
 The estimates above (~8 hours total) cover reading and following along.
-Add extra time for exercises and the self-check questions. Most learners spend **8-11 hours** on the whole course. Here are some ways to spread that out.
+Add extra time for exercises and the self-check questions. Most learners spend **8-11 hours** on Part 1. Here are some ways to spread that out.
 
 ::: {.callout-note title="Pick a pace that suits you"}
 -   **Sprint.** Two focused days, e.g. Module 1 + 2 on day one, Module

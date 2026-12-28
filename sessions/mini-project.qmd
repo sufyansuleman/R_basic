@@ -394,8 +394,7 @@ True or false? You should fix mistakes directly in the raw data file.
 In the first plot the line went down, but in each species it went up. What
 had we left out? `r mcq(c("Body mass", "The year", answer = "The species", "The missing values"))`
 
-**What's next.** Congratulations, you've completed all 10 sessions! Take a
-few minutes for [Pause &
-Reflect](../appendix/reflection.qmd#reflect-module-3). To learn more, read
-[R for Data Science](https://r4ds.hadley.nz), a free online book that
-continues where this course ends.
+**What's next.** Congratulations, you've completed Part 1! Take a few minutes for
+[Pause & Reflect](../appendix/reflection.qmd#reflect-module-3). Then continue to
+[Organising Research Data](research-data.qmd), the first session of Part 2,
+where you learn to work with your own research data.
