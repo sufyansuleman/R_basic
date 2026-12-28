@@ -4,6 +4,11 @@ A quick reference for terms used throughout this course, in alphabetical
 order. If you come across a word you don't recognise while working
 through a session, check here first.
 
+**ANOVA**
+:   A test that compares the means of three or more groups at once.
+    See [Statistics 2, Choosing and Running
+    Tests](../sessions/stats-tests.qmd).
+
 **Confidence interval**
 :   A range around an estimate that shows how uncertain it is. In the
     long run, 95 of 100 such 95% intervals contain the true value.
@@ -49,6 +54,12 @@ through a session, check here first.
     stores its values as a fixed set of categories, called *levels*.
     See [Vectors and Factors](../sessions/vectors.qmd).
 
+**False discovery rate (FDR)**
+:   The expected share of false results among the findings you call
+    significant. It is used when you do many tests.
+    See [Statistics 2, Choosing and Running
+    Tests](../sessions/stats-tests.qmd).
+
 **Function**
 :   A reusable piece of code that performs a specific task, e.g.
     `c()`, `mean()`, or `read_csv()`. Functions take *arguments* (inputs)
@@ -93,6 +104,12 @@ through a session, check here first.
     [Packages and Getting
     Help](../sessions/packages-libraries.qmd).
 
+**Paired data**
+:   Two measurements that belong together, such as the same patient
+    before and after a treatment.
+    See [Statistics 2, Choosing and Running
+    Tests](../sessions/stats-tests.qmd).
+
 **Pipe**
 :   The operator `|>`. It takes the result on its left and gives it to the
     function on its right. See [Data Wrangling with
@@ -119,6 +136,12 @@ through a session, check here first.
 :   A file (`.qmd`) that holds text, code and results together. Render it
     to make a web page, PDF or Word file. See [Projects and
     Quarto](../sessions/projects-quarto.qmd).
+
+**Residual**
+:   The distance from a value to the value the model expects, such as
+    the mean of its group.
+    See [Statistics 2, Choosing and Running
+    Tests](../sessions/stats-tests.qmd).
 
 **Script**
 :   A plain-text file (`.R`) containing only R code, with no narrative

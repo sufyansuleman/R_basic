@@ -42,6 +42,7 @@ book:
     - sessions/reshape-join.qmd
     - sessions/paper-plots.qmd
     - sessions/stats-design.qmd
+    - sessions/stats-tests.qmd
 
   appendices:
     - LICENSE.md

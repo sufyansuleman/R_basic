@@ -456,5 +456,5 @@ Which one makes a confidence interval narrower?
 True or false? p = 0.01 means that there is a 1% chance that the result is wrong.
 `r torf(FALSE)`
 
-**What's next.** The next session is about choosing and running statistical tests.
-It is being written and will be added here soon.
+**What's next.** Continue to [Statistics 2, Choosing and Running
+Tests](stats-tests.qmd), where you learn which test fits your data.
