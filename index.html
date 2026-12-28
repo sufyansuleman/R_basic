@@ -8,7 +8,7 @@
 
 <meta name="author" content="Sufyan Suleman">
 <meta name="author" content="Asmat Ullah">
-<meta name="description" content="A free, self-paced R course for master’s students, PhD students and researchers in biology and health. Start from zero and learn to clean, plot and analyse your own data.">
+<meta name="description" content="A free, self-paced R course for master’s students, PhD students and researchers in biology and health. Start from zero and learn to read, clean and plot your own data.">
 
 <title>Getting Started with R</title>
 <style>
@@ -52,11 +52,11 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
+  "panel-placement": "end",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
@@ -83,10 +83,36 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="includes/webex.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://sufyansuleman.github.io/R_basic/"> 
+<span class="menu-text">1. Getting Started with R</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://sufyansuleman.github.io/R_analysis/"> 
+<span class="menu-text">2. Data Analysis with R</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://sufyansuleman.github.io/R_research/"> 
+<span class="menu-text">3. Research with R</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
   <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -95,26 +121,13 @@ ul.task-list li input[type="checkbox"] {
         <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Course Overview</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
     </div>
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-    <div class="sidebar-title mb-0 py-0">
-      <a href="./">Getting Started with R</a> 
-    </div>
-      </div>
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
-        </div>
-        </div>
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -126,7 +139,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Course Roadmap</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Start Here</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
@@ -140,7 +153,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Part 1, R for Beginners</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Module 1, Getting Started</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
@@ -161,6 +174,14 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Basic R Syntax and Operations</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Module 2, Working with Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./sessions/vectors.html" class="sidebar-item-text sidebar-link">
@@ -179,6 +200,14 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Packages and Getting Help</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Module 3, Data in Action</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./sessions/basic-import.html" class="sidebar-item-text sidebar-link">
@@ -207,110 +236,14 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-3-label">Part 2, R for Your Research</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./sessions/research-data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Organising Research Data</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./sessions/reshape-join.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Reshaping and Joining Data</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./sessions/paper-plots.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Plots for Papers</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./sessions/stats-design.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Statistics 1, Design and Estimates</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./sessions/stats-tests.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Statistics 2, Choosing and Running Tests</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./sessions/regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Regression</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./sessions/functions-loops.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Functions and Repeated Work</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./sessions/reproducible.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Reproducible Research</span></span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Case Studies</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./case-studies/epidemiology.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Epidemiology, Obesity and Diabetes</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Reference Pages</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./reference/which-test.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Which Test Should I Use?</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/cheat-sheet.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Cheat Sheet</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./reference/writing-results.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Write Up Your Results</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./LICENSE.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">LICENSE.html</span></span></a>
+  <a href="./appendix/license.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">License</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -358,13 +291,8 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#course-overview" id="toc-course-overview" class="nav-link active" data-scroll-target="#course-overview">Course Overview</a>
   <ul class="collapse">
   <li><a href="#where-should-you-start" id="toc-where-should-you-start" class="nav-link" data-scroll-target="#where-should-you-start">Where Should You Start?</a></li>
-  <li><a href="#how-the-course-is-built" id="toc-how-the-course-is-built" class="nav-link" data-scroll-target="#how-the-course-is-built">How the Course Is Built</a>
-  <ul class="collapse">
-  <li><a href="#part-1-r-for-beginners" id="toc-part-1-r-for-beginners" class="nav-link" data-scroll-target="#part-1-r-for-beginners">Part 1, R for Beginners</a></li>
-  <li><a href="#part-2-r-for-your-research" id="toc-part-2-r-for-your-research" class="nav-link" data-scroll-target="#part-2-r-for-your-research">Part 2, R for Your Research</a></li>
-  <li><a href="#case-studies" id="toc-case-studies" class="nav-link" data-scroll-target="#case-studies">Case Studies</a></li>
-  <li><a href="#reference-pages" id="toc-reference-pages" class="nav-link" data-scroll-target="#reference-pages">Reference Pages</a></li>
-  </ul></li>
+  <li><a href="#what-you-learn" id="toc-what-you-learn" class="nav-link" data-scroll-target="#what-you-learn">What You Learn</a></li>
+  <li><a href="#three-courses" id="toc-three-courses" class="nav-link" data-scroll-target="#three-courses">Three Courses</a></li>
   <li><a href="#what-a-session-looks-like" id="toc-what-a-session-looks-like" class="nav-link" data-scroll-target="#what-a-session-looks-like">What a Session Looks Like</a></li>
   <li><a href="#how-to-learn-on-your-own" id="toc-how-to-learn-on-your-own" class="nav-link" data-scroll-target="#how-to-learn-on-your-own">How to Learn on Your Own</a></li>
   <li><a href="#what-you-need" id="toc-what-you-need" class="nav-link" data-scroll-target="#what-you-need">What You Need</a></li>
@@ -385,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    A free, self-paced R course for master’s students, PhD students and researchers in biology and health. Start from zero and learn to clean, plot and analyse your own data.
+    A free, self-paced R course for master’s students, PhD students and researchers in biology and health. Start from zero and learn to read, clean and plot your own data.
   </div>
 </div>
 
@@ -425,7 +353,7 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="course-overview" class="level1 unnumbered">
 <h1 class="unnumbered">Course Overview</h1>
-<p>You don’t need any experience with programming. You start by installing R and writing your first lines of code. By the end you can clean the data from your own experiment, make figures for a paper and choose the right statistical test.</p>
+<p>You don’t need any experience with programming. You start by installing R and writing your first lines of code. By the end you can read a data file, clean it, summarise it, make plots and put everything in a report.</p>
 <p><a href="./sessions/introduction.html" class="btn btn-primary" role="button">Start with Session 1</a> <a href="./programme/roadmap.html" class="btn btn-outline-primary" role="button">See all the sessions</a></p>
 <section id="where-should-you-start" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="where-should-you-start">Where Should You Start?</h2>
@@ -447,45 +375,22 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td>I can use <code>dplyr</code> and <code>ggplot2</code>, and I have my own data</td>
-<td><a href="./sessions/research-data.html">Session 11, Organising Research Data</a></td>
+<td><a href="https://sufyansuleman.github.io/R_analysis/">Data Analysis with R</a>, the second course</td>
 </tr>
 <tr class="even">
-<td>I am planning an experiment</td>
-<td><a href="./sessions/stats-design.html">Session 14, Design and Estimates</a></td>
+<td>I need to choose a statistical test</td>
+<td><a href="https://sufyansuleman.github.io/R_analysis/reference/which-test.html">Which Test Should I Use?</a> in the second course</td>
 </tr>
 <tr class="odd">
-<td>I have data and need to choose a test</td>
-<td><a href="./sessions/stats-tests.html">Session 15, Choosing and Running Tests</a></td>
-</tr>
-<tr class="even">
-<td>I want to adjust for age, sex or other variables</td>
-<td><a href="./sessions/regression.html">Session 16, Regression</a></td>
-</tr>
-<tr class="odd">
-<td>I work with a cohort, a register or a survey</td>
-<td><a href="./case-studies/epidemiology.html">Case study, Epidemiology</a></td>
-</tr>
-<tr class="even">
-<td>I have many files or repeat the same code</td>
-<td><a href="./sessions/functions-loops.html">Session 17, Functions and Repeated Work</a></td>
-</tr>
-<tr class="odd">
-<td>I am getting ready to publish</td>
-<td><a href="./sessions/reproducible.html">Session 18, Reproducible Research</a></td>
-</tr>
-<tr class="even">
-<td>I need to write up my results</td>
-<td><a href="./reference/writing-results.html">Write Up Your Results</a></td>
+<td>I want to see whole projects in my field</td>
+<td><a href="https://sufyansuleman.github.io/R_research/">Research with R</a>, the third course</td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="how-the-course-is-built" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="how-the-course-is-built">How the Course Is Built</h2>
-<p>The course has two parts. Each session builds on the ones before it.</p>
-<section id="part-1-r-for-beginners" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="part-1-r-for-beginners">Part 1, R for Beginners</h3>
-<p>Part 1 has 10 sessions and is a complete course on its own. Most learners need <strong>8-11 hours</strong>.</p>
+<section id="what-you-learn" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="what-you-learn">What You Learn</h2>
+<p>The course has 10 sessions in three modules. Each session builds on the ones before it. Most learners need <strong>8-11 hours</strong>.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 30%">
@@ -513,57 +418,35 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 </section>
-<section id="part-2-r-for-your-research" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="part-2-r-for-your-research">Part 2, R for Your Research</h3>
-<p>Part 2 has 8 sessions and follows a research project from the first spreadsheet to the published paper. It takes about <strong>10 hours</strong>.</p>
+<section id="three-courses" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="three-courses">Three Courses</h2>
+<p>This is course 1 of three. Each one works on its own, and together they take you from zero to your own research.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 30%">
-<col style="width: 70%">
+<col style="width: 40%">
+<col style="width: 60%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Topic</th>
-<th>What you do</th>
+<th>Course</th>
+<th>For you if</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Your data</strong></td>
-<td>Set up good spreadsheets, clean messy files, and join and reshape tables.</td>
+<td><a href="https://sufyansuleman.github.io/R_basic/">1. Getting Started with R</a></td>
+<td>You have never used R</td>
 </tr>
 <tr class="even">
-<td><strong>Your figures</strong></td>
-<td>Choose the right error bars, combine plots and save figures for a journal.</td>
+<td><a href="https://sufyansuleman.github.io/R_analysis/">2. Data Analysis with R</a></td>
+<td>You know the basics and want to analyse your own data</td>
 </tr>
 <tr class="odd">
-<td><strong>Your statistics</strong></td>
-<td>Plan a fair experiment, count replicates correctly, choose a test, and use regression.</td>
-</tr>
-<tr class="even">
-<td><strong>Your workflow</strong></td>
-<td>Write your own functions, analyse many files at once, keep the history with Git and share your work.</td>
+<td><a href="https://sufyansuleman.github.io/R_research/">3. Research with R</a></td>
+<td>You want to see whole projects with real data in your field</td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="case-studies" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="case-studies">Case Studies</h3>
-<p>A case study is a whole project with real data, from the question to the text for a paper.</p>
-<ul>
-<li><a href="./case-studies/epidemiology.html">Epidemiology, Obesity and Diabetes</a> uses a national health survey with more than 9000 people. It takes about 90 minutes.</li>
-</ul>
-<p>More case studies will follow.</p>
-</section>
-<section id="reference-pages" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="reference-pages">Reference Pages</h3>
-<p>Three short pages that you can open while you work.</p>
-<ul>
-<li><a href="./reference/which-test.html">Which Test Should I Use?</a> helps you find a test for your question.</li>
-<li><a href="./reference/cheat-sheet.html">Cheat Sheet</a> has the most useful code on one page.</li>
-<li><a href="./reference/writing-results.html">Write Up Your Results</a> has sentences and rules for your thesis or paper.</li>
-</ul>
-</section>
 </section>
 <section id="what-a-session-looks-like" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="what-a-session-looks-like">What a Session Looks Like</h2>
@@ -612,7 +495,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="what-this-course-is-not" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="what-this-course-is-not">What This Course Is Not</h2>
-<p>Part 2 teaches the statistics that many research projects need, but it doesn’t replace a full course in statistics or advice from a statistician. Ask for that advice when you plan your study, before you collect the data.</p>
+<p>This course teaches you to use R. It doesn’t teach statistics. For that, take the second course, <a href="https://sufyansuleman.github.io/R_analysis/">Data Analysis with R</a>, when you have finished this one.</p>
 </section>
 <section id="why-r" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="why-r">Why R?</h2>
@@ -1346,7 +1229,7 @@ window.onload = function() {
     <div class="nav-footer-center">
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
-    <a class="nav-link active" href="./LICENSE.html" aria-current="page">
+    <a class="nav-link active" href="./appendix/license.html" aria-current="page">
 <p>License: CC BY 4.0</p>
 </a>
   </li>  
