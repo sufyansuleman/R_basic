@@ -111,11 +111,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
-<meta name="mermaid-theme" content="neutral">
-<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
-<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
-<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../includes/webex.css">
 </head>
@@ -213,7 +238,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/packages-libraries.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">R Packages and Libraries</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Packages and Getting Help</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -236,8 +261,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../sessions/help-docs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span></a>
+  <a href="../sessions/mini-project.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Mini Project</span></span></a>
   </div>
 </li>
       </ul>
@@ -296,24 +321,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#introduction-to-data-frames" id="toc-introduction-to-data-frames" class="nav-link active" data-scroll-target="#introduction-to-data-frames"><span class="header-section-number">5.1</span> Introduction to Data Frames</a>
-  <ul class="collapse">
-  <li><a href="#why-do-we-need-data-frames" id="toc-why-do-we-need-data-frames" class="nav-link" data-scroll-target="#why-do-we-need-data-frames"><span class="header-section-number">5.1.1</span> Why Do We Need Data Frames?</a></li>
-  <li><a href="#how-does-r-handle-data-frames" id="toc-how-does-r-handle-data-frames" class="nav-link" data-scroll-target="#how-does-r-handle-data-frames"><span class="header-section-number">5.1.2</span> How Does R Handle Data Frames?</a></li>
-  </ul></li>
-  <li><a href="#example-of-a-dataframe" id="toc-example-of-a-dataframe" class="nav-link" data-scroll-target="#example-of-a-dataframe"><span class="header-section-number">5.2</span> Example of a dataframe</a></li>
-  <li><a href="#working-with-data-frames" id="toc-working-with-data-frames" class="nav-link" data-scroll-target="#working-with-data-frames"><span class="header-section-number">5.3</span> Working with Data Frames</a></li>
-  <li><a href="#exercise-5" id="toc-exercise-5" class="nav-link" data-scroll-target="#exercise-5"><span class="header-section-number">5.4</span> Exercise 5</a></li>
-  <li><a href="#working-with-lists" id="toc-working-with-lists" class="nav-link" data-scroll-target="#working-with-lists"><span class="header-section-number">5.5</span> Working with Lists</a>
-  <ul class="collapse">
-  <li><a href="#why-do-we-need-lists" id="toc-why-do-we-need-lists" class="nav-link" data-scroll-target="#why-do-we-need-lists"><span class="header-section-number">5.5.1</span> Why Do We Need Lists?</a></li>
-  <li><a href="#creating-lists" id="toc-creating-lists" class="nav-link" data-scroll-target="#creating-lists"><span class="header-section-number">5.5.2</span> Creating Lists</a></li>
-  <li><a href="#accessing-list-elements" id="toc-accessing-list-elements" class="nav-link" data-scroll-target="#accessing-list-elements"><span class="header-section-number">5.5.3</span> Accessing List Elements</a></li>
-  <li><a href="#modifying-lists" id="toc-modifying-lists" class="nav-link" data-scroll-target="#modifying-lists"><span class="header-section-number">5.5.4</span> Modifying Lists</a></li>
-  <li><a href="#nested-lists" id="toc-nested-lists" class="nav-link" data-scroll-target="#nested-lists"><span class="header-section-number">5.5.5</span> Nested Lists</a></li>
-  </ul></li>
-  <li><a href="#exercise-6" id="toc-exercise-6" class="nav-link" data-scroll-target="#exercise-6"><span class="header-section-number">5.6</span> Exercise 6</a></li>
-  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">5.7</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#what-is-a-data-frame" id="toc-what-is-a-data-frame" class="nav-link active" data-scroll-target="#what-is-a-data-frame"><span class="header-section-number">5.1</span> What Is a Data Frame?</a></li>
+  <li><a href="#create-a-data-frame" id="toc-create-a-data-frame" class="nav-link" data-scroll-target="#create-a-data-frame"><span class="header-section-number">5.2</span> Create a Data Frame</a></li>
+  <li><a href="#pick-columns-and-rows" id="toc-pick-columns-and-rows" class="nav-link" data-scroll-target="#pick-columns-and-rows"><span class="header-section-number">5.3</span> Pick Columns and Rows</a></li>
+  <li><a href="#add-and-remove-columns" id="toc-add-and-remove-columns" class="nav-link" data-scroll-target="#add-and-remove-columns"><span class="header-section-number">5.4</span> Add and Remove Columns</a></li>
+  <li><a href="#keep-some-of-the-rows" id="toc-keep-some-of-the-rows" class="nav-link" data-scroll-target="#keep-some-of-the-rows"><span class="header-section-number">5.5</span> Keep Some of the Rows</a></li>
+  <li><a href="#exercise-5" id="toc-exercise-5" class="nav-link" data-scroll-target="#exercise-5"><span class="header-section-number">5.6</span> Exercise 5</a></li>
+  <li><a href="#lists" id="toc-lists" class="nav-link" data-scroll-target="#lists"><span class="header-section-number">5.7</span> Lists</a></li>
+  <li><a href="#exercise-6" id="toc-exercise-6" class="nav-link" data-scroll-target="#exercise-6"><span class="header-section-number">5.8</span> Exercise 6</a></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">5.9</span> Summary &amp; Self-Check</a></li>
   </ul>
 </nav>
     </div>
@@ -352,99 +368,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Estimated time.</strong> About 45 minutes</p>
 <p><strong>By the end of this session you’ll be able to</strong></p>
 <ul>
-<li>Explain what a data frame is, in terms of rows (observations) and columns (variables).</li>
-<li>Create, access, modify, and subset a data frame.</li>
-<li>Explain the difference between <code>$</code>/<code>[[ ]]</code> (extract one element) and <code>[ ]</code> (extract a subset).</li>
-<li>Create a list, including a nested list, and access elements by position or by name.</li>
+<li>Explain what the rows and columns of a data frame stand for.</li>
+<li>Create a data frame and look at its structure.</li>
+<li>Pick, add and remove columns, and keep the rows you need.</li>
+<li>Recognise a list and take values out of it.</li>
 </ul>
-<p><strong>Before you start.</strong> Complete <a href="../sessions/vectors.html">Vectors and Factors</a>. You should be comfortable creating vectors with <code>c()</code> and indexing them with <code>[ ]</code>.</p>
-<p><strong>Self-paced tip.</strong> This session turns the <code>fruits</code> and <code>counts</code> vectors from the previous session into a proper data frame. It is the same “fruit shop” data, just organised differently.</p>
+<p><strong>Before you start.</strong> Complete <a href="../sessions/vectors.html">Vectors and Factors</a>. You should be able to make a vector with <code>c()</code> and pick values with <code>[ ]</code>.</p>
+<p><strong>Self-paced tip.</strong> Data frames are what you will work with most in your research, so spend most of your time there. The part about lists is short.</p>
 </div>
 </div>
-<section id="introduction-to-data-frames" class="level2" data-number="5.1">
-<h2 data-number="5.1" class="anchored" data-anchor-id="introduction-to-data-frames"><span class="header-section-number">5.1</span> Introduction to Data Frames</h2>
-<p>Data frames are one of the most important data structures in R, especially for data analysis and statistical modeling. They are used to store tabular data, which is data that’s organized in rows and columns, much like a spreadsheet or a database table. Each <code>column</code> in a data frame represents a unique <code>variable</code>, and each <code>row</code>represents an unique <code>observation</code>.</p>
-<section id="why-do-we-need-data-frames" class="level3" data-number="5.1.1">
-<h3 data-number="5.1.1" class="anchored" data-anchor-id="why-do-we-need-data-frames"><span class="header-section-number">5.1.1</span> Why Do We Need Data Frames?</h3>
-<ol type="1">
-<li><strong>Organized Storage.</strong> Data frames allow for the organized storage of data where you can have different types of variables (e.g., numeric, character, logical) all in one place.</li>
-<li><strong>Easy Manipulation.</strong> They provide a structured way to manipulate data, making it easier to perform operations on groups of data.</li>
-<li><strong>Compatibility.</strong> Many R functions and packages are designed to work with data frames, making them a standard for working with data in R.</li>
-</ol>
-</section>
-<section id="how-does-r-handle-data-frames" class="level3" data-number="5.1.2">
-<h3 data-number="5.1.2" class="anchored" data-anchor-id="how-does-r-handle-data-frames"><span class="header-section-number">5.1.2</span> How Does R Handle Data Frames?</h3>
+<section id="what-is-a-data-frame" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="what-is-a-data-frame"><span class="header-section-number">5.1</span> What Is a Data Frame?</h2>
+<p>A data frame is a table, like a sheet in Excel. It follows three rules.</p>
 <ul>
-<li><strong>Column-Based Structure.</strong> R stores data frames in a column-based structure, which makes it efficient to access and manipulate entire columns of data.</li>
-<li><strong>Different Data Types.</strong> Unlike matrices, data frames can have columns of different data types.</li>
-<li><strong>Named Columns and Rows.</strong> The columns and rows in a data frame can have names, which is useful for data indexing and retrieval.</li>
+<li>Each <strong>row</strong> is one observation, for example one well, one patient or one plant.</li>
+<li>Each <strong>column</strong> is one variable, for example treatment or viability.</li>
+<li>All values in a column have the same type.</li>
 </ul>
-<p>The diagram below shows the basic shape of a data frame. Each <strong>column</strong> is a variable (and can be a different type), and each <strong>row</strong> is one observation.</p>
-<div class="cell" data-layout-align="default">
-<div class="cell-output-display">
-<div>
-<p></p><figure class="figure"><p></p>
-<div>
-
-<pre class="mermaid mermaid-js">flowchart TD
-    DF["Data frame"] --&gt; C1["Column: Name&lt;br/&gt;(character)"]
-    DF --&gt; C2["Column: Color&lt;br/&gt;(character)"]
-    DF --&gt; C3["Column: Price_Per_Pound&lt;br/&gt;(numeric)"]
-    DF --&gt; R["Each row = one observation&lt;br/&gt;(e.g. one fruit)"]
-</pre>
-</div>
-<p></p></figure><p></p>
-</div>
-</div>
-</div>
+<p>Data in this shape is called <strong>tidy</strong>, and most R functions expect it.</p>
 </section>
+<section id="create-a-data-frame" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="create-a-data-frame"><span class="header-section-number">5.2</span> Create a Data Frame</h2>
+<p>In the last session you had three vectors from the cell experiment. Put them together with <code>data.frame()</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>cells <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">well =</span> <span class="fu">c</span>(<span class="st">"A1"</span>, <span class="st">"A2"</span>, <span class="st">"A3"</span>, <span class="st">"B1"</span>, <span class="st">"B2"</span>, <span class="st">"B3"</span>, <span class="st">"C1"</span>, <span class="st">"C2"</span>, <span class="st">"C3"</span>),</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">treatment =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Control"</span>, <span class="st">"Low"</span>, <span class="st">"High"</span>), <span class="at">each =</span> <span class="dv">3</span>),</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">viability =</span> <span class="fu">c</span>(<span class="dv">96</span>, <span class="dv">94</span>, <span class="dv">97</span>, <span class="dv">85</span>, <span class="dv">88</span>, <span class="dv">82</span>, <span class="dv">61</span>, <span class="dv">55</span>, <span class="dv">64</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>cells</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  well treatment viability
+1   A1   Control        96
+2   A2   Control        94
+3   A3   Control        97
+4   B1       Low        85
+5   B2       Low        88
+6   B3       Low        82
+7   C1      High        61
+8   C2      High        55
+9   C3      High        64</code></pre>
+</div>
+</div>
+<p>Before you do anything else with a data frame, look at its structure.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(cells)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   9 obs. of  3 variables:
+ $ well     : chr  "A1" "A2" "A3" "B1" ...
+ $ treatment: chr  "Control" "Control" "Control" "Low" ...
+ $ viability: num  96 94 97 85 88 82 61 55 64</code></pre>
+</div>
+</div>
+<p><code>str()</code> shows 9 observations (rows) of 3 variables (columns), and the type of each one. <code>chr</code> is text and <code>num</code> is numbers.</p>
 </section>
-<section id="example-of-a-dataframe" class="level2" data-number="5.2">
-<h2 data-number="5.2" class="anchored" data-anchor-id="example-of-a-dataframe"><span class="header-section-number">5.2</span> Example of a dataframe</h2>
-<p>In the previous session you created <code>fruits</code> and <code>counts</code> vectors and combined them into a <code>fruit_data</code> data frame for plotting. Here’s another <code>fruits</code> data frame for our fruit shop, this time with extra columns describing each fruit’s color, price, and origin.</p>
+<section id="pick-columns-and-rows" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="pick-columns-and-rows"><span class="header-section-number">5.3</span> Pick Columns and Rows</h2>
+<p>Use <code>$</code> to take out one column. You get a vector, so everything from the last session works.</p>
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>cells<span class="sc">$</span>viability</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>          Name    Color Price_Per_Pound   origin
-1        Apple      Red             1.2      USA
-2       Banana   Yellow             0.5 S Africa
-3       Cherry      Red             2.5    Japan
-4 Dragon fruit Pink-red             2.0    India
-5        Mango   Yellow             3.0 Pakistan</code></pre>
+<pre><code>[1] 96 94 97 85 88 82 61 55 64</code></pre>
 </div>
-</div>
-<p>A dataframe of [5 rows × 4 columns]</p>
-</section>
-<section id="working-with-data-frames" class="level2" data-number="5.3">
-<h2 data-number="5.3" class="anchored" data-anchor-id="working-with-data-frames"><span class="header-section-number">5.3</span> Working with Data Frames</h2>
-<p>Working with data frames in R is straightforward. You can do the following.</p>
-<ul>
-<li><p><strong>Create</strong> a data frame using the <code>data.frame()</code> function.</p></li>
-<li><p><strong>Access</strong> columns using the <code>$</code> operator or by indexing with <code>[]</code>.</p></li>
-<li><p><strong>Modify</strong> data frames by adding or removing columns or rows.</p></li>
-<li><p><strong>Subset</strong> data frames based on conditions.</p></li>
-</ul>
-<p><strong>Create</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>students <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Name =</span> <span class="fu">c</span>(<span class="st">"Alice"</span>, <span class="st">"Bob"</span>, <span class="st">"Charlie"</span>),</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Age =</span> <span class="fu">c</span>(<span class="dv">24</span>, <span class="dv">27</span>, <span class="dv">22</span>),</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Major =</span> <span class="fu">c</span>(<span class="st">"Biology"</span>, <span class="st">"Math"</span>, <span class="st">"Physics"</span>),</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">GPA =</span> <span class="fu">c</span>(<span class="fl">3.8</span>, <span class="fl">3.2</span>, <span class="fl">3.9</span>)</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>students</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(cells<span class="sc">$</span>viability)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>     Name Age   Major GPA
-1   Alice  24 Biology 3.8
-2     Bob  27    Math 3.2
-3 Charlie  22 Physics 3.9</code></pre>
-</div>
-</div>
-<p><strong>Access</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>students<span class="sc">$</span>Name <span class="co"># access the Names of the students</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] "Alice"   "Bob"     "Charlie"</code></pre>
+<pre><code>[1] 80.22222</code></pre>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -457,45 +446,85 @@ Tip
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>When you press the dollar sign ($) while coding in R, a helpful autocomplete feature pops up. This tool suggests column names for you to choose from, which can be particularly useful when dealing with columns that have long names, reducing the risk of typos that could cause errors. To take advantage of this, simply scroll through the suggestions, select the desired column name, and then press Ctrl + Enter to execute the code. It’s a convenient shortcut that can save time and avoid mistakes.</p>
+<p>Type <code>cells$</code> in RStudio and a list of the columns appears. Press <code>Tab</code> to choose one. This saves you from spelling mistakes.</p>
 </div>
 </div>
-<p>Can you access the information from all other columns one by one ??</p>
-<p><strong>Modify</strong> The dollar sign ($) in R is used to access a column within a data frame. If you refer to a column name that doesn’t exist, R will create a new column with that name and assign values to it, as demonstrated below.</p>
+<p>With square brackets you give the row first and then the column, with a comma between them. Leave one empty to get all of it.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Adding a new column</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>students<span class="sc">$</span>Graduation_Year <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2022</span>, <span class="dv">2023</span>, <span class="dv">2022</span>)</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>students</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>cells[<span class="dv">1</span>, <span class="dv">3</span>]                       <span class="co"># row 1, column 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>     Name Age   Major GPA Graduation_Year
-1   Alice  24 Biology 3.8            2022
-2     Bob  27    Math 3.2            2023
-3 Charlie  22 Physics 3.9            2022</code></pre>
+<pre><code>[1] 96</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>cells[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, ]                      <span class="co"># rows 1 and 2, all columns</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  well treatment viability
+1   A1   Control        96
+2   A2   Control        94</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>cells[, <span class="fu">c</span>(<span class="st">"well"</span>, <span class="st">"viability"</span>)]   <span class="co"># all rows, two columns</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  well viability
+1   A1        96
+2   A2        94
+3   A3        97
+4   B1        85
+5   B2        88
+6   B3        82
+7   C1        61
+8   C2        55
+9   C3        64</code></pre>
 </div>
 </div>
+</section>
+<section id="add-and-remove-columns" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="add-and-remove-columns"><span class="header-section-number">5.4</span> Add and Remove Columns</h2>
+<p>Give a new column a name after <code>$</code> and assign values to it.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Removing a column, setting it to NULL will remove the column</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>students<span class="sc">$</span>Age <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>students</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>cells<span class="sc">$</span>proportion <span class="ot">&lt;-</span> cells<span class="sc">$</span>viability <span class="sc">/</span> <span class="dv">100</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(cells, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>     Name   Major GPA Graduation_Year
-1   Alice Biology 3.8            2022
-2     Bob    Math 3.2            2023
-3 Charlie Physics 3.9            2022</code></pre>
+<pre><code>  well treatment viability proportion
+1   A1   Control        96       0.96
+2   A2   Control        94       0.94
+3   A3   Control        97       0.97</code></pre>
 </div>
 </div>
-<p><strong>Subset</strong></p>
-<p>The <code>==</code> Operator The equality operator == checks if the value on its left is equal to the value on its right and returns a logical/boolean value (TRUE if the values are equal, FALSE otherwise). It’s important to note that == is for comparison, while = is often used for assignment (though in R, &lt;- is the conventional assignment operator).</p>
+<p>Assign <code>NULL</code> to remove a column.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Filtering rows based on condition</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>biology_students <span class="ot">&lt;-</span> <span class="fu">subset</span>(students, Major <span class="sc">==</span> <span class="st">"Biology"</span>)</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>biology_students</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>cells<span class="sc">$</span>proportion <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(cells)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>   Name   Major GPA Graduation_Year
-1 Alice Biology 3.8            2022</code></pre>
+<pre><code>[1] "well"      "treatment" "viability"</code></pre>
 </div>
 </div>
+<p>Replacing a column works in the same way. Here we turn <code>treatment</code> into a factor with the control first.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>cells<span class="sc">$</span>treatment <span class="ot">&lt;-</span> <span class="fu">factor</span>(cells<span class="sc">$</span>treatment,</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>                          <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Control"</span>, <span class="st">"Low"</span>, <span class="st">"High"</span>))</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(cells<span class="sc">$</span>treatment)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Control" "Low"     "High"   </code></pre>
+</div>
+</div>
+</section>
+<section id="keep-some-of-the-rows" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="keep-some-of-the-rows"><span class="header-section-number">5.5</span> Keep Some of the Rows</h2>
+<p><code>subset()</code> keeps the rows where a condition is <code>TRUE</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>high_dose <span class="ot">&lt;-</span> <span class="fu">subset</span>(cells, treatment <span class="sc">==</span> <span class="st">"High"</span>)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>high_dose</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  well treatment viability
+7   C1      High        61
+8   C2      High        55
+9   C3      High        64</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(high_dose<span class="sc">$</span>viability)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 60</code></pre>
+</div>
+</div>
+<p>Note the two equal signs. <code>==</code> asks if two things are equal. In <a href="../sessions/data-wrangling.html">Data Wrangling with dplyr</a> you will learn an easier way to do this for all groups at once.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -507,52 +536,72 @@ Tip
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li><strong><code>$</code> vs <code>[[ ]]</code>.</strong> <code>students$Name</code> and <code>students[["Name"]]</code> both extract the <code>Name</code> column. <code>$</code> is shorthand for <code>[[ ]]</code> with a column name. Single brackets <code>[ ]</code>, e.g.&nbsp;<code>students["Name"]</code>, return a data frame (still wrapped in columns) rather than the column’s values directly.</li>
-<li><strong><code>df$col &lt;- NULL</code> permanently deletes the column.</strong> As soon as you run it, that column is gone from <code>students</code>, and there’s no undo short of re-creating the data frame. Double-check the column name before running it.</li>
-<li><strong><code>=</code> vs <code>==</code> in <code>subset()</code>.</strong> <code>subset(students, Major == "Biology")</code> uses <code>==</code> to <em>compare</em>. Writing <code>Major = "Biology"</code> (a single <code>=</code>) would try to <em>assign</em> instead, which is not what <code>subset()</code> expects here.</li>
+<li><strong><code>=</code> and <code>==</code>.</strong> Use <code>==</code> to compare. <code>subset(cells, treatment = "High")</code> doesn’t filter anything. You get a warning and all the rows.</li>
+<li><strong>Forgetting the comma.</strong> <code>cells[1, ]</code> is the first row. <code>cells[1]</code> is the first column.</li>
+<li><strong>Columns of different length.</strong> <code>data.frame()</code> gives an error if the vectors don’t have the same length. Use <code>NA</code> for a missing value.</li>
+<li><strong>Meaning stored as color.</strong> Marking bad samples with a color in Excel doesn’t reach R. Add a column such as <code>excluded</code> instead.</li>
 </ul>
 </div>
 </div>
 </section>
-<section id="exercise-5" class="level2" data-number="5.4">
-<h2 data-number="5.4" class="anchored" data-anchor-id="exercise-5"><span class="header-section-number">5.4</span> Exercise 5</h2>
-<p>Countries Analysis</p>
-<p><strong>Objective</strong> Gain hands-on experience with creating, modifying, and querying data frames in R.</p>
-<p><strong>Background</strong> Data frames are one of the most commonly used data structures in R. They are used to store tabular data and are similar to matrices but can contain different types of data.</p>
-<p><strong>Tasks</strong></p>
+<section id="exercise-5" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="exercise-5"><span class="header-section-number">5.6</span> Exercise 5</h2>
+<p>Five people took part in a health study. The numbers are made up.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>id</th>
+<th>sex</th>
+<th style="text-align: right;">age</th>
+<th style="text-align: right;">weight_kg</th>
+<th style="text-align: right;">height_m</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P01</td>
+<td>female</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">1.68</td>
+</tr>
+<tr class="even">
+<td>P02</td>
+<td>male</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">1.80</td>
+</tr>
+<tr class="odd">
+<td>P03</td>
+<td>female</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">1.65</td>
+</tr>
+<tr class="even">
+<td>P04</td>
+<td>male</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">74</td>
+<td style="text-align: right;">1.83</td>
+</tr>
+<tr class="odd">
+<td>P05</td>
+<td>female</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">1.60</td>
+</tr>
+</tbody>
+</table>
 <ol type="1">
-<li><strong>Create a Data Frame</strong></li>
-</ol>
-<ul>
-<li>Create a data frame named <code>countries_df</code> with the columns <code>Country</code>, <code>Continent</code>, <code>Population</code>, and <code>UN_Member</code>, using the following information.</li>
-<li>Countries= Brazil, Sweden, India, Canada, Nigeria</li>
-<li>Continent = South America, Europe, Asia, North America, Africa</li>
-<li>Population_in_M = 212.6, 10.3, 1380, 37.7, 206</li>
-<li>UN_Member = TRUE, TRUE, TRUE, TRUE, TRUE</li>
-</ul>
-<ol start="2" type="1">
-<li><strong>Add New Information</strong>
-<ul>
-<li>Add a new column to <code>countries_df</code> named <code>GDP_Per_Capita</code> (in USD).</li>
-<li>Populate this column with fictional or real GDP per capita figures for each country.</li>
-</ul></li>
-<li><strong>Data Cleanup</strong>
-<ul>
-<li>Suppose you no longer need the <code>UN_Member</code> column. Remove this column from <code>countries_df</code>.</li>
-</ul></li>
-<li><strong>Analysis &amp; Filtering</strong>
-<ul>
-<li>Create a new data frame named <code>high_gdp_df</code> that only includes countries with a GDP per capita greater than $20,000.</li>
-</ul></li>
-<li><strong>Sorting</strong>
-<ul>
-<li>Sort <code>high_gdp_df</code> in descending order based on the <code>GDP_Per_Capita</code> column.</li>
-</ul></li>
-</ol>
-<p><strong>Questions for Further Analysis</strong></p>
-<ol type="1">
-<li>Which continent is represented most among the countries with a high GDP per capita?</li>
-<li>Is there a correlation between the population of a country and its GDP per capita in your dataset? Hypothesize why this might be the case.</li>
+<li>Create a data frame called <code>patients</code>.</li>
+<li>Check the structure. How many observations and variables are there?</li>
+<li>Add a column <code>bmi</code>. BMI is the weight in kg divided by the height in m squared.</li>
+<li>Make a new data frame with the people who have a BMI above 25.</li>
+<li>Sort <code>patients</code> by BMI, with the highest first. Search the help for <code>order</code>.</li>
+<li>Remove the <code>age</code> column.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
@@ -567,184 +616,142 @@ Tip
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>countries_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Country =</span> <span class="fu">c</span>(<span class="st">'Brazil'</span>, <span class="st">'Sweden'</span>, <span class="st">'India'</span>, <span class="st">'Canada'</span>, <span class="st">'Nigeria'</span>),</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Continent =</span> <span class="fu">c</span>(<span class="st">'South America'</span>, <span class="st">'Europe'</span>, <span class="st">'Asia'</span>, <span class="st">'North America'</span>, <span class="st">'Africa'</span>),</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Population =</span> <span class="fu">c</span>(<span class="fl">212.6</span>, <span class="fl">10.3</span>, <span class="dv">1380</span>, <span class="fl">37.7</span>, <span class="dv">206</span>),</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">UN_Member =</span> <span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">TRUE</span>)</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>patients <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">id =</span> <span class="fu">c</span>(<span class="st">"P01"</span>, <span class="st">"P02"</span>, <span class="st">"P03"</span>, <span class="st">"P04"</span>, <span class="st">"P05"</span>),</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">sex =</span> <span class="fu">c</span>(<span class="st">"female"</span>, <span class="st">"male"</span>, <span class="st">"female"</span>, <span class="st">"male"</span>, <span class="st">"female"</span>),</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">age =</span> <span class="fu">c</span>(<span class="dv">34</span>, <span class="dv">51</span>, <span class="dv">47</span>, <span class="dv">29</span>, <span class="dv">62</span>),</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">weight_kg =</span> <span class="fu">c</span>(<span class="dv">62</span>, <span class="dv">95</span>, <span class="dv">88</span>, <span class="dv">74</span>, <span class="dv">70</span>),</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">height_m =</span> <span class="fu">c</span>(<span class="fl">1.68</span>, <span class="fl">1.80</span>, <span class="fl">1.65</span>, <span class="fl">1.83</span>, <span class="fl">1.60</span>)</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(patients)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   5 obs. of  5 variables:
+ $ id       : chr  "P01" "P02" "P03" "P04" ...
+ $ sex      : chr  "female" "male" "female" "male" ...
+ $ age      : num  34 51 47 29 62
+ $ weight_kg: num  62 95 88 74 70
+ $ height_m : num  1.68 1.8 1.65 1.83 1.6</code></pre>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Here, I am using example GDP per capita figures</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>countries_df<span class="sc">$</span>GDP_Per_Capita <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">57395</span>, <span class="dv">8920</span>, <span class="dv">46212</span>, <span class="dv">59819</span>, <span class="dv">3036</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>patients<span class="sc">$</span>bmi <span class="ot">&lt;-</span> patients<span class="sc">$</span>weight_kg <span class="sc">/</span> patients<span class="sc">$</span>height_m<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>patients</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   id    sex age weight_kg height_m      bmi
+1 P01 female  34        62     1.68 21.96712
+2 P02   male  51        95     1.80 29.32099
+3 P03 female  47        88     1.65 32.32323
+4 P04   male  29        74     1.83 22.09681
+5 P05 female  62        70     1.60 27.34375</code></pre>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>countries_df <span class="ot">&lt;-</span> <span class="fu">subset</span>(countries_df, <span class="at">select =</span> <span class="sc">-</span>UN_Member)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>high_bmi <span class="ot">&lt;-</span> <span class="fu">subset</span>(patients, bmi <span class="sc">&gt;</span> <span class="dv">25</span>)</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>high_bmi</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   id    sex age weight_kg height_m      bmi
+2 P02   male  51        95     1.80 29.32099
+3 P03 female  47        88     1.65 32.32323
+5 P05 female  62        70     1.60 27.34375</code></pre>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>high_gdp_df <span class="ot">&lt;-</span> <span class="fu">subset</span>(countries_df, GDP_Per_Capita <span class="sc">&gt;</span> <span class="dv">20000</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 5</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>patients[<span class="fu">order</span>(patients<span class="sc">$</span>bmi, <span class="at">decreasing =</span> <span class="cn">TRUE</span>), ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   id    sex age weight_kg height_m      bmi
+3 P03 female  47        88     1.65 32.32323
+2 P02   male  51        95     1.80 29.32099
+5 P05 female  62        70     1.60 27.34375
+4 P04   male  29        74     1.83 22.09681
+1 P01 female  34        62     1.68 21.96712</code></pre>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>high_gdp_df <span class="ot">&lt;-</span> high_gdp_df[<span class="fu">order</span>(<span class="sc">-</span>high_gdp_df<span class="sc">$</span>GDP_Per_Capita),]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 6</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>patients<span class="sc">$</span>age <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(patients)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "id"        "sex"       "weight_kg" "height_m"  "bmi"      </code></pre>
+</div>
+</div>
+<p>There are 5 observations of 5 variables. Three people have a BMI above 25.</p>
 </div>
 </div>
 </div>
-</div>
-</section>
-<section id="working-with-lists" class="level2" data-number="5.5">
-<h2 data-number="5.5" class="anchored" data-anchor-id="working-with-lists"><span class="header-section-number">5.5</span> Working with Lists</h2>
-<p>A list in R is a data structure that allows you to create a collection of elements under a single variable. These elements can be of any type, including numbers, strings, vectors, and even other lists. This flexibility makes lists particularly useful for organizing and managing complex data sets.</p>
-<p>Before we start creating lists lets first understand what are lists.</p>
-<p>Imagine you have a backpack where you can put all sorts of things, like a water bottle, some books, a sandwich, and even another smaller bag with your gym clothes. In R, a list is like that backpack. You can put different things in it, like numbers, words, or even other backpacks (lists). And just like you can take things out of your backpack one at a time, you can do the same with a list in R.</p>
-<section id="why-do-we-need-lists" class="level3" data-number="5.5.1">
-<h3 data-number="5.5.1" class="anchored" data-anchor-id="why-do-we-need-lists"><span class="header-section-number">5.5.1</span> Why Do We Need Lists?</h3>
-<p><strong>Mix and Match.</strong> You can have different types of things in a list. So if you’re collecting different kinds of information, you can keep them all in one place.</p>
-<p><strong>Keep Things Organized.</strong> Sometimes, you have stuff that belongs together, like a pair of socks. Lists let you keep things that belong together, close together.</p>
-<p><strong>They’re Flexible.</strong> You might have just a few things to carry one day, and a lot the next day. Lists can grow with you and can hold just a few things or lots of things, and it’s easy to add or take away.</p>
-<p><strong>They Remember.</strong> In a list, each spot has a name, like a pocket in your backpack. You can find what you need by remembering the pocket’s name, so you don’t have to dig through everything.</p>
-<p>Let’s say you’re going on a treasure hunt, and you have a map, a compass, some snacks, and a camera to take pictures of the treasure. You put all these in your backpack. In R, you would put all these into a list, and when you want to use your camera, you just say “Hey list, give me the camera!” and you’re ready to snap photos.</p>
-</section>
-<section id="creating-lists" class="level3" data-number="5.5.2">
-<h3 data-number="5.5.2" class="anchored" data-anchor-id="creating-lists"><span class="header-section-number">5.5.2</span> Creating Lists</h3>
-<p>To create a list, you can use the list() function. Here’s an example.</p>
-<p>Notice that in the list we can add different types of data for example in the above example we added characters, numeric and logical data</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>my_list <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">name =</span> <span class="st">"Statistics"</span>, <span class="at">sections =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="at">medium =</span> <span class="st">"online"</span>, <span class="at">data =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note
+Important
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Notice that the list is versatile, allowing the inclusion of various data types; for instance, in the above example, characters, numbers, and logical or Boolean values have been incorporated.</p>
+<p>Use study IDs in your data, never names or national ID numbers. The file that links IDs to people should be stored in another place, following the rules at your institution.</p>
 </div>
 </div>
 </section>
-<section id="accessing-list-elements" class="level3" data-number="5.5.3">
-<h3 data-number="5.5.3" class="anchored" data-anchor-id="accessing-list-elements"><span class="header-section-number">5.5.3</span> Accessing List Elements</h3>
-<ul>
-<li>You can access the elements of a list using double square brackets [[ ]] for a single element or the $ operator to access elements by name.</li>
-</ul>
+<section id="lists" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="lists"><span class="header-section-number">5.7</span> Lists</h2>
+<p>A list can hold things of different types and sizes, such as a number, a vector and a whole data frame.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>my_list[[<span class="dv">1</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] "Statistics"</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>experiment <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">name =</span> <span class="st">"Drug test 1"</span>,</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">hours =</span> <span class="dv">24</span>,</span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> cells</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>my_list[[<span class="dv">2</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code> [1]  1  2  3  4  5  6  7  8  9 10</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>my_list[[<span class="dv">3</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] "online"</code></pre>
-</div>
-</div>
-<ul>
-<li>Access elements by name</li>
-</ul>
+<p>Take things out by name with <code>$</code>, or by position with double square brackets.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>my_list<span class="sc">$</span>name</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>experiment<span class="sc">$</span>name</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] "Statistics"</code></pre>
+<pre><code>[1] "Drug test 1"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>my_list<span class="sc">$</span>sections</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>experiment[[<span class="dv">2</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code> [1]  1  2  3  4  5  6  7  8  9 10</code></pre>
+<pre><code>[1] 24</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>my_list<span class="sc">$</span>data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(experiment<span class="sc">$</span>data, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] TRUE</code></pre>
+<pre><code>  well treatment viability
+1   A1   Control        96
+2   A2   Control        94</code></pre>
 </div>
 </div>
+<p>You will rarely make lists yourself as a beginner. You will meet them often, because many functions return their results as a list. A statistical test is one example.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>control <span class="ot">&lt;-</span> <span class="fu">subset</span>(cells, treatment <span class="sc">==</span> <span class="st">"Control"</span>)</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>high <span class="ot">&lt;-</span> <span class="fu">subset</span>(cells, treatment <span class="sc">==</span> <span class="st">"High"</span>)</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">t.test</span>(control<span class="sc">$</span>viability, high<span class="sc">$</span>viability)</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(result)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "statistic"   "parameter"   "p.value"     "conf.int"    "estimate"   
+ [6] "null.value"  "stderr"      "alternative" "method"      "data.name"  </code></pre>
+</div>
+</div>
+<p><code>names()</code> shows what is inside. You can take out just the part you need, such as the mean of each group or the 95% confidence interval for the difference.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>result<span class="sc">$</span>estimate</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>mean of x mean of y 
+ 95.66667  60.00000 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>result<span class="sc">$</span>conf.int</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 25.51683 45.81650
+attr(,"conf.level")
+[1] 0.95</code></pre>
+</div>
+</div>
+<p>A list can also hold another list. Put one <code>$</code> after the other to go deeper, as in <code>experiment$data$viability</code>.</p>
 </section>
-<section id="modifying-lists" class="level3" data-number="5.5.4">
-<h3 data-number="5.5.4" class="anchored" data-anchor-id="modifying-lists"><span class="header-section-number">5.5.4</span> Modifying Lists</h3>
-<p>Lists can be modified after creation. You can change elements, add new ones, or remove existing ones.</p>
-<p><strong>Change the first element</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>my_list[[<span class="dv">1</span>]] <span class="ot">&lt;-</span> <span class="st">"Learning R for beginners"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><strong>Add a new element</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>my_list<span class="sc">$</span>new_element <span class="ot">&lt;-</span> <span class="st">" Basic Statistics"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><strong>Remove an element</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>my_list<span class="sc">$</span>data <span class="ot">&lt;-</span> <span class="cn">NULL</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="nested-lists" class="level3" data-number="5.5.5">
-<h3 data-number="5.5.5" class="anchored" data-anchor-id="nested-lists"><span class="header-section-number">5.5.5</span> Nested Lists</h3>
-<p>Lists can contain other lists. This allows for the creation of complex structures known as nested lists.</p>
-<p>Going back to the backpack analogy, a nested list is like a backpack with a smaller bag inside it, which itself has its own pockets.</p>
-<div class="cell" data-layout-align="default">
-<div class="cell-output-display">
-<div>
-<p></p><figure class="figure"><p></p>
-<div>
-
-<pre class="mermaid mermaid-js">flowchart TD
-    L["my_nested_list"] --&gt; A["course&lt;br/&gt;(a list)"]
-    L --&gt; B["participants&lt;br/&gt;(a list)"]
-    A --&gt; A1["name"]
-    A --&gt; A2["sections"]
-    A --&gt; A3["medium"]
-    B --&gt; B1["names"]
-    B --&gt; B2["count"]
-</pre>
-</div>
-<p></p></figure><p></p>
-</div>
-</div>
-</div>
-<p><strong>Create a nested list</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>my_nested_list <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">course =</span> my_list,</span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">participants =</span> <span class="fu">list</span>(<span class="at">names =</span> <span class="fu">c</span>(<span class="st">"Asieh"</span>, <span class="st">"Alice"</span>, <span class="st">"Bob"</span>, <span class="st">"Bil"</span>, <span class="st">"Fie"</span>, <span class="st">"Ria"</span>, <span class="st">"Mia"</span>), <span class="at">count =</span> <span class="dv">4</span>)</span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>my_nested_list</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>$course
-$course$name
-[1] "Learning R for beginners"
-
-$course$sections
- [1]  1  2  3  4  5  6  7  8  9 10
-
-$course$medium
-[1] "online"
-
-$course$new_element
-[1] " Basic Statistics"
-
-
-$participants
-$participants$names
-[1] "Asieh" "Alice" "Bob"   "Bil"   "Fie"   "Ria"   "Mia"  
-
-$participants$count
-[1] 4</code></pre>
-</div>
-</div>
-<p>Lists are an incredibly versatile and important data structure in R. They can store collections of objects of various types and sizes, making them indispensable for handling complex data sets.</p>
-</section>
-</section>
-<section id="exercise-6" class="level2" data-number="5.6">
-<h2 data-number="5.6" class="anchored" data-anchor-id="exercise-6"><span class="header-section-number">5.6</span> Exercise 6</h2>
+<section id="exercise-6" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="exercise-6"><span class="header-section-number">5.8</span> Exercise 6</h2>
 <ol type="1">
-<li>Create a list containing a numeric vector, a character vector, and a logical.</li>
-<li>Access and modify the second element of the list.</li>
-<li>Add a new boolean element to the list.</li>
-<li>Create a nested list</li>
-<li>Access one of the inner list’s elements</li>
+<li>Create a list called <code>sample_info</code> with a sample name, a vector of three pH measurements and a logical value that says if the sample passed quality control.</li>
+<li>Take out the pH values and calculate the mean.</li>
+<li>Add the name of the person who took the sample.</li>
+<li>Use <code>names()</code> to see everything in the list.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
@@ -758,87 +765,49 @@ $participants$count
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Step 1. Create a List</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a list with a numeric vector, a character vector, and a logical vector</span></span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>my_list <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">numeric_vector =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>),</span>
-<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">character_vector =</span> <span class="fu">c</span>(<span class="st">"apple"</span>, <span class="st">"banana"</span>, <span class="st">"cherry"</span>),</span>
-<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">logical_vector =</span> <span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>)</span>
-<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Step 2. Access and Modify the Second Element of the List</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Modify the second element of the list</span></span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>my_list<span class="sc">$</span>character_vector <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"grape"</span>, <span class="st">"watermelon"</span>, <span class="st">"kiwi"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Step 3. Add a New Boolean Element to the List To add a new boolean element (TRUE or FALSE), you can simply assign it to a new element in the list.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Add a new boolean element to the list</span></span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>my_list<span class="sc">$</span>new_boolean <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Step 4. Create a Nested List and Access an Element A nested list is a list within a list. Here’s how you can create one and then access an element from the inner list.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a nested list</span></span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>my_list<span class="sc">$</span>nested_list <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">inner_numeric =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>),</span>
-<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">inner_character =</span> <span class="fu">c</span>(<span class="st">"red"</span>, <span class="st">"green"</span>, <span class="st">"blue"</span>)</span>
-<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Step 5. Access inner elements</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Access the first element of the inner numeric vector of the nested list</span></span>
-<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>inner_element <span class="ot">&lt;-</span> my_list<span class="sc">$</span>nested_list<span class="sc">$</span>inner_numeric[<span class="dv">1</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Print it to see the changes</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Print the entire list to see the changes</span></span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(my_list)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>sample_info <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">sample =</span> <span class="st">"Soil_01"</span>,</span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">ph =</span> <span class="fu">c</span>(<span class="fl">6.8</span>, <span class="fl">7.1</span>, <span class="fl">6.9</span>),</span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">passed =</span> <span class="cn">TRUE</span></span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
+<span id="cb48-9"><a href="#cb48-9" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(sample_info<span class="sc">$</span>ph)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>$numeric_vector
-[1] 1 2 3 4 5
-
-$character_vector
-[1] "grape"      "watermelon" "kiwi"      
-
-$logical_vector
-[1]  TRUE FALSE  TRUE
-
-$new_boolean
-[1] TRUE
-
-$nested_list
-$nested_list$inner_numeric
-[1] 10 20 30
-
-$nested_list$inner_character
-[1] "red"   "green" "blue" </code></pre>
+<pre><code>[1] 6.933333</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Print the accessed inner element</span></span>
-<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(inner_element)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>sample_info<span class="sc">$</span>collected_by <span class="ot">&lt;-</span> <span class="st">"Maria"</span></span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(sample_info)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 10</code></pre>
+<pre><code>[1] "sample"       "ph"           "passed"       "collected_by"</code></pre>
 </div>
 </div>
 </div>
 </div>
 </div>
 </section>
-<section id="summary-self-check" class="level2" data-number="5.7">
-<h2 data-number="5.7" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">5.7</span> Summary &amp; Self-Check</h2>
+<section id="summary-self-check" class="level2" data-number="5.9">
+<h2 data-number="5.9" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">5.9</span> Summary &amp; Self-Check</h2>
 <p><strong>Main points</strong></p>
 <ul>
-<li>A <strong>data frame</strong> stores tabular data. Each <strong>column</strong> is a variable (its own type), and each <strong>row</strong> is one observation.</li>
-<li><code>$</code> and <code>[[ ]]</code> extract a single column’s values, while <code>[ ]</code> (e.g. <code>students["Name"]</code>) keeps the result as a data frame.</li>
-<li>Add a column with <code>df$new_col &lt;- ...</code> and remove one with <code>df$col &lt;- NULL</code> (this cannot be undone).</li>
-<li><code>subset(df, condition)</code> filters rows. Remember <code>==</code> for comparison, not <code>=</code>.</li>
-<li>A <strong>list</strong> (created with <code>list()</code>) can hold elements of different types and sizes, including other lists (a <em>nested list</em>). Access elements with <code>[[ ]]</code> (by position) or <code>$</code> (by name).</li>
+<li>In a data frame each row is one observation and each column is one variable.</li>
+<li>Use <code>str()</code> to check the structure before you start.</li>
+<li><code>$</code> takes out one column. <code>[row, column]</code> picks rows and columns.</li>
+<li><code>df$new &lt;- ...</code> adds a column, and <code>df$old &lt;- NULL</code> removes one.</li>
+<li><code>subset()</code> keeps the rows that meet a condition. Use <code>==</code> to compare.</li>
+<li>A list holds things of different types. Many functions return one.</li>
 </ul>
 <p><strong>Check your understanding</strong></p>
-<p>Which operator extracts a single column from a data frame as a vector of values, <code>students$Name</code> or <code>students["Name"]</code>? <select class="webex-select"><option value="blank"></option><option value="answer">students$Name</option><option value="">students[“Name”]</option></select></p>
-<p>If <code>students$Age &lt;- NULL</code> has been run, what happens to the <code>Age</code> column? <select class="webex-select"><option value="blank"></option><option value="">It is hidden but can be restored</option><option value="answer">It is permanently removed from students</option><option value="">It is set to NA for every row</option><option value="">Nothing changes until you save the file</option></select></p>
-<p>After running <code>biology_students &lt;- subset(students, Major == "Biology")</code>, what type of object is <code>biology_students</code>? <input class="webex-solveme nospaces ignorecase" size="10" data-answer="[&quot;data frame&quot;,&quot;data.frame&quot;,&quot;dataframe&quot;]"></p>
-<p><strong>What’s next.</strong> Continue to <a href="../sessions/packages-libraries.html">Packages and Libraries</a>, where you’ll install and load extra tools that make working with data frames like <code>fruits</code> even easier.</p>
+<p>In a tidy data frame, what is one row? <select class="webex-select"><option value="blank"></option><option value="">One variable</option><option value="answer">One observation</option><option value="">One treatment group</option><option value="">One file</option></select></p>
+<p>Which code takes out the viability column as a vector? <select class="webex-select"><option value="blank"></option><option value="answer">cells\(viability&lt;/option&gt;&lt;option value=''&gt;cells[viability]&lt;/option&gt;&lt;option value=''&gt;cells(viability)&lt;/option&gt;&lt;option value=''&gt;viability\)cells</option></select></p>
+<p>Which code gives the first row of <code>cells</code>? <select class="webex-select"><option value="blank"></option><option value="">cells[1]</option><option value="answer">cells[1, ]</option><option value="">cells[, 1]</option><option value="">cells$1</option></select></p>
+<p>True or false? A list can hold a data frame. <select class="webex-select"><option value="blank"></option><option value="answer">TRUE</option><option value="">FALSE</option></select></p>
+<p><strong>What’s next.</strong> Continue to <a href="../sessions/packages-libraries.html">Packages and Getting Help</a>, where you’ll install extra tools for working with data and learn how to look things up.</p>
 
 
 </section>
@@ -1556,8 +1525,8 @@ window.onload = function() {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../sessions/packages-libraries.html" class="pagination-link" aria-label="R Packages and Libraries">
-        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">R Packages and Libraries</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../sessions/packages-libraries.html" class="pagination-link" aria-label="Packages and Getting Help">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Packages and Getting Help</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

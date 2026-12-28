@@ -174,7 +174,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/packages-libraries.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">R Packages and Libraries</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Packages and Getting Help</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -197,8 +197,8 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../sessions/help-docs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span></a>
+  <a href="../sessions/mini-project.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Mini Project</span></span></a>
   </div>
 </li>
       </ul>
@@ -308,7 +308,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Common causes</strong></p>
 <ul>
 <li><strong>Typo in the function name.</strong> R is case-sensitive, so <code>Read_csv()</code> is not the same as <code>read_csv()</code>.</li>
-<li><strong>The package isn’t loaded yet.</strong> Functions like <code>read_csv()</code> (from <code>readr</code>) or <code>ggplot()</code> (from <code>ggplot2</code>) only become available after you run <code>library(readr)</code> or <code>library(ggplot2)</code>. See <a href="../sessions/packages-libraries.html">R Packages and Libraries</a>.</li>
+<li><strong>The package isn’t loaded yet.</strong> Functions like <code>read_csv()</code> (from <code>readr</code>) or <code>ggplot()</code> (from <code>ggplot2</code>) only become available after you run <code>library(readr)</code> or <code>library(ggplot2)</code>. See <a href="../sessions/packages-libraries.html">Packages and Getting Help</a>.</li>
 <li><strong>The package isn’t installed.</strong> If <code>library(packageName)</code> itself gives an error like <code>there is no package called 'packageName'</code>, you need to run <code>install.packages("packageName")</code> first.</li>
 </ul>
 </section>
@@ -335,7 +335,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="package-not-found-before-library" class="level2" data-number="C.4">
 <h2 data-number="C.4" class="anchored" data-anchor-id="package-not-found-before-library"><span class="header-section-number">C.4</span> <code>package not found</code> before <code>library()</code></h2>
 <p><strong>What it means.</strong> You tried to <code>library(packageName)</code> a package that hasn’t been installed on this computer yet.</p>
-<p><strong>Fix.</strong> Run <code>install.packages("packageName")</code> once (it needs an internet connection), then <code>library(packageName)</code> will work for the rest of this session and every future session. See <a href="../sessions/packages-libraries.html">R Packages and Libraries</a>.</p>
+<p><strong>Fix.</strong> Run <code>install.packages("packageName")</code> once (it needs an internet connection), then <code>library(packageName)</code> will work for the rest of this session and every future session. See <a href="../sessions/packages-libraries.html">Packages and Getting Help</a>.</p>
 </section>
 <section id="working-directory-and-file-path-issues" class="level2" data-number="C.5">
 <h2 data-number="C.5" class="anchored" data-anchor-id="working-directory-and-file-path-issues"><span class="header-section-number">C.5</span> Working directory and file path issues</h2>
@@ -343,8 +343,8 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Common causes and fixes</strong></p>
 <ul>
 <li><strong>Open your project first.</strong> Double-click the <code>.Rproj</code> file, so R starts in the right folder. See <a href="../sessions/projects-quarto.html">Projects and Quarto</a>.</li>
-<li><strong>Check your working directory</strong> with <code>getwd()</code>. Relative paths (like <code>"data/fruit_data.csv"</code>) are interpreted relative to this folder.</li>
-<li><strong>Check the path is relative to the right place.</strong> If your file is in <code>data/</code> but your script is in <code>sessions/</code>, you may need <code>"../data/fruit_data.csv"</code> (the <code>../</code> means “go up one folder first”). See “Different Scenarios for Importing Data” in <a href="../sessions/basic-import.html">Importing Data</a>.</li>
+<li><strong>Check your working directory</strong> with <code>getwd()</code>. Relative paths (like <code>"data/cells.csv"</code>) are interpreted relative to this folder.</li>
+<li><strong>Check the path is relative to the right place.</strong> If your file is in <code>data/</code> but your script is in <code>sessions/</code>, you may need <code>"../data/cells.csv"</code> (the <code>../</code> means “go up one folder first”). See <a href="../sessions/basic-import.html#tell-r-where-the-file-is">Basic Data Import</a>.</li>
 <li><strong>Check the file extension and spelling.</strong> Windows sometimes hides file extensions, so a file you think is named <code>data.csv</code> might actually be <code>data.csv.txt</code>.</li>
 <li><strong>Avoid OneDrive/cloud-synced folders if possible.</strong> These can occasionally cause file-locking issues that produce confusing errors.</li>
 </ul>
@@ -352,7 +352,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="still-stuck" class="level2" data-number="C.6">
 <h2 data-number="C.6" class="anchored" data-anchor-id="still-stuck"><span class="header-section-number">C.6</span> Still stuck?</h2>
 <ul>
-<li>Use <code>?functionName</code> or <code>help(functionName)</code> to check a function’s arguments. See <a href="../sessions/help-docs.html">Help and Documentation</a>.</li>
+<li>Use <code>?functionName</code> or <code>help(functionName)</code> to check a function’s arguments. See <a href="../sessions/packages-libraries.html#read-a-help-page">Packages and Getting Help</a>.</li>
 <li>Search for the exact error message on <a href="https://stackoverflow.com/questions/tagged/r">Stack Overflow</a> or the <a href="https://community.rstudio.com/">RStudio Community</a>.</li>
 <li>Take a break! A surprising number of bugs become obvious after stepping away for a few minutes.</li>
 </ul>

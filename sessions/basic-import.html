@@ -209,7 +209,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/packages-libraries.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">R Packages and Libraries</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Packages and Getting Help</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -232,8 +232,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../sessions/help-docs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span></a>
+  <a href="../sessions/mini-project.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Mini Project</span></span></a>
   </div>
 </li>
       </ul>
@@ -292,15 +292,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">7.1</span> Introduction</a>
-  <ul class="collapse">
-  <li><a href="#main-features-of-readr-package" id="toc-main-features-of-readr-package" class="nav-link" data-scroll-target="#main-features-of-readr-package"><span class="header-section-number">7.1.1</span> Main Features of <code>readr</code> package</a></li>
-  <li><a href="#importing-data-with-readr" id="toc-importing-data-with-readr" class="nav-link" data-scroll-target="#importing-data-with-readr"><span class="header-section-number">7.1.2</span> Importing data with <code>readr</code></a></li>
-  <li><a href="#different-scenarios-for-importing-data" id="toc-different-scenarios-for-importing-data" class="nav-link" data-scroll-target="#different-scenarios-for-importing-data"><span class="header-section-number">7.1.3</span> Different Scenarios for Importing Data</a></li>
-  <li><a href="#exploring-the-structure-of-imported-data" id="toc-exploring-the-structure-of-imported-data" class="nav-link" data-scroll-target="#exploring-the-structure-of-imported-data"><span class="header-section-number">7.1.4</span> Exploring the structure of imported data</a></li>
-  </ul></li>
-  <li><a href="#exercise-8" id="toc-exercise-8" class="nav-link" data-scroll-target="#exercise-8"><span class="header-section-number">7.2</span> Exercise 8</a></li>
-  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">7.3</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#which-function-do-you-need" id="toc-which-function-do-you-need" class="nav-link active" data-scroll-target="#which-function-do-you-need"><span class="header-section-number">7.1</span> Which Function Do You Need?</a></li>
+  <li><a href="#tell-r-where-the-file-is" id="toc-tell-r-where-the-file-is" class="nav-link" data-scroll-target="#tell-r-where-the-file-is"><span class="header-section-number">7.2</span> Tell R Where the File Is</a></li>
+  <li><a href="#save-and-read-your-own-data" id="toc-save-and-read-your-own-data" class="nav-link" data-scroll-target="#save-and-read-your-own-data"><span class="header-section-number">7.3</span> Save and Read Your Own Data</a></li>
+  <li><a href="#read-data-from-the-web" id="toc-read-data-from-the-web" class="nav-link" data-scroll-target="#read-data-from-the-web"><span class="header-section-number">7.4</span> Read Data from the Web</a></li>
+  <li><a href="#check-your-data" id="toc-check-your-data" class="nav-link" data-scroll-target="#check-your-data"><span class="header-section-number">7.5</span> Check Your Data</a></li>
+  <li><a href="#when-the-file-is-messy" id="toc-when-the-file-is-messy" class="nav-link" data-scroll-target="#when-the-file-is-messy"><span class="header-section-number">7.6</span> When the File Is Messy</a></li>
+  <li><a href="#read-an-excel-file" id="toc-read-an-excel-file" class="nav-link" data-scroll-target="#read-an-excel-file"><span class="header-section-number">7.7</span> Read an Excel File</a></li>
+  <li><a href="#exercise-8" id="toc-exercise-8" class="nav-link" data-scroll-target="#exercise-8"><span class="header-section-number">7.8</span> Exercise 8</a></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">7.9</span> Summary &amp; Self-Check</a></li>
   </ul>
 </nav>
     </div>
@@ -339,54 +339,80 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Estimated time.</strong> About 45 minutes</p>
 <p><strong>By the end of this session you’ll be able to</strong></p>
 <ul>
-<li>Import a CSV file into R from your computer or directly from the web using <code>readr::read_csv()</code>.</li>
-<li>Save a data frame to a CSV file with <code>write_csv()</code> and read it back in.</li>
-<li>Use <code>head()</code>, <code>tail()</code>, <code>summary()</code>, <code>str()</code>, <code>dim()</code>, <code>names()</code>, and <code>class()</code> to explore an imported dataset.</li>
+<li>Tell R where to find a file.</li>
+<li>Read a CSV file from your computer or from the web with <code>read_csv()</code>.</li>
+<li>Save a data frame with <code>write_csv()</code>.</li>
+<li>Check that the data was read correctly.</li>
+<li>Fix common problems, such as decimal commas and extra title rows.</li>
 </ul>
-<p><strong>Before you start.</strong> Complete <a href="../sessions/packages-libraries.html">R Packages and Libraries</a>. Make sure <code>readr</code> is installed and loaded with <code>library(readr)</code>.</p>
-<p><strong>Self-paced tip.</strong> File paths are one of the most common stumbling blocks for beginners. Take your time with the “Different Scenarios for Importing Data” section below, and check <code>getwd()</code> if a <code>read_csv()</code> call can’t find your file.</p>
+<p><strong>Before you start.</strong> Complete <a href="../sessions/packages-libraries.html">Packages and Getting Help</a>. Open your <code>learning_R</code> project and make sure it has a folder called <code>data</code>.</p>
+<p><strong>Self-paced tip.</strong> File paths are the most common problem for beginners. If R can’t find your file, read the “Tell R Where the File Is” part again.</p>
 </div>
 </div>
-<section id="introduction" class="level2" data-number="7.1">
-<h2 data-number="7.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">7.1</span> Introduction</h2>
-<p>In this section, we explore importing data into R, focusing on the <code>readr</code> package. <code>readr</code> is part of the tidyverse, providing an efficient way to read tabular data like CSV and TSV files. There are many packages designed for specific type of data import. For example, <code>readxl</code> package is designed to read excel files, <code>haven</code> package is designed to read SAS, SPSS and Stata files. We will explore only <code>readr</code> package in the next section.</p>
-<p>We will focus on the following topics.</p>
-<ol type="1">
-<li>Understanding the basics of the <code>readr</code> package.</li>
-<li>Import data into R using <code>readr</code> functions.</li>
-<li>Explore the structure of imported data.</li>
-</ol>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<p>Start by loading the package.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="callout-title-container flex-fill">
-Important
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Please install and load the <code>readr</code> package before proceeding. If you have not done so already please follow the instructions in the previous session’s <a href="../sessions/packages-libraries.html#exercise-7">Exercise 7</a>.</p>
-</div>
-</div>
-<section id="main-features-of-readr-package" class="level3" data-number="7.1.1">
-<h3 data-number="7.1.1" class="anchored" data-anchor-id="main-features-of-readr-package"><span class="header-section-number">7.1.1</span> Main Features of <code>readr</code> package</h3>
-<p><code>readr</code> is part of the tidyverse suite in R and is designed to efficiently read and write tabular data. It is known for its simplicity and speed compared to base R functions. These are its main features.</p>
-<ul>
-<li>Fast and user-friendly reading of CSV, TSV, and other delimited files.</li>
-<li>Produces tibble output, which is a modern approach to data frames in
-<ol start="18" type="A">
-<li></li>
-</ol></li>
-<li>Handles text and file connections, and can even read from compressed files directly.</li>
-</ul>
+<section id="which-function-do-you-need" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="which-function-do-you-need"><span class="header-section-number">7.1</span> Which Function Do You Need?</h2>
+<p>Data comes in many file types. This table shows which function reads each one.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Function</th>
+<th>Package</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>.csv</code> with commas</td>
+<td><code>read_csv()</code></td>
+<td><code>readr</code></td>
+</tr>
+<tr class="even">
+<td><code>.csv</code> with semicolons and decimal commas</td>
+<td><code>read_csv2()</code></td>
+<td><code>readr</code></td>
+</tr>
+<tr class="odd">
+<td><code>.tsv</code> or <code>.txt</code> with tabs</td>
+<td><code>read_tsv()</code></td>
+<td><code>readr</code></td>
+</tr>
+<tr class="even">
+<td>Excel, <code>.xlsx</code> or <code>.xls</code></td>
+<td><code>read_excel()</code></td>
+<td><code>readxl</code></td>
+</tr>
+<tr class="odd">
+<td>SPSS, Stata or SAS</td>
+<td><code>read_sav()</code>, <code>read_dta()</code>, <code>read_sas()</code></td>
+<td><code>haven</code></td>
+</tr>
+</tbody>
+</table>
+<p>CSV is short for comma-separated values. It is a plain text file that almost every program can open, which makes it a good format for sharing data. We use CSV files in this session.</p>
 </section>
-<section id="importing-data-with-readr" class="level3" data-number="7.1.2">
-<h3 data-number="7.1.2" class="anchored" data-anchor-id="importing-data-with-readr"><span class="header-section-number">7.1.2</span> Importing data with <code>readr</code></h3>
-<p><strong>Methods of importing data</strong></p>
-<p>There are two primary methods for importing data into R.</p>
-<p>1 - From local file on a computer 2 - From the Web directly</p>
-<p>I have generated simulated data similar to <code>iris</code> data set and saved it in the data folder on my computer. You can use the iris <code>data</code> available in R, OR read in any data in CSV or TSV file format.</p>
+<section id="tell-r-where-the-file-is" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="tell-r-where-the-file-is"><span class="header-section-number">7.2</span> Tell R Where the File Is</h2>
+<p>A <strong>file path</strong> is the address of a file. There are two kinds.</p>
+<ul>
+<li>An <strong>absolute</strong> path is the full address, such as <code>"C:/Users/me/Documents/learning_R/data/cells.csv"</code>. It only works on your computer.</li>
+<li>A <strong>relative</strong> path starts from the folder you are working in, such as <code>"data/cells.csv"</code>. It also works when you move or share the project.</li>
+</ul>
+<p>Use relative paths. In your project, the starting point is the <code>learning_R</code> folder.</p>
+<pre class="plaintext"><code>learning_R/
+├── learning_R.Rproj
+├── workbook.qmd
+└── data/
+    └── cells.csv</code></pre>
+<p>So <code>"data/cells.csv"</code> means “go into the <code>data</code> folder and take <code>cells.csv</code>”.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -397,25 +423,9 @@ Tip
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><code>iris</code> data set is a famous real world data set that is available in R. It is a data set that contains information about iris. It contains 150 observations and 5 variables. The variables are sepal length, sepal width, petal length, petal width, and species. The species variable has three levels, setosa, versicolor, and virginica. The data set is available in R and can be loaded using the data() function. The data set is also available in CSV format on the internet.</p>
+<p>Type <code>read_csv("")</code>, put your cursor between the quotes and press <code>Tab</code>. RStudio shows your files, so you can choose one without typing the path.</p>
 </div>
 </div>
-<p>We will use the simulated data set to demonstrate how to import data into R from a local file.</p>
-<p><strong>1- Importing data from local file</strong></p>
-<p>Important things to know before importing data from a local file</p>
-<ul>
-<li>Import data from a local file</li>
-<li>read_csv() function is used to read a csv file</li>
-<li>read_csv() function takes the file path as an argument</li>
-<li>The file path is the location of the file on your computer</li>
-<li>The file path is a string, so it must be enclosed in quotes “”</li>
-<li>The file path can be absolute or relative</li>
-<li>Absolute file paths start with the root directory for example “(C:/projects/dir1/dir2/learnR/data/)”, C is root directory here</li>
-<li>Relative file paths start with the current working directory “data/”</li>
-<li>The working directory is the default location where R looks for files</li>
-<li>You can check the current working directory using the getwd() function</li>
-<li>In an RStudio project, the working directory is the project folder, so you don’t need to set it with <code>setwd()</code></li>
-</ul>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -426,328 +436,270 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The code on this page uses paths that start with <code>../data/</code>, because the page is stored in a subfolder. Your <code>workbook.qmd</code> is at the top of the <code>learning_R</code> folder, so write <code>data/</code> instead, for example <code>"data/fruit_data.csv"</code>.</p>
+<p>If you save a Quarto document in a subfolder, its paths start from that subfolder. Two dots mean “go up one folder”, so you would write <code>"../data/cells.csv"</code>. Keep your workbook at the top of the project and you won’t need this.</p>
 </div>
 </div>
-<p>In this example, we’ll use the variable name iris. You’ll need to provide the file path on your computer. By doing this, the data will be loaded into R and assigned to the variable iris. You also get a brief summary of the data set.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Import data from local file</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>iris <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"../data/iris.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Rows: 150 Columns: 5
-── Column specification ────────────────────────────────────────────────────────
-Delimiter: ","
-chr (1): species
-dbl (4): Sepal.Length, Sepal.Width, Petal.Length, Petal.Width
-
-ℹ Use `spec()` to retrieve the full column specification for this data.
-ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Want to know what the description means?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<ul>
-<li>The first line of the output tells you that the data set has 150 rows and 5 columns.</li>
-<li>The second line tells you the data is comma separated.</li>
-<li>The third line tells you to one column names “species” contains data of type character.</li>
-<li>The fourth line tells you that the other four columns contain data of type double.</li>
-<li>Next two are to get full specification of data or suppress this message.</li>
-</ul>
-</div>
-</div>
-</div>
-<p>While you will be working with your projects in R you will face different scenarios where you will need to import data from a local file.</p>
 </section>
-<section id="different-scenarios-for-importing-data" class="level3" data-number="7.1.3">
-<h3 data-number="7.1.3" class="anchored" data-anchor-id="different-scenarios-for-importing-data"><span class="header-section-number">7.1.3</span> Different Scenarios for Importing Data</h3>
-<p>Below are a few examples of different scenarios for importing data from a local file.</p>
+<section id="save-and-read-your-own-data" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="save-and-read-your-own-data"><span class="header-section-number">7.3</span> Save and Read Your Own Data</h2>
+<p>Take the cell experiment from the last sessions and save it as a CSV file.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>cells <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">well =</span> <span class="fu">c</span>(<span class="st">"A1"</span>, <span class="st">"A2"</span>, <span class="st">"A3"</span>, <span class="st">"B1"</span>, <span class="st">"B2"</span>, <span class="st">"B3"</span>, <span class="st">"C1"</span>, <span class="st">"C2"</span>, <span class="st">"C3"</span>),</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">treatment =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Control"</span>, <span class="st">"Low"</span>, <span class="st">"High"</span>), <span class="at">each =</span> <span class="dv">3</span>),</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">viability =</span> <span class="fu">c</span>(<span class="dv">96</span>, <span class="dv">94</span>, <span class="dv">97</span>, <span class="dv">85</span>, <span class="dv">88</span>, <span class="dv">82</span>, <span class="dv">61</span>, <span class="dv">55</span>, <span class="dv">64</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(cells, <span class="st">"data/cells.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Look in your <code>data</code> folder. The file is there, and you can open it in Excel or send it to a colleague. Now read it back into R.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>cells_from_file <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/cells.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Rows: 9 Columns: 3
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr (2): well, treatment
+dbl (1): viability
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+</div>
+<p><code>read_csv()</code> tells you what it found. There are 9 rows and 3 columns. <code>chr</code> means text and <code>dbl</code> means numbers. Always read this message, because it is your first check.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>cells_from_file</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 9 × 3
+  well  treatment viability
+  &lt;chr&gt; &lt;chr&gt;         &lt;dbl&gt;
+1 A1    Control          96
+2 A2    Control          94
+3 A3    Control          97
+4 B1    Low              85
+5 B2    Low              88
+6 B3    Low              82
+7 C1    High             61
+8 C2    High             55
+9 C3    High             64</code></pre>
+</div>
+</div>
+<p>The result is a <strong>tibble</strong>. This is a data frame that prints in a tidier way and shows the type of each column.</p>
+</section>
+<section id="read-data-from-the-web" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="read-data-from-the-web"><span class="header-section-number">7.4</span> Read Data from the Web</h2>
+<p><code>read_csv()</code> can also read a file from a web address. This file has measurements of 344 penguins from three islands in Antarctica, collected by Kristen Gorman and the Palmer Station research program.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">"https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv"</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(url, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>show_col_types = FALSE</code> hides the message about columns. You will use this data in the next sessions.</p>
+</section>
+<section id="check-your-data" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="check-your-data"><span class="header-section-number">7.5</span> Check Your Data</h2>
+<p>Never start an analysis before you have looked at the data. These functions help.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>head()</code></td>
+<td>The first six rows</td>
+</tr>
+<tr class="even">
+<td><code>tail()</code></td>
+<td>The last six rows</td>
+</tr>
+<tr class="odd">
+<td><code>dim()</code></td>
+<td>The number of rows and columns</td>
+</tr>
+<tr class="even">
+<td><code>names()</code></td>
+<td>The column names</td>
+</tr>
+<tr class="odd">
+<td><code>str()</code></td>
+<td>The type and first values of each column</td>
+</tr>
+<tr class="even">
+<td><code>summary()</code></td>
+<td>The smallest, middle, mean and largest values, and missing values</td>
+</tr>
+</tbody>
+</table>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(penguins)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 344   8</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(penguins)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "species"           "island"            "bill_length_mm"   
+[4] "bill_depth_mm"     "flipper_length_mm" "body_mass_g"      
+[7] "sex"               "year"             </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(penguins)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   species             island          bill_length_mm  bill_depth_mm  
+ Length:344         Length:344         Min.   :32.10   Min.   :13.10  
+ Class :character   Class :character   1st Qu.:39.23   1st Qu.:15.60  
+ Mode  :character   Mode  :character   Median :44.45   Median :17.30  
+                                       Mean   :43.92   Mean   :17.15  
+                                       3rd Qu.:48.50   3rd Qu.:18.70  
+                                       Max.   :59.60   Max.   :21.50  
+                                       NA's   :2       NA's   :2      
+ flipper_length_mm  body_mass_g       sex                 year     
+ Min.   :172.0     Min.   :2700   Length:344         Min.   :2007  
+ 1st Qu.:190.0     1st Qu.:3550   Class :character   1st Qu.:2007  
+ Median :197.0     Median :4050   Mode  :character   Median :2008  
+ Mean   :200.9     Mean   :4202                      Mean   :2008  
+ 3rd Qu.:213.0     3rd Qu.:4750                      3rd Qu.:2009  
+ Max.   :231.0     Max.   :6300                      Max.   :2009  
+ NA's   :2         NA's   :2                                       </code></pre>
+</div>
+</div>
+<p>Ask yourself these questions.</p>
 <ol type="1">
-<li>Script and Data File in the Same Directory. Here script.R and data_file.csv are in the same directory.</li>
+<li>Is the number of rows what I expected?</li>
+<li>Are the numbers read as numbers? A number column that shows <code>Class :character</code> has text in it somewhere.</li>
+<li>Are the smallest and largest values possible? A body mass of 0 g or a patient aged 250 is a mistake.</li>
+<li>How many values are missing? Look for <code>NA's</code>.</li>
 </ol>
-<pre class="plaintext"><code>project/
-├── data_file.csv
-└── script.R</code></pre>
-<p>Import it like this.</p>
-<p><code>data &lt;- read_csv("./data_file.csv")</code></p>
-<ol start="2" type="1">
-<li>Data File in a Subdirectory. Here data_file.csv is in a subdirectory.</li>
-</ol>
-<pre class="plaintext"><code>project/
-├── data/
-│   └── data_file.csv
-└── script.R</code></pre>
-<p>Import it like this.</p>
-<p><code>data &lt;- read_csv("./data/data_file.csv")</code></p>
-<ol start="3" type="1">
-<li>Script in a Subdirectory. Here script.R is in a subdirectory, and data_file.csv is in the parent directory.</li>
-</ol>
-<pre class="plaintext"><code>project/
-├── data_file.csv
-└── session/
-    └── script.R</code></pre>
-<p>Import it like this.</p>
-<p><code>data &lt;- read_csv("../data_file.csv")</code></p>
-<ol start="4" type="1">
-<li>Both in Different Subdirectories. Here both are in different subdirectories of the same parent directory.</li>
-</ol>
-<pre class="plaintext"><code>project/
-├── data/
-│   └── data_file.csv
-└── session/
-    └── script.R</code></pre>
-<p>Import it like this.</p>
-<p><code>data &lt;- read_csv("../data/data_file.csv")</code></p>
-<ol start="5" type="1">
-<li>Nested Subdirectories. Here your script is in a nested subdirectory.</li>
-</ol>
-<pre class="plaintext"><code>project/
-├── data/
-│   └── data_file.csv
-└── session/
-    └── subfolder/
-        └── script.R</code></pre>
-<p>Import it like this.</p>
-<p><code>data &lt;- read_csv("../../data/data_file.csv")</code></p>
-<p>Have look at the iris data with function <code>head()</code></p>
-<p>We can use the iris data for further exploration load the iris data set using the data() function</p>
+<p>In the penguin data the body mass goes from 2700 to 6300 g, which is possible, and 2 values are missing.</p>
+</section>
+<section id="when-the-file-is-messy" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="when-the-file-is-messy"><span class="header-section-number">7.6</span> When the File Is Messy</h2>
+<p>Files from lab instruments and from Excel are often not ready to use. Here is a file from a plate reader.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(iris)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>You will see the iris data set in the environment pane. You can also use the <code>head()</code> function to view the first few rows of the data set.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(iris)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  Sepal.Length Sepal.Width Petal.Length Petal.Width Species
-1          5.1         3.5          1.4         0.2  setosa
-2          4.9         3.0          1.4         0.2  setosa
-3          4.7         3.2          1.3         0.2  setosa
-4          4.6         3.1          1.5         0.2  setosa
-5          5.0         3.6          1.4         0.2  setosa
-6          5.4         3.9          1.7         0.4  setosa</code></pre>
+<pre><code>Plate reader export;;
+Date 2024-05-14;;
+well;treatment;absorbance
+A1;Control;1,25
+A2;Control;1,31
+B1;Low;0,98
+B2;Low;n.d.
+C1;High;0,42
+C2;High;0,39</code></pre>
 </div>
 </div>
-<p><strong>2- Importing data from web</strong></p>
-<p>In this section, we will learn how to import data from the web. We will use the <code>read_csv()</code> function to import data from the web. The <code>read_csv()</code> function takes the URL of the data as an argument. The URL is the location of the data on the web. The URL is a string, so it must be enclosed in quotes ““.</p>
+<p>It has four problems.</p>
+<ul>
+<li>The first two lines are not data.</li>
+<li>The columns are separated by semicolons.</li>
+<li>The numbers have decimal commas.</li>
+<li>One value is written as <code>n.d.</code>, for “not detected”.</li>
+</ul>
+<p>Excel makes files like this when your computer uses Danish, German or many other European settings. If you use <code>read_csv()</code>, everything ends up in the wrong place.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># URL of the dataset</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">"https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv"</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Read the data into R</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>penguins_data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(url)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Rows: 344 Columns: 8
-── Column specification ────────────────────────────────────────────────────────
-Delimiter: ","
-chr (3): species, island, sex
-dbl (5): bill_length_mm, bill_depth_mm, flipper_length_mm, body_mass_g, year
-
-ℹ Use `spec()` to retrieve the full column specification for this data.
-ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
-</div>
-</div>
-<p>In this example we first stored the web address into a variable <strong>url</strong>. Then we used the <code>read_csv()</code> function to read the data from <strong>url</strong> into R. We assigned the data to the variable <strong>penguins_data</strong>. We can now use the variable penguins_data to access the data.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(penguins_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(<span class="st">"data/plate_export.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 8
-  species island    bill_length_mm bill_depth_mm flipper_length_mm body_mass_g
-  &lt;chr&gt;   &lt;chr&gt;              &lt;dbl&gt;         &lt;dbl&gt;             &lt;dbl&gt;       &lt;dbl&gt;
-1 Adelie  Torgersen           39.1          18.7               181        3750
-2 Adelie  Torgersen           39.5          17.4               186        3800
-3 Adelie  Torgersen           40.3          18                 195        3250
-4 Adelie  Torgersen           NA            NA                  NA          NA
-5 Adelie  Torgersen           36.7          19.3               193        3450
-6 Adelie  Torgersen           39.3          20.6               190        3650
-# ℹ 2 more variables: sex &lt;chr&gt;, year &lt;dbl&gt;</code></pre>
+<pre><code># A tibble: 8 × 1
+  `Plate reader export;;`  
+  &lt;chr&gt;                    
+1 Date 2024-05-14;;        
+2 well;treatment;absorbance
+3 A1;Control;1,25          
+4 A2;Control;1,31          
+5 B1;Low;0,98              
+6 B2;Low;n.d.              
+7 C1;High;0,42             
+8 C2;High;0,39             </code></pre>
 </div>
 </div>
-<p><strong>3- Saving and reloading your own data</strong></p>
-<p>So far we’ve imported data that already existed as a file. But you can also go the other way and take a data frame you’ve built in R and save it as a CSV file with <code>write_csv()</code>, ready to share or reopen later. Let’s do this with the <code>fruit_data</code> data frame from the <a href="../sessions/vectors.html">Vectors and Factors</a> session.</p>
+<p>Each problem has a solution.</p>
+<ul>
+<li><code>read_csv2()</code> reads semicolons and decimal commas.</li>
+<li><code>skip = 2</code> leaves out the first two lines.</li>
+<li><code>na = c("", "NA", "n.d.")</code> tells R which values mean missing.</li>
+</ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Recreate the fruit_data data frame from the Vectors and Factors session</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>fruits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Apple"</span>, <span class="st">"Banana"</span>, <span class="st">"Cherry"</span>, <span class="st">"Date"</span>, <span class="st">"Elderberry"</span>)</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>counts <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">23</span>, <span class="dv">15</span>, <span class="dv">19</span>, <span class="dv">10</span>, <span class="dv">5</span>)</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>fruit_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">Fruit =</span> fruits, <span class="at">Count =</span> counts)</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Save fruit_data to a CSV file in the data folder</span></span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(fruit_data, <span class="st">"../data/fruit_data.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Now read it back in. This is exactly what you'd do if a</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co"># colleague sent you this CSV file</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>fruit_data_reloaded <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"../data/fruit_data.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Rows: 5 Columns: 2
-── Column specification ────────────────────────────────────────────────────────
-Delimiter: ","
-chr (1): Fruit
-dbl (1): Count
-
-ℹ Use `spec()` to retrieve the full column specification for this data.
-ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>fruit_data_reloaded</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>plate <span class="ot">&lt;-</span> <span class="fu">read_csv2</span>(<span class="st">"data/plate_export.csv"</span>,</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>                   <span class="at">skip =</span> <span class="dv">2</span>,</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>                   <span class="at">na =</span> <span class="fu">c</span>(<span class="st">""</span>, <span class="st">"NA"</span>, <span class="st">"n.d."</span>))</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>plate</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5 × 2
-  Fruit      Count
-  &lt;chr&gt;      &lt;dbl&gt;
-1 Apple         23
-2 Banana        15
-3 Cherry        19
-4 Date          10
-5 Elderberry     5</code></pre>
+<pre><code># A tibble: 6 × 3
+  well  treatment absorbance
+  &lt;chr&gt; &lt;chr&gt;          &lt;dbl&gt;
+1 A1    Control         1.25
+2 A2    Control         1.31
+3 B1    Low             0.98
+4 B2    Low            NA   
+5 C1    High            0.42
+6 C2    High            0.39</code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
+<p>Now <code>absorbance</code> is a number column, so you can calculate with it.</p>
+<p>To try this yourself, download the file into your <code>data</code> folder first. Type this in the console.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">"https://raw.githubusercontent.com/sufyansuleman/R_basic/main/data/plate_export.csv"</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">download.file</span>(url, <span class="st">"data/plate_export.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Try it yourself
+Important
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Add a new fruit and count to <code>fruit_data</code> (e.g. <code>rbind(fruit_data, data.frame(Fruit = "Fig", Count = 8))</code>), save it to CSV again, and read it back in. Does the new row appear when you reload it?</p>
+<p>“Not detected” is not the same as “not measured”. The value may be too low for the instrument to see. If you turn it into <code>NA</code>, write this down, because leaving out all the low values can change your results.</p>
 </div>
 </div>
 </section>
-<section id="exploring-the-structure-of-imported-data" class="level3" data-number="7.1.4">
-<h3 data-number="7.1.4" class="anchored" data-anchor-id="exploring-the-structure-of-imported-data"><span class="header-section-number">7.1.4</span> Exploring the structure of imported data</h3>
-<p>Before you analyze or plot a dataset, you need to know how it is structured. R has several functions for this, and we go through the most common ones here.</p>
-<p><strong>Basic Functions for Data Exploration</strong></p>
-<p><strong>Viewing Data</strong></p>
-<p><strong>head() and tail().</strong> These functions show the first and last parts of your data, respectively.</p>
+<section id="read-an-excel-file" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="read-an-excel-file"><span class="header-section-number">7.7</span> Read an Excel File</h2>
+<p>You can read Excel files without changing them to CSV first. The <code>readxl</code> package is installed with the tidyverse, but you need to load it yourself.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(iris)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  Sepal.Length Sepal.Width Petal.Length Petal.Width Species
-1          5.1         3.5          1.4         0.2  setosa
-2          4.9         3.0          1.4         0.2  setosa
-3          4.7         3.2          1.3         0.2  setosa
-4          4.6         3.1          1.5         0.2  setosa
-5          5.0         3.6          1.4         0.2  setosa
-6          5.4         3.9          1.7         0.4  setosa</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>my_data <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"data/my_file.xlsx"</span>, <span class="at">sheet =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span>(iris)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>    Sepal.Length Sepal.Width Petal.Length Petal.Width   Species
-145          6.7         3.3          5.7         2.5 virginica
-146          6.7         3.0          5.2         2.3 virginica
-147          6.3         2.5          5.0         1.9 virginica
-148          6.5         3.0          5.2         2.0 virginica
-149          6.2         3.4          5.4         2.3 virginica
-150          5.9         3.0          5.1         1.8 virginica</code></pre>
-</div>
-</div>
-<p><strong>Summarizing Data</strong></p>
-<p><strong>summary().</strong> This function gives a quick summary of the data in each column, such as mean, median, min, max for numeric data, and frequency for categorical data.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(iris)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  Sepal.Length    Sepal.Width     Petal.Length    Petal.Width   
- Min.   :4.300   Min.   :2.000   Min.   :1.000   Min.   :0.100  
- 1st Qu.:5.100   1st Qu.:2.800   1st Qu.:1.600   1st Qu.:0.300  
- Median :5.800   Median :3.000   Median :4.350   Median :1.300  
- Mean   :5.843   Mean   :3.057   Mean   :3.758   Mean   :1.199  
- 3rd Qu.:6.400   3rd Qu.:3.300   3rd Qu.:5.100   3rd Qu.:1.800  
- Max.   :7.900   Max.   :4.400   Max.   :6.900   Max.   :2.500  
-       Species  
- setosa    :50  
- versicolor:50  
- virginica :50  
-                
-                
-                </code></pre>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<p><code>sheet</code> is the number or the name of the sheet. Like <code>read_csv()</code>, it has <code>skip</code> and <code>na</code>.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Want to know what the summary output means?
+<span class="screen-reader-only">Warning</span>Common Mistakes
 </div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The numerical columns of the dataset are Sepal.Length, Sepal.Width, Petal.Length and Petal.Width. For each of these columns, the summary output shows the following. <strong>Min.</strong> The smallest value in the column. <strong>1st Qu.</strong> The first quartile (25th percentile), meaning 25% of the values in the column are below this number. <strong>Median.</strong> The middle value of the column when the values are sorted in ascending order. It divides the data into two halves. <strong>Mean.</strong> The average of all the values in the column. <strong>3rd Qu.</strong> The third quartile (75th percentile), indicating 75% of the values are below this number. <strong>Max.</strong> The largest value in the column. For example, for Sepal.Length, the smallest value is 4.3, the median is 6.0, and the largest value is 7.9.</p>
-<p><strong>species.</strong> This is a categorical column, as indicated by the data types Class :character and Mode :character. The summary for this kind of column is different.</p>
-<p><strong>Length.</strong> The total number of entries in the column. In this case, there are 150 species entries. <strong>Class and Mode.</strong> These indicate the data type of the column, which is character in this case, suggesting that the species names are text data.</p>
-</div>
-</div>
-</div>
-<p><strong>Understanding Data Structure</strong></p>
-<p><strong>str().</strong> This function displays the structure of your data, including the type of each column, the first few entries in each column, and the total number of observations.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(iris)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>'data.frame':   150 obs. of  5 variables:
- $ Sepal.Length: num  5.1 4.9 4.7 4.6 5 5.4 4.6 5 4.4 4.9 ...
- $ Sepal.Width : num  3.5 3 3.2 3.1 3.6 3.9 3.4 3.4 2.9 3.1 ...
- $ Petal.Length: num  1.4 1.4 1.3 1.5 1.4 1.7 1.4 1.5 1.4 1.5 ...
- $ Petal.Width : num  0.2 0.2 0.2 0.2 0.2 0.4 0.3 0.2 0.2 0.1 ...
- $ Species     : Factor w/ 3 levels "setosa","versicolor",..: 1 1 1 1 1 1 1 1 1 1 ...</code></pre>
-</div>
-</div>
-<p><strong>dim().</strong> Use this to find out the dimensions of your data (number of rows and columns).</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(iris)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 150   5</code></pre>
-</div>
-</div>
-<p><strong>names().</strong> This returns the names of the columns in your data.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(iris)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] "Sepal.Length" "Sepal.Width"  "Petal.Length" "Petal.Width"  "Species"     </code></pre>
-</div>
-</div>
-<p><strong>class().</strong> This function tells you the class of the data object (e.g., data.frame, matrix).</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(iris)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] "data.frame"</code></pre>
-</div>
-</div>
-<p>Practice Exercise Load a dataset into R (this can be any dataset of your choice, such as the built-in mtcars or iris datasets) and use the functions mentioned above to explore its structure. Write down your observations about the dataset’s size, structure, and types of data it contains.</p>
-</section>
-</section>
-<section id="exercise-8" class="level2" data-number="7.2">
-<h2 data-number="7.2" class="anchored" data-anchor-id="exercise-8"><span class="header-section-number">7.2</span> Exercise 8</h2>
-<p>More than the above described two methods you can also use the data from R. R has some built-in datasets. You can use these datasets to practice your data analysis skills. The mtcars dataset is a classic dataset available in R, containing data extracted from the 1974 Motor Trend US magazine. It comprises fuel consumption and 10 aspects of automobile design and performance for 32 automobiles.</p>
-<p><strong>Tasks</strong></p>
-<p>1- Load the Data</p>
-<pre><code>- Use the data() function to load the mtcars dataset into your R environment.</code></pre>
-<p>2- View the Data</p>
-<p>3- Summarize the Data</p>
-<p>4- Explore the Data Structure</p>
-<p>5- Determine the Data Dimensions</p>
-<p>6- Retrieve the Column Names</p>
-<p>7- Identify the Data Type</p>
-<p><strong>Questions for Reflection</strong></p>
 <ul>
-<li>What are the dimensions of the mtcars dataset?</li>
-<li>Can you identify any categorical variables in the dataset? If so, which are they?</li>
-<li>What is the average (mean) value of the mpg (miles per gallon) column?</li>
+<li><strong><code>does not exist in current working directory</code>.</strong> R can’t find the file. Check that your project is open, then check the spelling and the folder.</li>
+<li><strong>Backslashes in the path.</strong> Windows shows paths with <code>\</code>. In R, use <code>/</code>.</li>
+<li><strong>Everything is in one column.</strong> The file uses semicolons. Try <code>read_csv2()</code>.</li>
+<li><strong>Gene names that turned into dates.</strong> Excel changes names such as MARCH1 and SEPT2 to dates. Check your gene names, and set the column to Text in Excel before you type or paste them.</li>
+<li><strong>Changing the raw file by hand.</strong> Keep it as it is and fix problems in code, so everyone can see what you did.</li>
 </ul>
+</div>
+</div>
+</section>
+<section id="exercise-8" class="level2" data-number="7.8">
+<h2 data-number="7.8" class="anchored" data-anchor-id="exercise-8"><span class="header-section-number">7.8</span> Exercise 8</h2>
+<p>R comes with some datasets. <code>PlantGrowth</code> holds the dried weight of plants grown under a control condition and two treatments.</p>
+<ol type="1">
+<li>Save <code>PlantGrowth</code> as <code>data/plant_growth.csv</code>.</li>
+<li>Read it back in and call it <code>plants</code>.</li>
+<li>How many rows and columns are there?</li>
+<li>What type is each column? Is <code>group</code> still a factor?</li>
+<li>What are the smallest, mean and largest weights?</li>
+<li>How many plants are there in each group? Use <code>table()</code>.</li>
+</ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -756,128 +708,63 @@ dbl (1): Count
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Solution</p>
-<p>Load the Data</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(mtcars)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>View the Data</p>
-<p>To view the first few rows of the dataset, use the head() function.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(mtcars)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(PlantGrowth, <span class="st">"data/plant_growth.csv"</span>)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>plants <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/plant_growth.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(plants)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>                   mpg cyl disp  hp drat    wt  qsec vs am gear carb
-Mazda RX4         21.0   6  160 110 3.90 2.620 16.46  0  1    4    4
-Mazda RX4 Wag     21.0   6  160 110 3.90 2.875 17.02  0  1    4    4
-Datsun 710        22.8   4  108  93 3.85 2.320 18.61  1  1    4    1
-Hornet 4 Drive    21.4   6  258 110 3.08 3.215 19.44  1  0    3    1
-Hornet Sportabout 18.7   8  360 175 3.15 3.440 17.02  0  0    3    2
-Valiant           18.1   6  225 105 2.76 3.460 20.22  1  0    3    1</code></pre>
+<pre><code>[1] 30  2</code></pre>
 </div>
-</div>
-<p>Summarize the Data</p>
-<p>For a statistical summary of the dataset, use the summary() function.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(mtcars)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(PlantGrowth<span class="sc">$</span>group)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>      mpg             cyl             disp             hp       
- Min.   :10.40   Min.   :4.000   Min.   : 71.1   Min.   : 52.0  
- 1st Qu.:15.43   1st Qu.:4.000   1st Qu.:120.8   1st Qu.: 96.5  
- Median :19.20   Median :6.000   Median :196.3   Median :123.0  
- Mean   :20.09   Mean   :6.188   Mean   :230.7   Mean   :146.7  
- 3rd Qu.:22.80   3rd Qu.:8.000   3rd Qu.:326.0   3rd Qu.:180.0  
- Max.   :33.90   Max.   :8.000   Max.   :472.0   Max.   :335.0  
-      drat             wt             qsec             vs        
- Min.   :2.760   Min.   :1.513   Min.   :14.50   Min.   :0.0000  
- 1st Qu.:3.080   1st Qu.:2.581   1st Qu.:16.89   1st Qu.:0.0000  
- Median :3.695   Median :3.325   Median :17.71   Median :0.0000  
- Mean   :3.597   Mean   :3.217   Mean   :17.85   Mean   :0.4375  
- 3rd Qu.:3.920   3rd Qu.:3.610   3rd Qu.:18.90   3rd Qu.:1.0000  
- Max.   :4.930   Max.   :5.424   Max.   :22.90   Max.   :1.0000  
-       am              gear            carb      
- Min.   :0.0000   Min.   :3.000   Min.   :1.000  
- 1st Qu.:0.0000   1st Qu.:3.000   1st Qu.:2.000  
- Median :0.0000   Median :4.000   Median :2.000  
- Mean   :0.4062   Mean   :3.688   Mean   :2.812  
- 3rd Qu.:1.0000   3rd Qu.:4.000   3rd Qu.:4.000  
- Max.   :1.0000   Max.   :5.000   Max.   :8.000  </code></pre>
+<pre><code> Factor w/ 3 levels "ctrl","trt1",..: 1 1 1 1 1 1 1 1 1 1 ...</code></pre>
 </div>
-</div>
-<p>Explore the Data Structure</p>
-<p>To understand the structure of the dataset, use the str() function.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(mtcars)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(plants<span class="sc">$</span>group)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>'data.frame':   32 obs. of  11 variables:
- $ mpg : num  21 21 22.8 21.4 18.7 18.1 14.3 24.4 22.8 19.2 ...
- $ cyl : num  6 6 4 6 8 6 8 4 4 6 ...
- $ disp: num  160 160 108 258 360 ...
- $ hp  : num  110 110 93 110 175 105 245 62 95 123 ...
- $ drat: num  3.9 3.9 3.85 3.08 3.15 2.76 3.21 3.69 3.92 3.92 ...
- $ wt  : num  2.62 2.88 2.32 3.21 3.44 ...
- $ qsec: num  16.5 17 18.6 19.4 17 ...
- $ vs  : num  0 0 1 1 0 1 0 1 1 1 ...
- $ am  : num  1 1 1 0 0 0 0 0 0 0 ...
- $ gear: num  4 4 4 3 3 3 3 4 4 4 ...
- $ carb: num  4 4 1 1 2 1 4 2 2 4 ...</code></pre>
+<pre><code> chr [1:30] "ctrl" "ctrl" "ctrl" "ctrl" "ctrl" "ctrl" "ctrl" "ctrl" "ctrl" ...</code></pre>
 </div>
-</div>
-<p>Determine the Data Dimensions</p>
-<p>The dim() function provides the dimensions of the dataset.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(mtcars)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 5</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(plants<span class="sc">$</span>weight)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 32 11</code></pre>
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  3.590   4.550   5.155   5.073   5.530   6.310 </code></pre>
 </div>
-</div>
-<p>Retrieve the Column Names</p>
-<p>Use the names() function to get the column names.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(mtcars)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 6</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(plants<span class="sc">$</span>group)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code> [1] "mpg"  "cyl"  "disp" "hp"   "drat" "wt"   "qsec" "vs"   "am"   "gear"
-[11] "carb"</code></pre>
+<pre><code>
+ctrl trt1 trt2 
+  10   10   10 </code></pre>
 </div>
 </div>
-<p>Identify the Data Type</p>
-<p>The class() function reveals the data type of the dataset.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(mtcars)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] "data.frame"</code></pre>
-</div>
-</div>
-<p>Questions for Reflection</p>
-<p><strong>Dimensions of the mtcars Dataset</strong></p>
-<p>Use dim(mtcars) to find the dimensions. The mtcars dataset has 32 rows (cars) and 11 columns (variables).</p>
-<p><strong>Categorical Variables</strong></p>
-<p>By examining the dataset using str(mtcars) or summary(mtcars), you can identify that the mtcars dataset does not explicitly contain categorical variables as all columns are either integer or numeric. However, some variables like gear and cyl (number of gears and cylinders, respectively) can be considered as categorical in certain contexts.</p>
-<p><strong>Average Value of MPG</strong></p>
-<p>To find the average value of the mpg column, use the mean() function.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(mtcars<span class="sc">$</span>mpg)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 20.09062</code></pre>
-</div>
-</div>
+<p>There are 30 rows and 2 columns. <code>group</code> was a factor, but now it is text. A CSV file only stores the values, not the type or the order of the levels. If you need a factor, make it again after you read the file.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="summary-self-check" class="level2" data-number="7.3">
-<h2 data-number="7.3" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">7.3</span> Summary &amp; Self-Check</h2>
+<section id="summary-self-check" class="level2" data-number="7.9">
+<h2 data-number="7.9" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">7.9</span> Summary &amp; Self-Check</h2>
 <p><strong>Main points</strong></p>
 <ul>
-<li><code>read_csv()</code> (from <code>readr</code>) imports a CSV file from a local path or a web URL into a data frame; <code>write_csv()</code> saves a data frame back to a CSV file.</li>
-<li>File paths can be <strong>absolute</strong> (start from the root, e.g. <code>C:/...</code>) or <strong>relative</strong> (start from the working directory, e.g. <code>../data/file.csv</code>). Check <code>getwd()</code> if R can’t find your file.</li>
-<li><code>head()</code>, <code>tail()</code>, <code>summary()</code>, <code>str()</code>, <code>dim()</code>, <code>names()</code>, and <code>class()</code> all help you understand a newly imported dataset.</li>
+<li>Keep data in the <code>data</code> folder of your project and use relative paths, such as <code>"data/cells.csv"</code>.</li>
+<li><code>read_csv()</code> reads a file from your computer or the web, and <code>write_csv()</code> saves one.</li>
+<li>Use <code>read_csv2()</code> for files with semicolons and decimal commas.</li>
+<li><code>skip</code> leaves out lines at the top, and <code>na</code> tells R what a missing value looks like.</li>
+<li>Check the size, the types and the range of the values before you go on.</li>
 </ul>
 <p><strong>Check your understanding</strong></p>
-<p>Which <code>readr</code> function would you use to read a CSV file located at <code>../data/fruit_data.csv</code>? <input class="webex-solveme nospaces ignorecase" size="10" data-answer="[&quot;read_csv()&quot;,&quot;read_csv&quot;]"></p>
-<p>True or false? <code>"../data/file.csv"</code> is an example of an absolute file path. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
-<p>Which function shows the type and first values of every column in a data frame? <select class="webex-select"><option value="blank"></option><option value="">dim()</option><option value="answer">str()</option><option value="">names()</option><option value="">class()</option></select></p>
+<p>Your file <code>plants.csv</code> is in the <code>data</code> folder of your project. Which path should you use? <select class="webex-select"><option value="blank"></option><option value="">C:/Users/me/learning_R/data/plants.csv</option><option value="answer">data/plants.csv</option><option value="">plants.csv</option><option value="">data plants.csv</option></select></p>
+<p>Your data has semicolons between the columns and decimal commas. Which function do you use? <select class="webex-select"><option value="blank"></option><option value="">read_csv()</option><option value="answer">read_csv2()</option><option value="">read_tsv()</option><option value="">write_csv()</option></select></p>
+<p>True or false? A CSV file remembers the order of your factor levels. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
+<p>Which function shows the type and first values of every column? <select class="webex-select"><option value="blank"></option><option value="">dim()</option><option value="answer">str()</option><option value="">names()</option><option value="">head()</option></select></p>
 <p><strong>What’s next.</strong> Continue to <a href="../sessions/data-wrangling.html">Data Wrangling with dplyr</a>, where you’ll filter, sort and summarise the penguin data.</p>
 
 
@@ -1591,8 +1478,8 @@ window.onload = function() {
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../sessions/packages-libraries.html" class="pagination-link" aria-label="R Packages and Libraries">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">R Packages and Libraries</span></span>
+      <a href="../sessions/packages-libraries.html" class="pagination-link" aria-label="Packages and Getting Help">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Packages and Getting Help</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

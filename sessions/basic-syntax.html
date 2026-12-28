@@ -209,7 +209,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/packages-libraries.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">R Packages and Libraries</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Packages and Getting Help</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -232,8 +232,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../sessions/help-docs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span></a>
+  <a href="../sessions/mini-project.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Mini Project</span></span></a>
   </div>
 </li>
       </ul>
@@ -451,12 +451,12 @@ Tip
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># and then print the stored object (random_numbers in this case)</span></span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(random_numbers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code> [1]  1.45836667  1.21116648  0.01480849  0.18458168 -1.88865585 -1.21412383
- [7]  1.52390963  0.16334838  1.60617746  0.01118375  0.68656042 -0.23547415
-[13] -1.25261190 -1.21907182 -2.12117745 -0.45090559  0.14241363 -0.20906380
-[19] -0.39928791  0.50743715  0.21031227  0.56211887  1.36678380 -0.21983128
-[25] -1.16582913  0.51602872 -0.15471803  1.19687739  0.86140329 -2.12703068
-[31] -1.09481329  1.29189425  0.20386881 -0.52014932  1.94229580</code></pre>
+<pre><code> [1]  0.35067892  1.98125868  0.38641446  0.34214642  1.00891826  0.67853008
+ [7]  0.44135518  1.32562883  0.06894950  1.07883069 -1.74622439 -0.34783136
+[13]  0.79558566  1.28698016  0.26830927 -0.13946860  3.01069160  0.50508729
+[19] -1.59551896  0.96028967 -1.32358207 -1.03953205  1.85797202  0.75254503
+[25] -0.04985983  0.76982831  0.74079476 -2.08450011 -1.08743843 -1.93785261
+[31] -0.18926682 -0.93186959  1.00742976  0.91323483  1.41598780</code></pre>
 </div>
 </div>
 <p>In this R output, the numbers in square brackets, represent the index position of the first number on each line. However, the alignment of numbers and their respective positions may vary for each individual, depending on the size of the console pane in use and every time you run this code.</p>
@@ -585,7 +585,7 @@ Tip
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>numbers <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>)</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Creating a character vector</span></span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>words <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"apple"</span>, <span class="st">"banana"</span>, <span class="st">"cherry"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>words <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"liver"</span>, <span class="st">"kidney"</span>, <span class="st">"heart"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="manipulating-vectors" class="level3" data-number="3.3.2">
@@ -600,9 +600,9 @@ Tip
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Concatenating strings</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">paste</span>(words, <span class="st">"fruit"</span>)  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">paste</span>(words, <span class="st">"tissue"</span>)  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] "apple fruit"  "banana fruit" "cherry fruit"</code></pre>
+<pre><code>[1] "liver tissue"  "kidney tissue" "heart tissue" </code></pre>
 </div>
 </div>
 </section>

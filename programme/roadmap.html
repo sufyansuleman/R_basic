@@ -178,7 +178,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/packages-libraries.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">R Packages and Libraries</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Packages and Getting Help</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -201,8 +201,8 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../sessions/help-docs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span></a>
+  <a href="../sessions/mini-project.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Mini Project</span></span></a>
   </div>
 </li>
       </ul>
@@ -310,14 +310,14 @@ flowchart TD
 
     subgraph M2["Module 2, Working with Data"]
         direction LR
-        S4["4. Vectors &amp; Factors"] --&gt; S5["5. Data Frames &amp; Lists"] --&gt; S6["6. Packages &amp; Libraries"]
+        S4["4. Vectors &amp; Factors"] --&gt; S5["5. Data Frames &amp; Lists"] --&gt; S6["6. Packages &amp; Getting Help"]
     end
 
     M2 --&gt; M3
 
     subgraph M3["Module 3, Data in Action"]
         direction LR
-        S7["7. Data Import"] --&gt; S8["8. Data Wrangling"] --&gt; S9["9. Visualization"] --&gt; S10["10. Help &amp; Documentation"]
+        S7["7. Data Import"] --&gt; S8["8. Data Wrangling"] --&gt; S9["9. Visualization"] --&gt; S10["10. Mini Project"]
     end
 
     M3 --&gt; Finish(["You're done!"])
@@ -390,19 +390,19 @@ Tip
 <td>4</td>
 <td><a href="../sessions/vectors.html">Vectors and Factors</a></td>
 <td style="text-align: center;">~45 min</td>
-<td>Create, access, and modify vectors; explain what factors and levels are.</td>
+<td>Work with vectors, and store groups such as treatments in a factor.</td>
 </tr>
 <tr class="even">
 <td>5</td>
 <td><a href="../sessions/df-lists.html">Data Frames and Lists</a></td>
 <td style="text-align: center;">~45 min</td>
-<td>Build and modify data frames, subset rows, and work with lists and nested lists.</td>
+<td>Build a data table, pick rows and columns, and take results out of a list.</td>
 </tr>
 <tr class="odd">
 <td>6</td>
-<td><a href="../sessions/packages-libraries.html">R Packages and Libraries</a></td>
-<td style="text-align: center;">~30 min</td>
-<td>Install, load, and explore R packages from CRAN and other sources.</td>
+<td><a href="../sessions/packages-libraries.html">Packages and Getting Help</a></td>
+<td style="text-align: center;">~45 min</td>
+<td>Install and load packages, read a help page, and search for help.</td>
 </tr>
 </tbody>
 </table>
@@ -424,7 +424,7 @@ Tip
 <td>7</td>
 <td><a href="../sessions/basic-import.html">Basic Data Import</a></td>
 <td style="text-align: center;">~45 min</td>
-<td>Import data from a file or the web, and explore its structure.</td>
+<td>Read and save data files, check them, and fix common file problems.</td>
 </tr>
 <tr class="even">
 <td>8</td>
@@ -435,14 +435,14 @@ Tip
 <tr class="odd">
 <td>9</td>
 <td><a href="../sessions/basic-visualization.html">Basic Data Visualization</a></td>
-<td style="text-align: center;">~45 min</td>
-<td>Create and customise plots with <code>ggplot2</code>.</td>
+<td style="text-align: center;">~60 min</td>
+<td>Choose, make and save plots with <code>ggplot2</code>.</td>
 </tr>
 <tr class="even">
 <td>10</td>
-<td><a href="../sessions/help-docs.html">Help and Documentation</a></td>
-<td style="text-align: center;">~15 min</td>
-<td>Find and read R’s built-in help files when you get stuck.</td>
+<td><a href="../sessions/mini-project.html">Mini Project</a></td>
+<td style="text-align: center;">~75 min</td>
+<td>Take a raw data file and turn it into a finished report.</td>
 </tr>
 </tbody>
 </table>
@@ -450,7 +450,7 @@ Tip
 </section>
 <section id="pacing-ideas" class="level2">
 <h2 class="anchored" data-anchor-id="pacing-ideas">Pacing Ideas</h2>
-<p>The estimates above (~7 hours total) cover reading and following along. Add extra time for exercises and the self-check questions. Most learners spend <strong>7-10 hours</strong> on the whole course. Here are some ways to spread that out.</p>
+<p>The estimates above (~8.5 hours total) cover reading and following along. Add extra time for exercises and the self-check questions. Most learners spend <strong>8-11 hours</strong> on the whole course. Here are some ways to spread that out.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">

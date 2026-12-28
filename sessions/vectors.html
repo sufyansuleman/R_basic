@@ -115,15 +115,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
 <script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
 <link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
-<link href="../site_libs/htmltools-fill-0.5.8.1/fill.css" rel="stylesheet">
-<script src="../site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
-<script src="../site_libs/plotly-binding-4.12.0/plotly.js"></script>
-<script src="../site_libs/typedarray-0.1/typedarray.min.js"></script>
-<script src="../site_libs/jquery-3.5.1/jquery.min.js"></script>
-<link href="../site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
-<script src="../site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
-<link href="../site_libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
-<script src="../site_libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
 
 
 <link rel="stylesheet" href="../includes/webex.css">
@@ -222,7 +213,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/packages-libraries.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">R Packages and Libraries</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Packages and Getting Help</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -245,8 +236,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../sessions/help-docs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span></a>
+  <a href="../sessions/mini-project.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Mini Project</span></span></a>
   </div>
 </li>
       </ul>
@@ -305,22 +296,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#creating-and-manipulating-vectors" id="toc-creating-and-manipulating-vectors" class="nav-link active" data-scroll-target="#creating-and-manipulating-vectors"><span class="header-section-number">4.1</span> Creating and Manipulating Vectors</a>
+  <li><a href="#the-experiment" id="toc-the-experiment" class="nav-link active" data-scroll-target="#the-experiment"><span class="header-section-number">4.1</span> The Experiment</a></li>
+  <li><a href="#create-a-vector" id="toc-create-a-vector" class="nav-link" data-scroll-target="#create-a-vector"><span class="header-section-number">4.2</span> Create a Vector</a></li>
+  <li><a href="#pick-values" id="toc-pick-values" class="nav-link" data-scroll-target="#pick-values"><span class="header-section-number">4.3</span> Pick Values</a></li>
+  <li><a href="#calculate-with-a-vector" id="toc-calculate-with-a-vector" class="nav-link" data-scroll-target="#calculate-with-a-vector"><span class="header-section-number">4.4</span> Calculate with a Vector</a></li>
+  <li><a href="#change-a-vector" id="toc-change-a-vector" class="nav-link" data-scroll-target="#change-a-vector"><span class="header-section-number">4.5</span> Change a Vector</a></li>
+  <li><a href="#exercise-3" id="toc-exercise-3" class="nav-link" data-scroll-target="#exercise-3"><span class="header-section-number">4.6</span> Exercise 3</a></li>
+  <li><a href="#factors" id="toc-factors" class="nav-link" data-scroll-target="#factors"><span class="header-section-number">4.7</span> Factors</a>
   <ul class="collapse">
-  <li><a href="#creating-vectors" id="toc-creating-vectors" class="nav-link" data-scroll-target="#creating-vectors"><span class="header-section-number">4.1.1</span> Creating Vectors</a></li>
-  <li><a href="#accessing-vector-elements" id="toc-accessing-vector-elements" class="nav-link" data-scroll-target="#accessing-vector-elements"><span class="header-section-number">4.1.2</span> Accessing Vector Elements</a></li>
-  <li><a href="#manipulating-vectors" id="toc-manipulating-vectors" class="nav-link" data-scroll-target="#manipulating-vectors"><span class="header-section-number">4.1.3</span> Manipulating Vectors</a></li>
+  <li><a href="#why-the-order-matters" id="toc-why-the-order-matters" class="nav-link" data-scroll-target="#why-the-order-matters"><span class="header-section-number">4.7.1</span> Why the Order Matters</a></li>
+  <li><a href="#count-the-groups" id="toc-count-the-groups" class="nav-link" data-scroll-target="#count-the-groups"><span class="header-section-number">4.7.2</span> Count the Groups</a></li>
+  <li><a href="#ordered-factors" id="toc-ordered-factors" class="nav-link" data-scroll-target="#ordered-factors"><span class="header-section-number">4.7.3</span> Ordered Factors</a></li>
+  <li><a href="#turn-a-factor-back-into-text-or-numbers" id="toc-turn-a-factor-back-into-text-or-numbers" class="nav-link" data-scroll-target="#turn-a-factor-back-into-text-or-numbers"><span class="header-section-number">4.7.4</span> Turn a Factor Back into Text or Numbers</a></li>
   </ul></li>
-  <li><a href="#exercise-3" id="toc-exercise-3" class="nav-link" data-scroll-target="#exercise-3"><span class="header-section-number">4.2</span> Exercise 3</a></li>
-  <li><a href="#factors-and-levels" id="toc-factors-and-levels" class="nav-link" data-scroll-target="#factors-and-levels"><span class="header-section-number">4.3</span> Factors and levels</a>
-  <ul class="collapse">
-  <li><a href="#understanding-factors" id="toc-understanding-factors" class="nav-link" data-scroll-target="#understanding-factors"><span class="header-section-number">4.3.1</span> Understanding Factors</a></li>
-  <li><a href="#creating-and-converting-factors" id="toc-creating-and-converting-factors" class="nav-link" data-scroll-target="#creating-and-converting-factors"><span class="header-section-number">4.3.2</span> Creating and converting Factors</a></li>
-  <li><a href="#ordered-factors" id="toc-ordered-factors" class="nav-link" data-scroll-target="#ordered-factors"><span class="header-section-number">4.3.3</span> Ordered Factors</a></li>
-  <li><a href="#converting-factors" id="toc-converting-factors" class="nav-link" data-scroll-target="#converting-factors"><span class="header-section-number">4.3.4</span> Converting Factors</a></li>
-  <li><a href="#exercise-4" id="toc-exercise-4" class="nav-link" data-scroll-target="#exercise-4"><span class="header-section-number">4.3.5</span> Exercise 4</a></li>
-  </ul></li>
-  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">4.4</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#exercise-4" id="toc-exercise-4" class="nav-link" data-scroll-target="#exercise-4"><span class="header-section-number">4.8</span> Exercise 4</a></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">4.9</span> Summary &amp; Self-Check</a></li>
   </ul>
 </nav>
     </div>
@@ -359,60 +349,103 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Estimated time.</strong> About 45 minutes</p>
 <p><strong>By the end of this session you’ll be able to</strong></p>
 <ul>
-<li>Create numeric, character, and logical vectors using <code>c()</code>.</li>
-<li>Access, add, remove, and change elements of a vector using square bracket <code>[ ]</code> indexing.</li>
-<li>Explain what a <em>factor</em> is and how its <em>levels</em> relate to categorical data.</li>
-<li>Create an ordered factor and convert between factors, characters, and numbers.</li>
+<li>Create numeric, character and logical vectors with <code>c()</code>.</li>
+<li>Pick, add, remove and change the values in a vector.</li>
+<li>Do a calculation on a whole vector at once.</li>
+<li>Use a factor to store groups, such as treatments, in the right order.</li>
 </ul>
 <p><strong>Before you start.</strong> Complete <a href="../sessions/basic-syntax.html">Basic R Syntax and Operations</a>. Have your <code>workbook.qmd</code> file open, ready to type your code into.</p>
-<p><strong>Self-paced tip.</strong> This session introduces a small “fruit shop” dataset that we’ll keep coming back to in later sessions as a data frame, a CSV file, and a chart. Take your time getting comfortable with it here.</p>
+<p><strong>Self-paced tip.</strong> This session starts a small cell experiment that comes back in later sessions as a data frame, a file and a plot. Keep the code in your workbook.</p>
 </div>
 </div>
-<section id="creating-and-manipulating-vectors" class="level2" data-number="4.1">
-<h2 data-number="4.1" class="anchored" data-anchor-id="creating-and-manipulating-vectors"><span class="header-section-number">4.1</span> Creating and Manipulating Vectors</h2>
-<p>Vectors are fundamental data structures in R, which allow you to store multiple values in a single variable. These values should be of the same data type (e.g., all numeric, all character, etc.). Vectors are ordered, meaning that the values have a specific order in the vector.</p>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Important
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Moving forward, please work within the <code>workbook</code> file you created earlier. To strengthen your coding skills and develop finger muscles memory, we recommend typing out the code inside the code chunks as you learn and practice R.</p>
-</div>
-</div>
-<section id="creating-vectors" class="level3" data-number="4.1.1">
-<h3 data-number="4.1.1" class="anchored" data-anchor-id="creating-vectors"><span class="header-section-number">4.1.1</span> Creating Vectors</h3>
-<p>You can create a vector using the <code>c()</code> function, which stands for concatenate. Here’s how.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Creating a numeric vector</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>numeric_vector <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">9</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Creating a character vector</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>character_vector <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"apple"</span>, <span class="st">"banana"</span>, <span class="st">"cherry"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Creating a logical vector</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>logical_vector <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<section id="the-experiment" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="the-experiment"><span class="header-section-number">4.1</span> The Experiment</h2>
+<p>Imagine you grow cells in nine wells of a plate. Three wells get no drug (the control), three get a low dose and three get a high dose. After 24 hours you measure the viability, which is the percentage of cells that are alive.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Well</th>
+<th>Treatment</th>
+<th style="text-align: right;">Viability (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td>Control</td>
+<td style="text-align: right;">96</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td>Control</td>
+<td style="text-align: right;">94</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td>Control</td>
+<td style="text-align: right;">97</td>
+</tr>
+<tr class="even">
+<td>B1</td>
+<td>Low</td>
+<td style="text-align: right;">85</td>
+</tr>
+<tr class="odd">
+<td>B2</td>
+<td>Low</td>
+<td style="text-align: right;">88</td>
+</tr>
+<tr class="even">
+<td>B3</td>
+<td>Low</td>
+<td style="text-align: right;">82</td>
+</tr>
+<tr class="odd">
+<td>C1</td>
+<td>High</td>
+<td style="text-align: right;">61</td>
+</tr>
+<tr class="even">
+<td>C2</td>
+<td>High</td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr class="odd">
+<td>C3</td>
+<td>High</td>
+<td style="text-align: right;">64</td>
+</tr>
+</tbody>
+</table>
+<p>The numbers are made up for this course.</p>
 </section>
-<section id="accessing-vector-elements" class="level3" data-number="4.1.2">
-<h3 data-number="4.1.2" class="anchored" data-anchor-id="accessing-vector-elements"><span class="header-section-number">4.1.2</span> Accessing Vector Elements</h3>
-<p>You can access individual elements of a vector using square brackets [] with the index (position) of the element in the vector that you want.</p>
+<section id="create-a-vector" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="create-a-vector"><span class="header-section-number">4.2</span> Create a Vector</h2>
+<p>A vector holds several values of the same type in a fixed order. You make one with <code>c()</code>, which is short for combine.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Accessing the second element of numeric_vector</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>numeric_vector[<span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>viability <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">96</span>, <span class="dv">94</span>, <span class="dv">97</span>, <span class="dv">85</span>, <span class="dv">88</span>, <span class="dv">82</span>, <span class="dv">61</span>, <span class="dv">55</span>, <span class="dv">64</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>well <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"A1"</span>, <span class="st">"A2"</span>, <span class="st">"A3"</span>, <span class="st">"B1"</span>, <span class="st">"B2"</span>, <span class="st">"B3"</span>, <span class="st">"C1"</span>, <span class="st">"C2"</span>, <span class="st">"C3"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>viability</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 3</code></pre>
+<pre><code>[1] 96 94 97 85 88 82 61 55 64</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># here we asked R what element is at index 2</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"># the answer is  3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>well</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "A1" "A2" "A3" "B1" "B2" "B3" "C1" "C2" "C3"</code></pre>
 </div>
-<p>The diagram below shows how indexing works for <code>numeric_vector &lt;- c(1, 3, 5, 7, 9)</code>. Notice that R starts counting from <strong>1</strong>, not 0.</p>
+</div>
+<p><code>viability</code> is a numeric vector and <code>well</code> is a character vector. Text needs quotes and numbers don’t.</p>
+</section>
+<section id="pick-values" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="pick-values"><span class="header-section-number">4.3</span> Pick Values</h2>
+<p>Use square brackets to pick a value by its position. R counts from 1.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>viability[<span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 94</code></pre>
+</div>
+</div>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -420,15 +453,26 @@ Important
 <div>
 
 <pre class="mermaid mermaid-js">flowchart LR
-    subgraph numeric_vector
+    subgraph viability
         direction LR
-        A["[1]&lt;br/&gt;1"] --- B["[2]&lt;br/&gt;3"] --- C["[3]&lt;br/&gt;5"] --- D["[4]&lt;br/&gt;7"] --- E["[5]&lt;br/&gt;9"]
+        A["[1]&lt;br/&gt;96"] --- B["[2]&lt;br/&gt;94"] --- C["[3]&lt;br/&gt;97"] --- D["[4]&lt;br/&gt;85"] --- E["..."]
     end
-    Q["numeric_vector[2]"] -.-&gt; B
+    Q["viability[2]"] -.-&gt; B
 </pre>
 </div>
 <p></p></figure><p></p>
 </div>
+</div>
+</div>
+<p>You can ask for several positions. <code>1:3</code> means 1, 2 and 3.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>viability[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 96 94 97</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>viability[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">9</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 96 64</code></pre>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -441,27 +485,68 @@ Important
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Using the same <code>numeric_vector</code>, try <code>numeric_vector[1]</code> and <code>numeric_vector[5]</code> in your console. What do you get? Now try <code>numeric_vector[6]</code>. What happens when you ask for an index that doesn’t exist?</p>
+<p>Try <code>viability[9]</code> and <code>viability[10]</code>. What does R give you when the position doesn’t exist?</p>
 </div>
 </div>
 </section>
-<section id="manipulating-vectors" class="level3" data-number="4.1.3">
-<h3 data-number="4.1.3" class="anchored" data-anchor-id="manipulating-vectors"><span class="header-section-number">4.1.3</span> Manipulating Vectors</h3>
-<p>There are various ways to manipulate vectors in R. Some of them are shown below.</p>
-<p><strong>Adding elements.</strong> You can add elements to a vector using the c() function.</p>
+<section id="calculate-with-a-vector" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="calculate-with-a-vector"><span class="header-section-number">4.4</span> Calculate with a Vector</h2>
+<p>R does the calculation on every value at once. Here we change percent to a proportion.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Adding an element to numeric_vector</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>numeric_vector <span class="ot">&lt;-</span> <span class="fu">c</span>(numeric_vector, <span class="dv">11</span>)  <span class="co"># numeric_vector is now c(1, 3, 5, 7, 9, 11)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>viability <span class="sc">/</span> <span class="dv">100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.96 0.94 0.97 0.85 0.88 0.82 0.61 0.55 0.64</code></pre>
 </div>
-<p><strong>Removing elements.</strong> A common way to remove elements is by using [ ] and giving the index of the element in the vector.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Removing the first element from numeric_vector</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>numeric_vector <span class="ot">&lt;-</span> numeric_vector[<span class="sc">-</span><span class="dv">1</span>]  <span class="co"># numeric_vector is now c(3, 5, 7, 9, 11)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><strong>Changing elements.</strong> You can change the value of a vector element by assigning a new value to it.</p>
+<p>Many functions take a whole vector and return one number.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Changing the third element of numeric_vector</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>numeric_vector[<span class="dv">3</span>] <span class="ot">&lt;-</span> <span class="dv">10</span>  <span class="co"># numeric_vector is now c(2, 3, 10, 5, 6)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(viability)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 9</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(viability)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 80.22222</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(viability)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 16.10728</code></pre>
+</div>
+</div>
+<p>You can also compare every value with a number. The answer is a <strong>logical</strong> vector, with <code>TRUE</code> or <code>FALSE</code> for each value.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>viability <span class="sc">&gt;</span> <span class="dv">90</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  TRUE  TRUE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE</code></pre>
+</div>
+</div>
+<p>Put this inside the square brackets to keep only the values where the answer is <code>TRUE</code>. It works on another vector of the same length too.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>viability[viability <span class="sc">&gt;</span> <span class="dv">90</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 96 94 97</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>well[viability <span class="sc">&gt;</span> <span class="dv">90</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "A1" "A2" "A3"</code></pre>
+</div>
+</div>
+<p>The second line gives the names of the wells where more than 90% of the cells are alive.</p>
+</section>
+<section id="change-a-vector" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="change-a-vector"><span class="header-section-number">4.5</span> Change a Vector</h2>
+<p>Make a copy first, so you keep the original values.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>viability_new <span class="ot">&lt;-</span> viability</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>viability_new <span class="ot">&lt;-</span> <span class="fu">c</span>(viability_new, <span class="dv">90</span>)  <span class="co"># add a value at the end</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>viability_new[<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="dv">95</span>                 <span class="co"># change the first value</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>viability_new <span class="ot">&lt;-</span> viability_new[<span class="sc">-</span><span class="dv">2</span>]     <span class="co"># remove the second value</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>viability_new</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 95 97 85 88 82 61 55 64 90</code></pre>
+</div>
 </div>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -474,27 +559,56 @@ Important
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li><strong>Forgetting <code>c()</code>.</strong> <code>my_vector &lt;- 1, 2, 3</code> is invalid R. You must write <code>my_vector &lt;- c(1, 2, 3)</code>. <code>c()</code> is what <em>combines</em> the individual values into one vector.</li>
-<li><strong>Indexing from 0.</strong> Unlike some other languages, R’s first element is at position <code>[1]</code>, not <code>[0]</code>. <code>my_vector[0]</code> doesn’t give you the first element. It returns an empty vector.</li>
-<li><strong>Mixing types without realising it.</strong> <code>c(1, 2, "3")</code> silently converts everything to character (<code>"1" "2" "3"</code>), because all elements of a vector must share the same type.</li>
+<li><strong>Forgetting <code>c()</code>.</strong> <code>x &lt;- 1, 2, 3</code> gives an error. Write <code>x &lt;- c(1, 2, 3)</code>.</li>
+<li><strong>Counting from 0.</strong> The first value is <code>[1]</code>. <code>viability[0]</code> gives an empty vector.</li>
+<li><strong>Mixing types.</strong> One piece of text turns the whole vector into text. In <code>c(96, 94, "n.d.")</code> the numbers become text and <code>mean()</code> no longer works. Use <code>NA</code> for a value you don’t have.</li>
+<li><strong>Decimal commas.</strong> R uses a point. <code>c(1,5)</code> is two numbers, 1 and 5. Write <code>1.5</code>.</li>
 </ul>
 </div>
 </div>
 </section>
-</section>
-<section id="exercise-3" class="level2" data-number="4.2">
-<h2 data-number="4.2" class="anchored" data-anchor-id="exercise-3"><span class="header-section-number">4.2</span> Exercise 3</h2>
-<p>Now it’s your turn to practice!</p>
+<section id="exercise-3" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="exercise-3"><span class="header-section-number">4.6</span> Exercise 3</h2>
+<p>A lab measured the expression of five genes. Expression is given relative to the control, so 1 means no change and 2 means twice as much.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Gene</th>
+<th style="text-align: right;">Expression</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>TP53</td>
+<td style="text-align: right;">1.1</td>
+</tr>
+<tr class="even">
+<td>MYC</td>
+<td style="text-align: right;">3.4</td>
+</tr>
+<tr class="odd">
+<td>BRCA1</td>
+<td style="text-align: right;">0.9</td>
+</tr>
+<tr class="even">
+<td>IL6</td>
+<td style="text-align: right;">5.2</td>
+</tr>
+<tr class="odd">
+<td>GAPDH</td>
+<td style="text-align: right;">1.0</td>
+</tr>
+</tbody>
+</table>
 <ol type="1">
-<li>Create a character vector with names of three of your favorite fruits.</li>
-<li>Access and print the second element of the vector.</li>
-<li>Add another favorite fruit to your vector.</li>
-<li>Remove the first element from your vector.</li>
-<li>Change the last element of your vector to a different food item.</li>
-<li>On every step verify the output, is it what you expected?</li>
+<li>Create two vectors, <code>gene</code> and <code>fold_change</code>.</li>
+<li>Pick the third gene.</li>
+<li>Which genes have an expression above 2?</li>
+<li>Calculate the log2 of all the values with <code>log2()</code>.</li>
+<li>GAPDH was only used as a reference. Remove it from both vectors.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -503,231 +617,151 @@ Important
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Create a character vector with names of three of your favorite fruits.</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>favorite_fruits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Apple"</span>, <span class="st">"Banana"</span>, <span class="st">"Cherry"</span>)</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Access and print the second element of the vector.</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>second_fruit <span class="ot">&lt;-</span> favorite_fruits[<span class="dv">2</span>]</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(second_fruit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>gene <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"TP53"</span>, <span class="st">"MYC"</span>, <span class="st">"BRCA1"</span>, <span class="st">"IL6"</span>, <span class="st">"GAPDH"</span>)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>fold_change <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">1.1</span>, <span class="fl">3.4</span>, <span class="fl">0.9</span>, <span class="fl">5.2</span>, <span class="fl">1.0</span>)</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>gene[<span class="dv">3</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] "Banana"</code></pre>
+<pre><code>[1] "BRCA1"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Add another favorite fruit to your vector.</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>favorite_fruits <span class="ot">&lt;-</span> <span class="fu">c</span>(favorite_fruits, <span class="st">"Date"</span>)</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(favorite_fruits)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>gene[fold_change <span class="sc">&gt;</span> <span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] "Apple"  "Banana" "Cherry" "Date"  </code></pre>
+<pre><code>[1] "MYC" "IL6"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Remove the first element from your vector.</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>favorite_fruits <span class="ot">&lt;-</span> favorite_fruits[<span class="sc">-</span><span class="dv">1</span>]</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(favorite_fruits)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">log2</span>(fold_change)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] "Banana" "Cherry" "Date"  </code></pre>
+<pre><code>[1]  0.1375035  1.7655347 -0.1520031  2.3785116  0.0000000</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. Change the last element of your vector to a different fruit item.</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>favorite_fruits[<span class="dv">3</span>] <span class="ot">&lt;-</span> <span class="st">"Elderberry"</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(favorite_fruits)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 5</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>gene <span class="ot">&lt;-</span> gene[<span class="sc">-</span><span class="dv">5</span>]</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>fold_change <span class="ot">&lt;-</span> fold_change[<span class="sc">-</span><span class="dv">5</span>]</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>gene</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] "Banana"     "Cherry"     "Elderberry"</code></pre>
+<pre><code>[1] "TP53"  "MYC"   "BRCA1" "IL6"  </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Now, the favorite_fruits vector should be: c("Banana", "Cherry", "Elderberry")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>fold_change</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.1 3.4 0.9 5.2</code></pre>
 </div>
+</div>
+<p>On the log2 scale, 0 means no change, 1 means twice as much and -1 means half as much.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="factors-and-levels" class="level2" data-number="4.3">
-<h2 data-number="4.3" class="anchored" data-anchor-id="factors-and-levels"><span class="header-section-number">4.3</span> Factors and levels</h2>
-<p>When working with data in R, we often deal with categorical variables, which are variables that can be divided into different categories, such as “Yes” or “No”, or “Small”, “Medium”, “Large”. In R, we use a special type of variable called a <em>factor</em> to handle these categories. Think of factors as containers that hold and manage these categories, which we call <em>levels</em>.</p>
-<section id="understanding-factors" class="level3" data-number="4.3.1">
-<h3 data-number="4.3.1" class="anchored" data-anchor-id="understanding-factors"><span class="header-section-number">4.3.1</span> Understanding Factors</h3>
-<p>Imagine you’re sorting fruits into baskets. Each basket is labeled with the name of a fruit. In R, each basket is like a <em>level</em> of a factor. The factor is the concept of “fruit types”. If you have three types of fruits (apples, bananas and cherries), then your factor has three levels, “Apple”, “Banana”, and “Cherry”.</p>
-<p>The diagram below shows this relationship. The <em>factor</em> “fruit type” is the overall container, and “Apple”, “Banana”, and “Cherry” are its <em>levels</em>, the distinct categories it can hold.</p>
-<div class="cell" data-layout-align="default">
+<section id="factors" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="factors"><span class="header-section-number">4.7</span> Factors</h2>
+<p>Research data is often divided into groups, such as treatment, genotype or sex. In R you store groups in a <strong>factor</strong>. The groups in a factor are called <strong>levels</strong>.</p>
+<p>Start with the treatment for each well. <code>rep()</code> repeats values, so you don’t have to type them all.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>treatment <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Control"</span>, <span class="st">"Low"</span>, <span class="st">"High"</span>), <span class="at">each =</span> <span class="dv">3</span>)</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>treatment</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Control" "Control" "Control" "Low"     "Low"     "Low"     "High"   
+[8] "High"    "High"   </code></pre>
+</div>
+</div>
+<p>Now turn it into a factor.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>treatment_factor <span class="ot">&lt;-</span> <span class="fu">factor</span>(treatment)</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(treatment_factor)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Control" "High"    "Low"    </code></pre>
+</div>
+</div>
+<p>The levels are in alphabetical order, so High comes before Low. That is not what we want. Set the order yourself with <code>levels</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>treatment <span class="ot">&lt;-</span> <span class="fu">factor</span>(treatment, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Control"</span>, <span class="st">"Low"</span>, <span class="st">"High"</span>))</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(treatment)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Control" "Low"     "High"   </code></pre>
+</div>
+</div>
+<section id="why-the-order-matters" class="level3" data-number="4.7.1">
+<h3 data-number="4.7.1" class="anchored" data-anchor-id="why-the-order-matters"><span class="header-section-number">4.7.1</span> Why the Order Matters</h3>
+<p>R uses the order of the levels in plots, tables and statistical models. Here is the experiment plotted two times. Don’t worry about the code for now. You will learn it in <a href="../sessions/basic-visualization.html">Basic Data Visualization</a>.</p>
+<div class="cell">
 <div class="cell-output-display">
 <div>
-<p></p><figure class="figure"><p></p>
-<div>
-
-<pre class="mermaid mermaid-js">flowchart TD
-    F["Factor: fruit type"] --&gt; L1["Level: Apple"]
-    F --&gt; L2["Level: Banana"]
-    F --&gt; L3["Level: Cherry"]
-</pre>
-</div>
-<p></p></figure><p></p>
+<figure class="figure">
+<p><img src="vectors_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" alt="Two plots of viability by treatment. On the left the groups are in alphabetical order, Control, High, Low. On the right they are in dose order, Control, Low, High" width="672"></p>
+</figure>
 </div>
 </div>
 </div>
-<p><strong>Why Use Factors?</strong></p>
-<ul>
-<li><strong>Organization for Analysis.</strong> Just as baskets help us organize fruits, factors help organize our data, making it easier to analyze.</li>
-<li><strong>Clear Categories.</strong> Even if we didn’t collect any cherries, our “fruit type” factor still knows cherries exist as a category, keeping our data consistent.</li>
-<li><strong>Order Matters.</strong> We can order our factors (like saying small, medium, and large sizes), which is important for analysis that depends on ranking.</li>
-<li><strong>Visualization.</strong> Factors help R know how to group and label data in charts, which makes our visualizations clear and accurate.</li>
-</ul>
-<p><strong>Practical Example, Fruit Count Chart with factor levels</strong></p>
-<p>Let’s relate this to our fruit count chart below. We categorized the count of different fruits. In our chart, each fruit type is a level in our factor. This allows us to make a clear and organized bar chart, showing us how many of each fruit type we have. Factors are there to make our data analysis and visualization tasks easier and more accurate, much like baskets help keep fruits organized in real life!</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Move your cursor over the bars in the chart to view the precise counts of each fruit type.</p>
-</div>
-</div>
-<div class="cell">
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning: package 'plotly' was built under R version 4.4.3</code></pre>
-</div>
-<div class="cell-output-display">
-<div class="plotly html-widget html-fill-item" id="htmlwidget-60d02733991c45d03878" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-60d02733991c45d03878">{"x":{"data":[{"orientation":"v","width":0.89999999999999991,"base":0,"x":[1],"y":[23],"text":"Fruit:  Apple <br>Count:  23 <br>Total Count:  72","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(141,211,199,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Apple","legendgroup":"Apple","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":0.90000000000000013,"base":0,"x":[2],"y":[15],"text":"Fruit:  Banana <br>Count:  15 <br>Total Count:  72","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(255,255,179,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Banana","legendgroup":"Banana","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":0.90000000000000036,"base":0,"x":[3],"y":[19],"text":"Fruit:  Cherry <br>Count:  19 <br>Total Count:  72","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(190,186,218,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Cherry","legendgroup":"Cherry","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":0.90000000000000036,"base":0,"x":[4],"y":[10],"text":"Fruit:  Date <br>Count:  10 <br>Total Count:  72","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(251,128,114,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Date","legendgroup":"Date","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":0.90000000000000036,"base":0,"x":[5],"y":[5],"text":"Fruit:  Elderberry <br>Count:  5 <br>Total Count:  72","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(128,177,211,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Elderberry","legendgroup":"Elderberry","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":40.840182648401829,"r":7.3059360730593621,"b":37.260273972602747,"l":37.260273972602747},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"Fruits Count by factors","font":{"color":"rgba(0,0,0,1)","family":"","size":17.534246575342465},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,5.5999999999999996],"tickmode":"array","ticktext":["Apple","Banana","Cherry","Date","Elderberry"],"tickvals":[1,2,3,4,5],"categoryorder":"array","categoryarray":["Apple","Banana","Cherry","Date","Elderberry"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"Fruit Type","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-1.1500000000000001,24.149999999999999],"tickmode":"array","ticktext":["0","5","10","15","20"],"tickvals":[0,5,10,14.999999999999998,20],"categoryorder":"array","categoryarray":["0","5","10","15","20"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"Count","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"8d60268a54":{"x":{},"y":{},"fill":{},"text":{},"type":"bar"}},"cur_data":"8d60268a54","visdat":{"8d60268a54":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
-</div>
-</div>
-<p><strong>Practical Example, Fruit Count Chart without factor levels</strong> In this example, we didn’t specify to R that our data should be treated as categorical with distinct factor levels. Instead, we’ve labeled all entries simply as “All Fruits,” akin to placing various fruits into one basket. This approach makes it challenging to discern the quantity of each individual fruit type because we’re presented with a combined total rather than a detailed breakdown.</p>
-<div class="cell">
-<div class="cell-output-display">
-<div class="plotly html-widget html-fill-item" id="htmlwidget-08ccce50238df5fd6d0c" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-08ccce50238df5fd6d0c">{"x":{"data":[{"orientation":"v","width":[0.89999999999999991,0.89999999999999991,0.89999999999999991,0.89999999999999991,0.89999999999999991],"base":[0,72,144,216,288],"x":[1,1,1,1,1],"y":[72,72,72,72,72],"text":"Total Count:  72","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(141,211,199,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Apple Banana Cherry Date Elderberry","legendgroup":"Apple Banana Cherry Date Elderberry","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":40.840182648401829,"r":7.3059360730593621,"b":22.648401826484022,"l":43.105022831050235},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"Fruits count without factors","font":{"color":"rgba(0,0,0,1)","family":"","size":17.534246575342465},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,1.6000000000000001],"tickmode":"array","ticktext":["Apple Banana Cherry Date Elderberry"],"tickvals":[1],"categoryorder":"array","categoryarray":["Apple Banana Cherry Date Elderberry"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-18,378],"tickmode":"array","ticktext":["0","100","200","300"],"tickvals":[0,99.999999999999986,200,300],"categoryorder":"array","categoryarray":["0","100","200","300"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"Total Count","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"8d603ff16e41":{"x":{},"y":{},"fill":{},"text":{},"type":"bar"}},"cur_data":"8d603ff16e41","visdat":{"8d603ff16e41":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
-</div>
-</div>
+<p>In the right plot you can see at once that viability falls as the dose goes up.</p>
+<p>In statistical models, R compares the other groups with the <strong>first</strong> level. For most experiments the control should come first.</p>
 </section>
-<section id="creating-and-converting-factors" class="level3" data-number="4.3.2">
-<h3 data-number="4.3.2" class="anchored" data-anchor-id="creating-and-converting-factors"><span class="header-section-number">4.3.2</span> Creating and converting Factors</h3>
-<p>You can create a factor from a vector using the <code>factor()</code> function. Here’s how.</p>
+<section id="count-the-groups" class="level3" data-number="4.7.2">
+<h3 data-number="4.7.2" class="anchored" data-anchor-id="count-the-groups"><span class="header-section-number">4.7.2</span> Count the Groups</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a vector of fruit names</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>fruit_vector <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Apple"</span>, <span class="st">"Banana"</span>, <span class="st">"Cherry"</span>, <span class="st">"Apple"</span>, <span class="st">"Cherry"</span>, <span class="st">"Banana"</span>, <span class="st">"Banana"</span>, <span class="st">"Cherry"</span>, <span class="st">"Apple"</span>,<span class="st">"Apple"</span>,<span class="st">"Apple"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>fruit_vector <span class="co">#  you can get the value of a vector just by running its name in console or in the code chunk</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(treatment)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code> [1] "Apple"  "Banana" "Cherry" "Apple"  "Cherry" "Banana" "Banana" "Cherry"
- [9] "Apple"  "Apple"  "Apple" </code></pre>
+<pre><code>treatment
+Control     Low    High 
+      3       3       3 </code></pre>
 </div>
 </div>
-<p><strong>Convert the vector to a factor</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># In this code, convert the fruit_vector vector into a factor using the factor() function.</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>fruit_factor <span class="ot">&lt;-</span> <span class="fu">factor</span>(fruit_vector)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>fruit_factor  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code> [1] Apple  Banana Cherry Apple  Cherry Banana Banana Cherry Apple  Apple 
-[11] Apple 
-Levels: Apple Banana Cherry</code></pre>
-</div>
-</div>
-<p><strong>Levels of a Factor</strong> The unique values in a factor are called levels. You can see the levels of a factor using the levels() function. Get the levels of factor</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(fruit_factor)  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] "Apple"  "Banana" "Cherry"</code></pre>
-</div>
-</div>
-<p><strong>Getting Summary of Factors</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fruit_factor)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code> Apple Banana Cherry 
-     5      3      3 </code></pre>
-</div>
-</div>
-<p>You can change the number of the elements (fruit names in the fruit_vector) and then play with it.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Why get summary of factors? It is because just like you’d want to know how many of each type of fruit you have in the basket, in statistics, you often need to sort data into categories and count them. Factors help you do that in R.</p>
-</div>
-</div>
+<p>This is a quick check that you have the number of replicates you expect.</p>
 </section>
-<section id="ordered-factors" class="level3" data-number="4.3.3">
-<h3 data-number="4.3.3" class="anchored" data-anchor-id="ordered-factors"><span class="header-section-number">4.3.3</span> Ordered Factors</h3>
-<p><strong>Understanding Ordered Factors in R</strong> In R, when we talk about data like T-shirt sizes or class levels, we call them “factors.” They are like labels we put on things that are similar, such as “Small,” “Medium,” “Large” for sizes.</p>
-<p>But sometimes, it’s not enough to just label these things. We need to remember that some labels come before others, like how “Small” is smaller than “Medium.” We use something called “ordered factors” to do this.</p>
-<p><strong>Why Ordered Factors Matter</strong></p>
-<p>Think about lining up for a race. The order matters, right? First, second, third. If we mix it up, it would be confusing. It’s the same with our data. If we don’t use ordered factors when the order is important, we might get mixed up results.</p>
-<p><strong>How to Make Ordered Factors</strong></p>
-<p>Here’s how we make ordered factors in R.</p>
+<section id="ordered-factors" class="level3" data-number="4.7.3">
+<h3 data-number="4.7.3" class="anchored" data-anchor-id="ordered-factors"><span class="header-section-number">4.7.3</span> Ordered Factors</h3>
+<p>Some groups have a natural ranking, such as disease stage. With <code>ordered = TRUE</code> you can compare them.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>stage <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"II"</span>, <span class="st">"I"</span>, <span class="st">"III"</span>, <span class="st">"II"</span>),</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>                <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"I"</span>, <span class="st">"II"</span>, <span class="st">"III"</span>),</span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">ordered =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>stage</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] II  I   III II 
+Levels: I &lt; II &lt; III</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>stage <span class="sc">&gt;</span> <span class="st">"I"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  TRUE FALSE  TRUE  TRUE</code></pre>
+</div>
+</div>
+<p>For most experiments a normal factor with the levels in the right order is enough.</p>
+</section>
+<section id="turn-a-factor-back-into-text-or-numbers" class="level3" data-number="4.7.4">
+<h3 data-number="4.7.4" class="anchored" data-anchor-id="turn-a-factor-back-into-text-or-numbers"><span class="header-section-number">4.7.4</span> Turn a Factor Back into Text or Numbers</h3>
+<p><code>as.character()</code> gives you the text. Be careful with <code>as.numeric()</code>, because it gives the position of the level and not the value.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>dose <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"0"</span>, <span class="st">"10"</span>, <span class="st">"50"</span>, <span class="st">"10"</span>))</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a><span class="fu">as.numeric</span>(dose)                <span class="co"># wrong, these are positions</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1 2 3 2</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="fu">as.numeric</span>(<span class="fu">as.character</span>(dose))  <span class="co"># right, these are the doses</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  0 10 50 10</code></pre>
+</div>
+</div>
+<p>This mistake gives no error, so it is easy to miss. Always go through <code>as.character()</code> first.</p>
+</section>
+</section>
+<section id="exercise-4" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="exercise-4"><span class="header-section-number">4.8</span> Exercise 4</h2>
+<p>You have genotypes for eight mice. WT means wild type, HET means heterozygous and KO means knockout.</p>
+<p><code>"WT", "KO", "HET", "WT", "KO", "HET", "WT", "KO"</code></p>
 <ol type="1">
-<li>We tell R which labels we have, like “Small,” “Medium,” “Large.”</li>
-<li>We tell R to remember the order by saying <code>TRUE</code> to “ordered.”</li>
-</ol>
-<p><strong>Example with T-Shirt Sizes</strong></p>
-<p>Let’s say we’re sorting T-shirts by size.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>sizes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Small"</span>, <span class="st">"Medium"</span>, <span class="st">"Large"</span>, <span class="st">"Medium"</span>, <span class="st">"Small"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>To keep the sizes in order, we make an ordered factor.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>ordered_sizes <span class="ot">&lt;-</span> <span class="fu">factor</span>(sizes, <span class="at">ordered =</span> <span class="cn">TRUE</span>, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Small"</span>, <span class="st">"Medium"</span>, <span class="st">"Large"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Now R knows that “Small” comes before “Medium,” and “Medium” comes before “Large.”</p>
-<p><strong>Using Ordered Factors</strong></p>
-<p>When we have our sizes in order, we can do things like see if one size is bigger than another, or make graphs where “Small” comes before “Medium,” not just wherever they popped up in our list. So, ordered factors help us keep our data tidy and in line, like students in a school line-up. It helps us make sense of things that should follow a certain order, giving us clearer results when we’re working with our information. This is super helpful for making sure we understand our data the right way.</p>
-</section>
-<section id="converting-factors" class="level3" data-number="4.3.4">
-<h3 data-number="4.3.4" class="anchored" data-anchor-id="converting-factors"><span class="header-section-number">4.3.4</span> Converting Factors</h3>
-<p>Let’s use a fruit basket again as an example to illustrate this concept.</p>
-<p>Suppose you have a basket filled with an assortment of fruits (apples, bananas and cherries). You decide to organize them by putting a little sticker on each that says “apple”, “banana”, or “cherry”. In R, this is like creating a factor for your fruits.</p>
-<p>Here’s some R code that might represent our fruit basket as a factor.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>fruits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"apple"</span>, <span class="st">"banana"</span>, <span class="st">"cherry"</span>, <span class="st">"apple"</span>, <span class="st">"cherry"</span>)</span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>fruit_factor <span class="ot">&lt;-</span> <span class="fu">factor</span>(fruits)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Now, let’s explore the conversions and understand why and when you might need them.</p>
-<ol type="1">
-<li><p><strong>To Character</strong></p>
-<p>Sometimes, you want to check the stickers without sorting the fruits. This is like converting your factor to a character vector. You’re not interested in how many apples or cherries you have, just what’s in the basket.</p></li>
-</ol>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>fruit_labels <span class="ot">&lt;-</span> <span class="fu">as.character</span>(fruit_factor)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><strong>Why and when you need this.</strong> You might need to do this when you’re only interested in the names of the fruits for a task like labeling a shelf, where the count doesn’t matter.</p>
-<ol start="2" type="1">
-<li><strong>To Numeric</strong></li>
-</ol>
-<p>On other occasions, you might decide to assign a number to each type of fruit, such as apples = 1, bananas = 2, cherries = 4. This is like converting your factor to a numeric vector. Instead of names, each fruit is represented by a number.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>fruit_numbers <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(fruit_factor)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><strong>Why and when you need this.</strong> This is useful when you’re entering your fruit data into a system that requires numbers instead of names, maybe for a stocktaking system that tracks inventory with codes instead of fruit names.</p>
-<p>Whether you convert a factor into characters or numbers depends on what you need at the moment.</p>
-<ul>
-<li>Use characters when you want to work with the names or labels directly.</li>
-<li>Use numbers when you need to enter data into a numerical system or do some sort of calculation where categories are represented by numbers.</li>
-</ul>
-</section>
-<section id="exercise-4" class="level3" data-number="4.3.5">
-<h3 data-number="4.3.5" class="anchored" data-anchor-id="exercise-4"><span class="header-section-number">4.3.5</span> Exercise 4</h3>
-<p>Now, practice what you’ve learned!</p>
-<ol type="1">
-<li>Create a factor variable with your favorite colors.</li>
-<li>Find out the levels of your factor variable.</li>
-<li>Create an ordered factor with levels “Low”, “Medium”, “High”.</li>
-<li>Get a summary of your ordered factor.</li>
-<li>Convert the factor back to a character vector.</li>
+<li>Create a vector called <code>genotype</code>.</li>
+<li>Turn it into a factor with the order WT, HET, KO.</li>
+<li>Check the levels.</li>
+<li>How many mice are there of each genotype?</li>
+<li>What happens if you write <code>"wt"</code> for one of the mice? Try it.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -736,58 +770,55 @@ Note
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Create a factor variable with your favorite colors.</span></span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>favorite_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Red"</span>, <span class="st">"Blue"</span>, <span class="st">"Green"</span>, <span class="st">"Blue"</span>, <span class="st">"Red"</span>)</span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>color_factor <span class="ot">&lt;-</span> <span class="fu">factor</span>(favorite_colors)</span>
-<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Find out the levels of your factor variable.</span></span>
-<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>color_levels <span class="ot">&lt;-</span> <span class="fu">levels</span>(color_factor)</span>
-<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>color_levels  <span class="co"># Output: "Blue" "Green" "Red"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>genotype <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"WT"</span>, <span class="st">"KO"</span>, <span class="st">"HET"</span>, <span class="st">"WT"</span>, <span class="st">"KO"</span>, <span class="st">"HET"</span>, <span class="st">"WT"</span>, <span class="st">"KO"</span>)</span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a>genotype <span class="ot">&lt;-</span> <span class="fu">factor</span>(genotype, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"WT"</span>, <span class="st">"HET"</span>, <span class="st">"KO"</span>))</span>
+<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
+<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(genotype)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] "Blue"  "Green" "Red"  </code></pre>
+<pre><code>[1] "WT"  "HET" "KO" </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Create an ordered factor with levels "Low", "Medium", "High".</span></span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>ordered_vector <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Low"</span>, <span class="st">"Medium"</span>, <span class="st">"High"</span>, <span class="st">"Medium"</span>, <span class="st">"Low"</span>)</span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>ordered_factor <span class="ot">&lt;-</span> <span class="fu">factor</span>(ordered_vector, <span class="at">ordered =</span> <span class="cn">TRUE</span>, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Low"</span>, <span class="st">"Medium"</span>, <span class="st">"High"</span>))</span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Get a summary of your ordered factor.</span></span>
-<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>ordered_summary <span class="ot">&lt;-</span> <span class="fu">summary</span>(ordered_factor)</span>
-<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>ordered_summary  <span class="co"># Output: a table showing the counts of each level</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(genotype)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>   Low Medium   High 
-     2      2      1 </code></pre>
+<pre><code>genotype
+ WT HET  KO 
+  3   2   3 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. Convert the factor back to a character vector.</span></span>
-<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>char_vector <span class="ot">&lt;-</span> <span class="fu">as.character</span>(ordered_factor)</span>
-<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>char_vector  <span class="co"># Output: "Low" "Medium" "High" "Medium" "Low"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 5</span></span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a><span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"wt"</span>, <span class="st">"KO"</span>, <span class="st">"HET"</span>), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"WT"</span>, <span class="st">"HET"</span>, <span class="st">"KO"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] "Low"    "Medium" "High"   "Medium" "Low"   </code></pre>
+<pre><code>[1] &lt;NA&gt; KO   HET 
+Levels: WT HET KO</code></pre>
 </div>
 </div>
+<p>R is case-sensitive, so <code>"wt"</code> is not one of the levels and becomes <code>NA</code>. R gives no warning. Count your groups after you make a factor.</p>
 </div>
 </div>
 </div>
 </section>
-</section>
-<section id="summary-self-check" class="level2" data-number="4.4">
-<h2 data-number="4.4" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">4.4</span> Summary &amp; Self-Check</h2>
+<section id="summary-self-check" class="level2" data-number="4.9">
+<h2 data-number="4.9" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">4.9</span> Summary &amp; Self-Check</h2>
 <p><strong>Main points</strong></p>
 <ul>
-<li>A <strong>vector</strong> is created with <code>c()</code> and stores multiple values of the same type in a specific order.</li>
-<li>R uses <strong>1-based indexing.</strong> <code>my_vector[1]</code> is the first element, not the second.</li>
-<li>Square brackets <code>[ ]</code> let you access, add, remove (<code>[-1]</code>), and change elements of a vector.</li>
-<li>A <strong>factor</strong> stores categorical data. Its <strong>levels</strong> are the set of distinct categories it can take, even if some levels don’t appear in the data.</li>
-<li>An <strong>ordered factor</strong> (<code>ordered = TRUE</code>) remembers the ranking of its levels (e.g.&nbsp;“Low” &lt; “Medium” &lt; “High”), which matters for sorting and analysis.</li>
-<li>Factors can be converted to characters (<code>as.character()</code>) or numbers (<code>as.numeric()</code>) depending on what you need to do next.</li>
+<li>Make a vector with <code>c()</code>. All values must have the same type.</li>
+<li>Pick values by position, such as <code>x[2]</code>, or by a condition, such as <code>x[x &gt; 90]</code>.</li>
+<li>R calculates on all the values in a vector at once.</li>
+<li>A factor stores groups. Set <code>levels</code> to choose the order, and put the control first.</li>
+<li>To get numbers from a factor, use <code>as.numeric(as.character(x))</code>.</li>
 </ul>
 <p><strong>Check your understanding</strong></p>
-<p>For <code>numeric_vector &lt;- c(1, 3, 5, 7, 9)</code>, what does <code>numeric_vector[3]</code> return? <input class="webex-solveme nospaces" size="1" data-answer="[&quot;5&quot;]"></p>
-<p>What is the term for the distinct categories that a factor can take (e.g.&nbsp;“Apple”, “Banana”, “Cherry”)? <select class="webex-select"><option value="blank"></option><option value="">indices</option><option value="">vectors</option><option value="answer">levels</option><option value="">objects</option></select></p>
-<p>True or false? In R, <code>my_vector[0]</code> returns the first element of <code>my_vector</code>. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
-<p><strong>What’s next.</strong> Continue to <a href="../sessions/df-lists.html">Data Frames and Lists</a>, where you’ll combine vectors like <code>fruits</code> and <code>counts</code> into a single <code>fruit_data</code> data frame.</p>
+<p>For <code>x &lt;- c(1, 3, 5, 7, 9)</code>, what does <code>x[3]</code> return? <input class="webex-solveme nospaces" size="1" data-answer="[&quot;5&quot;]"></p>
+<p>What are the groups in a factor called? <select class="webex-select"><option value="blank"></option><option value="">indices</option><option value="">vectors</option><option value="answer">levels</option><option value="">objects</option></select></p>
+<p>If you don’t set the order, how does R order the levels of a factor made from text? <select class="webex-select"><option value="blank"></option><option value="">As they appear in the data</option><option value="answer">Alphabetically</option><option value="">By size</option><option value="">At random</option></select></p>
+<p>True or false? <code>x[0]</code> returns the first value of <code>x</code>. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
+<p><strong>What’s next.</strong> Continue to <a href="../sessions/df-lists.html">Data Frames and Lists</a>, where you’ll put <code>well</code>, <code>treatment</code> and <code>viability</code> together in one table.</p>
 
 
 </section>
