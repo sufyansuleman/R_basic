@@ -132,7 +132,7 @@ Type this in the console.
 
 ```{r}
 #| eval: false
-url <- "https://raw.githubusercontent.com/sufyansuleman/R_basic/main/data/seedlings.xlsx"
+url <- "https://sufyansuleman.github.io/R_basic/data/seedlings.xlsx"
 download.file(url, "data/seedlings.xlsx", mode = "wb")
 ```
 
@@ -452,5 +452,6 @@ A date is written as 14/05/2024. Which function reads it?
 True or false? If a value looks strange, you should remove it.
 `r torf(FALSE)`
 
-**What's next.** The next session is about reshaping and joining data. It is
-being written and will be added here soon.
+**What's next.** Continue to [Reshaping and Joining Data](reshape-join.qmd),
+where you put the heights, the leaf counts and the plant information together
+in one table.

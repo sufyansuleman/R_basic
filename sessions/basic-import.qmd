@@ -218,7 +218,7 @@ this in the console.
 
 ```{r}
 #| eval: false
-url <- "https://raw.githubusercontent.com/sufyansuleman/R_basic/main/data/plate_export.csv"
+url <- "https://sufyansuleman.github.io/R_basic/data/plate_export.csv"
 download.file(url, "data/plate_export.csv")
 ```
 

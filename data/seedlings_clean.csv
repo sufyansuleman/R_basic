@@ -1,0 +1,10 @@
+plant_id,treatment,date_measured,height_cm
+P01,control,2024-05-14,12.4
+P02,control,2024-05-14,11.8
+P03,control,2024-05-14,13.1
+P04,shade,2024-05-14,17.9
+P05,shade,2024-05-15,18.6
+P06,shade,2024-05-15,16.8
+P07,drought,2024-05-15,7.9
+P08,drought,2024-05-15,NA
+P09,drought,2024-05-15,8.2

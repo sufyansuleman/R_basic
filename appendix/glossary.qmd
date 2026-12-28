@@ -42,6 +42,10 @@ through a session, check here first.
     `c()`, `mean()`, or `read_csv()`. Functions take *arguments* (inputs)
     inside parentheses and usually return a result.
 
+**Key**
+:   A column that connects two tables, such as a sample ID. See [Reshaping and
+    Joining Data](../sessions/reshape-join.qmd).
+
 **Level**
 :   One of the distinct categories that a *factor* can take. For
     example, a factor for treatment might have the levels "Control",
@@ -59,6 +63,11 @@ through a session, check here first.
     and lengths, including other lists (a *nested list*). Access
     elements with `[[ ]]` or `$`. See [Data Frames and
     Lists](../sessions/df-lists.qmd).
+
+**Long and wide data**
+:   In long data each measurement has its own row. In wide data several
+    measurements are in the same row, for example one column for each week. See
+    [Reshaping and Joining Data](../sessions/reshape-join.qmd).
 
 **Object**
 :   A general term for anything stored in R's environment, such as a number,

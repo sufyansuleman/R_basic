@@ -1,5 +1,13 @@
 project:
   type: book
+  resources:
+    - data/plate_export.csv
+    - data/seedlings.xlsx
+    - data/seedlings_clean.csv
+    - data/leaves_clean.csv
+    - data/growth_wide.csv
+    - data/plate_values.csv
+    - data/plate_layout.csv
 
 book:
   title: "Getting Started with R"
@@ -30,6 +38,7 @@ book:
   - part: "Part 2, R for Your Research"
     chapters:
     - sessions/research-data.qmd
+    - sessions/reshape-join.qmd
 
   appendices:
     - LICENSE.md
