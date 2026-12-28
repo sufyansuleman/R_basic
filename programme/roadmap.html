@@ -142,7 +142,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Sessions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part 1, R for Beginners</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
@@ -210,9 +210,23 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-3-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part 2, R for Your Research</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/research-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Organising Research Data</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../LICENSE.html" class="sidebar-item-text sidebar-link">
@@ -264,6 +278,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#module-1-getting-started" id="toc-module-1-getting-started" class="nav-link active" data-scroll-target="#module-1-getting-started">Module 1, Getting Started</a></li>
   <li><a href="#module-2-working-with-data" id="toc-module-2-working-with-data" class="nav-link" data-scroll-target="#module-2-working-with-data">Module 2, Working with Data</a></li>
   <li><a href="#module-3-data-in-action" id="toc-module-3-data-in-action" class="nav-link" data-scroll-target="#module-3-data-in-action">Module 3, Data in Action</a></li>
+  <li><a href="#part-2-r-for-your-research" id="toc-part-2-r-for-your-research" class="nav-link" data-scroll-target="#part-2-r-for-your-research">Part 2, R for Your Research</a></li>
   <li><a href="#pacing-ideas" id="toc-pacing-ideas" class="nav-link" data-scroll-target="#pacing-ideas">Pacing Ideas</a></li>
   </ul>
 </nav>
@@ -320,7 +335,12 @@ flowchart TD
         S7["7. Data Import"] --&gt; S8["8. Data Wrangling"] --&gt; S9["9. Visualization"] --&gt; S10["10. Mini Project"]
     end
 
-    M3 --&gt; Finish(["You're done!"])
+    M3 --&gt; M4
+
+    subgraph M4["Part 2, R for Your Research"]
+        direction LR
+        S11["11. Organising Research Data"] --&gt; S12["More sessions coming"]
+    end
 </pre>
 </div>
 <p></p></figure><p></p>
@@ -448,9 +468,31 @@ Tip
 </table>
 <p><strong>Module 3 reflection checkpoint</strong> <a href="../appendix/reflection.html#reflect-module-3">Pause &amp; Reflect after Module 3</a></p>
 </section>
+<section id="part-2-r-for-your-research" class="level2">
+<h2 class="anchored" data-anchor-id="part-2-r-for-your-research">Part 2, R for Your Research</h2>
+<p>You can stop after Part 1 and have a complete beginner course. Part 2 is for those who want to use R in a research project. We add new sessions as they are ready.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Session</th>
+<th style="text-align: center;">Estimated time</th>
+<th>What you’ll be able to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>11</td>
+<td><a href="../sessions/research-data.html">Organising Research Data</a></td>
+<td style="text-align: center;">~60 min</td>
+<td>Set up good spreadsheets, clean a messy Excel file with code, and check your data.</td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="pacing-ideas" class="level2">
 <h2 class="anchored" data-anchor-id="pacing-ideas">Pacing Ideas</h2>
-<p>The estimates above (~8 hours total) cover reading and following along. Add extra time for exercises and the self-check questions. Most learners spend <strong>8-11 hours</strong> on the whole course. Here are some ways to spread that out.</p>
+<p>The estimates above (~8 hours total) cover reading and following along. Add extra time for exercises and the self-check questions. Most learners spend <strong>8-11 hours</strong> on Part 1. Here are some ways to spread that out.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
