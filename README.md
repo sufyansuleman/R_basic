@@ -29,6 +29,10 @@ and suggested pacing options.
 | **3 - Data in Action** | [Importing Data](sessions/basic-import.qmd), [Data Wrangling with dplyr](sessions/data-wrangling.qmd), [Data Visualization](sessions/basic-visualization.qmd), [Mini Project](sessions/mini-project.qmd) |
 | **Part 2 - R for Your Research** | [Organising Research Data](sessions/research-data.qmd), [Reshaping and Joining Data](sessions/reshape-join.qmd), [Plots for Papers](sessions/paper-plots.qmd), [Statistics 1, Design and Estimates](sessions/stats-design.qmd), [Statistics 2, Choosing and Running Tests](sessions/stats-tests.qmd), [Regression](sessions/regression.qmd), [Functions and Repeated Work](sessions/functions-loops.qmd), [Reproducible Research](sessions/reproducible.qmd) |
 
+The reference pages are [Which Test Should I Use?](reference/which-test.qmd),
+[Cheat Sheet](reference/cheat-sheet.qmd) and
+[Write Up Your Results](reference/writing-results.qmd).
+
 Additional reference material is available in the appendices.
 [Glossary](appendix/glossary.qmd),
 [Troubleshooting & FAQ](appendix/troubleshooting.qmd),
@@ -64,6 +68,7 @@ The rendered site is written to `_book/`.
 | Path | Description |
 | --- | --- |
 | `sessions/` | The course session files (`.qmd`) |
+| `reference/` | Test guide, cheat sheet and help with writing up results |
 | `programme/` | Course roadmap |
 | `appendix/` | Glossary, troubleshooting, reflection, references, acknowledgements |
 | `includes/` | Shared assets (bibliography, CSL style, webexercises CSS/JS) |

@@ -105,6 +105,16 @@ those who want to use R in a research project. It has 8 sessions and takes about
 | 17 | [Functions and Repeated Work](../sessions/functions-loops.qmd) | ~75 min | Write your own functions, and read and analyse a whole folder of files at once. |
 | 18 | [Reproducible Research](../sessions/reproducible.qmd) | ~75 min | Save package versions, write a README, use Git, and share your code and data. |
 
+## Reference Pages
+
+Open these while you work with your own data.
+
+| Page | Use it when |
+|---|---|
+| [Which Test Should I Use?](../reference/which-test.qmd) | You have data and need to find a test. |
+| [Cheat Sheet](../reference/cheat-sheet.qmd) | You have forgotten how to write something. |
+| [Write Up Your Results](../reference/writing-results.qmd) | You write your thesis or paper. |
+
 ## Pacing Ideas
 
 The estimates above (~8 hours total) cover reading and following along.

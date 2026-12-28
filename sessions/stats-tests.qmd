@@ -53,6 +53,8 @@ Answer three questions about your data.
 | A category | Two or more separate groups | Chi-squared test | `chisq.test()` |
 | A category, few samples | Two or more separate groups | Fisher's exact test | `fisher.test()` |
 
+There is a longer list in [Which Test Should I Use?](../reference/which-test.qmd)
+
 If you want to know how one number changes with another, such as weight with age,
 you need regression. That is the topic of the next session.
 

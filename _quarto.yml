@@ -48,6 +48,11 @@ book:
     - sessions/regression.qmd
     - sessions/functions-loops.qmd
     - sessions/reproducible.qmd
+  - part: "Reference Pages"
+    chapters:
+    - reference/which-test.qmd
+    - reference/cheat-sheet.qmd
+    - reference/writing-results.qmd
 
   appendices:
     - LICENSE.md

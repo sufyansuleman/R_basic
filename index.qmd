@@ -23,6 +23,7 @@ figures for a paper and choose the right statistical test.
 | I want to adjust for age, sex or other variables | [Session 16, Regression](sessions/regression.qmd) |
 | I have many files or repeat the same code | [Session 17, Functions and Repeated Work](sessions/functions-loops.qmd) |
 | I am getting ready to publish | [Session 18, Reproducible Research](sessions/reproducible.qmd) |
+| I need to write up my results | [Write Up Your Results](reference/writing-results.qmd) |
 
 ## How the Course Is Built {.unnumbered}
 
@@ -57,6 +58,15 @@ the published paper. It takes about **10 hours**.
 
 We are now writing short case studies from different fields, such as lab experiments,
 ecology and clinical research.
+
+### Reference Pages {.unnumbered}
+
+Three short pages that you can open while you work.
+
+-   [Which Test Should I Use?](reference/which-test.qmd) helps you find a test for your question.
+-   [Cheat Sheet](reference/cheat-sheet.qmd) has the most useful code on one page.
+-   [Write Up Your Results](reference/writing-results.qmd) has sentences and rules for your thesis
+    or paper.
 
 ## What a Session Looks Like {.unnumbered}
 
