@@ -20,6 +20,7 @@ figures for a paper and choose the right statistical test.
 | I can use `dplyr` and `ggplot2`, and I have my own data | [Session 11, Organising Research Data](sessions/research-data.qmd) |
 | I am planning an experiment | [Session 14, Design and Estimates](sessions/stats-design.qmd) |
 | I have data and need to choose a test | [Session 15, Choosing and Running Tests](sessions/stats-tests.qmd) |
+| I want to adjust for age, sex or other variables | [Session 16, Regression](sessions/regression.qmd) |
 
 ## How the Course Is Built {.unnumbered}
 
@@ -41,18 +42,18 @@ Part 1 has 10 sessions and is a complete course on its own. Most learners need
 ### Part 2, R for Your Research {.unnumbered}
 
 Part 2 follows a research project from the first spreadsheet to the results. The
-sessions that are ready take about **6 hours**.
+sessions that are ready take about **7.5 hours**.
 
 | Topic | What you do |
 |---|---|
 | **Your data** | Set up good spreadsheets, clean messy files, and join and reshape tables. |
 | **Your figures** | Choose the right error bars, combine plots and save figures for a journal. |
-| **Your statistics** | Plan a fair experiment, count replicates correctly, and choose and report a test. |
+| **Your statistics** | Plan a fair experiment, count replicates correctly, choose a test, and use regression. |
 
 : {tbl-colwidths="[30,70]"}
 
 We are still writing Part 2 and add new sessions when they are ready. The next ones
-are about regression, writing your own functions and sharing your analysis.
+are about writing your own functions and sharing your analysis.
 
 ## What a Session Looks Like {.unnumbered}
 

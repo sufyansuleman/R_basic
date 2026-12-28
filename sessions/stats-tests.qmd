@@ -468,5 +468,5 @@ True or false? You can choose between a paired and an unpaired test by looking a
 p-value is lower.
 `r torf(FALSE)`
 
-**What's next.** The next session is about regression, where you study how one
-variable changes with others. It is being written and will be added here soon.
+**What's next.** Continue to [Regression](regression.qmd), where you study how one variable
+changes with others.

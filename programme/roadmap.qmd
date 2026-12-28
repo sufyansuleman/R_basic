@@ -32,7 +32,7 @@ flowchart TD
 
     subgraph M4["Part 2, R for Your Research"]
         direction LR
-        S11["11. Organising Research Data"] --> S12["12. Reshaping & Joining"] --> S13["13. Plots for Papers"] --> S14["14. Statistics 1"] --> S15["15. Statistics 2"] --> S16["More sessions coming"]
+        S11["11. Organising Research Data"] --> S12["12. Reshaping & Joining"] --> S13["13. Plots for Papers"] --> S14["14. Statistics 1"] --> S15["15. Statistics 2"] --> S16["16. Regression"] --> S17["More sessions coming"]
     end
 ```
 
@@ -87,6 +87,7 @@ ready.
 | 13 | [Plots for Papers](../sessions/paper-plots.qmd) | ~75 min | Choose the right error bars, combine plots, and save figures for a journal. |
 | 14 | [Statistics 1, Design and Estimates](../sessions/stats-design.qmd) | ~75 min | Plan a fair experiment, count replicates correctly, and estimate an effect with a confidence interval. |
 | 15 | [Statistics 2, Choosing and Running Tests](../sessions/stats-tests.qmd) | ~90 min | Choose a test that fits your data, check it, correct for many tests, and report the result. |
+| 16 | [Regression](../sessions/regression.qmd) | ~90 min | Fit and check linear and logistic models, adjust for other variables, and explain the result. |
 
 ## Pacing Ideas
 

@@ -15,6 +15,11 @@ through a session, check here first.
     See [Statistics 1, Design and
     Estimates](../sessions/stats-design.qmd).
 
+**Confounder**
+:   A variable that affects both what you study and the result, such as
+    age. It can hide an effect or create a false one.
+    See [Regression](../sessions/regression.qmd).
+
 **Console**
 :   The pane in RStudio where you type R code directly and see results
     immediately, without saving it to a file. Introduced in [Overview
@@ -97,6 +102,11 @@ through a session, check here first.
     a vector, a data frame, a function, and so on. Every object has a
     name (its *variable*) and a value.
 
+**Odds ratio**
+:   A measure of how strongly something is associated with a yes or no
+    result. A value of 1 means no association.
+    See [Regression](../sessions/regression.qmd).
+
 **Package**
 :   A bundle of functions, data, and documentation that extends R's
     capabilities, e.g. `ggplot2` or `readr`. Install once with
@@ -136,6 +146,11 @@ through a session, check here first.
 :   A file (`.qmd`) that holds text, code and results together. Render it
     to make a web page, PDF or Word file. See [Projects and
     Quarto](../sessions/projects-quarto.qmd).
+
+**Regression**
+:   A model that describes how a result changes with one or more other
+    variables.
+    See [Regression](../sessions/regression.qmd).
 
 **Residual**
 :   The distance from a value to the value the model expects, such as
