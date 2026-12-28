@@ -9,6 +9,12 @@ through a session, check here first.
     See [Statistics 2, Choosing and Running
     Tests](../sessions/stats-tests.qmd).
 
+**Argument**
+:   What you give to a function inside the parentheses, such as `x` in
+    `mean(x)`. A default value is used when you leave it out.
+    See [Functions and Repeated
+    Work](../sessions/functions-loops.qmd).
+
 **Confidence interval**
 :   A range around an estimate that shows how uncertain it is. In the
     long run, 95 of 100 such 95% intervals contain the true value.
@@ -96,6 +102,12 @@ through a session, check here first.
 :   In long data each measurement has its own row. In wide data several
     measurements are in the same row, for example one column for each week. See
     [Reshaping and Joining Data](../sessions/reshape-join.qmd).
+
+**Loop**
+:   Code that does the same task for each value in a vector, for example
+    `for (day in days)`.
+    See [Functions and Repeated
+    Work](../sessions/functions-loops.qmd).
 
 **Object**
 :   A general term for anything stored in R's environment, such as a number,

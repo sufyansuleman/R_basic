@@ -27,7 +27,7 @@ and suggested pacing options.
 | **1 - Getting Started** | [Overview of R and RStudio](sessions/introduction.qmd), [Projects and Quarto](sessions/projects-quarto.qmd), [Basic R Syntax and Operations](sessions/basic-syntax.qmd) |
 | **2 - Working with Data** | [Vectors and Factors](sessions/vectors.qmd), [Data Frames and Lists](sessions/df-lists.qmd), [Packages and Getting Help](sessions/packages-libraries.qmd) |
 | **3 - Data in Action** | [Importing Data](sessions/basic-import.qmd), [Data Wrangling with dplyr](sessions/data-wrangling.qmd), [Data Visualization](sessions/basic-visualization.qmd), [Mini Project](sessions/mini-project.qmd) |
-| **Part 2 - R for Your Research** (in progress) | [Organising Research Data](sessions/research-data.qmd), [Reshaping and Joining Data](sessions/reshape-join.qmd), [Plots for Papers](sessions/paper-plots.qmd), [Statistics 1, Design and Estimates](sessions/stats-design.qmd), [Statistics 2, Choosing and Running Tests](sessions/stats-tests.qmd), [Regression](sessions/regression.qmd) |
+| **Part 2 - R for Your Research** (in progress) | [Organising Research Data](sessions/research-data.qmd), [Reshaping and Joining Data](sessions/reshape-join.qmd), [Plots for Papers](sessions/paper-plots.qmd), [Statistics 1, Design and Estimates](sessions/stats-design.qmd), [Statistics 2, Choosing and Running Tests](sessions/stats-tests.qmd), [Regression](sessions/regression.qmd), [Functions and Repeated Work](sessions/functions-loops.qmd) |
 
 Additional reference material is available in the appendices.
 [Glossary](appendix/glossary.qmd),

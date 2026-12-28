@@ -492,5 +492,5 @@ sugar. You want the total effect of the diet. Should you adjust for the weight l
 True or false? A low R squared means that the slope is not important.
 `r torf(FALSE)`
 
-**What's next.** The next session is about writing your own functions, so you don't repeat the
-same code. It is being written and will be added here soon.
+**What's next.** Continue to [Functions and Repeated Work](functions-loops.qmd), where you write
+your own functions and analyse many files at once.
