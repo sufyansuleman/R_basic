@@ -5,6 +5,7 @@
 #| eval: true
 source(here::here("R/functions.R"))
 source(here::here("R/load-packages.R"))
+knitr::opts_knit$set(root.dir = here::here())
 ```
 
 ::: {.callout-note appearance="default" icon="false"}
@@ -21,8 +22,9 @@ source(here::here("R/load-packages.R"))
     `summarise()`.
 -   Find missing values and decide how to handle them.
 
-**Before you start.** Complete [Basic Data Import](basic-import.qmd). Make
-sure `dplyr`, `tidyr` and `readr` are installed. You get all three with
+**Before you start.** Complete [Basic Data Import](basic-import.qmd). You need
+the `data/penguins.csv` file from [that
+session](basic-import.qmd#read-data-from-the-web). Make sure `dplyr`, `tidyr` and `readr` are installed. You get all three with
 `install.packages("tidyverse")`.
 
 **Self-paced tip.** Run each example and look at the result before you
@@ -61,8 +63,7 @@ library(dplyr)
 library(tidyr)
 library(readr)
 
-url <- "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv"
-penguins <- read_csv(url, show_col_types = FALSE)
+penguins <- read_csv("data/penguins.csv", show_col_types = FALSE)
 
 glimpse(penguins)
 ```

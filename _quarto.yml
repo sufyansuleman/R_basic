@@ -4,6 +4,8 @@ project:
   # R/redirects.R sends the old pages on. The data files stay for saved code.
   post-render: R/redirects.R
   resources:
+    - data/penguins.csv
+    - data/penguins_raw.csv
     - data/plate_export.csv
     - data/seedlings.xlsx
     - data/seedlings_clean.csv
@@ -20,6 +22,8 @@ book:
   title: "Getting Started with R"
   subtitle: "An Introduction to R and RStudio for beginners"
   site-url: "https://sufyansuleman.github.io/R_basic/"
+  repo-url: https://github.com/sufyansuleman/R_basic
+  repo-actions: [issue]
   navbar:
     title: false
     left:

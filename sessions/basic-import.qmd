@@ -57,7 +57,7 @@ CSV files in this session.
 A **file path** is the address of a file. There are two kinds.
 
 -   An **absolute** path is the full address, such as
-    `"C:/Users/me/Documents/learning_R/data/cells.csv"`. It only works on
+    `"C:/Users/me/R_projects/learning_R/data/cells.csv"`. It only works on
     your computer.
 -   A **relative** path starts from the folder you are working in, such as
     `"data/cells.csv"`. It also works when you move or share the project.
@@ -121,17 +121,32 @@ and shows the type of each column.
 
 ## Read Data from the Web
 
-`read_csv()` can also read a file from a web address. This file has
+You can also get data from the web. This file has
 measurements of 344 penguins from three islands in Antarctica, collected by
-Kristen Gorman and the Palmer Station research program.
+Kristen Gorman and the Palmer Station research program. Download it into your
+`data` folder. Type this in the console, because you only need to do it once.
 
 ```{r}
-url <- "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv"
-penguins <- read_csv(url, show_col_types = FALSE)
+#| eval: false
+url <- "https://sufyansuleman.github.io/R_basic/data/penguins.csv"
+download.file(url, "data/penguins.csv")
+```
+
+`download.file()` needs the web address, and then the place to save the file.
+Now read it like any other file.
+
+```{r}
+penguins <- read_csv("data/penguins.csv", show_col_types = FALSE)
 ```
 
 `show_col_types = FALSE` hides the message about columns. You will use this
-data in the next sessions.
+file in the next sessions.
+
+::: callout-tip
+`read_csv()` can also read straight from the web. Put the web address where the
+path goes, as in `read_csv(url)`. A file in your project is safer, because it
+works without internet and doesn't change.
+:::
 
 ## Check Your Data
 
@@ -232,14 +247,30 @@ leaving out all the low values can change your results.
 You can read Excel files without changing them to CSV first. The `readxl`
 package is installed with the tidyverse, but you need to load it yourself.
 
+First download an example file with a small plant experiment. Type this in the
+console.
+
 ```{r}
 #| eval: false
-library(readxl)
-my_data <- read_excel("data/my_file.xlsx", sheet = 1)
+url <- "https://sufyansuleman.github.io/R_basic/data/seedlings.xlsx"
+download.file(url, "data/seedlings.xlsx", mode = "wb")
 ```
 
-`sheet` is the number or the name of the sheet. Like `read_csv()`, it has
-`skip` and `na`.
+On Windows you need `mode = "wb"` for Excel files. Without it the file can't be
+opened.
+
+```{r}
+#| warning: false
+library(readxl)
+seedlings <- read_excel("data/seedlings.xlsx", sheet = 1, skip = 3)
+seedlings
+```
+
+`sheet` is the number or the name of the sheet. The first three rows are not
+data, so `skip = 3` leaves them out. You can also use `na`, as in `read_csv2()`.
+
+Look at the type below `Height (cm)`. It is `<chr>`, so R read the heights as
+text. One cell says `13.1 cm` and another has a question mark.
 
 ::: {.callout-warning title="Common Mistakes"}
 -   **`does not exist in current working directory`.** R can't find the file.

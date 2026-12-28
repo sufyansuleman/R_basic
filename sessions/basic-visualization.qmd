@@ -21,8 +21,8 @@ knitr::opts_knit$set(root.dir = here::here())
 -   Save a plot as a file.
 
 **Before you start.** Complete [Data Wrangling with
-dplyr](data-wrangling.qmd). You need the `data/cells.csv` file from [Basic
-Data Import](basic-import.qmd).
+dplyr](data-wrangling.qmd). You need the files `data/cells.csv` and
+`data/penguins.csv` from [Basic Data Import](basic-import.qmd).
 
 **Self-paced tip.** Change one thing in each plot and run it again. This is
 the fastest way to see what each part does.
@@ -36,8 +36,7 @@ library(readr)
 library(dplyr)
 library(ggplot2)
 
-url <- "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv"
-penguins <- read_csv(url, show_col_types = FALSE)
+penguins <- read_csv("data/penguins.csv", show_col_types = FALSE)
 ```
 
 ## The Parts of a Plot

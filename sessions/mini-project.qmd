@@ -61,7 +61,7 @@ console, because you only need to do it once.
 
 ```{r}
 #| eval: false
-url <- "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins_raw.csv"
+url <- "https://sufyansuleman.github.io/R_basic/data/penguins_raw.csv"
 download.file(url, "data/penguins_raw.csv")
 ```
 
@@ -84,10 +84,7 @@ penguins_raw <- read_csv("data/penguins_raw.csv", show_col_types = FALSE)
 #| include: false
 #| eval: true
 library(tidyverse)
-penguins_raw <- read_csv(
-  "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins_raw.csv",
-  show_col_types = FALSE
-)
+penguins_raw <- read_csv(here::here("data/penguins_raw.csv"), show_col_types = FALSE)
 ```
 
 `library(tidyverse)` loads `readr`, `dplyr`, `tidyr`, `ggplot2` and a few
@@ -299,8 +296,8 @@ other places.
 :::
 
 ::: {.callout-warning title="Common Mistakes"}
--   **`cannot open file`.** Check that your project is open and that the file
-    is in the `data` folder.
+-   **`does not exist in current working directory`.** Check that your project
+    is open and that the file is in the `data` folder.
 -   **The report doesn't render, but the code runs.** An object probably
     exists only in your console. Add the code that makes it to a chunk.
 -   **`object 'Culmen' not found` or `unexpected symbol`.** Column names with

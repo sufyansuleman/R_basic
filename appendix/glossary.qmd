@@ -4,6 +4,11 @@ A quick reference for terms used throughout this course, in alphabetical
 order. If you come across a word you don't recognise while working
 through a session, check here first.
 
+**Aesthetics**
+:   The part of a `ggplot2` plot that says which column goes where, for
+    example on the x axis or as a color. Written inside `aes()`.
+    See [Basic Data Visualization](../sessions/basic-visualization.qmd#the-parts-of-a-plot).
+
 **ANOVA**
 :   A test that compares the means of three or more groups at once.
     See [Statistics 2, Choosing and Running
@@ -13,6 +18,11 @@ through a session, check here first.
 :   What you give to a function inside the parentheses, such as `x` in
     `mean(x)`. A default value is used when you leave it out.
     See [Basic R Syntax and Operations](../sessions/basic-syntax.qmd#use-functions).
+
+**Code chunk**
+:   The part of a Quarto document that holds R code. R only runs what is
+    inside a chunk. See [Projects and
+    Quarto](../sessions/projects-quarto.qmd#create-your-workbook).
 
 **Comment**
 :   A note in your code. R ignores everything after `#` on a line.
@@ -44,6 +54,11 @@ through a session, check here first.
     `install.packages()`, R usually downloads the package from CRAN.
     See [Packages and Getting
     Help](../sessions/packages-libraries.qmd).
+
+**CSV file**
+:   A plain text file with a table, where commas separate the columns. Some
+    files use semicolons instead. See [Basic Data
+    Import](../sessions/basic-import.qmd#which-function-do-you-need).
 
 **Data dictionary**
 :   A small table that explains every column in a dataset, with units and
@@ -84,10 +99,20 @@ through a session, check here first.
     See [Statistics 2, Choosing and Running
     Tests](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html).
 
+**File path**
+:   The address of a file. A relative path, such as `"data/cells.csv"`,
+    starts from your project folder. See [Basic Data
+    Import](../sessions/basic-import.qmd#tell-r-where-the-file-is).
+
 **Function**
 :   A reusable piece of code that performs a specific task, e.g.
     `c()`, `mean()`, or `read_csv()`. Functions take *arguments* (inputs)
     inside parentheses and usually return a result.
+
+**Geom**
+:   The part of a `ggplot2` plot that says what to draw, such as
+    `geom_point()` for points. See [Basic Data
+    Visualization](../sessions/basic-visualization.qmd#the-parts-of-a-plot).
 
 **Git**
 :   A program that keeps the history of your files. GitHub is a website
@@ -126,6 +151,10 @@ through a session, check here first.
     `for (day in days)`.
     See [Functions and Repeated
     Work](https://sufyansuleman.github.io/R_analysis/sessions/functions-loops.html).
+
+**Missing value**
+:   A value you don't have. R writes it as `NA`. See [Data Wrangling with
+    dplyr](../sessions/data-wrangling.qmd#missing-data).
 
 **Object**
 :   A general term for anything stored in R's environment, such as a number,
@@ -182,6 +211,11 @@ through a session, check here first.
     variables.
     See [Regression](https://sufyansuleman.github.io/R_analysis/sessions/regression.html).
 
+**Render**
+:   To turn a Quarto document into a finished page. Quarto runs all the
+    code from the top and adds the results. See [Projects and
+    Quarto](../sessions/projects-quarto.qmd#render-your-document).
+
 **Repository**
 :   A project folder that Git follows.
     See [Reproducible Research](https://sufyansuleman.github.io/R_analysis/sessions/reproducible.html).
@@ -196,6 +230,16 @@ through a session, check here first.
 :   A plain-text file (`.R`) containing only R code, with no narrative
     text. Compare with *Quarto document*. See [Projects and
     Quarto](../sessions/projects-quarto.qmd).
+
+**Tibble**
+:   A data frame that prints in a tidier way and shows the type of each
+    column. `read_csv()` gives you one. See [Basic Data
+    Import](../sessions/basic-import.qmd#save-and-read-your-own-data).
+
+**Tidy data**
+:   A table where each row is one observation and each column is one
+    variable. See [Data Frames and
+    Lists](../sessions/df-lists.qmd#what-is-a-data-frame).
 
 **Variable**
 :   The name you give to an object so you can refer to it later, e.g.

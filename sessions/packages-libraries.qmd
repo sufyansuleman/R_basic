@@ -55,10 +55,23 @@ Using a package takes two steps.
 Installing puts the toolbox on your shelf. Loading takes it down and opens
 it.
 
+Now install the `tidyverse`. It is a collection of packages that you will use
+in the rest of the course, such as `ggplot2`, `readr`, `dplyr` and `tidyr`. Type
+this in the console and press Enter.
+
+```{r}
+#| eval: false
+install.packages("tidyverse")
+```
+
+It can take several minutes, so read on while it runs. R is finished when you
+see `>` again.
+
 Note the quotes. `install.packages()` needs them around the name, and
 `library()` works without them.
 
-To install several packages at once, put the names inside `c()`.
+To install several packages at once, put the names inside `c()`. This is only
+an example. You already get these two with the tidyverse.
 
 ```{r}
 #| eval: false
@@ -78,7 +91,8 @@ needs it.
 
 You can write the package name and `::` before a function. This is useful
 if you need it only once. It also shows readers where the function comes
-from. Here `parse_number()` takes the number out of a text.
+from. Here `parse_number()` takes the number out of a text. Wait until the
+tidyverse is installed before you run it.
 
 ```{r}
 readr::parse_number("13.1 cm")
@@ -143,7 +157,7 @@ round(3.14159, digits = 2)
 
 Here is part of the help page for `read_csv()` from `readr`.
 
-![Help page for read_csv](../images/read_csv_help.PNG)
+![Help page for read_csv](../images/read_csv_help.PNG){fig-alt="The Usage part of the help page for read_csv. It lists the arguments with their default values, such as col_names = TRUE and skip = 0"}
 
 The argument `col_names` has the default value `TRUE`. This means that R
 uses the first row of the file as column names, unless you say something
@@ -183,23 +197,14 @@ these three things.
 
 ## Exercise 7
 
-1.  Install the `tidyverse` package. It installs `ggplot2`, `readr`,
-    `dplyr`, `tidyr` and others that you will use in the next sessions.
-2.  Load `readr` and `ggplot2`.
-3.  Open the help page for `mean`. Which argument tells R to leave out
+1.  Load `readr` and `ggplot2`. You installed both with the `tidyverse`.
+2.  Open the help page for `mean`. Which argument tells R to leave out
     missing values, and what is its default?
-4.  Use what you found to calculate the mean of `c(4, 8, NA, 6)`.
-5.  Find a function in `readr` that saves a data frame as a CSV file.
+3.  Use what you found to calculate the mean of `c(4, 8, NA, 6)`.
+4.  Find a function in `readr` that saves a data frame as a CSV file.
 
 ::: {.callout-tip collapse="true" title="Exercise 7, click to see solution"}
-1.  Type this in the console. It can take several minutes.
-
-```{r}
-#| eval: false
-install.packages("tidyverse")
-```
-
-2.  Put this in a chunk in your workbook. If there is no error, the
+1.  Put this in a chunk in your workbook. If there is no error, the
     packages are loaded.
 
 ```{r}
@@ -207,16 +212,16 @@ library(readr)
 library(ggplot2)
 ```
 
-3.  Type `?mean`. The argument is `na.rm`, and its default is `FALSE`. R
+2.  Type `?mean`. The argument is `na.rm`, and its default is `FALSE`. R
     keeps the missing values unless you tell it to leave them out.
 
-4.  Set `na.rm` to `TRUE`.
+3.  Set `na.rm` to `TRUE`.
 
 ```{r}
 mean(c(4, 8, NA, 6), na.rm = TRUE)
 ```
 
-5.  Type `help(package = "readr")` and look through the list. The function
+4.  Type `help(package = "readr")` and look through the list. The function
     is `write_csv()`.
 :::
 

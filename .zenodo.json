@@ -1,0 +1,16 @@
+{
+  "title": "Getting Started with R: An Introduction to R and RStudio for beginners",
+  "creators": [
+    {
+      "name": "Suleman, Sufyan",
+      "affiliation": "Novo Nordisk Foundation Center for Basic Metabolic Research, University of Copenhagen, Denmark"
+    },
+    {
+      "name": "Ullah, Asmat",
+      "affiliation": "Department of Biomedicine, Faculty of Health, Aarhus University, Denmark"
+    }
+  ],
+  "description": "<p>A free, self-paced course for complete beginners in biology and health. It has 10 sessions that go from installing R to cleaning, summarising and plotting your own data. The course website is <a href=\"https://sufyansuleman.github.io/R_basic/\">sufyansuleman.github.io/R_basic</a>.</p>",
+  "license": "cc-by-4.0",
+  "access_right": "open"
+}

@@ -86,7 +86,7 @@ usual `>`, or an error like `unexpected end of input` or `unexpected ')'`.
 -   **Stuck at a `+` prompt?** Press `Esc` in the console to cancel the
     incomplete command, then fix and re-run it.
 
-## `package not found` before `library()`
+## `there is no package called '...'`
 
 **What it means.** You tried to `library(packageName)` a package that
 hasn't been installed on this computer yet.
@@ -98,8 +98,9 @@ time you start R. See [Packages and Getting
 
 ## Working directory and file path issues
 
-**What it means.** `read_csv()` (or another import function) gives an
-error like `cannot open file` or `No such file or directory`.
+**What it means.** R can't find your file. `read_csv()` says
+`does not exist in current working directory`. Other functions may say
+`cannot open file` or `No such file or directory`.
 
 **Common causes and fixes**
 

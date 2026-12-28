@@ -40,7 +40,7 @@ project, R starts in that folder and looks for your files there.
 
 This folder is called the **working directory**. Without a project, you
 have to tell R where it is each time with `setwd()` and a long path such as
-`C:/Users/me/Documents/learning_R`. That path only works on your own
+`C:/Users/me/R_projects/learning_R`. That path only works on your own
 computer. With a project you can move the folder or send it to someone
 else, and the code still works.
 
@@ -49,9 +49,11 @@ else, and the code still works.
 1.  In RStudio, click **File**, then **New Project**.
 2.  Choose **New Directory**, then **New Project**.
 3.  Type `learning_R` as the directory name.
-4.  Click **Browse** and choose where to keep it, for example your
-    Documents folder. A folder on your own computer works better than a
-    network drive.
+4.  Click **Browse** and choose where to keep it. A good place is a new
+    folder called `R_projects` in your user folder, for example
+    `C:/Users/me/R_projects`. Don't use a network drive or a folder that
+    syncs with OneDrive, because they can give strange errors. On many work
+    computers the Documents folder syncs with OneDrive.
 5.  Click **Create Project**.
 
 RStudio restarts and opens the project. You can see its name in the top
@@ -72,6 +74,9 @@ getwd()
 The answer should end with `learning_R`.
 
 ::: {.callout-tip title="Start clean every time"}
+An **object** is something R remembers under a name, such as a number or a
+table. You will make your first one in the next session.
+
 RStudio can save your objects when you close it and load them again later.
 This can hide mistakes, because your code may depend on an object that it no
 longer creates. To turn this off, go to **Tools**, **Global Options**,
