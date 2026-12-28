@@ -98,7 +98,7 @@ A **correlation** tells you how closely two numbers follow a straight line. It g
 library(tidyverse)
 
 url <- "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv"
-gentoo <- read_csv(url, show_col_types = FALSE) |>
+gentoo <- read_csv(url, show_col_types = FALSE) %>%
   filter(species == "Gentoo")
 
 cor.test(gentoo$flipper_length_mm, gentoo$body_mass_g)

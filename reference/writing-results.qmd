@@ -142,9 +142,9 @@ Use a **table** when the reader needs exact numbers, and a **figure** to show a 
 #| warning: false
 library(tidyverse)
 
-PlantGrowth |>
-  group_by(group) |>
-  summarise(n = n(), mean = mean(weight), sd = sd(weight)) |>
+PlantGrowth %>%
+  group_by(group) %>%
+  summarise(n = n(), mean = mean(weight), sd = sd(weight)) %>%
   knitr::kable(digits = 2, col.names = c("Group", "n", "Mean weight", "SD"))
 ```
 

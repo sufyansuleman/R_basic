@@ -28,8 +28,8 @@ penguins <- read_csv(url)
 | Restart R | Ctrl + Shift + F10 | Cmd + Shift + 0 |
 | Open the help page | F1 | F1 |
 
-If the pipe shortcut writes `%>%`, go to **Tools**, **Global Options**, **Code** and put a tick at **Use native pipe
-operator**.
+If the pipe shortcut writes `|>`, go to **Tools**, **Global Options**, **Code** and remove the tick at **Use native pipe
+operator**. Both pipes do the same thing in this course.
 
 ## Vectors and Factors
 
@@ -86,22 +86,22 @@ Learn more in [Data Wrangling with dplyr](../sessions/data-wrangling.qmd).
 ```{r}
 #| eval: false
 # keep rows
-penguins |> filter(species == "Gentoo", body_mass_g > 5000)
-penguins |> filter(island %in% c("Dream", "Biscoe"))
+penguins %>% filter(species == "Gentoo", body_mass_g > 5000)
+penguins %>% filter(island %in% c("Dream", "Biscoe"))
 
 # keep or remove columns
-penguins |> select(species, sex, body_mass_g)
-penguins |> select(-year)
+penguins %>% select(species, sex, body_mass_g)
+penguins %>% select(-year)
 
 # sort, largest first
-penguins |> arrange(desc(body_mass_g))
+penguins %>% arrange(desc(body_mass_g))
 
 # new columns
-penguins |> mutate(mass_kg = body_mass_g / 1000)
-penguins |> mutate(size = if_else(body_mass_g > 4500, "large", "small"))
+penguins %>% mutate(mass_kg = body_mass_g / 1000)
+penguins %>% mutate(size = if_else(body_mass_g > 4500, "large", "small"))
 
 # remove rows with missing values
-penguins |> drop_na(body_mass_g, sex)
+penguins %>% drop_na(body_mass_g, sex)
 ```
 
 | Sign | Meaning |
@@ -116,9 +116,9 @@ penguins |> drop_na(body_mass_g, sex)
 
 ```{r}
 #| eval: false
-penguins |>
-  drop_na(body_mass_g) |>
-  group_by(species) |>
+penguins %>%
+  drop_na(body_mass_g) %>%
+  group_by(species) %>%
   summarise(
     n = n(),
     mean = mean(body_mass_g),
@@ -142,9 +142,9 @@ left_join(plants, leaves, by = "plant_id")   # add columns from leaves
 anti_join(plants, leaves, by = "plant_id")   # plants without a match
 
 growth <- read_csv("data/growth_wide.csv")
-long <- growth |>
+long <- growth %>%
   pivot_longer(-plant_id, names_to = "week", values_to = "height")
-long |>
+long %>%
   pivot_wider(names_from = week, values_from = height)
 ```
 

@@ -41,7 +41,7 @@ a control group and two treatments, with 10 plants in each. First give the
 groups names that a reader understands.
 
 ```{r}
-plants <- PlantGrowth |>
+plants <- PlantGrowth %>%
   mutate(group = factor(group,
                         levels = c("ctrl", "trt1", "trt2"),
                         labels = c("Control", "Treatment 1", "Treatment 2")))
@@ -65,8 +65,8 @@ is about two SEs on each side of the mean, and more than that when you have few
 samples. `qt()` gives the exact number.
 
 ```{r}
-plant_summary <- plants |>
-  group_by(group) |>
+plant_summary <- plants %>%
+  group_by(group) %>%
   summarise(
     n = n(),
     mean = mean(weight),
@@ -85,10 +85,10 @@ Here is the same data with each kind of error bar.
 #| fig-width: 8
 #| fig-height: 3.3
 #| fig-alt: "Three plots of the same means with different error bars. The SD bars are the longest, the SE bars are the shortest and the 95% CI bars are in between"
-plant_summary |>
-  pivot_longer(c(sd, se, ci), names_to = "type", values_to = "width") |>
+plant_summary %>%
+  pivot_longer(c(sd, se, ci), names_to = "type", values_to = "width") %>%
   mutate(type = factor(type, levels = c("sd", "se", "ci"),
-                       labels = c("SD", "SE", "95% CI"))) |>
+                       labels = c("SD", "SE", "95% CI"))) %>%
   ggplot(aes(x = group, y = mean)) +
   geom_errorbar(aes(ymin = mean - width, ymax = mean + width), width = 0.15) +
   geom_point(size = 2.5) +
@@ -313,13 +313,13 @@ doses of vitamin C, as orange juice (`OJ`) or ascorbic acid (`VC`).
 #| fig-height: 3.2
 #| fig-alt: "Mean length of tooth cells with 95% confidence intervals against the dose of vitamin C, with one line for orange juice and one for ascorbic acid. Length goes up with dose, and the two lines meet at 2 mg"
 # 1
-tooth <- ToothGrowth |>
+tooth <- ToothGrowth %>%
   mutate(supp = factor(supp, levels = c("OJ", "VC"),
                        labels = c("Orange juice", "Ascorbic acid")))
 
 # 2
-tooth_summary <- tooth |>
-  group_by(supp, dose) |>
+tooth_summary <- tooth %>%
+  group_by(supp, dose) %>%
   summarise(
     n = n(),
     mean = mean(len),

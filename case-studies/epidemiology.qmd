@@ -113,10 +113,10 @@ stopifnot(
   !anyDuplicated(smoking$SEQN)
 )
 
-nhanes <- demographics |>
-  left_join(body_measures, by = "SEQN") |>
-  left_join(diabetes, by = "SEQN") |>
-  left_join(hba1c, by = "SEQN") |>
+nhanes <- demographics %>%
+  left_join(body_measures, by = "SEQN") %>%
+  left_join(diabetes, by = "SEQN") %>%
+  left_join(hba1c, by = "SEQN") %>%
   left_join(smoking, by = "SEQN")
 
 nrow(demographics)
@@ -151,16 +151,16 @@ Keep the people who fit the plan, one step at a time, and count how many are lef
 flow chart.
 
 ```{r}
-adults <- nhanes |>
+adults <- nhanes %>%
   filter(RIDAGEYR >= 20)
 
-not_pregnant <- adults |>
+not_pregnant <- adults %>%
   filter(is.na(RIDEXPRG) | RIDEXPRG != 1)
 
-with_blood_test <- not_pregnant |>
+with_blood_test <- not_pregnant %>%
   filter(!is.na(LBXGH))
 
-with_bmi <- with_blood_test |>
+with_bmi <- with_blood_test %>%
   filter(!is.na(BMXBMI))
 
 tibble(
@@ -183,7 +183,7 @@ is. Always ask if a missing value depends on the outcome.
 `case_when()` is like `if_else()` with several conditions. R uses the first one that is true, and gives `NA` if none of them is.
 
 ```{r}
-people <- with_bmi |>
+people <- with_bmi %>%
   mutate(
     age = RIDAGEYR,
     sex = if_else(RIAGENDR == 1, "Male", "Female"),
@@ -207,7 +207,7 @@ people <- with_bmi |>
       DIQ010 == 1 | LBXGH >= 6.5 ~ "Yes",
       DIQ010 %in% c(2, 3) ~ "No"
     )
-  ) |>
+  ) %>%
   mutate(
     sex = factor(sex, levels = c("Female", "Male")),
     education = factor(education, levels = c("College", "High school", "Less than high school")),
@@ -223,7 +223,7 @@ people <- with_bmi |>
 Now check that the recoding did what you wanted. Compare the old column with the new one.
 
 ```{r}
-people |>
+people %>%
   count(DIQ010, diabetes)
 ```
 
@@ -233,12 +233,12 @@ who answered "don't know" are missing now, as they should be.
 ### Missing Values
 
 ```{r}
-people |>
-  select(age, sex, education, smoking, bmi_group, diabetes) |>
-  is.na() |>
+people %>%
+  select(age, sex, education, smoking, bmi_group, diabetes) %>%
+  is.na() %>%
   colSums()
 
-analysis <- people |>
+analysis <- people %>%
   drop_na(age, sex, education, smoking, bmi_group, diabetes)
 
 nrow(analysis)
@@ -253,8 +253,8 @@ Only 12 people are lost here. But look back at step 5. There we lost 543 of 5514
 The first table in almost every paper describes the participants. It is called **Table 1**. Use one column for each exposure group.
 
 ```{r}
-analysis |>
-  select(bmi_group, age, sex, education, smoking, diabetes) |>
+analysis %>%
+  select(bmi_group, age, sex, education, smoking, diabetes) %>%
   tbl_summary(
     by = bmi_group,
     statistic = all_continuous() ~ "{mean} ({sd})",
@@ -262,7 +262,7 @@ analysis |>
       age ~ "Age (years)", sex ~ "Sex", education ~ "Education",
       smoking ~ "Smoking", diabetes ~ "Diabetes"
     )
-  ) |>
+  ) %>%
   add_overall()
 ```
 
@@ -279,11 +279,11 @@ Age is important for diabetes, so look at each age group.
 #| fig-width: 7
 #| fig-height: 3.8
 #| fig-alt: "Percentage of people with diabetes in three age groups, with one bar for each BMI group. The percentage is higher in older people, and in each age group it is highest in people with a BMI of 30 or above"
-analysis |>
+analysis %>%
   mutate(age_group = cut(age, c(20, 40, 60, Inf), right = FALSE,
-                         labels = c("20 to 39", "40 to 59", "60 or older"))) |>
-  group_by(age_group, bmi_group) |>
-  summarise(n = n(), percent = 100 * mean(diabetes == "Yes"), .groups = "drop") |>
+                         labels = c("20 to 39", "40 to 59", "60 or older"))) %>%
+  group_by(age_group, bmi_group) %>%
+  summarise(n = n(), percent = 100 * mean(diabetes == "Yes"), .groups = "drop") %>%
   ggplot(aes(x = age_group, y = percent, fill = bmi_group)) +
   geom_col(position = "dodge") +
   scale_fill_brewer(palette = "Blues") +
@@ -307,9 +307,9 @@ results <- bind_rows(
   Crude = tidy(crude, exponentiate = TRUE, conf.int = TRUE),
   Adjusted = tidy(adjusted, exponentiate = TRUE, conf.int = TRUE),
   .id = "model"
-) |>
-  filter(str_detect(term, "bmi_group")) |>
-  mutate(term = str_remove(term, "bmi_group")) |>
+) %>%
+  filter(str_detect(term, "bmi_group")) %>%
+  mutate(term = str_remove(term, "bmi_group")) %>%
   select(model, term, estimate, conf.low, conf.high)
 
 results
@@ -355,11 +355,11 @@ The `survey` package uses the weights. It also needs to know that people were ch
 similar.
 
 ```{r}
-survey_data <- nhanes |>
-  filter(WTMEC2YR > 0) |>
-  select(SEQN, WTMEC2YR, SDMVPSU, SDMVSTRA) |>
+survey_data <- nhanes %>%
+  filter(WTMEC2YR > 0) %>%
+  select(SEQN, WTMEC2YR, SDMVPSU, SDMVSTRA) %>%
   left_join(
-    analysis |>
+    analysis %>%
       select(SEQN, age, sex, education, smoking, bmi_group, diabetes),
     by = "SEQN"
   )
@@ -370,7 +370,7 @@ design <- svydesign(
   weights = ~WTMEC2YR,
   nest = TRUE,
   data = survey_data
-) |>
+) %>%
   subset(SEQN %in% analysis$SEQN)
 ```
 
@@ -391,8 +391,8 @@ Now fit the adjusted model with the weights. Use `svyglm()` and `quasibinomial()
 weighted <- svyglm(diabetes ~ bmi_group + age + sex + education + smoking,
                    design = design, family = quasibinomial())
 
-tidy(weighted, exponentiate = TRUE, conf.int = TRUE) |>
-  filter(str_detect(term, "bmi_group")) |>
+tidy(weighted, exponentiate = TRUE, conf.int = TRUE) %>%
+  filter(str_detect(term, "bmi_group")) %>%
   select(term, estimate, conf.low, conf.high)
 ```
 
@@ -435,13 +435,13 @@ Say this openly in the discussion. Reviewers will ask.
 ::: {.callout-tip collapse="true" title="Click to see solution"}
 ```{r}
 # 1
-analysis <- analysis |>
+analysis <- analysis %>%
   mutate(ethnicity = relevel(factor(RIDRETH3), ref = "3"))
 
 glm(diabetes ~ bmi_group + age + sex + education + smoking + ethnicity,
-    data = analysis, family = binomial) |>
-  tidy(exponentiate = TRUE, conf.int = TRUE) |>
-  filter(str_detect(term, "bmi_group")) |>
+    data = analysis, family = binomial) %>%
+  tidy(exponentiate = TRUE, conf.int = TRUE) %>%
+  filter(str_detect(term, "bmi_group")) %>%
   select(term, estimate, conf.low, conf.high)
 ```
 
@@ -451,9 +451,9 @@ BMI on average, and this hid a part of the association.
 ```{r}
 # 2
 glm(diabetes ~ bmi_group * sex + age + education + smoking,
-    data = analysis, family = binomial) |>
-  tidy(exponentiate = TRUE, conf.int = TRUE) |>
-  filter(str_detect(term, ":")) |>
+    data = analysis, family = binomial) %>%
+  tidy(exponentiate = TRUE, conf.int = TRUE) %>%
+  filter(str_detect(term, ":")) %>%
   select(term, estimate, conf.low, conf.high)
 ```
 
@@ -461,16 +461,16 @@ Both intervals contain 1, so we found no clear evidence that the association is 
 
 ```{r}
 # 3
-analysis |>
-  mutate(waist_10cm = BMXWAIST / 10) |>
+analysis %>%
+  mutate(waist_10cm = BMXWAIST / 10) %>%
   glm(diabetes ~ waist_10cm + age + sex + education + smoking,
-      data = _, family = binomial) |>
-  tidy(exponentiate = TRUE, conf.int = TRUE) |>
-  filter(term == "waist_10cm") |>
+      data = ., family = binomial) %>%
+  tidy(exponentiate = TRUE, conf.int = TRUE) %>%
+  filter(term == "waist_10cm") %>%
   select(term, estimate, conf.low, conf.high)
 ```
 
-When you divide by 10, one unit is 10 cm. `data = _` tells the pipe where to put the data, because `glm()` doesn't take it first. Some
+When you divide by 10, one unit is 10 cm. The dot in `data = .` tells the pipe where to put the data, because `glm()` doesn't take it first. Some
 people have no waist measurement, so this model uses fewer people.
 :::
 

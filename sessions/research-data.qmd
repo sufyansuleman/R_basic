@@ -172,7 +172,7 @@ such cell is enough to change the whole column.
 `clean_names()` from `janitor` gives all columns simple names.
 
 ```{r}
-heights <- heights_raw |>
+heights <- heights_raw %>%
   clean_names()
 
 names(heights)
@@ -183,7 +183,7 @@ names(heights)
 `get_dupes()` finds rows with the same ID.
 
 ```{r}
-heights |>
+heights %>%
   get_dupes(plant_id)
 ```
 
@@ -191,7 +191,7 @@ Everything in the two rows is the same, so this plant was typed in twice.
 `distinct()` keeps one of them.
 
 ```{r}
-heights <- heights |>
+heights <- heights %>%
   distinct()
 
 nrow(heights)
@@ -208,7 +208,7 @@ notebook and find out.
 Look at how the treatments are written.
 
 ```{r}
-heights |>
+heights %>%
   count(treatment)
 ```
 
@@ -220,7 +220,7 @@ There should be three groups, but R finds seven. Three functions help here.
 -   `parse_number()` takes the number out of a text such as "13.1 cm".
 
 ```{r}
-heights <- heights |>
+heights <- heights %>%
   mutate(
     treatment = str_to_lower(treatment),
     treatment = if_else(treatment == "shaded", "shade", treatment),
@@ -235,7 +235,7 @@ heights
 Check the groups again.
 
 ```{r}
-heights |>
+heights %>%
   count(treatment)
 ```
 
@@ -258,7 +258,7 @@ yellow. In our story, the lab notebook says 8.2, so the decimal point was
 forgotten. Correct it in the code and write the reason.
 
 ```{r}
-heights <- heights |>
+heights <- heights %>%
   mutate(
     # P09 was typed as 82. The lab notebook says 8.2
     height_cm = if_else(plant_id == "P09", 8.2, height_cm)
@@ -294,8 +294,8 @@ data later. If something is wrong, you will know at once.
 ```{r}
 write_csv(heights, "data/seedlings_clean.csv")
 
-heights |>
-  group_by(treatment) |>
+heights %>%
+  group_by(treatment) %>%
   summarise(
     n = sum(!is.na(height_cm)),
     mean_height = mean(height_cm, na.rm = TRUE)
@@ -370,7 +370,7 @@ plant. Clean it.
 ```{r}
 # 1
 read_excel("data/seedlings.xlsx", sheet = "Leaves", col_names = FALSE,
-           .name_repair = "unique_quiet") |>
+           .name_repair = "unique_quiet") %>%
   head(4)
 
 leaves_raw <- read_excel("data/seedlings.xlsx",
@@ -383,19 +383,19 @@ The names are in row 3, so we skip 2 lines.
 
 ```{r}
 # 2
-leaves <- leaves_raw |>
+leaves <- leaves_raw %>%
   clean_names()
 names(leaves)
 
 # 3
-leaves |>
+leaves %>%
   get_dupes(plant_id)
 
-leaves <- leaves |>
+leaves <- leaves %>%
   distinct()
 
 # 4 and 5
-leaves <- leaves |>
+leaves <- leaves %>%
   mutate(
     plant_id = str_to_upper(plant_id),
     leaves_n = parse_number(leaves_n)

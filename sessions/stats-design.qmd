@@ -81,12 +81,12 @@ mice <- tibble(
   sex = rep(c("female", "male"), each = 6)
 )
 
-mice <- mice |>
-  group_by(sex) |>
-  mutate(group = sample(rep(c("control", "drug"), each = 3))) |>
+mice <- mice %>%
+  group_by(sex) %>%
+  mutate(group = sample(rep(c("control", "drug"), each = 3))) %>%
   ungroup()
 
-mice |>
+mice %>%
   count(sex, group)
 ```
 
@@ -131,7 +131,7 @@ download.file(url, "data/mouse_cells.csv")
 ```{r}
 cells <- read_csv("data/mouse_cells.csv", show_col_types = FALSE)
 
-cells |>
+cells %>%
   count(treatment, mouse)
 ```
 
@@ -162,8 +162,8 @@ The p-value is very small, so it looks as if the drug has an effect.
 **The right way** is to calculate one mean for each mouse and compare the mice.
 
 ```{r}
-mouse_means <- cells |>
-  group_by(treatment, mouse) |>
+mouse_means <- cells %>%
+  group_by(treatment, mouse) %>%
   summarise(area_um2 = mean(area_um2), .groups = "drop")
 
 mouse_means
@@ -215,7 +215,7 @@ researchers each measure 10 people.
 ```{r}
 set.seed(10)
 
-replicate(5, mean(rnorm(10, mean = 170, sd = 7))) |>
+replicate(5, mean(rnorm(10, mean = 170, sd = 7))) %>%
   round(1)
 ```
 
@@ -261,7 +261,7 @@ Now compare two groups from `PlantGrowth`. The question is how much treatment 2
 changes the weight of the plants.
 
 ```{r}
-two_groups <- PlantGrowth |>
+two_groups <- PlantGrowth %>%
   filter(group %in% c("ctrl", "trt2"))
 
 result <- t.test(weight ~ group, data = two_groups)
@@ -407,12 +407,12 @@ set.seed(7)
 patients <- tibble(
   id = 1:20,
   sex = rep(c("woman", "man"), each = 10)
-) |>
-  group_by(sex) |>
-  mutate(group = sample(rep(c("drug", "placebo"), each = 5))) |>
+) %>%
+  group_by(sex) %>%
+  mutate(group = sample(rep(c("drug", "placebo"), each = 5))) %>%
   ungroup()
 
-patients |>
+patients %>%
   count(sex, group)
 ```
 :::

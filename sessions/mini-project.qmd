@@ -114,12 +114,12 @@ Before you read on, look for things that would make this data hard to use.
 Check the species names and count the missing values in the bill columns.
 
 ```{r}
-penguins_raw |>
+penguins_raw %>%
   count(Species)
 
-penguins_raw |>
-  select(`Culmen Length (mm)`, `Culmen Depth (mm)`) |>
-  is.na() |>
+penguins_raw %>%
+  select(`Culmen Length (mm)`, `Culmen Depth (mm)`) %>%
+  is.na() %>%
   colSums()
 ```
 
@@ -136,7 +136,7 @@ You also need a new function. `word()` picks a word from a text, so
 is part of the tidyverse. To learn more, type `?word`.
 
 ```{r}
-penguins_clean <- penguins_raw |>
+penguins_clean <- penguins_raw %>%
   select(
     species = Species,
     island = Island,
@@ -144,11 +144,11 @@ penguins_clean <- penguins_raw |>
     bill_length_mm = `Culmen Length (mm)`,
     bill_depth_mm = `Culmen Depth (mm)`,
     body_mass_g = `Body Mass (g)`
-  ) |>
+  ) %>%
   mutate(
     species = word(species, 1),
     sex = tolower(sex)
-  ) |>
+  ) %>%
   drop_na(bill_length_mm, bill_depth_mm)
 
 penguins_clean
@@ -160,7 +160,7 @@ Always check your work after cleaning.
 nrow(penguins_raw)
 nrow(penguins_clean)
 
-penguins_clean |>
+penguins_clean %>%
   count(species)
 ```
 
@@ -198,8 +198,8 @@ bills. Is that what you expected?
 The points seem to form groups. Look at each species in a table.
 
 ```{r}
-bill_summary <- penguins_clean |>
-  group_by(species) |>
+bill_summary <- penguins_clean %>%
+  group_by(species) %>%
   summarise(
     n = n(),
     mean_length = mean(bill_length_mm),
@@ -325,7 +325,7 @@ it to your report.
 1.  Use `drop_na()` with the column name.
 
 ```{r}
-penguins_sexed <- penguins_clean |>
+penguins_sexed <- penguins_clean %>%
   drop_na(sex)
 
 nrow(penguins_sexed)
@@ -334,8 +334,8 @@ nrow(penguins_sexed)
 2.  Group by two columns.
 
 ```{r}
-penguins_sexed |>
-  group_by(species, sex) |>
+penguins_sexed %>%
+  group_by(species, sex) %>%
   summarise(
     n = n(),
     mean_mass = mean(body_mass_g),

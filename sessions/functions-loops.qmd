@@ -151,8 +151,8 @@ interval for each group. You will need this table many times, so make it a funct
 
 ```{r}
 summarise_groups <- function(data, group, value) {
-  data |>
-    group_by({{ group }}) |>
+  data %>%
+    group_by({{ group }}) %>%
     summarise(
       n = sum(!is.na({{ value }})),
       mean = mean({{ value }}, na.rm = TRUE),
@@ -160,7 +160,7 @@ summarise_groups <- function(data, group, value) {
       half_width = qt(0.975, df = n - 1) * sd / sqrt(n),
       ci_low = mean - half_width,
       ci_high = mean + half_width
-    ) |>
+    ) %>%
     select(-half_width)
 }
 ```
@@ -232,15 +232,15 @@ column that says where each row came from.
 ```{r}
 plates <- read_csv(files, id = "file", show_col_types = FALSE)
 
-plates |>
+plates %>%
   count(file)
 ```
 
 The file name contains the date. Take it out and make it a real date.
 
 ```{r}
-plates <- plates |>
-  mutate(day = as.Date(str_extract(file, "\\d{4}-\\d{2}-\\d{2}"))) |>
+plates <- plates %>%
+  mutate(day = as.Date(str_extract(file, "\\d{4}-\\d{2}-\\d{2}"))) %>%
   select(day, well, treatment, absorbance)
 
 head(plates, 3)
@@ -254,9 +254,9 @@ Each plate has its own blank and control. Use `group_by()`, so the function runs
 day.
 
 ```{r}
-plates <- plates |>
-  group_by(day) |>
-  mutate(viability = get_viability(absorbance, treatment)) |>
+plates <- plates %>%
+  group_by(day) %>%
+  mutate(viability = get_viability(absorbance, treatment)) %>%
   ungroup()
 ```
 
@@ -264,18 +264,18 @@ plates <- plates |>
 #| fig-width: 8
 #| fig-height: 3.6
 #| fig-alt: "Two plots of the four days with one line for each treatment. On the left, the absorbance goes up and down together in all treatments from day to day. On the right, the viability is much more similar between the days"
-daily <- plates |>
-  filter(treatment != "blank") |>
-  group_by(day, treatment) |>
+daily <- plates %>%
+  filter(treatment != "blank") %>%
+  group_by(day, treatment) %>%
   summarise(
     absorbance = mean(absorbance),
     viability = mean(viability),
     .groups = "drop"
   )
 
-daily |>
-  pivot_longer(c(absorbance, viability), names_to = "measure", values_to = "value") |>
-  mutate(measure = if_else(measure == "absorbance", "Absorbance", "Viability (% of control)")) |>
+daily %>%
+  pivot_longer(c(absorbance, viability), names_to = "measure", values_to = "value") %>%
+  mutate(measure = if_else(measure == "absorbance", "Absorbance", "Viability (% of control)")) %>%
   ggplot(aes(x = day, y = value, color = treatment)) +
   geom_line() +
   geom_point(size = 2) +
@@ -293,8 +293,8 @@ Now use your second function. The days are the real replicates, so we use one me
 and `n` is 4.
 
 ```{r}
-daily |>
-  filter(treatment != "control") |>
+daily %>%
+  filter(treatment != "control") %>%
   summarise_groups(group = treatment, value = viability)
 ```
 
@@ -310,11 +310,11 @@ does the whole job for **one** file, then use `map()` to run it on all of them.
 
 ```{r}
 analyse_plate <- function(file) {
-  read_csv(file, show_col_types = FALSE) |>
-    mutate(viability = get_viability(absorbance, treatment)) |>
-    filter(treatment != "blank") |>
-    group_by(treatment) |>
-    summarise(viability = mean(viability)) |>
+  read_csv(file, show_col_types = FALSE) %>%
+    mutate(viability = get_viability(absorbance, treatment)) %>%
+    filter(treatment != "blank") %>%
+    group_by(treatment) %>%
+    summarise(viability = mean(viability)) %>%
     mutate(file = basename(file))
 }
 
@@ -324,7 +324,7 @@ analyse_plate(files[1])
 It works for one file. Now run it on all of them.
 
 ```{r}
-results <- map(files, analyse_plate) |>
+results <- map(files, analyse_plate) %>%
   list_rbind()
 
 results
@@ -349,8 +349,8 @@ This saves one plot for each day in a folder called `figures`.
 dir.create("figures")
 
 for (this_day in unique(as.character(plates$day))) {
-  one_plot <- plates |>
-    filter(day == this_day, treatment != "blank") |>
+  one_plot <- plates %>%
+    filter(day == this_day, treatment != "blank") %>%
     ggplot(aes(x = treatment, y = viability)) +
     geom_point() +
     labs(x = NULL, y = "Viability (% of control)", title = this_day) +
@@ -451,13 +451,13 @@ get_cv(c("10", "12", "14"))
 ```{r}
 # 4
 control_cv <- function(file) {
-  read_csv(file, show_col_types = FALSE) |>
-    filter(treatment == "control") |>
-    summarise(cv = get_cv(absorbance)) |>
+  read_csv(file, show_col_types = FALSE) %>%
+    filter(treatment == "control") %>%
+    summarise(cv = get_cv(absorbance)) %>%
     mutate(file = basename(file))
 }
 
-map(files, control_cv) |>
+map(files, control_cv) %>%
   list_rbind()
 ```
 

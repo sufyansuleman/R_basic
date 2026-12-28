@@ -74,7 +74,7 @@ You want to know the genotype of each plant you measured. `left_join()` keeps
 all the rows in the first table and adds the columns from the second.
 
 ```{r}
-seedlings <- heights |>
+seedlings <- heights %>%
   left_join(plants, by = "plant_id")
 
 seedlings
@@ -102,7 +102,7 @@ first.
 very useful check.
 
 ```{r}
-plants |>
+plants %>%
   anti_join(heights, by = "plant_id")
 ```
 
@@ -115,11 +115,11 @@ than they should.
 Add one join after the other.
 
 ```{r}
-seedlings <- heights |>
-  left_join(plants, by = "plant_id") |>
+seedlings <- heights %>%
+  left_join(plants, by = "plant_id") %>%
   left_join(leaves, by = "plant_id")
 
-seedlings |>
+seedlings %>%
   select(plant_id, treatment, genotype, height_cm, leaves_n)
 ```
 
@@ -135,11 +135,11 @@ To R, `p01` and `P01` are different. The join runs, but the new columns are
 empty.
 
 ```{r}
-heights_wrong <- heights |>
+heights_wrong <- heights %>%
   mutate(plant_id = str_to_lower(plant_id))
 
-heights_wrong |>
-  left_join(plants, by = "plant_id") |>
+heights_wrong %>%
+  left_join(plants, by = "plant_id") %>%
   count(genotype)
 ```
 
@@ -151,11 +151,11 @@ match, and clean the IDs first.
 Suppose that P01 was typed twice in the table with plant information.
 
 ```{r}
-plants_twice <- plants |>
+plants_twice <- plants %>%
   add_row(plant_id = "P01", genotype = "WT", tray = 1)
 
-heights |>
-  left_join(plants_twice, by = "plant_id") |>
+heights %>%
+  left_join(plants_twice, by = "plant_id") %>%
   nrow()
 ```
 
@@ -168,7 +168,7 @@ This is called many-to-one.
 
 ```{r}
 #| error: true
-heights |>
+heights %>%
   left_join(plants_twice, by = "plant_id", relationship = "many-to-one")
 ```
 
@@ -212,7 +212,7 @@ flowchart LR
 -   `values_to`, what to call the new column with the values.
 
 ```{r}
-growth_long <- growth_wide |>
+growth_long <- growth_wide %>%
   pivot_longer(
     cols = starts_with("week_"),
     names_to = "week",
@@ -226,7 +226,7 @@ Nine plants with four weeks each gives 36 rows. The week is still text, as in
 `week_1`. Use `parse_number()` to get the number.
 
 ```{r}
-growth_long <- growth_long |>
+growth_long <- growth_long %>%
   mutate(week = parse_number(week))
 
 head(growth_long, 4)
@@ -240,10 +240,10 @@ Join the treatment and plot the growth of each plant.
 #| warning: false
 #| fig-height: 4
 #| fig-alt: "Line plot of height over four weeks with one line for each plant. Plants in the shade grow tallest, control plants are in the middle and drought plants stay below 10 cm"
-growth <- growth_long |>
+growth <- growth_long %>%
   left_join(select(heights, plant_id, treatment),
             by = "plant_id",
-            relationship = "many-to-one") |>
+            relationship = "many-to-one") %>%
   mutate(treatment = factor(treatment,
                             levels = c("control", "shade", "drought")))
 
@@ -263,8 +263,8 @@ stopped growing. One line has a gap, because P08 was not measured in week 3.
 You can also summarise each week and treatment in one step.
 
 ```{r}
-growth_summary <- growth |>
-  group_by(treatment, week) |>
+growth_summary <- growth %>%
+  group_by(treatment, week) %>%
   summarise(
     n = sum(!is.na(height_cm)),
     mean_height = mean(height_cm, na.rm = TRUE),
@@ -280,9 +280,9 @@ head(growth_summary, 4)
 comparing two time points.
 
 ```{r}
-growth_summary |>
-  select(treatment, week, mean_height) |>
-  mutate(mean_height = round(mean_height, 1)) |>
+growth_summary %>%
+  select(treatment, week, mean_height) %>%
+  mutate(mean_height = round(mean_height, 1)) %>%
   pivot_wider(names_from = week,
               names_prefix = "week_",
               values_from = mean_height)
@@ -366,15 +366,15 @@ One row is one row of the plate, with six wells in it.
 
 ```{r}
 # 2
-values_long <- plate_values |>
+values_long <- plate_values %>%
   pivot_longer(cols = -row, names_to = "column", values_to = "absorbance")
 
 # 3
-layout_long <- plate_layout |>
+layout_long <- plate_layout %>%
   pivot_longer(cols = -row, names_to = "column", values_to = "treatment")
 
 # 4
-plate <- values_long |>
+plate <- values_long %>%
   left_join(layout_long, by = c("row", "column"),
             relationship = "one-to-one")
 
@@ -386,20 +386,20 @@ Four rows with six columns gives 24 wells.
 
 ```{r}
 # 5
-blank_mean <- plate |>
-  filter(treatment == "blank") |>
-  pull(absorbance) |>
+blank_mean <- plate %>%
+  filter(treatment == "blank") %>%
+  pull(absorbance) %>%
   mean()
 blank_mean
 
-plate <- plate |>
+plate <- plate %>%
   mutate(corrected = absorbance - blank_mean)
 
 # 6
-plate |>
-  filter(treatment != "blank") |>
-  mutate(treatment = factor(treatment, levels = c("control", "low", "high"))) |>
-  group_by(treatment) |>
+plate %>%
+  filter(treatment != "blank") %>%
+  mutate(treatment = factor(treatment, levels = c("control", "low", "high"))) %>%
+  group_by(treatment) %>%
   summarise(
     n = n(),
     mean = mean(corrected),

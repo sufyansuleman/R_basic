@@ -210,7 +210,7 @@ Word. PDF stays sharp at any size, and many journals ask for it.
 ::: {.callout-warning title="Common Mistakes"}
 -   **`+` at the start of a line.** The `+` goes at the end of a line, so R
     knows that more is coming.
--   **`|>` instead of `+`.** Use `|>` between data steps and `+` between plot
+-   **`%>%` instead of `+`.** Use `%>%` between data steps and `+` between plot
     layers.
 -   **`aes(color = "blue")`.** The points don't turn blue. Write
     `geom_point(color = "blue")`, outside `aes()`.
@@ -275,11 +275,11 @@ cells <- read_csv("data/cells.csv", show_col_types = FALSE)
 factor again. Then calculate the mean of each group.
 
 ```{r}
-cells <- cells |>
+cells <- cells %>%
   mutate(treatment = factor(treatment, levels = c("Control", "Low", "High")))
 
-cells |>
-  group_by(treatment) |>
+cells %>%
+  group_by(treatment) %>%
   summarise(n = n(), mean = mean(viability), sd = sd(viability))
 ```
 
@@ -327,7 +327,7 @@ You have three samples in each group. What should you show?
 Which argument sets the color inside bars and boxes?
 `r fitb(c("fill"), ignore_case = TRUE)`
 
-True or false? You join the layers of a plot with `|>`. `r torf(FALSE)`
+True or false? You join the layers of a plot with `%>%`. `r torf(FALSE)`
 
 **What's next.** Continue to the [Mini Project](mini-project.qmd), where you
 use everything you have learned in one analysis.

@@ -68,7 +68,7 @@ comes with R. Guinea pigs got vitamin C as orange juice (`OJ`) or as pure vitami
 (`VC`), and the length of their tooth cells was measured. We use the lowest dose.
 
 ```{r}
-low_dose <- ToothGrowth |>
+low_dose <- ToothGrowth %>%
   filter(dose == 0.5)
 
 t.test(len ~ supp, data = low_dose)
@@ -101,9 +101,9 @@ Draw one line for each patient.
 #| fig-width: 5
 #| fig-height: 3.6
 #| fig-alt: "Blood pressure before and after treatment, with one line for each of the 12 patients. All the lines go down, although the patients start at very different levels"
-pressure |>
-  pivot_longer(c(before, after), names_to = "time", values_to = "mmhg") |>
-  mutate(time = factor(time, levels = c("before", "after"))) |>
+pressure %>%
+  pivot_longer(c(before, after), names_to = "time", values_to = "mmhg") %>%
+  mutate(time = factor(time, levels = c("before", "after"))) %>%
   ggplot(aes(x = time, y = mmhg, group = patient)) +
   geom_line(color = "grey60") +
   geom_point(color = "#0072B2", size = 2) +
@@ -257,7 +257,7 @@ seeds <- tibble(
   treatment = rep(c("cold", "no cold"), each = 50),
   result = c(rep(c("yes", "no"), times = c(42, 8)),
              rep(c("yes", "no"), times = c(30, 20)))
-) |>
+) %>%
   mutate(result = factor(result, levels = c("yes", "no")))
 
 seed_table <- table(seeds$treatment, seeds$result)
@@ -405,8 +405,8 @@ the difference is large or small.
 #| fig-height: 3.6
 #| fig-alt: "Tooth cell length for three doses of vitamin C, with one point for each animal. The length increases with the dose"
 # 6
-vitamin_c <- ToothGrowth |>
-  filter(supp == "VC") |>
+vitamin_c <- ToothGrowth %>%
+  filter(supp == "VC") %>%
   mutate(dose = factor(dose))
 
 # 7

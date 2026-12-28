@@ -148,7 +148,7 @@ through a session, check here first.
     Tests](../sessions/stats-tests.qmd).
 
 **Pipe**
-:   The operator `|>`. It takes the result on its left and gives it to the
+:   The operator `%>%`. It takes the result on its left and gives it to the
     function on its right. See [Data Wrangling with
     dplyr](../sessions/data-wrangling.qmd).
 

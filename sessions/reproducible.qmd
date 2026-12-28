@@ -338,8 +338,8 @@ plate <- read_csv("plate_new_final.csv")
 
 chosen <- sample(plate$well, 5)
 
-plate |>
-  filter(well %in% chosen) |>
+plate %>%
+  filter(well %in% chosen) %>%
   mutate(percent = 100 * absorbance / control_mean)
 ```
 
@@ -364,19 +364,19 @@ The file name `plate_new_final.csv` is not good either. A better version looks l
 #| eval: false
 library(tidyverse)
 
-plate <- read_csv("data/plates/plate_2026-03-02.csv") |>
+plate <- read_csv("data/plates/plate_2026-03-02.csv") %>%
   filter(!well %in% c("A2", "B3", "C1"))  # air bubbles, see lab book page 12
 
-control_mean <- plate |>
-  filter(treatment == "control") |>
-  pull(absorbance) |>
+control_mean <- plate %>%
+  filter(treatment == "control") %>%
+  pull(absorbance) %>%
   mean()
 
 set.seed(2026)
 chosen <- sample(plate$well, 5)
 
-plate |>
-  filter(well %in% chosen) |>
+plate %>%
+  filter(well %in% chosen) %>%
   mutate(percent = 100 * absorbance / control_mean)
 ```
 

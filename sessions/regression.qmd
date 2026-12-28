@@ -47,8 +47,8 @@ penguins.
 url <- "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv"
 penguins <- read_csv(url, show_col_types = FALSE)
 
-gentoo <- penguins |>
-  filter(species == "Gentoo") |>
+gentoo <- penguins %>%
+  filter(species == "Gentoo") %>%
   drop_na(flipper_length_mm, body_mass_g)
 ```
 
@@ -152,12 +152,12 @@ called **Simpson's paradox**.
 Add `species` to the model with `+`.
 
 ```{r}
-lm(bill_depth_mm ~ bill_length_mm, data = penguins) |>
-  tidy(conf.int = TRUE) |>
+lm(bill_depth_mm ~ bill_length_mm, data = penguins) %>%
+  tidy(conf.int = TRUE) %>%
   select(term, estimate, conf.low, conf.high)
 
-lm(bill_depth_mm ~ bill_length_mm + species, data = penguins) |>
-  tidy(conf.int = TRUE) |>
+lm(bill_depth_mm ~ bill_length_mm + species, data = penguins) %>%
+  tidy(conf.int = TRUE) %>%
   select(term, estimate, conf.low, conf.high)
 ```
 
@@ -175,7 +175,7 @@ control group.
 
 ```{r}
 #| eval: false
-data |>
+data %>%
   mutate(treatment = relevel(factor(treatment), ref = "control"))
 ```
 
@@ -201,8 +201,8 @@ glimpse(cohort)
 `sbp` is the systolic blood pressure in mmHg. Do smokers have a higher blood pressure?
 
 ```{r}
-lm(sbp ~ smoker, data = cohort) |>
-  tidy(conf.int = TRUE) |>
+lm(sbp ~ smoker, data = cohort) %>%
+  tidy(conf.int = TRUE) %>%
   select(term, estimate, conf.low, conf.high)
 ```
 
@@ -210,8 +210,8 @@ The difference is only 0.4 mmHg (95% CI -3.1 to 4.0). It looks as if smoking doe
 matter. But look at the ages.
 
 ```{r}
-cohort |>
-  group_by(smoker) |>
+cohort %>%
+  group_by(smoker) %>%
   summarise(n = n(), mean_age = mean(age), mean_sbp = mean(sbp))
 ```
 
@@ -224,7 +224,7 @@ Now compare people of the same age, sex and BMI.
 ```{r}
 adjusted <- lm(sbp ~ smoker + age + sex + bmi, data = cohort)
 
-tidy(adjusted, conf.int = TRUE) |>
+tidy(adjusted, conf.int = TRUE) %>%
   select(term, estimate, conf.low, conf.high)
 ```
 
@@ -260,9 +260,9 @@ smoking is different in men and women, use `*` instead of `+`. This is called an
 **interaction**.
 
 ```{r}
-lm(sbp ~ smoker * sex + age + bmi, data = cohort) |>
-  tidy(conf.int = TRUE) |>
-  select(term, estimate, conf.low, conf.high) |>
+lm(sbp ~ smoker * sex + age + bmi, data = cohort) %>%
+  tidy(conf.int = TRUE) %>%
+  select(term, estimate, conf.low, conf.high) %>%
   filter(str_detect(term, "smoker"))
 ```
 
@@ -310,16 +310,16 @@ First make the result a factor with `"no"` first. The model then calculates the 
 `"yes"`.
 
 ```{r}
-cohort <- cohort |>
+cohort <- cohort %>%
   mutate(diabetes = factor(diabetes, levels = c("no", "yes")))
 
-cohort |>
+cohort %>%
   count(diabetes)
 
 diabetes_model <- glm(diabetes ~ age + sex + bmi,
                       data = cohort, family = binomial)
 
-tidy(diabetes_model, exponentiate = TRUE, conf.int = TRUE) |>
+tidy(diabetes_model, exponentiate = TRUE, conf.int = TRUE) %>%
   select(term, estimate, conf.low, conf.high)
 ```
 
@@ -350,7 +350,7 @@ people <- tibble(
   bmi = c(25, 32)
 )
 
-people |>
+people %>%
   mutate(risk = predict(diabetes_model, people, type = "response"))
 ```
 
@@ -412,20 +412,20 @@ nobs(adjusted)
 
 ```{r}
 # 1
-adelie <- penguins |>
-  filter(species == "Adelie") |>
+adelie <- penguins %>%
+  filter(species == "Adelie") %>%
   drop_na(flipper_length_mm, body_mass_g, sex)
 
 # 2
-lm(body_mass_g ~ flipper_length_mm, data = adelie) |>
-  tidy(conf.int = TRUE) |>
+lm(body_mass_g ~ flipper_length_mm, data = adelie) %>%
+  tidy(conf.int = TRUE) %>%
   select(term, estimate, conf.low, conf.high)
 
 # 3
 adelie_model <- lm(body_mass_g ~ flipper_length_mm + sex, data = adelie)
 
-adelie_model |>
-  tidy(conf.int = TRUE) |>
+adelie_model %>%
+  tidy(conf.int = TRUE) %>%
   select(term, estimate, conf.low, conf.high)
 ```
 
@@ -448,13 +448,13 @@ cloud there is no strong pattern, so the model is suitable.
 
 ```{r}
 # 5
-glm(diabetes ~ smoker, data = cohort, family = binomial) |>
-  tidy(exponentiate = TRUE, conf.int = TRUE) |>
+glm(diabetes ~ smoker, data = cohort, family = binomial) %>%
+  tidy(exponentiate = TRUE, conf.int = TRUE) %>%
   select(term, estimate, conf.low, conf.high)
 
 # 6
-glm(diabetes ~ smoker + age, data = cohort, family = binomial) |>
-  tidy(exponentiate = TRUE, conf.int = TRUE) |>
+glm(diabetes ~ smoker + age, data = cohort, family = binomial) %>%
+  tidy(exponentiate = TRUE, conf.int = TRUE) %>%
   select(term, estimate, conf.low, conf.high)
 ```
 

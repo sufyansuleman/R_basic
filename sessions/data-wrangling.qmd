@@ -14,7 +14,7 @@ source(here::here("R/load-packages.R"))
 
 **By the end of this session you'll be able to**
 
--   Read and write code that uses the pipe `|>`.
+-   Read and write code that uses the pipe `%>%`.
 -   Pick rows with `filter()` and columns with `select()`.
 -   Sort data with `arrange()` and create new columns with `mutate()`.
 -   Calculate summaries for each group with `group_by()` and
@@ -82,7 +82,7 @@ that you ran the `read_csv()` line above.
 
 ## The Pipe
 
-The pipe `|>` takes what is on its left and gives it to the function on
+The pipe `%>%` takes what is on its left and gives it to the function on
 its right. You can read it as "and then". These two lines do the same
 thing.
 
@@ -91,7 +91,7 @@ head(penguins, 3)
 ```
 
 ```{r}
-penguins |> head(3)
+penguins %>% head(3)
 ```
 
 With one step there is little difference. With several steps, the pipe lets
@@ -99,10 +99,12 @@ you write them in the order they happen, one per line.
 
 ::: callout-tip
 The keyboard shortcut for the pipe is `Ctrl + Shift + M` on Windows and
-Linux, and `Cmd + Shift + M` on a Mac. If you get `%>%` instead, go to
-Tools, Global Options, Code, and tick "Use native pipe operator". The older
-`%>%` pipe is common in code you find online, and it works the same way in
-all the examples in this course.
+Linux, and `Cmd + Shift + M` on a Mac. If you get `|>` instead, go to
+Tools, Global Options, Code, and remove the tick at "Use native pipe operator".
+
+The pipe `%>%` comes with the tidyverse, so run `library(tidyverse)` first. You
+will also see `|>` in code from others. It is a newer pipe that is built into R,
+and it does the same thing in the examples in this course.
 :::
 
 ## Working with Rows and Columns
@@ -113,7 +115,7 @@ all the examples in this course.
 the Gentoo penguins.
 
 ```{r}
-penguins |>
+penguins %>%
   filter(species == "Gentoo")
 ```
 
@@ -122,7 +124,7 @@ meet all of them. This keeps Gentoo penguins that weigh more than 5500
 grams.
 
 ```{r}
-penguins |>
+penguins %>%
   filter(species == "Gentoo", body_mass_g > 5500)
 ```
 
@@ -144,14 +146,14 @@ them. It means "or", as in `island == "Dream" | year == 2007`.
 `select()` keeps the columns you name, in the order you write them.
 
 ```{r}
-penguins |>
+penguins %>%
   select(species, island, body_mass_g)
 ```
 
 Put a minus sign in front of a column to drop it and keep the rest.
 
 ```{r}
-penguins |>
+penguins %>%
   select(-year)
 ```
 
@@ -161,8 +163,8 @@ penguins |>
 largest to smallest.
 
 ```{r}
-penguins |>
-  select(species, sex, body_mass_g) |>
+penguins %>%
+  select(species, sex, body_mass_g) %>%
   arrange(desc(body_mass_g))
 ```
 
@@ -172,8 +174,8 @@ penguins |>
 calculation goes on the right.
 
 ```{r}
-penguins |>
-  select(species, body_mass_g) |>
+penguins %>%
+  select(species, body_mass_g) %>%
   mutate(body_mass_kg = body_mass_g / 1000)
 ```
 
@@ -181,8 +183,8 @@ Use `if_else()` inside `mutate()` to create a column with two groups. You
 give it a condition, the value if it is true, and the value if it is false.
 
 ```{r}
-penguins |>
-  select(species, body_mass_g) |>
+penguins %>%
+  select(species, body_mass_g) %>%
   mutate(size = if_else(body_mass_g > 4500, "Large", "Small"))
 ```
 
@@ -193,9 +195,9 @@ new data frame and leave the original alone. To keep a result, assign it to
 a name with `<-`.
 
 ```{r}
-gentoo <- penguins |>
-  filter(species == "Gentoo") |>
-  select(island, sex, body_mass_g) |>
+gentoo <- penguins %>%
+  filter(species == "Gentoo") %>%
+  select(island, sex, body_mass_g) %>%
   mutate(body_mass_kg = body_mass_g / 1000)
 
 dim(gentoo)
@@ -211,7 +213,7 @@ you get?
     gives an error. Use `==` to compare.
 -   **Forgetting the quotes around text.** Write `species == "Gentoo"`.
     Column names have no quotes, but text values do.
--   **Putting the pipe at the start of a line.** The `|>` must be at the
+-   **Putting the pipe at the start of a line.** The `%>%` must be at the
     end of a line, so that R knows there is more to come.
 -   **Forgetting to save the result.** If your new column is missing later,
     check that you used `<-`.
@@ -225,7 +227,7 @@ you get?
 first check of any new dataset.
 
 ```{r}
-penguins |>
+penguins %>%
   count(species)
 ```
 
@@ -235,7 +237,7 @@ penguins |>
 and the standard deviation of body mass.
 
 ```{r}
-penguins |>
+penguins %>%
   summarise(
     mean_mass = mean(body_mass_g, na.rm = TRUE),
     sd_mass = sd(body_mass_g, na.rm = TRUE)
@@ -250,8 +252,8 @@ this below.
 Add `group_by()` before `summarise()` to get one row for each group.
 
 ```{r}
-penguins |>
-  group_by(species) |>
+penguins %>%
+  group_by(species) %>%
   summarise(
     n = sum(!is.na(body_mass_g)),
     mean_mass = mean(body_mass_g, na.rm = TRUE),
@@ -282,7 +284,7 @@ Two penguins were not measured, and the sex is unknown for 11. You can look
 at the rows with a missing value using `filter()`.
 
 ```{r}
-penguins |>
+penguins %>%
   filter(is.na(body_mass_g))
 ```
 
@@ -306,7 +308,7 @@ mean(penguins$body_mass_g, na.rm = TRUE)
 column.
 
 ```{r}
-penguins_complete <- penguins |>
+penguins_complete <- penguins %>%
   drop_na()
 
 nrow(penguins)
@@ -316,8 +318,8 @@ nrow(penguins_complete)
 Name a column to check only that one. This keeps more of your data.
 
 ```{r}
-penguins |>
-  drop_na(body_mass_g) |>
+penguins %>%
+  drop_na(body_mass_g) %>%
   nrow()
 ```
 
@@ -428,31 +430,31 @@ Use the `penguins` data and write each answer in your workbook.
 **1.** There are 22 penguins.
 
 ```{r}
-penguins |>
-  filter(island == "Dream", flipper_length_mm > 200) |>
+penguins %>%
+  filter(island == "Dream", flipper_length_mm > 200) %>%
   nrow()
 ```
 
 **2.** The longest flippers belong to Gentoo penguins.
 
 ```{r}
-penguins |>
-  select(species, sex, flipper_length_mm) |>
+penguins %>%
+  select(species, sex, flipper_length_mm) %>%
   arrange(desc(flipper_length_mm))
 ```
 
 **3.** There are 10 millimetres in a centimetre.
 
 ```{r}
-penguins |>
-  mutate(flipper_length_cm = flipper_length_mm / 10) |>
+penguins %>%
+  mutate(flipper_length_cm = flipper_length_mm / 10) %>%
   select(species, flipper_length_mm, flipper_length_cm)
 ```
 
 **4.** Adelie penguins live on all three islands.
 
 ```{r}
-penguins |>
+penguins %>%
   count(species, island)
 ```
 
@@ -461,8 +463,8 @@ them are Gentoo penguins, so this is a difference between species more than
 a difference between islands.
 
 ```{r}
-penguins |>
-  group_by(island) |>
+penguins %>%
+  group_by(island) %>%
   summarise(
     n = sum(!is.na(flipper_length_mm)),
     mean_flipper = mean(flipper_length_mm, na.rm = TRUE)
@@ -473,9 +475,9 @@ penguins |>
 grouping columns, `.groups = "drop"` removes the grouping when you are done.
 
 ```{r}
-penguins |>
-  filter(!is.na(sex)) |>
-  group_by(species, sex) |>
+penguins %>%
+  filter(!is.na(sex)) %>%
+  group_by(species, sex) %>%
   summarise(
     n = n(),
     mean_mass = mean(body_mass_g),
@@ -488,7 +490,7 @@ penguins |>
 
 **Main points**
 
--   The pipe `|>` passes a result on to the next function. Read it as "and
+-   The pipe `%>%` passes a result on to the next function. Read it as "and
     then".
 -   `filter()` works on rows and `select()` works on columns.
 -   `arrange()` sorts the rows, and `mutate()` adds or changes columns.
@@ -503,7 +505,7 @@ penguins |>
 Which function keeps only the rows that meet a condition?
 `r mcq(c("select()", answer = "filter()", "arrange()", "mutate()"))`
 
-True or false? `penguins |> filter(year == 2007)` changes the `penguins`
+True or false? `penguins %>% filter(year == 2007)` changes the `penguins`
 data frame. `r torf(FALSE)`
 
 Which function do you put before `summarise()` to get one row for each
