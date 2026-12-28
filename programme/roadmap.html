@@ -255,6 +255,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Functions and Repeated Work</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/reproducible.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Reproducible Research</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -373,9 +379,23 @@ flowchart TD
 
     M3 --&gt; M4
 
-    subgraph M4["Part 2, R for Your Research"]
+    subgraph M4["Part 2, Data and Figures"]
         direction LR
-        S11["11. Organising Research Data"] --&gt; S12["12. Reshaping &amp; Joining"] --&gt; S13["13. Plots for Papers"] --&gt; S14["14. Statistics 1"] --&gt; S15["15. Statistics 2"] --&gt; S16["16. Regression"] --&gt; S17["17. Functions &amp; Repeated Work"] --&gt; S18["More sessions coming"]
+        S11["11. Organising Research Data"] --&gt; S12["12. Reshaping &amp; Joining"] --&gt; S13["13. Plots for Papers"]
+    end
+
+    M4 --&gt; M5
+
+    subgraph M5["Part 2, Statistics"]
+        direction LR
+        S14["14. Design &amp; Estimates"] --&gt; S15["15. Choosing &amp; Running Tests"] --&gt; S16["16. Regression"]
+    end
+
+    M5 --&gt; M6
+
+    subgraph M6["Part 2, Workflow"]
+        direction LR
+        S17["17. Functions &amp; Repeated Work"] --&gt; S18["18. Reproducible Research"]
     end
 </pre>
 </div>
@@ -506,7 +526,7 @@ Tip
 </section>
 <section id="part-2-r-for-your-research" class="level2">
 <h2 class="anchored" data-anchor-id="part-2-r-for-your-research">Part 2, R for Your Research</h2>
-<p>You can stop after Part 1 and have a complete beginner course. Part 2 is for those who want to use R in a research project. We add new sessions as they are ready.</p>
+<p>You can stop after Part 1 and have a complete beginner course. Part 2 is for those who want to use R in a research project. It has 8 sessions and takes about 10 hours. We are now writing short case studies from different fields.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -558,6 +578,12 @@ Tip
 <td><a href="../sessions/functions-loops.html">Functions and Repeated Work</a></td>
 <td style="text-align: center;">~75 min</td>
 <td>Write your own functions, and read and analyse a whole folder of files at once.</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td><a href="../sessions/reproducible.html">Reproducible Research</a></td>
+<td style="text-align: center;">~75 min</td>
+<td>Save package versions, write a README, use Git, and share your code and data.</td>
 </tr>
 </tbody>
 </table>
