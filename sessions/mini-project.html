@@ -506,7 +506,7 @@ $ Comments              &lt;chr&gt; "Not enough blood for isotopes.", NA, NA, "A
 <section id="step-4-clean-the-data" class="level2" data-number="10.5">
 <h2 data-number="10.5" class="anchored" data-anchor-id="step-4-clean-the-data"><span class="header-section-number">10.5</span> Step 4, Clean the Data</h2>
 <p>You need one new thing here. <code>select()</code> can change names while it picks columns. Write the new name first, then <code>=</code>, then the old name.</p>
-<p>You also need a new function. <code>word()</code> picks a word from a text, so <code>word("Adelie Penguin", 1)</code> gives <code>"Adelie"</code>. It comes from <code>stringr</code>, which is part of the tidyverse. To learn more, type <code>?word</code>.</p>
+<p>You also need a new function. <code>word()</code> picks a word from a text, so <code>word("Adelie Penguin", 1)</code> gives <code>"Adelie"</code>. It comes from <code>stringr</code>, which is part of the tidyverse. To learn more, type <code>?word</code>. The function <code>tolower()</code> changes capital letters to small letters.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>penguins_clean <span class="ot">&lt;-</span> penguins_raw <span class="sc">%&gt;%</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(</span>
@@ -792,6 +792,7 @@ $ Comments              &lt;chr&gt; "Not enough blood for isotopes.", NA, NA, "A
 <li>Follow the same six steps.</li>
 </ol>
 <p>If your data is about people, check that you are allowed to use it and keep it in an approved place.</p>
+<p>If you forget how to write something, look in the <a href="https://sufyansuleman.github.io/R_analysis/reference/cheat-sheet.html">Cheat Sheet</a>. It has the most useful code on one page.</p>
 </section>
 <section id="summary-self-check" class="level2" data-number="10.10">
 <h2 data-number="10.10" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">10.10</span> Summary &amp; Self-Check</h2>

@@ -567,7 +567,7 @@ Important
 </div>
 </div>
 </div>
-<p><code>facet_wrap()</code> makes one panel for each group. This is often clearer than many colors in one plot. Some lines stop early, because not all the chicks were followed to day 21.</p>
+<p><code>facet_wrap()</code> makes one panel for each group. This is often clearer than many colors in one plot. <code>labeller = label_both</code> writes “Diet: 1” above the panel and not only “1”. Some lines stop early, because not all the chicks were followed to day 21.</p>
 </section>
 <section id="bar-plot" class="level3" data-number="9.3.4">
 <h3 data-number="9.3.4" class="anchored" data-anchor-id="bar-plot"><span class="header-section-number">9.3.4</span> Bar Plot</h3>
@@ -586,7 +586,7 @@ Important
 </div>
 </div>
 </div>
-<p>Bars and boxes are colored with <code>fill</code>. Points and lines use <code>color</code>.</p>
+<p>Bars and boxes are colored with <code>fill</code>. Points and lines use <code>color</code>. This is why the colors are set with <code>scale_fill_brewer()</code> here, and with <code>scale_color_brewer()</code> in the scatter plot.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">

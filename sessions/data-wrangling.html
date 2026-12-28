@@ -516,7 +516,7 @@ Tip
 </div>
 <div class="callout-body-container callout-body">
 <p>The keyboard shortcut for the pipe is <code>Ctrl + Shift + M</code> on Windows and Linux, and <code>Cmd + Shift + M</code> on a Mac. If you get <code>|&gt;</code> instead, go to Tools, Global Options, Code, and remove the tick at “Use native pipe operator”.</p>
-<p>The pipe <code>%&gt;%</code> comes with the tidyverse, so run <code>library(tidyverse)</code> first. You will also see <code>|&gt;</code> in code from others. It is a newer pipe that is built into R, and it does the same thing in the examples in this course.</p>
+<p>You get the pipe <code>%&gt;%</code> when you load <code>dplyr</code> or the whole <code>tidyverse</code>. If R says <code>could not find function "%&gt;%"</code>, run <code>library(dplyr)</code> first. You will also see <code>|&gt;</code> in code from others. It is a newer pipe that is built into R, and it does the same thing in the examples in this course.</p>
 </div>
 </div>
 </section>
@@ -834,6 +834,7 @@ Tip
 </div>
 </div>
 <p>Gentoo penguins are clearly the heaviest. The column <code>n</code> counts the penguins that were weighed. Always show how many observations a mean is based on, because a mean from 5 penguins is much less certain than a mean from 150.</p>
+<p><code>is.na()</code> finds the missing values, and <code>!</code> means “not”. So <code>sum(!is.na(body_mass_g))</code> counts the values that are <strong>not</strong> missing. If nothing is missing, you can write <code>n()</code> instead, which counts all the rows in the group.</p>
 </section>
 </section>
 <section id="missing-data" class="level2" data-number="8.5">
@@ -884,7 +885,7 @@ flipper_length_mm       body_mass_g               sex              year
 </section>
 <section id="remove-rows-with-missing-values" class="level3" data-number="8.5.3">
 <h3 data-number="8.5.3" class="anchored" data-anchor-id="remove-rows-with-missing-values"><span class="header-section-number">8.5.3</span> Remove Rows with Missing Values</h3>
-<p><code>drop_na()</code> from <code>tidyr</code> removes every row that has a missing value in any column.</p>
+<p><code>drop_na()</code> from <code>tidyr</code> removes every row that has a missing value in any column. <code>nrow()</code> counts the rows, so you can see how many you lost.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>penguins_complete <span class="ot">&lt;-</span> penguins <span class="sc">%&gt;%</span></span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>()</span>
@@ -923,7 +924,21 @@ Important
 </section>
 <section id="fill-in-missing-values" class="level3" data-number="8.5.4">
 <h3 data-number="8.5.4" class="anchored" data-anchor-id="fill-in-missing-values"><span class="header-section-number">8.5.4</span> Fill In Missing Values</h3>
-<p>Instead of removing missing data, you can fill the gaps with estimates. This is called imputation. Common methods use the mean, the median, or a model that predicts the missing values.</p>
+<p>Instead of removing missing data, you can fill the gaps with estimates. This is called imputation. As a beginner you rarely need it, and it is easy to do wrong. It is often better to leave the values missing and say how many there are.</p>
+<p>The second course has more about this in <a href="https://sufyansuleman.github.io/R_analysis/sessions/dates-text-missing.html">Dates, Text and Missing Values</a>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Optional, three ways to fill in values
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>You can skip this part and come back to it later. The code is harder than in the rest of the session.</p>
 <p>For this part we use <code>airquality</code>, a dataset that comes with R. It has daily air quality measurements from New York, May to September 1973. The Ozone column has 37 missing values out of 153 days, which makes it a better example than the penguins.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(airquality))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -979,6 +994,9 @@ Important
 </div>
 </div>
 <p>All three methods fill in the 37 missing values, but none of them gives back the real data. Filling every gap with the same number makes Ozone look less spread out than it is, which you can see in the lower SD. The model keeps more of the spread, but it predicts a negative Ozone value for 3 days, which is not possible in real life. Always check imputed values before you use them, and report how you handled missing data.</p>
+</div>
+</div>
+</div>
 </section>
 </section>
 <section id="exercise-9" class="level2" data-number="8.6">
@@ -993,7 +1011,7 @@ Important
 <li>Bonus. Remove the penguins with unknown sex, then calculate the mean body mass for each combination of species and sex.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1002,7 +1020,7 @@ Important
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>1.</strong> There are 22 penguins.</p>
 <div class="cell">

@@ -288,10 +288,13 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#could-not-find-function-..." id="toc-could-not-find-function-..." class="nav-link active" data-scroll-target="#could-not-find-function-..."><span class="header-section-number">C.1</span> <code>could not find function "..."</code></a></li>
   <li><a href="#object-...-not-found" id="toc-object-...-not-found" class="nav-link" data-scroll-target="#object-...-not-found"><span class="header-section-number">C.2</span> <code>object '...' not found</code></a></li>
-  <li><a href="#mismatched-quotes-parentheses-or-brackets" id="toc-mismatched-quotes-parentheses-or-brackets" class="nav-link" data-scroll-target="#mismatched-quotes-parentheses-or-brackets"><span class="header-section-number">C.3</span> Mismatched quotes, parentheses, or brackets</a></li>
-  <li><a href="#package-not-found-before-library" id="toc-package-not-found-before-library" class="nav-link" data-scroll-target="#package-not-found-before-library"><span class="header-section-number">C.4</span> <code>package not found</code> before <code>library()</code></a></li>
-  <li><a href="#working-directory-and-file-path-issues" id="toc-working-directory-and-file-path-issues" class="nav-link" data-scroll-target="#working-directory-and-file-path-issues"><span class="header-section-number">C.5</span> Working directory and file path issues</a></li>
-  <li><a href="#still-stuck" id="toc-still-stuck" class="nav-link" data-scroll-target="#still-stuck"><span class="header-section-number">C.6</span> Still stuck?</a></li>
+  <li><a href="#could-not-find-function" id="toc-could-not-find-function" class="nav-link" data-scroll-target="#could-not-find-function"><span class="header-section-number">C.3</span> <code>could not find function "%&gt;%"</code></a></li>
+  <li><a href="#non-numeric-argument-to-binary-operator" id="toc-non-numeric-argument-to-binary-operator" class="nav-link" data-scroll-target="#non-numeric-argument-to-binary-operator"><span class="header-section-number">C.4</span> <code>non-numeric argument to binary operator</code></a></li>
+  <li><a href="#unexpected-symbol" id="toc-unexpected-symbol" class="nav-link" data-scroll-target="#unexpected-symbol"><span class="header-section-number">C.5</span> <code>unexpected symbol</code></a></li>
+  <li><a href="#mismatched-quotes-parentheses-or-brackets" id="toc-mismatched-quotes-parentheses-or-brackets" class="nav-link" data-scroll-target="#mismatched-quotes-parentheses-or-brackets"><span class="header-section-number">C.6</span> Mismatched quotes, parentheses, or brackets</a></li>
+  <li><a href="#package-not-found-before-library" id="toc-package-not-found-before-library" class="nav-link" data-scroll-target="#package-not-found-before-library"><span class="header-section-number">C.7</span> <code>package not found</code> before <code>library()</code></a></li>
+  <li><a href="#working-directory-and-file-path-issues" id="toc-working-directory-and-file-path-issues" class="nav-link" data-scroll-target="#working-directory-and-file-path-issues"><span class="header-section-number">C.8</span> Working directory and file path issues</a></li>
+  <li><a href="#still-stuck" id="toc-still-stuck" class="nav-link" data-scroll-target="#still-stuck"><span class="header-section-number">C.9</span> Still stuck?</a></li>
   </ul>
 </nav>
     </div>
@@ -328,7 +331,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Read error messages from the top down, and look for the <strong>last</strong> line first. It usually summarises the problem. Then check whether you can find the line of code mentioned in the error. If you’re stuck, search for the exact error message online (e.g.&nbsp;on Stack Overflow), or check the <a href="../appendix/glossary.html">Glossary</a> for unfamiliar terms.</p>
+<p>Look for the word <strong>Error</strong> and read that line slowly. It often names the function or the object with the problem. Then look at the line of code it came from, and at the line just before it. If you’re stuck, search for the exact error message online (e.g.&nbsp;on Stack Overflow), or check the <a href="../appendix/glossary.html">Glossary</a> for unfamiliar terms.</p>
 </div>
 </div>
 <section id="could-not-find-function-..." class="level2" data-number="C.1">
@@ -351,8 +354,32 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>The object was removed.</strong> If you ran <code>rm(my_data)</code> or <code>my_data &lt;- NULL</code>, the object (or its contents) is gone and needs to be recreated.</li>
 </ul>
 </section>
-<section id="mismatched-quotes-parentheses-or-brackets" class="level2" data-number="C.3">
-<h2 data-number="C.3" class="anchored" data-anchor-id="mismatched-quotes-parentheses-or-brackets"><span class="header-section-number">C.3</span> Mismatched quotes, parentheses, or brackets</h2>
+<section id="could-not-find-function" class="level2" data-number="C.3">
+<h2 data-number="C.3" class="anchored" data-anchor-id="could-not-find-function"><span class="header-section-number">C.3</span> <code>could not find function "%&gt;%"</code></h2>
+<p><strong>What it means.</strong> R doesn’t know the pipe yet.</p>
+<p><strong>Fix.</strong> Run <code>library(dplyr)</code> or <code>library(tidyverse)</code> first. Put it in the first chunk of your workbook.</p>
+</section>
+<section id="non-numeric-argument-to-binary-operator" class="level2" data-number="C.4">
+<h2 data-number="C.4" class="anchored" data-anchor-id="non-numeric-argument-to-binary-operator"><span class="header-section-number">C.4</span> <code>non-numeric argument to binary operator</code></h2>
+<p><strong>What it means.</strong> You tried to calculate with text.</p>
+<p><strong>Common causes</strong></p>
+<ul>
+<li><strong>The number has quotes.</strong> <code>"5"</code> is text and <code>5</code> is a number.</li>
+<li><strong>A column was read as text.</strong> One cell with <code>n.d.</code> or <code>13.1 cm</code> turns the whole column into text. Check it with <code>class()</code>, and see <a href="../sessions/basic-import.html#when-the-file-is-messy">Basic Data Import</a>.</li>
+</ul>
+</section>
+<section id="unexpected-symbol" class="level2" data-number="C.5">
+<h2 data-number="C.5" class="anchored" data-anchor-id="unexpected-symbol"><span class="header-section-number">C.5</span> <code>unexpected symbol</code></h2>
+<p><strong>What it means.</strong> R found something it didn’t expect, most often because something is missing just before it.</p>
+<p><strong>Common causes</strong></p>
+<ul>
+<li><strong>A missing comma</strong> between two arguments.</li>
+<li><strong>A space in a name</strong>, such as <code>body weight</code>.</li>
+<li><strong>A missing <code>%&gt;%</code> or <code>+</code></strong> at the end of the line above.</li>
+</ul>
+</section>
+<section id="mismatched-quotes-parentheses-or-brackets" class="level2" data-number="C.6">
+<h2 data-number="C.6" class="anchored" data-anchor-id="mismatched-quotes-parentheses-or-brackets"><span class="header-section-number">C.6</span> Mismatched quotes, parentheses, or brackets</h2>
 <p><strong>What it means.</strong> R is still waiting for you to “close” something you opened. This is often shown as a <code>+</code> prompt in the console instead of the usual <code>&gt;</code>, or an error like <code>unexpected end of input</code> or <code>unexpected ')'</code>.</p>
 <p><strong>Common causes and fixes</strong></p>
 <ul>
@@ -361,13 +388,13 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Stuck at a <code>+</code> prompt?</strong> Press <code>Esc</code> in the console to cancel the incomplete command, then fix and re-run it.</li>
 </ul>
 </section>
-<section id="package-not-found-before-library" class="level2" data-number="C.4">
-<h2 data-number="C.4" class="anchored" data-anchor-id="package-not-found-before-library"><span class="header-section-number">C.4</span> <code>package not found</code> before <code>library()</code></h2>
+<section id="package-not-found-before-library" class="level2" data-number="C.7">
+<h2 data-number="C.7" class="anchored" data-anchor-id="package-not-found-before-library"><span class="header-section-number">C.7</span> <code>package not found</code> before <code>library()</code></h2>
 <p><strong>What it means.</strong> You tried to <code>library(packageName)</code> a package that hasn’t been installed on this computer yet.</p>
-<p><strong>Fix.</strong> Run <code>install.packages("packageName")</code> once (it needs an internet connection), then <code>library(packageName)</code> will work for the rest of this session and every future session. See <a href="../sessions/packages-libraries.html">Packages and Getting Help</a>.</p>
+<p><strong>Fix.</strong> Run <code>install.packages("packageName")</code> once (it needs an internet connection). After that you only need <code>library(packageName)</code>, but you need it every time you start R. See <a href="../sessions/packages-libraries.html">Packages and Getting Help</a>.</p>
 </section>
-<section id="working-directory-and-file-path-issues" class="level2" data-number="C.5">
-<h2 data-number="C.5" class="anchored" data-anchor-id="working-directory-and-file-path-issues"><span class="header-section-number">C.5</span> Working directory and file path issues</h2>
+<section id="working-directory-and-file-path-issues" class="level2" data-number="C.8">
+<h2 data-number="C.8" class="anchored" data-anchor-id="working-directory-and-file-path-issues"><span class="header-section-number">C.8</span> Working directory and file path issues</h2>
 <p><strong>What it means.</strong> <code>read_csv()</code> (or another import function) gives an error like <code>cannot open file</code> or <code>No such file or directory</code>.</p>
 <p><strong>Common causes and fixes</strong></p>
 <ul>
@@ -378,8 +405,8 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Avoid OneDrive/cloud-synced folders if possible.</strong> These can occasionally cause file-locking issues that produce confusing errors.</li>
 </ul>
 </section>
-<section id="still-stuck" class="level2" data-number="C.6">
-<h2 data-number="C.6" class="anchored" data-anchor-id="still-stuck"><span class="header-section-number">C.6</span> Still stuck?</h2>
+<section id="still-stuck" class="level2" data-number="C.9">
+<h2 data-number="C.9" class="anchored" data-anchor-id="still-stuck"><span class="header-section-number">C.9</span> Still stuck?</h2>
 <ul>
 <li>Use <code>?functionName</code> or <code>help(functionName)</code> to check a function’s arguments. See <a href="../sessions/packages-libraries.html#read-a-help-page">Packages and Getting Help</a>.</li>
 <li>Search for the exact error message on <a href="https://stackoverflow.com/questions/tagged/r">Stack Overflow</a> or the <a href="https://forum.posit.co/">Posit Community</a>.</li>

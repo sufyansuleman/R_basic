@@ -507,7 +507,7 @@ Tip
 </section>
 <section id="add-and-remove-columns" class="level2" data-number="5.4">
 <h2 data-number="5.4" class="anchored" data-anchor-id="add-and-remove-columns"><span class="header-section-number">5.4</span> Add and Remove Columns</h2>
-<p>Give a new column a name after <code>$</code> and assign values to it.</p>
+<p>Give a new column a name after <code>$</code> and assign values to it. <code>head(cells, 3)</code> shows the first three rows.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>cells<span class="sc">$</span>proportion <span class="ot">&lt;-</span> cells<span class="sc">$</span>viability <span class="sc">/</span> <span class="dv">100</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(cells, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -629,7 +629,7 @@ Tip
 <li>Check the structure. How many observations and variables are there?</li>
 <li>Add a column <code>bmi</code>. BMI is the weight in kg divided by the height in m squared.</li>
 <li>Make a new data frame with the people who have a BMI above 25.</li>
-<li>Sort <code>patients</code> by BMI, with the highest first. Search the help for <code>order</code>.</li>
+<li>Bonus. Sort <code>patients</code> by BMI, with the highest first. <code>order(x, decreasing = TRUE)</code> gives the row numbers from the highest value to the lowest. Use it inside <code>[ , ]</code>, before the comma.</li>
 <li>Remove the <code>age</code> column.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -746,7 +746,7 @@ Important
 2   A2   Control        94</code></pre>
 </div>
 </div>
-<p>You will rarely make lists yourself as a beginner. You will meet them often, because many functions return their results as a list. A statistical test is one example.</p>
+<p>You will rarely make lists yourself as a beginner. You will meet them often, because many functions return their results as a list. One example is <code>t.test()</code>, which compares the means of two groups.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>control <span class="ot">&lt;-</span> <span class="fu">subset</span>(cells, treatment <span class="sc">==</span> <span class="st">"Control"</span>)</span>
 <span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>high <span class="ot">&lt;-</span> <span class="fu">subset</span>(cells, treatment <span class="sc">==</span> <span class="st">"High"</span>)</span>
