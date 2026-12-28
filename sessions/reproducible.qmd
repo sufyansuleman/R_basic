@@ -1,0 +1,427 @@
+# Reproducible Research {#sec-reproducible}
+
+```{r setup}
+#| include: false
+#| eval: true
+source(here::here("R/functions.R"))
+source(here::here("R/load-packages.R"))
+knitr::opts_knit$set(root.dir = here::here())
+```
+
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
+
+**Estimated time.** About 75 minutes
+
+**By the end of this session you'll be able to**
+
+-   Test if your analysis runs from the beginning.
+-   Save the versions of R and your packages with `renv`.
+-   Write a README that others can follow.
+-   Keep the history of your work with Git, and copy it to GitHub.
+-   Share your code and data when you publish.
+
+**Before you start.** Complete [Organising Research Data](research-data.qmd) and [Functions
+and Repeated Work](functions-loops.qmd).
+
+**Self-paced tip.** The first half helps you from today. Git takes longer to learn, so try it
+on a small project first.
+:::
+
+## What Does Reproducible Mean?
+
+Your analysis is reproducible if another person can take your data and your code, run it, and
+get the same numbers and figures.
+
+That other person is often you. A reviewer asks for a change eight months after you sent the
+paper, and you have to make figure 2 again. Which file was it? Which version of the data?
+
+| Question from a reviewer | What you need |
+|---|---|
+| How did you get this number? | All the steps in code |
+| Can you make the figure again without sample 12? | Code that runs from the beginning |
+| Which version of the package did you use? | A record of the versions |
+| What did you change since the first version? | A history of your files |
+| Can we see the data? | Data in a public archive, if the law allows it |
+
+## Does It Run from the Beginning?
+
+Your code may work only because of an object that you made last week and forgot. Test it like
+this.
+
+1.  Save your document.
+2.  In the menu, choose **Session** and then **Restart R**.
+3.  Click **Render**.
+
+If it works, you have everything you need in the document. Do this at the end of each day. It is
+the most useful habit in this session.
+
+RStudio can also save your objects when you close it, and this hides the problem. Turn it off.
+Go to **Tools**, **Global Options**, **General**. Remove the tick at **Restore .RData into
+workspace at startup**, and set **Save workspace to .RData on exit** to **Never**.
+
+### Three Things That Often Go Wrong
+
+**1. Paths that exist only on your computer.** Nobody else has this folder.
+
+```{r}
+#| eval: false
+read_csv("C:/Users/anna/Desktop/PhD/new/final2/plate.csv")
+```
+
+Use a project and a path that starts in the project folder.
+
+```{r}
+#| eval: false
+read_csv("data/raw/plate.csv")
+```
+
+**2. Random numbers without a seed.** You get a new answer each time.
+
+```{r}
+sample(1:100, 3)
+sample(1:100, 3)
+```
+
+With `set.seed()` you get the same answer each time.
+
+```{r}
+set.seed(123)
+sample(1:100, 3)
+
+set.seed(123)
+sample(1:100, 3)
+```
+
+**3. Steps you did by hand.** If you delete a row in Excel, nobody can see it. Do it in code and
+write the reason in a comment.
+
+## Save the Versions of Your Packages
+
+Packages change. A function may get a new name, or give a slightly different result. So write down
+the versions you used.
+
+The simple way is to put this at the end of your report. It lists the version of R and all the
+packages you have loaded.
+
+```{r}
+#| eval: false
+sessionInfo()
+```
+
+You can also ask for one version at a time, for the methods section of your paper.
+
+```{r}
+R.version.string
+packageVersion("dplyr")
+```
+
+Cite R and the packages that were important for your analysis. R shows you how.
+
+```{r}
+citation("dplyr")
+```
+
+### Use `renv` for a Larger Project
+
+`sessionInfo()` only **tells** others what you used. The `renv` package helps them **install** the
+same versions. It gives your project its own packages, so an update in one project doesn't break
+another.
+
+Install it once with `install.packages("renv")`. Then you need three commands, which you type in the
+console.
+
+| Command | When |
+|---|---|
+| `renv::init()` | Once, at the start |
+| `renv::snapshot()` | After you install or update packages |
+| `renv::restore()` | On a new computer, to install the same versions |
+
+`renv` writes the versions in a file called `renv.lock`. Share this file together with your code. You
+don't need to open it.
+
+::: callout-note
+`renv` saves only the packages that your code uses, for example with `library()`. It saves the version
+of R too, but it doesn't install R for you.
+:::
+
+## Write a README
+
+The README is the first file that others open. Save it as `README.md` in the main folder. This is
+enough for most projects.
+
+```markdown
+# Effect of drug A on cell viability
+
+Data and code for the paper "Title of the paper" (2026).
+
+## Files
+
+- `data/raw/` The original plate reader files. Never changed.
+- `data/clean/` Made by `01_clean.qmd`.
+- `01_clean.qmd` Reads and cleans the raw data.
+- `02_analysis.qmd` Makes all the figures and tables.
+- `R/functions.R` Functions used in both documents.
+
+## How to run it
+
+1. Open `drug-a.Rproj` in RStudio.
+2. Run `renv::restore()` in the console.
+3. Render `01_clean.qmd` and then `02_analysis.qmd`.
+
+## Contact
+
+Your Name, your.name@university.edu
+```
+
+The numbers in the file names show the order. Ask a colleague to follow the README without your
+help. You will soon see what is missing.
+
+## Keep the History with Git
+
+Do you know these files?
+
+```text
+analysis.qmd
+analysis_final.qmd
+analysis_final2.qmd
+analysis_final2_REALLY_final.qmd
+```
+
+**Git** solves this. You keep one file, and Git remembers the older versions. You decide when to save
+a version and write a short message about what you changed. This is called a **commit**.
+
+| Word | Meaning |
+|---|---|
+| Repository | A project folder that Git follows |
+| Commit | A saved version with a message |
+| Push | Send your commits to a website such as GitHub |
+| Pull | Get the newest commits from the website |
+
+**Git** runs on your computer. **GitHub** is a website where you can keep a copy and work with others.
+You can use Git without GitHub.
+
+### Set Up Git Once
+
+1.  Install Git from <https://git-scm.com/downloads>. On Windows you can keep all the default choices.
+    Restart RStudio when it is done.
+2.  Install the `usethis` package, and tell Git who you are. This name is written on all your commits.
+
+```{r}
+#| eval: false
+install.packages("usethis")
+
+usethis::use_git_config(
+  user.name = "Your Name",
+  user.email = "your.name@university.edu"
+)
+```
+
+### Start Using Git in a Project
+
+Before you begin, tell Git which files it must **not** follow. This matters most for data about people.
+Open your project and type this in the console.
+
+```{r}
+#| eval: false
+usethis::use_git_ignore(c("data/raw/", "*.xlsx"))
+usethis::use_git()
+```
+
+The first line writes the names in a file called `.gitignore`. The second starts Git, shows you the
+files and asks if you want to commit them. **Read the list before you say yes.** Then RStudio restarts,
+and you have a new pane called **Git**.
+
+### Your Daily Work
+
+1.  Change your files and save them. They appear in the **Git** pane.
+2.  Put a tick in the box **Staged** for each file you want to save.
+3.  Click **Commit**, write a short message and click **Commit** again.
+4.  Click **History**, the small clock, to see all the older versions.
+
+Commit when you have finished a small piece of work, perhaps a few times a day. A good message says what
+you did.
+
+| Not helpful | Better |
+|---|---|
+| `update` | `remove plate 3 because the blank failed` |
+| `changes` | `use log scale in figure 2` |
+
+### Copy It to GitHub
+
+First make a free account at <https://github.com>. GitHub doesn't accept your normal password from R. You
+need a **token**, which is a long password made for one computer.
+
+```{r}
+#| eval: false
+usethis::create_github_token()
+gitcreds::gitcreds_set()
+```
+
+The first command opens a page on GitHub. Keep the choices, click the button at the bottom and copy the
+token. The second command asks you to paste it. Never write a token in a file or send it to anyone.
+
+Now copy your project to GitHub.
+
+```{r}
+#| eval: false
+usethis::use_github(private = TRUE)
+```
+
+::: callout-important
+Write `private = TRUE`. Without it, **everybody can see your project**. You can make it public later, when
+the paper is ready.
+:::
+
+After this, click **Push** in the Git pane when you have made new commits. If you work on two computers,
+click **Pull** before you start.
+
+To learn more, read the free book [Happy Git and GitHub for the useR](https://happygitwithr.com/).
+
+### What Should Never Be in Git
+
+-   **Data about people**, also when the names are removed
+-   **Passwords and tokens**
+-   **Very large files.** GitHub refuses files above 100 MB.
+
+If you commit a file and delete it later, **it is still in the history**. If this happens with sensitive
+data, don't push. If you have already pushed, contact the data protection officer at your university at
+once.
+
+## Share Your Code and Data
+
+Many journals and funders ask for this. A link to GitHub is not enough, because you can change or delete
+it. Use an archive that keeps the files and gives them a **DOI**, a permanent link that others can cite.
+
+| What you share | Where |
+|---|---|
+| Code | [Zenodo](https://zenodo.org), which can copy a public GitHub project and give it a DOI |
+| Gene expression and sequencing data | [GEO](https://www.ncbi.nlm.nih.gov/geo/) |
+| Genetic and health data about people | An archive with controlled access, such as [EGA](https://ega-archive.org/) |
+| Other tables | Zenodo or [Dryad](https://datadryad.org/) |
+
+You can find archives for your field at [re3data.org](https://www.re3data.org/).
+
+Add a **license**, so others know what they may do. MIT is common for code and CC BY for data and text. Ask
+your supervisor first, because the university or a partner may own a part of the work.
+
+You may not be allowed to share data about people. Then share the code, the data dictionary and a small
+made-up data set with the same columns, so that others can see how the code works.
+
+In the paper you could write this.
+
+> The code is available at Zenodo (DOI). The gene expression data is available at GEO (accession number).
+> The clinical data can't be shared openly because of data protection rules. Researchers can apply for
+> access from the corresponding author.
+
+::: {.callout-warning title="Common Mistakes"}
+-   **Waiting until the paper is accepted.** It is much easier to do a little each day.
+-   **Never restarting R.** The code may depend on an object that is no longer in the document.
+-   **Installing packages inside the report.** Keep `install.packages()` out of it. Use `renv` or list
+    the packages in the README.
+-   **Changing the raw data file.** Keep it as it was and do everything in code.
+-   **Making a GitHub project public without looking at the history.** Old versions become public too.
+:::
+
+## Exercise 19
+
+**Part A.** A colleague sends you this script. Find five problems.
+
+```{r}
+#| eval: false
+install.packages("tidyverse")
+library(tidyverse)
+setwd("C:/Users/mark/Documents/project")
+
+# I deleted three bad rows in Excel first
+plate <- read_csv("plate_new_final.csv")
+
+chosen <- sample(plate$well, 5)
+
+plate |>
+  filter(well %in% chosen) |>
+  mutate(percent = 100 * absorbance / control_mean)
+```
+
+**Part B.** Use your own project from this course.
+
+1.  Restart R and render your workbook. Does it still work?
+2.  Write a `README.md` with the four parts from this session.
+3.  Start Git, make one commit, change something and make a second commit. Find both in the history.
+
+::: {.callout-tip collapse="true" title="Exercise 19, click to see solution"}
+**Part A**
+
+1.  `install.packages()` runs each time. It should not be in the script.
+2.  `setwd()` uses a folder that exists only on Mark's computer.
+3.  Three rows were deleted by hand. We don't know which ones or why.
+4.  `sample()` has no `set.seed()`, so each run chooses other wells.
+5.  `control_mean` is never created. It was probably still in Mark's Environment.
+
+The file name `plate_new_final.csv` is not good either. A better version looks like this.
+
+```{r}
+#| eval: false
+library(tidyverse)
+
+plate <- read_csv("data/plates/plate_2026-03-02.csv") |>
+  filter(!well %in% c("A2", "B3", "C1"))  # air bubbles, see lab book page 12
+
+control_mean <- plate |>
+  filter(treatment == "control") |>
+  pull(absorbance) |>
+  mean()
+
+set.seed(2026)
+chosen <- sample(plate$well, 5)
+
+plate |>
+  filter(well %in% chosen) |>
+  mutate(percent = 100 * absorbance / control_mean)
+```
+
+**Part B**
+
+If your workbook doesn't render after the restart, read the first error. It is often a missing
+`library()` or an object that you made in the console. Add the missing line to the document and try again.
+:::
+
+## Checklist before You Share a Project
+
+-   [ ] It renders after I restart R.
+-   [ ] All paths start in the project folder.
+-   [ ] The raw data is unchanged, and all the steps are in code.
+-   [ ] Random steps have a `set.seed()`.
+-   [ ] The package versions are saved.
+-   [ ] The README explains the files and how to run them.
+-   [ ] There are no personal data, passwords or tokens, also not in the history.
+-   [ ] There is a license.
+-   [ ] A colleague has tried to run it.
+
+## Summary & Self-Check
+
+**Main points**
+
+-   Restart R and render often. This shows you if something is missing.
+-   Save the package versions with `sessionInfo()` or `renv`.
+-   A short README saves time for others and for you.
+-   Git keeps the history of your files, and GitHub keeps a copy online.
+-   Never put personal data or passwords in Git.
+-   Archive your code and data with a DOI when you publish.
+
+**Check your understanding**
+
+What is the best test of your analysis?
+`r mcq(c("Run the last chunk again", answer = "Restart R and render the document", "Send a screenshot to a colleague"))`
+
+Which command installs the saved package versions on a new computer?
+`r mcq(c("renv::init()", "renv::snapshot()", answer = "renv::restore()"))`
+
+What is a saved version in Git called? `r fitb(c("commit", "a commit"), ignore_case = TRUE)`
+
+True or false? If you delete a file with patient data and commit again, it is gone from the history.
+`r torf(FALSE)`
+
+**What's next.** This was the last session of Part 2. You can now take a project from the first spreadsheet
+to a paper that others can check. Use it on your own data, and come back to the sessions when you need them.
+We are writing short case studies from different fields, and they will be added here.

@@ -47,6 +47,7 @@ book:
     - sessions/stats-tests.qmd
     - sessions/regression.qmd
     - sessions/functions-loops.qmd
+    - sessions/reproducible.qmd
 
   appendices:
     - LICENSE.md

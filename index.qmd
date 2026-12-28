@@ -22,6 +22,7 @@ figures for a paper and choose the right statistical test.
 | I have data and need to choose a test | [Session 15, Choosing and Running Tests](sessions/stats-tests.qmd) |
 | I want to adjust for age, sex or other variables | [Session 16, Regression](sessions/regression.qmd) |
 | I have many files or repeat the same code | [Session 17, Functions and Repeated Work](sessions/functions-loops.qmd) |
+| I am getting ready to publish | [Session 18, Reproducible Research](sessions/reproducible.qmd) |
 
 ## How the Course Is Built {.unnumbered}
 
@@ -42,20 +43,20 @@ Part 1 has 10 sessions and is a complete course on its own. Most learners need
 
 ### Part 2, R for Your Research {.unnumbered}
 
-Part 2 follows a research project from the first spreadsheet to the results. The
-sessions that are ready take about **9 hours**.
+Part 2 has 8 sessions and follows a research project from the first spreadsheet to
+the published paper. It takes about **10 hours**.
 
 | Topic | What you do |
 |---|---|
 | **Your data** | Set up good spreadsheets, clean messy files, and join and reshape tables. |
 | **Your figures** | Choose the right error bars, combine plots and save figures for a journal. |
 | **Your statistics** | Plan a fair experiment, count replicates correctly, choose a test, and use regression. |
-| **Your workflow** | Write your own functions and analyse many files at once. |
+| **Your workflow** | Write your own functions, analyse many files at once, keep the history with Git and share your work. |
 
 : {tbl-colwidths="[30,70]"}
 
-We are still writing Part 2 and add new sessions when they are ready. The next one
-is about sharing an analysis that others can run again.
+We are now writing short case studies from different fields, such as lab experiments,
+ecology and clinical research.
 
 ## What a Session Looks Like {.unnumbered}
 

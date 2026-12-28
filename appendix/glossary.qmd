@@ -15,6 +15,11 @@ through a session, check here first.
     See [Functions and Repeated
     Work](../sessions/functions-loops.qmd).
 
+**Commit**
+:   A saved version of your files in Git, with a short message about
+    what you changed.
+    See [Reproducible Research](../sessions/reproducible.qmd).
+
 **Confidence interval**
 :   A range around an estimate that shows how uncertain it is. In the
     long run, 95 of 100 such 95% intervals contain the true value.
@@ -75,6 +80,11 @@ through a session, check here first.
 :   A reusable piece of code that performs a specific task, e.g.
     `c()`, `mean()`, or `read_csv()`. Functions take *arguments* (inputs)
     inside parentheses and usually return a result.
+
+**Git**
+:   A program that keeps the history of your files. GitHub is a website
+    where you can keep a copy.
+    See [Reproducible Research](../sessions/reproducible.qmd).
 
 **Key**
 :   A column that connects two tables, such as a sample ID. See [Reshaping and
@@ -163,6 +173,10 @@ through a session, check here first.
 :   A model that describes how a result changes with one or more other
     variables.
     See [Regression](../sessions/regression.qmd).
+
+**Repository**
+:   A project folder that Git follows.
+    See [Reproducible Research](../sessions/reproducible.qmd).
 
 **Residual**
 :   The distance from a value to the value the model expects, such as

@@ -506,5 +506,5 @@ Which function finds the names of all files in a folder?
 True or false? An object that you create inside a function appears in your Environment pane.
 `r torf(FALSE)`
 
-**What's next.** The next session is about making your research reproducible, so others can run your
-analysis and get the same result. It is being written and will be added here soon.
+**What's next.** Continue to [Reproducible Research](reproducible.qmd), where you make sure
+that others can run your analysis and get the same result.

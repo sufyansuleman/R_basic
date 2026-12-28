@@ -30,9 +30,23 @@ flowchart TD
 
     M3 --> M4
 
-    subgraph M4["Part 2, R for Your Research"]
+    subgraph M4["Part 2, Data and Figures"]
         direction LR
-        S11["11. Organising Research Data"] --> S12["12. Reshaping & Joining"] --> S13["13. Plots for Papers"] --> S14["14. Statistics 1"] --> S15["15. Statistics 2"] --> S16["16. Regression"] --> S17["17. Functions & Repeated Work"] --> S18["More sessions coming"]
+        S11["11. Organising Research Data"] --> S12["12. Reshaping & Joining"] --> S13["13. Plots for Papers"]
+    end
+
+    M4 --> M5
+
+    subgraph M5["Part 2, Statistics"]
+        direction LR
+        S14["14. Design & Estimates"] --> S15["15. Choosing & Running Tests"] --> S16["16. Regression"]
+    end
+
+    M5 --> M6
+
+    subgraph M6["Part 2, Workflow"]
+        direction LR
+        S17["17. Functions & Repeated Work"] --> S18["18. Reproducible Research"]
     end
 ```
 
@@ -77,8 +91,8 @@ session assumes you already have open.
 ## Part 2, R for Your Research
 
 You can stop after Part 1 and have a complete beginner course. Part 2 is for
-those who want to use R in a research project. We add new sessions as they are
-ready.
+those who want to use R in a research project. It has 8 sessions and takes about
+10 hours. We are now writing short case studies from different fields.
 
 | # | Session | Estimated time | What you'll be able to do |
 |---|---------|:---:|---|
@@ -89,6 +103,7 @@ ready.
 | 15 | [Statistics 2, Choosing and Running Tests](../sessions/stats-tests.qmd) | ~90 min | Choose a test that fits your data, check it, correct for many tests, and report the result. |
 | 16 | [Regression](../sessions/regression.qmd) | ~90 min | Fit and check linear and logistic models, adjust for other variables, and explain the result. |
 | 17 | [Functions and Repeated Work](../sessions/functions-loops.qmd) | ~75 min | Write your own functions, and read and analyse a whole folder of files at once. |
+| 18 | [Reproducible Research](../sessions/reproducible.qmd) | ~75 min | Save package versions, write a README, use Git, and share your code and data. |
 
 ## Pacing Ideas
 
