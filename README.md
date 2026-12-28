@@ -44,7 +44,7 @@ Additional reference material is available in the appendices.
 
 ## Running the Book Locally
 
-1. Clone this repository and open `R_basic.Rproj` in RStudio.
+1. Open `R_basic.Rproj` in RStudio.
 2. Install the required packages.
 
    ```r

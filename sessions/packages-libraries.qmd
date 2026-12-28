@@ -78,11 +78,10 @@ needs it.
 
 You can write the package name and `::` before a function. This is useful
 if you need it only once. It also shows readers where the function comes
-from.
+from. Here `parse_number()` takes the number out of a text.
 
 ```{r}
-#| eval: false
-readr::read_csv("data/cells.csv")
+readr::parse_number("13.1 cm")
 ```
 
 ### Where Packages Come From
@@ -105,6 +104,8 @@ You only need CRAN for this course. To use the other two, first install
     misspelled, the package may not be on CRAN, or your R may be too old.
 -   **Red text in the console.** Not all red text is an error. R also uses it
     for messages and warnings. Look for the word "Error".
+-   **`package ... was built under R version ...`** This is only a warning. The package was made with a slightly newer R than yours,
+    and it almost always works.
 :::
 
 ## Read a Help Page

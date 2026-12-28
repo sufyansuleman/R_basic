@@ -12,8 +12,11 @@ through a session, check here first.
 **Argument**
 :   What you give to a function inside the parentheses, such as `x` in
     `mean(x)`. A default value is used when you leave it out.
-    See [Functions and Repeated
-    Work](https://sufyansuleman.github.io/R_analysis/sessions/functions-loops.html).
+    See [Basic R Syntax and Operations](../sessions/basic-syntax.qmd#use-functions).
+
+**Comment**
+:   A note in your code. R ignores everything after `#` on a line.
+    See [Basic R Syntax and Operations](../sessions/basic-syntax.qmd#write-comments).
 
 **Commit**
 :   A saved version of your files in Git, with a short message about
@@ -196,7 +199,7 @@ through a session, check here first.
 
 **Variable**
 :   The name you give to an object so you can refer to it later, e.g.
-    `my_number` in `my_number <- 10`. Created with the assignment
+    `weight` in `weight <- 70`. Created with the assignment
     operator `<-`. See [Basic R Syntax and
     Operations](../sessions/basic-syntax.qmd).
 

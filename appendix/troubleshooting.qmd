@@ -6,8 +6,8 @@ issues that beginners run into most often, with tips for fixing them
 yourself.
 
 ::: {.callout-tip title="General advice"}
-Read error messages from the top down, and look for the **last** line first. It usually summarises the problem. Then check whether you can
-find the line of code mentioned in the error. If you're stuck, search
+Look for the word **Error** and read that line slowly. It often names the function or the object with the problem. Then look at the line of
+code it came from, and at the line just before it. If you're stuck, search
 for the exact error message online (e.g. on Stack Overflow), or check
 the [Glossary](glossary.qmd) for unfamiliar terms.
 :::
@@ -44,6 +44,32 @@ used.
     `my_data <- NULL`, the object (or its contents) is gone and needs to
     be recreated.
 
+## `could not find function "%>%"`
+
+**What it means.** R doesn't know the pipe yet.
+
+**Fix.** Run `library(dplyr)` or `library(tidyverse)` first. Put it in the first chunk of your workbook.
+
+## `non-numeric argument to binary operator`
+
+**What it means.** You tried to calculate with text.
+
+**Common causes**
+
+-   **The number has quotes.** `"5"` is text and `5` is a number.
+-   **A column was read as text.** One cell with `n.d.` or `13.1 cm` turns the whole column into text. Check it with
+    `class()`, and see [Basic Data Import](../sessions/basic-import.qmd#when-the-file-is-messy).
+
+## `unexpected symbol`
+
+**What it means.** R found something it didn't expect, most often because something is missing just before it.
+
+**Common causes**
+
+-   **A missing comma** between two arguments.
+-   **A space in a name**, such as `body weight`.
+-   **A missing `%>%` or `+`** at the end of the line above.
+
 ## Mismatched quotes, parentheses, or brackets
 
 **What it means.** R is still waiting for you to "close" something you opened. This is often shown as a `+` prompt in the console instead of the
@@ -66,8 +92,8 @@ usual `>`, or an error like `unexpected end of input` or `unexpected ')'`.
 hasn't been installed on this computer yet.
 
 **Fix.** Run `install.packages("packageName")` once (it needs an
-internet connection), then `library(packageName)` will work for the
-rest of this session and every future session. See [Packages and Getting
+internet connection). After that you only need `library(packageName)`, but you need it every
+time you start R. See [Packages and Getting
     Help](../sessions/packages-libraries.qmd).
 
 ## Working directory and file path issues

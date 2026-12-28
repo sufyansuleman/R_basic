@@ -167,8 +167,16 @@ and 2 values are missing.
 
 ## When the File Is Messy
 
-Files from lab instruments and from Excel are often not ready to use. Here is
-a file from a plate reader.
+Files from lab instruments and from Excel are often not ready to use. Here you
+work with a file from a plate reader. Download it into your `data` folder first. Type this in the console.
+
+```{r}
+#| eval: false
+url <- "https://sufyansuleman.github.io/R_basic/data/plate_export.csv"
+download.file(url, "data/plate_export.csv")
+```
+
+This is what is in the file.
 
 ```{r}
 #| echo: false
@@ -212,15 +220,6 @@ plate
 ```
 
 Now `absorbance` is a number column, so you can calculate with it.
-
-To try this yourself, download the file into your `data` folder first. Type
-this in the console.
-
-```{r}
-#| eval: false
-url <- "https://sufyansuleman.github.io/R_basic/data/plate_export.csv"
-download.file(url, "data/plate_export.csv")
-```
 
 ::: callout-important
 "Not detected" is not the same as "not measured". The value may be too low

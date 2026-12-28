@@ -110,6 +110,9 @@ mean(viability)
 sd(viability)
 ```
 
+`length()` counts the values, `mean()` calculates the average, and `sd()` calculates the standard deviation, which says how spread out the values
+are.
+
 You can also compare every value with a number. The answer is a **logical**
 vector, with `TRUE` or `FALSE` for each value.
 

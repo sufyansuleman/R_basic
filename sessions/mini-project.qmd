@@ -133,7 +133,8 @@ columns. Write the new name first, then `=`, then the old name.
 
 You also need a new function. `word()` picks a word from a text, so
 `word("Adelie Penguin", 1)` gives `"Adelie"`. It comes from `stringr`, which
-is part of the tidyverse. To learn more, type `?word`.
+is part of the tidyverse. To learn more, type `?word`. The function `tolower()` changes
+capital letters to small letters.
 
 ```{r}
 penguins_clean <- penguins_raw %>%
@@ -371,6 +372,8 @@ small, with one file and one question.
 
 If your data is about people, check that you are allowed to use it and keep
 it in an approved place.
+
+If you forget how to write something, look in the [Cheat Sheet](https://sufyansuleman.github.io/R_analysis/reference/cheat-sheet.html). It has the most useful code on one page.
 
 ## Summary & Self-Check
 

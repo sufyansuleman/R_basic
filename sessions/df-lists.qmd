@@ -87,7 +87,7 @@ cells[, c("well", "viability")]   # all rows, two columns
 
 ## Add and Remove Columns
 
-Give a new column a name after `$` and assign values to it.
+Give a new column a name after `$` and assign values to it. `head(cells, 3)` shows the first three rows.
 
 ```{r}
 cells$proportion <- cells$viability / 100
@@ -153,8 +153,8 @@ Five people took part in a health study. The numbers are made up.
 3.  Add a column `bmi`. BMI is the weight in kg divided by the height in m
     squared.
 4.  Make a new data frame with the people who have a BMI above 25.
-5.  Sort `patients` by BMI, with the highest first. Search the help for
-    `order`.
+5.  Bonus. Sort `patients` by BMI, with the highest first. `order(x, decreasing = TRUE)`
+    gives the row numbers from the highest value to the lowest. Use it inside `[ , ]`, before the comma.
 6.  Remove the `age` column.
 
 ::: {.callout-tip collapse="true" title="Exercise 5, click to see solution"}
@@ -218,8 +218,8 @@ head(experiment$data, 2)
 ```
 
 You will rarely make lists yourself as a beginner. You will meet them often,
-because many functions return their results as a list. A statistical test is
-one example.
+because many functions return their results as a list. One example is `t.test()`, which compares
+the means of two groups.
 
 ```{r}
 control <- subset(cells, treatment == "Control")

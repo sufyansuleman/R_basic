@@ -102,8 +102,8 @@ The keyboard shortcut for the pipe is `Ctrl + Shift + M` on Windows and
 Linux, and `Cmd + Shift + M` on a Mac. If you get `|>` instead, go to
 Tools, Global Options, Code, and remove the tick at "Use native pipe operator".
 
-The pipe `%>%` comes with the tidyverse, so run `library(tidyverse)` first. You
-will also see `|>` in code from others. It is a newer pipe that is built into R,
+You get the pipe `%>%` when you load `dplyr` or the whole `tidyverse`. If R says
+`could not find function "%>%"`, run `library(dplyr)` first. You will also see `|>` in code from others. It is a newer pipe that is built into R,
 and it does the same thing in the examples in this course.
 :::
 
@@ -266,6 +266,9 @@ penguins that were weighed. Always show how many observations a mean is
 based on, because a mean from 5 penguins is much less certain than a mean
 from 150.
 
+`is.na()` finds the missing values, and `!` means "not". So `sum(!is.na(body_mass_g))` counts the values that are **not** missing. If
+nothing is missing, you can write `n()` instead, which counts all the rows in the group.
+
 ## Missing Data
 
 Real data often has gaps. An instrument fails, someone forgets to write
@@ -305,7 +308,7 @@ mean(penguins$body_mass_g, na.rm = TRUE)
 ### Remove Rows with Missing Values
 
 `drop_na()` from `tidyr` removes every row that has a missing value in any
-column.
+column. `nrow()` counts the rows, so you can see how many you lost.
 
 ```{r}
 penguins_complete <- penguins %>%
@@ -333,8 +336,13 @@ report your results.
 ### Fill In Missing Values
 
 Instead of removing missing data, you can fill the gaps with estimates.
-This is called imputation. Common methods use the mean, the median, or a
-model that predicts the missing values.
+This is called imputation. As a beginner you rarely need it, and it is easy to
+do wrong. It is often better to leave the values missing and say how many there are.
+
+The second course has more about this in [Dates, Text and Missing Values](https://sufyansuleman.github.io/R_analysis/sessions/dates-text-missing.html).
+
+::: {.callout-note collapse="true" title="Optional, three ways to fill in values"}
+You can skip this part and come back to it later. The code is harder than in the rest of the session.
 
 For this part we use `airquality`, a dataset that comes with R. It has
 daily air quality measurements from New York, May to September 1973. The
@@ -408,6 +416,7 @@ look less spread out than it is, which you can see in the lower SD. The
 model keeps more of the spread, but it predicts a negative Ozone value for
 3 days, which is not possible in real life. Always check imputed values
 before you use them, and report how you handled missing data.
+:::
 
 ## Exercise 9
 

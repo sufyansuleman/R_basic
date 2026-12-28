@@ -14,14 +14,11 @@ source(here::here("R/load-packages.R"))
 
 **By the end of this session you'll be able to**
 
--   Perform arithmetic calculations in R and predict the order in which
-    operations are evaluated.
--   Create variables (objects) using the assignment operator `<-` and
-    reuse them in later calculations.
--   Apply R's variable naming rules, including why R is case-sensitive.
--   Create simple vectors with `c()` and identify R's three basic data
-    types (numeric, character and logical).
--   Check the data type of an object with `class()`.
+-   Use R as a calculator, and write comments.
+-   Save a value with a name, and use it again.
+-   Use a function and give it arguments.
+-   Put several values together with `c()`.
+-   Tell numbers, text and `TRUE` or `FALSE` apart with `class()`.
 
 **Before you start.** Complete [Projects and
 Quarto](projects-quarto.qmd). Open your `learning_R` project and your
@@ -31,505 +28,299 @@ Quarto](projects-quarto.qmd). Open your `learning_R` project and your
 syntax faster, and you get used to finding small typing mistakes.
 :::
 
-## Arithmetic / Mathematical Operations
+## Use R as a Calculator
 
-Arithmetic operations are fundamental in R, as in many programming
-languages. They allow us to perform basic mathematical calculations. In
-this section, we will explore the primary arithmetic operators available
-in R.
+Click in the console, type this and press Enter.
+
+```{r}
+3 + 4
+```
+
+R shows the answer, which is 7. The `[1]` in front is not part of the answer. It is a position number, and it says
+that 7 is the first value in the result. This helps when there are many values, because each line begins with the position of
+its first value.
+
+```{r}
+101:140
+```
+
+The `:` makes all the whole numbers from 101 to 140. The numbers in brackets may be different on your screen, because
+they depend on how wide your console is.
+
+These are the signs you need.
+
+| Sign | What it does | Example | Result |
+|:---:|---|---|---:|
+| `+` | Adds | `3 + 4` | 7 |
+| `-` | Subtracts | `10 - 6` | 4 |
+| `*` | Multiplies | `5 * 3` | 15 |
+| `/` | Divides | `8 / 2` | 4 |
+| `^` | Raises to a power | `2^3` | 8 |
 
 ::: callout-note
-Write the code you want to keep in chunks in your `workbook.qmd`. Use the
-console for quick tests. Code you type in the console is not saved in your
-file.
+Use the console for quick tests. Code in the console is not saved. Write the code you want to keep in a chunk in your
+`workbook.qmd`. From here on, use your workbook.
 :::
 
-### Operators
+### Write Comments
 
-Here are the basic arithmetic operators in R.
-
--   Addition (`+`)
--   Subtraction (`-`)
--   Multiplication (`*`)
--   Division (`/`)
--   Exponentiation (`^`)
-
-## Using basic operators in R
-
-Let's examine these operators and observe how they function. We start in the console, the panel at the bottom left of your RStudio
-window. Type the code there and press Enter to run it. The console is good
-for trying things out. When you want to keep something, put it in a chunk in
-your workbook.
-
-### Addition
-
-You can type or copy this code chunk and paste it in your console and
-hit enter
+R ignores everything after `#` on a line. This is called a **comment**. Use it to explain your code to other people and to
+yourself.
 
 ```{r}
-# Addition
-3 + 4  # Output: 7
+# weight in kg divided by height in m squared
+70 / 1.75^2  # this is the BMI
 ```
 
-Hooray! You've just taken your first step in coding with R. When you input "3 + 4", R calculates that the sum is 7. You might
-have noticed the \[1\] preceding your output in the console. Don't
-worry, this simply indicates that 7 is the first (and only) element in
-the output. The index, \[1\], is particularly helpful when you're
-dealing with lengthy outputs, as it marks the position of the first
-element in each line, making it easier to track elements.
+### Order of Operations
 
-::: callout-tip
-**Index with continuous numbers**
+R calculates in the same order as you learned in school.
 
-Below exercise demonstrate indexing when you are working with large
-outputs.
+1.  Parentheses `()`
+2.  Powers `^`
+3.  Multiply `*` and divide `/`, from left to right
+4.  Add `+` and subtract `-`, from left to right
 
-Copy paste the code chunk in the console
+If you are not sure, use parentheses. They also make the code easier to read.
 
-```{r}
-# In this code we are telling R to store numbers from 1 to 100 in a an object called "numbers" 
-numbers <- 1:100
-
-# and then print the stored object (numbers in this case)
-print(numbers)
-
-```
-
-In this example, the sequence is straightforward because it consists of
-ordered numbers from 1 to 100, making it clear that the number at
-positions **1, 19, 37, 55, 73 and 91**. However, the alignment of
-numbers and their respective positions may vary for each individual,
-depending on the size of the console pane in use.
-
-**Index with random numbers**
-
-Below exercise demonstrate indexing in R when the numbers are random.
-
-```{r}
-# We are telling R to store numbers 1 to 35 randomly in a an object called random_numbers 
-random_numbers <- rnorm(1:35)
-
-# and then print the stored object (random_numbers in this case)
-print(random_numbers)
-```
-
-In this R output, the numbers in square brackets, represent the index
-position of the first number on each line. However, the alignment of
-numbers and their respective positions may vary for each individual,
-depending on the size of the console pane in use and every time you run
-this code.
-
-These index positions help you to quickly locate and reference specific
-elements in the output, particularly when dealing with large datasets.
-:::
-
-### Subtraction
-
-Please **type**, the following arithmetic operations into the console,
-then press enter to execute the code and observe the results. Focus to
-type is to develop muscles memory.
-
-```{r}
-# Subtraction
-10 - 6  # Output: 4
-```
-
-### Multiplication
-
-```{r}
-# Multiplication
-5 * 3  # Output: 15
-```
-
-### Division
-
-```{r}
-# Division
-8 / 2  # Output: 4
-```
-
-### Exponentiation
-
-```{r}
-# Exponentiation
-2^3  # Output: 8
-```
-
-### Order of Operations in R
-
-In R, like in most programming languages, when a line of code contains
-multiple operations, it's important to understand how these operations are
-prioritized and executed. This prioritization is governed by the "Order
-of Operations." This concept, sometimes known as operator precedence,
-dictates the rules R follows to evaluate expressions.
-
-The order of operations in R is as follows.
-
-1.  **Parentheses `()`.** Operations inside parentheses are performed
-    first. This allows you to override the default order of operations.
-    For example, in `2 * (3 + 4)`, the addition inside the parentheses
-    is performed before the multiplication.
-
-2.  **Exponents `^`.** Next, R performs exponentiation. For instance, in
-    `3 ^ 2 * 4`, the exponentiation `3 ^ 2` is evaluated before the
-    multiplication.
-
-3.  **Divide `/` and Multiply `*`.** These operations are on the same
-    level of precedence and are performed from left to right. For
-    example, in the expression `10 / 2 * 3`, R first divides 10 by 2,
-    and then multiplies the result by 3.
-
-4.  **Add `+` and Subtract `-`.** These also share the same level of
-    precedence and are executed from left to right. In `5 + 3 - 2`, R
-    first adds 5 and 3, then subtracts 2 from their sum.
-
-R follows these rules strictly. However, you can always use
-parentheses to structure your expressions in a way that reflects the
-intended calculations. Knowing the order of operations helps you write correct R code.
-
-::: {.callout-tip title="Activity"}
-Activity basic operators and order of operations in R
-
-Type each of the following expressions into the console and press enter
-to execute.
+::: {.callout-tip title="Try it yourself"}
+Write down what you think the answers are. Then run the lines and compare.
 
 -   `8 + 2 * 5`
 -   `(8 + 2) * 5`
 -   `20 / 4 - 3`
 -   `20 / (4 - 3)`
--   `3 ^ 2 + 4`
--   `3 ^ (2 + 4)`
-
-Note down the output for each expression. Think about why each
-expression gives the result it does based on the order of operations.
+-   `3^2 + 4`
+-   `3^(2 + 4)`
 :::
 
-::: {.callout-tip collapse="true" title="Solution"}
-Do your numbers match with these?
-
--   `8 + 2 * 5` = 18 (Multiplication before addition)
--   `(8 + 2) * 5` = 50 (Parentheses first, then multiplication)
--   `20 / 4 - 3` = 2 (Division before subtraction)
--   `20 / (4 - 3)` = 20 (Parentheses first, then division)
--   `3 ^ 2 + 4` = 13 (Exponentiation before addition)
--   `3 ^ (2 + 4)` = 729 (Parentheses first, then exponentiation)
-
-Knowing the order of operations helps you get correct
-results in R.
+::: {.callout-tip collapse="true" title="Try it yourself, click to see solution"}
+| Code | Result | Why |
+|---|---:|---|
+| `8 + 2 * 5` | 18 | R multiplies before it adds |
+| `(8 + 2) * 5` | 50 | Parentheses come first |
+| `20 / 4 - 3` | 2 | R divides before it subtracts |
+| `20 / (4 - 3)` | 20 | Parentheses come first |
+| `3^2 + 4` | 13 | The power comes before the addition |
+| `3^(2 + 4)` | 729 | Parentheses come first |
 :::
 
-## Objects, Variables and Vectors
+## Save a Value with a Name
 
-In R, think of an "object" as a box where you can store all kinds of
-things. This box could contain a single item, like a marble, or many
-items, like a bunch of marbles lined up in a row. In R, everything is
-stored in these kinds of boxes, and each one is called an 'object.'
-
-Now, imagine that inside one of these boxes, you have a tray of eggs.
-This tray is a bit like a "vector" in R. It holds items (the eggs) that
-are all the same kind, neatly in a row. If you replace eggs with
-numbers, that's what a numeric vector is, a line-up of numbers.
-
-And when you talk about a "variable," it's like having a name tag on
-your box. It's the name you give to your box so you can find it easily
-among other boxes. For instance, if you put a name tag that says 'x' on
-a box with the number 10 inside, 'x' is your way of saying, "This is
-where I keep my number 10."
-
-Let's simplify that.
-
--   **Object.** A box for keeping any item or set of items in R.
--   **Vector.** A tray inside the box that holds items of the same type
-    in a neat line.
--   **Variable.** The name tag on the box, telling you what's inside
-    without having to open it.
-
-### Vectors in R
-
-Vectors are one of the most fundamental data types in R. They are
-collections of elements that are all of the same type. You can create a
-vector using the `c()` function, which stands for 'combine'.
+You often need a result again later. Give it a name with the arrow `<-`, and R will remember it.
 
 ```{r}
-# Creating a numeric vector
-numbers <- c(1, 2, 3, 4, 5)
-
-# Creating a character vector
-words <- c("liver", "kidney", "heart")
+weight <- 70
 ```
 
-### Manipulating Vectors
-
-Once you have a vector, you can perform operations on all its elements
-at once.
+R shows nothing, because it only saved the value. Type the name to see it.
 
 ```{r}
-# Adding 2 to each element
-numbers + 2  # Output: 3, 4, 5, 6, 7
+weight
 ```
+
+A saved value is called an **object**. Many people also call it a **variable**. Look in the Environment pane at the top right. `weight`
+is there now.
+
+The arrow is a `<` and a `-`. In RStudio you can press `Alt` and `-` (`Option` and `-` on a Mac) to write it.
+
+You can use the name instead of the number.
 
 ```{r}
-# Concatenating strings
-paste(words, "tissue")  
+height <- 1.75
+bmi <- weight / height^2
+bmi
 ```
 
-### Variables in R
-
-In R, to assign a value to a variable, we use the **assignment
-operator** `<-`.
-
-The `<-` assignment operator is one of the most used operators in R.
-In RStudio, the keyboard shortcut for the assignment operator `<-` is
-Alt + - (Alt and hyphen) on Windows and Linux. On a Mac, you can use
-Option + - (Option and hyphen) to type the assignment operator `<-`. So,
-you would hold down the Alt or Option key and press the hyphen key at
-the same time.
+If you save a new value with the same name, the old one is gone.
 
 ```{r}
-
-my_number <- 10  # 'my_number' is now 10
-my_text <- "Hello, world!"  # 'my_text' is now "Hello, world!"
+weight <- 80
+weight
 ```
 
-In these examples
-
--   **my_number and my_text** are the names of the variables.
-
--   **10 and "Hello, world!"** are the values we're storing in the
-    variables.
-
--   **\<-** is the assignment operator that stores/assigns the values
-    into the variables.
-
-### Using Variables
-
-Once a value is stored in a variable, you can use the variable name to
-access the value.
+Now look at `bmi` again.
 
 ```{r}
-my_number + 5  # Output: 15
+bmi
 ```
 
-You can also change the value stored in a variable by assigning a new
-value to it (older value will be overwritten and will not be available
-anymore).
+It didn't change. R calculated it with the old weight and doesn't go back. Run the line that makes `bmi` again to get
+the new value. This is why you should run your code from top to bottom.
 
-```{r}
-my_number <- 20  # 'my_number' is now 20
+### Choose Good Names
 
-```
+-   Start with a letter.
+-   Use only letters, numbers, `_` and `.` in the name.
+-   Don't use spaces. Write `body_weight` and not `body weight`.
+-   Choose a name that says what is inside. `body_weight` is better than `x`.
 
-::: {.callout-tip title="Try it yourself"}
-Create a variable called `my_age` and set it to your age. Then, on a new
-line, use it in a calculation, e.g. `my_age * 2`. Finally, reassign
-`my_age` to a different number and run the calculation again. Notice
-how the result updates.
+::: {.callout-warning title="Common Mistakes"}
+-   **Spaces in names.** `body weight <- 80` gives the error `unexpected symbol`. Write `body_weight`.
+-   **Capital letters.** `weight` and `Weight` are two different names. If R says `object not found`, check that you wrote the name in
+    exactly the same way.
+-   **`=` and `==`.** Use `<-` to save a value. You will see `=` inside functions later in this session. Two equal signs, `==`, ask if two things are equal. You will use them in
+    [Data Frames and Lists](df-lists.qmd).
 :::
 
-### Variable Naming Rules
+## Use Functions
 
-When naming your variables, keep in mind the following rules.
-
--   Variable names should start with a letter.
--   They can contain letters, numbers, underscores (\_), and periods
-    (.).
--   They cannot contain spaces or other special characters.
+A **function** does a job for you. You write its name and then parentheses. Inside the parentheses you give it what it needs.
 
 ```{r}
-valid_name <- 10  # This is a valid variable name
-also_valid123 <- 20  # This is also valid
+sqrt(16)
 ```
 
-This line will cause an error because of the space in the variable name
-Type the code in console without \# and see the error message
+`sqrt()` calculates the square root. What you put inside the parentheses is called an **argument**. Some functions take more than one, with
+a comma between them.
 
 ```{r}
-# not valid <- 30
+round(3.14159, digits = 2)
+```
+
+`round()` needs a number, and `digits` says how many decimals to keep. Arguments often have a name, and you give them a value with
+`=`.
+
+You can use a function on an object and save the result.
+
+```{r}
+bmi_rounded <- round(bmi, digits = 1)
+bmi_rounded
+```
+
+Almost everything you do in R is done with functions. In [Packages and Getting Help](packages-libraries.qmd) you will learn how to find out
+which arguments a function has.
+
+## Put Several Values Together
+
+In research you rarely have only one number. The function `c()` puts values together in a **vector**. The name is short for
+combine.
+
+```{r}
+weights <- c(70, 82, 65, 91)
+weights
+```
+
+R can calculate with all of them at once.
+
+```{r}
+weights + 2
+mean(weights)
+```
+
+The first line adds 2 to every value. `mean()` calculates the average. You will learn much more about vectors in the next
+session.
+
+## Types of Data
+
+R handles numbers and text in different ways. These are the three types you will meet most.
+
+| Type | What it is | Example |
+|---|---|---|
+| Numeric | Numbers | `5.5` |
+| Character | Text, always in quotes | `"liver"` |
+| Logical | `TRUE` or `FALSE` | `TRUE` |
+
+```{r}
+temperature <- 37.5
+organ <- "liver"
+has_fever <- temperature > 38
+
+has_fever
+```
+
+R compared the two numbers. 37.5 is not larger than 38, so the answer is `FALSE`.
+
+`class()` tells you the type. It is a good first check when your code doesn't do what you expect.
+
+```{r}
+class(temperature)
 ```
 
 ::: {.callout-warning title="Common Mistakes"}
--   **Spaces in names.** `not valid <- 30` fails because R reads `not`,
-    `valid`, and `<- 30` as separate pieces. Use `not_valid` instead.
--   **R is case-sensitive.** `my_number` and `My_Number` are two
-    completely different objects. If R says `object not found`, check
-    that you've typed the name with exactly the same capitalisation as
-    when you created it.
--   **`<-` vs `=` vs `==`.** Use `<-` to assign a value to a variable
-    (e.g. `x <- 5`). A single `=` can also assign at the top level, but
-    `<-` is the convention used throughout this course. A double `==` is
-    different again. It *compares* two values (you'll meet this in
-    [Data Frames and Lists](df-lists.qmd)).
+-   **Forgetting the quotes.** `organ <- liver` gives `object 'liver' not found`, because R looks for an object with that name. Write
+    `"liver"`.
+-   **Numbers in quotes.** `"5"` is text. `"5" + 1` gives the error `non-numeric argument to binary operator`.
+-   **A comma as the decimal sign.** Write `37.5` and not `37,5`.
 :::
-
-## Basic Data Types
-
-It is important to know the data types, because all data
-analysis in R builds on them. In R, the main data types you will
-encounter are numeric, character, and logical.
-
-### Numeric Data Type
-
-Numeric data types include both integers and floating-point numbers.
-Here's how you can work with numeric data in R.
-
--   Numeric Examples
-
-```{r}
-num1 <- 5        # integer
-num2 <- 5.5      # floating-point number
-```
-
-### Character Data Type
-
-Character data type is used to store text. Here's how you can work with
-character data in R.
-
--   Character Examples
-
-```{r}
-char1 <- "Hello"       # a word
-char2 <- "Hello, world!"  # a sentence
-
-```
-
-### Logical Data Type
-
-Logical data type represents TRUE or FALSE values, which are often the
-result of comparisons. Here's how you can work with logical data in R.
-
--   Logical Examples
-
-```{r}
-log1 <- TRUE            # TRUE value
-log2 <- (5 > 3)         # TRUE, because 5 is greater than 3
-
-```
-
-### Check the Type with `class()`
-
-The `class()` function tells you the data type of an object. R treats
-numbers and text differently, so this is a good first check when code
-doesn't do what you expect.
-
-```{r}
-class(5.5)
-```
 
 ## Exercise 1
 
-Use `class()` to find the data type of `num1`, `char1` and `log1`. You
-created them in the section above.
+Use `class()` to find the type of `organ` and `has_fever`. What is the type of `"37.5"`?
 
 ::: {.callout-tip collapse="true" title="Exercise 1, click to see solution"}
 ```{r}
-class(num1)
-class(char1)
-class(log1)
+class(organ)
+class(has_fever)
+class("37.5")
 ```
 
-If R says `object not found`, run the chunks that create the objects first.
+`"37.5"` is text, because it has quotes. If R says `object not found`, run the chunks that make the objects first.
 :::
 
 ## Exercise 2
 
-1.  Create a numeric variable and perform a basic arithmetic operation.
-2.  Create a character variable containing your name.
-3.  Create a logical variable by comparing two numbers.
-4.  Use `class()` to check the type of each one.
+A patient has a temperature of 101.3 degrees Fahrenheit.
 
-::: {.callout-warning title="Variable names to avoid"}
-You have the flexibility to choose any name for your variables. However,
-it is recommended not to use names of functions and
-objects from base R to prevent any potential conflicts or unexpected
-behavior. Here are some examples to consider.
+1.  Save the temperature with a good name.
+2.  Calculate the temperature in Celsius. Subtract 32, then multiply by 5 and divide by 9. Save the result.
+3.  Round it to one decimal.
+4.  Does the patient have a temperature above 38? Let R give the answer as `TRUE` or `FALSE`.
+5.  Four other patients had 98.6, 100.4, 99.5 and 102.2 degrees Fahrenheit. Put them in a vector and change all of them to Celsius at once.
 
-1.  `c`
-2.  `df`
-3.  `mean`
-4.  `sum`
-5.  `data`
-6.  `matrix`
-7.  `vector`
-8.  `list`
-9.  `factor`
-10. `library`
-
-These names are commonly used in R for various purposes, and using them
-as variable names can lead to confusion or errors in your code. It's
-generally a good practice to choose descriptive and unique names for
-your variables to avoid any issues.
+::: {.callout-warning title="Names to avoid"}
+Don't use the names of functions that you need, such as `c`, `mean`, `sum`, `data` or `library`. The code can still work, but it is
+hard to read and can give strange errors.
 :::
 
 ::: {.callout-tip collapse="true" title="Exercise 2, click to see solution"}
-1.  
-
 ```{r}
-numeric_variable <- 10
-arithmetic_result <- numeric_variable + 5  # Adding 5 to the numeric_variable
+# 1
+temp_f <- 101.3
+
+# 2
+temp_c <- (temp_f - 32) * 5 / 9
+
+# 3
+round(temp_c, digits = 1)
+
+# 4
+temp_c > 38
+
+# 5
+more_temps <- c(98.6, 100.4, 99.5, 102.2)
+(more_temps - 32) * 5 / 9
 ```
 
-2.  
-
-```{r}
-name_variable <- "Your Name"
-```
-
-3.  
-
-```{r}
-comparison_variable <- (10 > 5)  # Checking if 10 is greater than 5
-```
-
--   **In this solution**
-
-1.  A numeric variable named `numeric_variable` is created and assigned
-    a value of 10. A basic arithmetic operation (addition) is then
-    performed on this variable.
-2.  A character variable named `name_variable` is created and assigned
-    the value "Your Name".
-3.  A logical variable named `comparison_variable` is created by
-    comparing two numbers using the greater than (`>`) operator.
-
-Check the type of each one.
-
-```{r}
-class(arithmetic_result)
-class(name_variable)
-class(comparison_variable)
-```
+Without the parentheses R would do `32 * 5 / 9` first, and the answer would be wrong.
 :::
 
 ## Summary & Self-Check
 
 **Main points**
 
--   R follows the standard order of operations, with parentheses first, then
-    exponents, then multiplication/division (left to right), then
-    addition/subtraction (left to right).
--   An **object** is a box for storing values. A **variable** is the
-    name tag on that box. A **vector** (created with `c()`) is a row of
-    values of the same type stored in one object.
--   The assignment operator `<-` (shortcut Alt + - on Windows/Linux,
-    Option + - on Mac) stores a value in a variable. Reassigning a
-    variable overwrites its old value.
--   Variable names start with a letter, can contain letters, numbers,
-    `_` and `.`, cannot contain spaces, and are case-sensitive.
--   R's three basic data types are **numeric** (numbers), **character**
-    (text, in quotes), and **logical** (`TRUE`/`FALSE`). Check the type with
-    `class()`.
+-   R calculates powers first, then `*` and `/`, then `+` and `-`. Use parentheses to change the order.
+-   `<-` saves a value with a name. Saving a new value with the same name replaces the old one.
+-   Names have no spaces, and capital letters matter.
+-   A function has a name and parentheses. What you put inside are the arguments.
+-   `c()` puts values together in a vector.
+-   The three basic types are numeric, character and logical. Text needs quotes. Check the type with `class()`.
+-   R ignores what you write after `#`.
 
 **Check your understanding**
 
 What is the result of `2 + 3 * 4`? `r fitb(c("14"))`
 
-Which of these is the conventional assignment operator used throughout
-this course? `r mcq(c("=", answer = "<-", "->", "=="))`
+Which sign do we use to save a value with a name? `r mcq(c("=", answer = "<-", "->", "=="))`
 
 True or false? In R, `my_var` and `My_Var` refer to the same object.
 `r torf(FALSE)`
 
 Which function tells you whether an object is numeric, character or
 logical? `r fitb(c("class()", "class"), ignore_case = TRUE)`
+
+In `round(3.14159, digits = 2)`, what is `digits`?
+`r mcq(c("A function", answer = "An argument", "An object", "A comment"))`
 
 **What's next.** Continue to [Vectors and Factors](vectors.qmd), where
 you'll store and work with collections of values.

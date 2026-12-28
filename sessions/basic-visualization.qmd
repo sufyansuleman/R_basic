@@ -170,7 +170,7 @@ ggplot(ChickWeight, aes(x = Time, y = weight, group = Chick)) +
 ```
 
 `facet_wrap()` makes one panel for each group. This is often clearer than many
-colors in one plot. Some lines stop early, because not all the chicks were
+colors in one plot. `labeller = label_both` writes "Diet: 1" above the panel and not only "1". Some lines stop early, because not all the chicks were
 followed to day 21.
 
 ### Bar Plot
@@ -186,7 +186,8 @@ ggplot(penguins, aes(x = island, fill = species)) +
   theme_minimal()
 ```
 
-Bars and boxes are colored with `fill`. Points and lines use `color`.
+Bars and boxes are colored with `fill`. Points and lines use `color`. This is why the
+colors are set with `scale_fill_brewer()` here, and with `scale_color_brewer()` in the scatter plot.
 
 ::: callout-note
 Many papers show the mean of each group as a bar. This hides the data, because
