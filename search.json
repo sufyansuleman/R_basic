@@ -14,7 +14,7 @@
     "href": "index.html#where-should-you-start",
     "title": "Getting Started with R",
     "section": "Where Should You Start?",
-    "text": "Where Should You Start?\n\n\n\nIf this is you\nStart here\n\n\n\n\nI have never used R\nSession 1, Overview of R and RStudio\n\n\nI know a little R, but I don’t use projects or Quarto\nSession 2, Projects and Quarto\n\n\nI can use dplyr and ggplot2, and I have my own data\nSession 11, Organising Research Data\n\n\nI am planning an experiment\nSession 14, Design and Estimates\n\n\nI have data and need to choose a test\nSession 15, Choosing and Running Tests\n\n\nI want to adjust for age, sex or other variables\nSession 16, Regression\n\n\nI have many files or repeat the same code\nSession 17, Functions and Repeated Work\n\n\nI am getting ready to publish\nSession 18, Reproducible Research",
+    "text": "Where Should You Start?\n\n\n\nIf this is you\nStart here\n\n\n\n\nI have never used R\nSession 1, Overview of R and RStudio\n\n\nI know a little R, but I don’t use projects or Quarto\nSession 2, Projects and Quarto\n\n\nI can use dplyr and ggplot2, and I have my own data\nSession 11, Organising Research Data\n\n\nI am planning an experiment\nSession 14, Design and Estimates\n\n\nI have data and need to choose a test\nSession 15, Choosing and Running Tests\n\n\nI want to adjust for age, sex or other variables\nSession 16, Regression\n\n\nI have many files or repeat the same code\nSession 17, Functions and Repeated Work\n\n\nI am getting ready to publish\nSession 18, Reproducible Research\n\n\nI need to write up my results\nWrite Up Your Results",
     "crumbs": [
       "Course Overview"
     ]
@@ -24,7 +24,7 @@
     "href": "index.html#how-the-course-is-built",
     "title": "Getting Started with R",
     "section": "How the Course Is Built",
-    "text": "How the Course Is Built\nThe course has two parts. Each session builds on the ones before it.\n\nPart 1, R for Beginners\nPart 1 has 10 sessions and is a complete course on its own. Most learners need 8-11 hours.\n\n\n\n\n\n\n\nModule\nWhat you do\n\n\n\n\n1. Getting Started\nInstall R and RStudio, set up a project and write your first code.\n\n\n2. Working with Data\nStore data in vectors and tables, use packages and find help.\n\n\n3. Data in Action\nRead, clean, summarise and plot data. Then do a mini project, from a raw file to a finished report.\n\n\n\n\n\nPart 2, R for Your Research\nPart 2 has 8 sessions and follows a research project from the first spreadsheet to the published paper. It takes about 10 hours.\n\n\n\n\n\n\n\nTopic\nWhat you do\n\n\n\n\nYour data\nSet up good spreadsheets, clean messy files, and join and reshape tables.\n\n\nYour figures\nChoose the right error bars, combine plots and save figures for a journal.\n\n\nYour statistics\nPlan a fair experiment, count replicates correctly, choose a test, and use regression.\n\n\nYour workflow\nWrite your own functions, analyse many files at once, keep the history with Git and share your work.\n\n\n\nWe are now writing short case studies from different fields, such as lab experiments, ecology and clinical research.",
+    "text": "How the Course Is Built\nThe course has two parts. Each session builds on the ones before it.\n\nPart 1, R for Beginners\nPart 1 has 10 sessions and is a complete course on its own. Most learners need 8-11 hours.\n\n\n\n\n\n\n\nModule\nWhat you do\n\n\n\n\n1. Getting Started\nInstall R and RStudio, set up a project and write your first code.\n\n\n2. Working with Data\nStore data in vectors and tables, use packages and find help.\n\n\n3. Data in Action\nRead, clean, summarise and plot data. Then do a mini project, from a raw file to a finished report.\n\n\n\n\n\nPart 2, R for Your Research\nPart 2 has 8 sessions and follows a research project from the first spreadsheet to the published paper. It takes about 10 hours.\n\n\n\n\n\n\n\nTopic\nWhat you do\n\n\n\n\nYour data\nSet up good spreadsheets, clean messy files, and join and reshape tables.\n\n\nYour figures\nChoose the right error bars, combine plots and save figures for a journal.\n\n\nYour statistics\nPlan a fair experiment, count replicates correctly, choose a test, and use regression.\n\n\nYour workflow\nWrite your own functions, analyse many files at once, keep the history with Git and share your work.\n\n\n\nWe are now writing short case studies from different fields, such as lab experiments, ecology and clinical research.\n\n\nReference Pages\nThree short pages that you can open while you work.\n\nWhich Test Should I Use? helps you find a test for your question.\nCheat Sheet has the most useful code on one page.\nWrite Up Your Results has sentences and rules for your thesis or paper.",
     "crumbs": [
       "Course Overview"
     ]
@@ -129,6 +129,17 @@
     "title": "Course Roadmap",
     "section": "Part 2, R for Your Research",
     "text": "Part 2, R for Your Research\nYou can stop after Part 1 and have a complete beginner course. Part 2 is for those who want to use R in a research project. It has 8 sessions and takes about 10 hours. We are now writing short case studies from different fields.\n\n\n\n#\nSession\nEstimated time\nWhat you’ll be able to do\n\n\n\n\n11\nOrganising Research Data\n~60 min\nSet up good spreadsheets, clean a messy Excel file with code, and check your data.\n\n\n12\nReshaping and Joining Data\n~60 min\nJoin tables by ID, change between wide and long data, and analyse a plate layout.\n\n\n13\nPlots for Papers\n~75 min\nChoose the right error bars, combine plots, and save figures for a journal.\n\n\n14\nStatistics 1, Design and Estimates\n~75 min\nPlan a fair experiment, count replicates correctly, and estimate an effect with a confidence interval.\n\n\n15\nStatistics 2, Choosing and Running Tests\n~90 min\nChoose a test that fits your data, check it, correct for many tests, and report the result.\n\n\n16\nRegression\n~90 min\nFit and check linear and logistic models, adjust for other variables, and explain the result.\n\n\n17\nFunctions and Repeated Work\n~75 min\nWrite your own functions, and read and analyse a whole folder of files at once.\n\n\n18\nReproducible Research\n~75 min\nSave package versions, write a README, use Git, and share your code and data.",
+    "crumbs": [
+      "Course Roadmap",
+      "Course Roadmap"
+    ]
+  },
+  {
+    "objectID": "programme/roadmap.html#reference-pages",
+    "href": "programme/roadmap.html#reference-pages",
+    "title": "Course Roadmap",
+    "section": "Reference Pages",
+    "text": "Reference Pages\nOpen these while you work with your own data.\n\n\n\nPage\nUse it when\n\n\n\n\nWhich Test Should I Use?\nYou have data and need to find a test.\n\n\nCheat Sheet\nYou have forgotten how to write something.\n\n\nWrite Up Your Results\nYou write your thesis or paper.",
     "crumbs": [
       "Course Roadmap",
       "Course Roadmap"
@@ -1525,7 +1536,7 @@
     "href": "sessions/stats-tests.html",
     "title": "15  Statistics 2, Choosing and Running Tests",
     "section": "",
-    "text": "15.1 Which Test Do You Need?\nAnswer three questions about your data.\nIf you want to know how one number changes with another, such as weight with age, you need regression. That is the topic of the next session.\nAll these tests need independent samples. If you measured several cells from the same mouse, first calculate one mean for each mouse, as you did in the last session.",
+    "text": "15.1 Which Test Do You Need?\nAnswer three questions about your data.\nThere is a longer list in Which Test Should I Use?\nIf you want to know how one number changes with another, such as weight with age, you need regression. That is the topic of the next session.\nAll these tests need independent samples. If you measured several cells from the same mouse, first calculate one mean for each mouse, as you did in the last session.",
     "crumbs": [
       "Part 2, R for Your Research",
       "<span class='chapter-number'>15</span>  <span class='chapter-title'>Statistics 2, Choosing and Running Tests</span>"
@@ -1888,7 +1899,7 @@
     "href": "sessions/reproducible.html#does-it-run-from-the-beginning",
     "title": "18  Reproducible Research",
     "section": "18.2 Does It Run from the Beginning?",
-    "text": "18.2 Does It Run from the Beginning?\nYour code may work only because of an object that you made last week and forgot. Test it like this.\n\nSave your document.\nIn the menu, choose Session and then Restart R.\nClick Render.\n\nIf it works, you have everything you need in the document. Do this at the end of each day. It is the most useful habit in this session.\nRStudio can also save your objects when you close it, and this hides the problem. Turn it off. Go to Tools, Global Options, General. Remove the tick at Restore .RData into workspace at startup, and set Save workspace to .RData on exit to Never.\n\n18.2.1 Three Things That Often Go Wrong\n1. Paths that exist only on your computer. Nobody else has this folder.\n\nread_csv(\"C:/Users/anna/Desktop/PhD/new/final2/plate.csv\")\n\nUse a project and a path that starts in the project folder.\n\nread_csv(\"data/raw/plate.csv\")\n\n2. Random numbers without a seed. You get a new answer each time.\n\nsample(1:100, 3)\n\n[1] 37 32 90\n\nsample(1:100, 3)\n\n[1] 44 33 76\n\n\nWith set.seed() you get the same answer each time.\n\nset.seed(123)\nsample(1:100, 3)\n\n[1] 31 79 51\n\nset.seed(123)\nsample(1:100, 3)\n\n[1] 31 79 51\n\n\n3. Steps you did by hand. If you delete a row in Excel, nobody can see it. Do it in code and write the reason in a comment.",
+    "text": "18.2 Does It Run from the Beginning?\nYour code may work only because of an object that you made last week and forgot. Test it like this.\n\nSave your document.\nIn the menu, choose Session and then Restart R.\nClick Render.\n\nIf it works, you have everything you need in the document. Do this at the end of each day. It is the most useful habit in this session.\nRStudio can also save your objects when you close it, and this hides the problem. Turn it off. Go to Tools, Global Options, General. Remove the tick at Restore .RData into workspace at startup, and set Save workspace to .RData on exit to Never.\n\n18.2.1 Three Things That Often Go Wrong\n1. Paths that exist only on your computer. Nobody else has this folder.\n\nread_csv(\"C:/Users/anna/Desktop/PhD/new/final2/plate.csv\")\n\nUse a project and a path that starts in the project folder.\n\nread_csv(\"data/raw/plate.csv\")\n\n2. Random numbers without a seed. You get a new answer each time.\n\nsample(1:100, 3)\n\n[1] 72 23 66\n\nsample(1:100, 3)\n\n[1] 80 14 93\n\n\nWith set.seed() you get the same answer each time.\n\nset.seed(123)\nsample(1:100, 3)\n\n[1] 31 79 51\n\nset.seed(123)\nsample(1:100, 3)\n\n[1] 31 79 51\n\n\n3. Steps you did by hand. If you delete a row in Excel, nobody can see it. Do it in code and write the reason in a comment.",
     "crumbs": [
       "Part 2, R for Your Research",
       "<span class='chapter-number'>18</span>  <span class='chapter-title'>Reproducible Research</span>"
@@ -1965,10 +1976,351 @@
     "href": "sessions/reproducible.html#summary-self-check",
     "title": "18  Reproducible Research",
     "section": "18.9 Summary & Self-Check",
-    "text": "18.9 Summary & Self-Check\nMain points\n\nRestart R and render often. This shows you if something is missing.\nSave the package versions with sessionInfo() or renv.\nA short README saves time for others and for you.\nGit keeps the history of your files, and GitHub keeps a copy online.\nNever put personal data or passwords in Git.\nArchive your code and data with a DOI when you publish.\n\nCheck your understanding\nWhat is the best test of your analysis? Run the last chunk againRestart R and render the documentSend a screenshot to a colleague\nWhich command installs the saved package versions on a new computer? renv::init()renv::snapshot()renv::restore()\nWhat is a saved version in Git called? \nTrue or false? If you delete a file with patient data and commit again, it is gone from the history. TRUEFALSE\nWhat’s next. This was the last session of Part 2. You can now take a project from the first spreadsheet to a paper that others can check. Use it on your own data, and come back to the sessions when you need them. We are writing short case studies from different fields, and they will be added here.",
+    "text": "18.9 Summary & Self-Check\nMain points\n\nRestart R and render often. This shows you if something is missing.\nSave the package versions with sessionInfo() or renv.\nA short README saves time for others and for you.\nGit keeps the history of your files, and GitHub keeps a copy online.\nNever put personal data or passwords in Git.\nArchive your code and data with a DOI when you publish.\n\nCheck your understanding\nWhat is the best test of your analysis? Run the last chunk againRestart R and render the documentSend a screenshot to a colleague\nWhich command installs the saved package versions on a new computer? renv::init()renv::snapshot()renv::restore()\nWhat is a saved version in Git called? \nTrue or false? If you delete a file with patient data and commit again, it is gone from the history. TRUEFALSE\nWhat’s next. This was the last session of Part 2. You can now take a project from the first spreadsheet to a paper that others can check. Use it on your own data. Keep the Cheat Sheet next to you, and see Write Up Your Results when you start on your thesis or paper. We are writing short case studies from different fields, and they will be added here.",
     "crumbs": [
       "Part 2, R for Your Research",
       "<span class='chapter-number'>18</span>  <span class='chapter-title'>Reproducible Research</span>"
+    ]
+  },
+  {
+    "objectID": "reference/which-test.html",
+    "href": "reference/which-test.html",
+    "title": "Which Test Should I Use?",
+    "section": "",
+    "text": "Before You Choose\nUse this page when you have a question and data, and need to find a test. The explanations are in Statistics 1, Statistics 2 and Regression.",
+    "crumbs": [
+      "Reference Pages",
+      "Which Test Should I Use?"
+    ]
+  },
+  {
+    "objectID": "reference/which-test.html#before-you-choose",
+    "href": "reference/which-test.html#before-you-choose",
+    "title": "Which Test Should I Use?",
+    "section": "",
+    "text": "What is your n? Count the units that got the treatment, not the cells, wells or images. If you measured the same unit several times, take the mean first. See What Is a Replicate?\nWhat is your question? Write it in one sentence.\nHave you plotted the data? A plot shows mistakes and extreme values that no test tells you about.",
+    "crumbs": [
+      "Reference Pages",
+      "Which Test Should I Use?"
+    ]
+  },
+  {
+    "objectID": "reference/which-test.html#find-your-test",
+    "href": "reference/which-test.html#find-your-test",
+    "title": "Which Test Should I Use?",
+    "section": "Find Your Test",
+    "text": "Find Your Test\n\n\n\n\n\n\n%%{init: {\"flowchart\": {\"wrappingWidth\": 260}}}%%\nflowchart LR\n    A([\"What did you measure?\"]) --&gt; B[\"A number\"]\n    A --&gt; C[\"Yes or no, or a category\"]\n    B --&gt; D[\"Compare groups\"]\n    B --&gt; E[\"Relate it to other variables\"]\n    D --&gt; F[\"2 groups\"]\n    D --&gt; G[\"3 or more groups\"]\n    F --&gt; H[\"Separate&lt;br/&gt;Welch's t-test\"]\n    F --&gt; I[\"Paired&lt;br/&gt;Paired t-test\"]\n    G --&gt; J[\"ANOVA, then&lt;br/&gt;Tukey's test\"]\n    E --&gt; K[\"Linear regression\"]\n    C --&gt; L[\"Compare groups&lt;br/&gt;Chi-squared or Fisher\"]\n    C --&gt; M[\"Relate it to other variables&lt;br/&gt;Logistic regression\"]",
+    "crumbs": [
+      "Reference Pages",
+      "Which Test Should I Use?"
+    ]
+  },
+  {
+    "objectID": "reference/which-test.html#you-measured-a-number",
+    "href": "reference/which-test.html#you-measured-a-number",
+    "title": "Which Test Should I Use?",
+    "section": "You Measured a Number",
+    "text": "You Measured a Number\nExamples are weight, blood pressure, enzyme activity and expression of one gene. In the code, y is what you measured, group is the group and d is your data frame.\n\n\n\n\n\n\n\n\n\nYou compare\nTest\nCode\nIf the values are very skewed\n\n\n\n\nOne group with a known value\nOne-sample t-test\nt.test(d$y, mu = 10)\nwilcox.test(d$y, mu = 10)\n\n\nTwo separate groups\nWelch’s t-test\nt.test(y ~ group, data = d)\nwilcox.test(y ~ group, data = d)\n\n\nTwo paired measurements\nPaired t-test\nt.test(d$after, d$before, paired = TRUE)\nwilcox.test(d$after, d$before, paired = TRUE)\n\n\nThree or more separate groups\nOne-way ANOVA, then Tukey’s test\nTukeyHSD(aov(y ~ group, data = d))\nkruskal.test(y ~ group, data = d)\n\n\n\nTaking the logarithm is often a better answer to skewed data than a rank test, because you still get the size of the effect. See Check If the Test Fits.",
+    "crumbs": [
+      "Reference Pages",
+      "Which Test Should I Use?"
+    ]
+  },
+  {
+    "objectID": "reference/which-test.html#you-measured-a-category",
+    "href": "reference/which-test.html#you-measured-a-category",
+    "title": "Which Test Should I Use?",
+    "section": "You Measured a Category",
+    "text": "You Measured a Category\nExamples are alive or dead, germinated or not, and mutation or no mutation. Here d has one row for each sample. First count them with tab &lt;- table(d$group, d$result).\n\n\n\n\n\n\n\n\nYou compare\nTest\nCode\n\n\n\n\nTwo or more separate groups\nChi-squared test\nchisq.test(tab)\n\n\nThe same with few samples\nFisher’s exact test\nfisher.test(tab)\n\n\nTwo groups, and you want a confidence interval\nComparison of two proportions\nprop.test(tab)\n\n\nThe same people before and after\nMcNemar’s test\nmcnemar.test(table(d$before, d$after))\n\n\n\nSee Counts and Percentages.",
+    "crumbs": [
+      "Reference Pages",
+      "Which Test Should I Use?"
+    ]
+  },
+  {
+    "objectID": "reference/which-test.html#you-want-to-relate-variables",
+    "href": "reference/which-test.html#you-want-to-relate-variables",
+    "title": "Which Test Should I Use?",
+    "section": "You Want to Relate Variables",
+    "text": "You Want to Relate Variables\n\n\n\n\n\n\n\n\nYour question\nMethod\nCode\n\n\n\n\nDo two numbers follow each other?\nCorrelation\ncor.test(d$x, d$y)\n\n\nThe same, but the relation is not a straight line or has extreme values\nRank correlation\ncor.test(d$x, d$y, method = \"spearman\")\n\n\nHow much does a number change with x?\nLinear regression\nlm(y ~ x, data = d)\n\n\nThe same, adjusted for age and sex\nLinear regression\nlm(y ~ x + age + sex, data = d)\n\n\nIs x associated with a yes or no result?\nLogistic regression\nglm(sick ~ x, data = d, family = binomial)\n\n\nIs the effect of x different in men and women?\nInteraction\nlm(y ~ x * sex, data = d)\n\n\n\nSee Regression.\n\nCorrelation or Regression?\nA correlation tells you how closely two numbers follow a straight line. It goes from -1 to 1 and has no unit. Regression tells you how much one changes when the other changes, with a unit. Regression is usually more useful.\n\nlibrary(tidyverse)\n\nurl &lt;- \"https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv\"\ngentoo &lt;- read_csv(url, show_col_types = FALSE) |&gt;\n  filter(species == \"Gentoo\")\n\ncor.test(gentoo$flipper_length_mm, gentoo$body_mass_g)\n\n\n    Pearson's product-moment correlation\n\ndata:  gentoo$flipper_length_mm and gentoo$body_mass_g\nt = 10.863, df = 121, p-value &lt; 2.2e-16\nalternative hypothesis: true correlation is not equal to 0\n95 percent confidence interval:\n 0.6003082 0.7823763\nsample estimates:\n      cor \n0.7026665 \n\n\nFlipper length and body mass are positively correlated in Gentoo penguins (r = 0.70, 95% CI 0.60 to 0.78, n = 123). Always plot the data too. Very different patterns can give the same correlation.",
+    "crumbs": [
+      "Reference Pages",
+      "Which Test Should I Use?"
+    ]
+  },
+  {
+    "objectID": "reference/which-test.html#you-do-many-tests",
+    "href": "reference/which-test.html#you-do-many-tests",
+    "title": "Which Test Should I Use?",
+    "section": "You Do Many Tests",
+    "text": "You Do Many Tests\n\n\n\n\n\n\n\nSituation\nWhat to do\n\n\n\n\nAll pairs of groups after ANOVA\nTukeyHSD() corrects the p-values for you\n\n\nA few important tests\np.adjust(p, method = \"holm\")\n\n\nHundreds or thousands, such as genes\np.adjust(p, method = \"BH\")\n\n\n\nSee Many Tests at the Same Time.",
+    "crumbs": [
+      "Reference Pages",
+      "Which Test Should I Use?"
+    ]
+  },
+  {
+    "objectID": "reference/which-test.html#how-many-samples-do-you-need",
+    "href": "reference/which-test.html#how-many-samples-do-you-need",
+    "title": "Which Test Should I Use?",
+    "section": "How Many Samples Do You Need?",
+    "text": "How Many Samples Do You Need?\n\n\n\n\n\n\n\nYou will compare\nCode\n\n\n\n\nTwo means\npower.t.test(delta = 0.5, sd = 0.6, power = 0.8)\n\n\nTwo paired means\npower.t.test(delta = 0.5, sd = 0.6, power = 0.8, type = \"paired\")\n\n\nTwo proportions\npower.prop.test(p1 = 0.6, p2 = 0.8, power = 0.8)\n\n\n\nFor the paired test, sd is the SD of the differences, and the answer is the number of pairs. For the others, the answer is the number in each group.",
+    "crumbs": [
+      "Reference Pages",
+      "Which Test Should I Use?"
+    ]
+  },
+  {
+    "objectID": "reference/which-test.html#when-you-need-something-else",
+    "href": "reference/which-test.html#when-you-need-something-else",
+    "title": "Which Test Should I Use?",
+    "section": "When You Need Something Else",
+    "text": "When You Need Something Else\nThese designs are common in biology, but this course doesn’t teach them. Now you know what to search for, and what to ask a statistician.\n\n\n\n\n\n\n\n\nYour data\nMethod\nPackage\n\n\n\n\nMany measurements from the same animal, person or field\nMixed model\nlme4\n\n\nTime until something happens, such as death or relapse\nSurvival analysis\nsurvival\n\n\nResponse at many doses, when you want an IC50\nDose-response curve\ndrc\n\n\nRNA-seq counts for thousands of genes\nDifferential expression\nDESeq2 or edgeR\n\n\nMicroarray or protein data\nLinear models for many features\nlimma\n\n\nCounts of many species at each site\nCommunity analysis\nvegan\n\n\nCounts of events, such as colonies or bird visits\nPoisson or negative binomial regression\nglm() or MASS\n\n\nSeveral treatments, each compared with one control\nDunnett’s test\nmultcomp",
+    "crumbs": [
+      "Reference Pages",
+      "Which Test Should I Use?"
+    ]
+  },
+  {
+    "objectID": "reference/which-test.html#before-you-report",
+    "href": "reference/which-test.html#before-you-report",
+    "title": "Which Test Should I Use?",
+    "section": "Before You Report",
+    "text": "Before You Report\n\nI chose the test before I saw the result.\nMy n counts independent units.\nI looked at the residuals or at a plot of the data.\nI corrected for the number of tests.\nI give the size of the effect with a confidence interval.\n\nNow see Write Up Your Results.",
+    "crumbs": [
+      "Reference Pages",
+      "Which Test Should I Use?"
+    ]
+  },
+  {
+    "objectID": "reference/cheat-sheet.html",
+    "href": "reference/cheat-sheet.html",
+    "title": "Cheat Sheet",
+    "section": "",
+    "text": "Start a Document\nThe most useful code from the course on one page. Copy a line and change the names to fit your own data. The examples use a data frame called penguins.\nTo save the page as a PDF, press Ctrl + P (Cmd + P on a Mac) in your browser.\nlibrary(tidyverse)\n\nurl &lt;- \"https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv\"\npenguins &lt;- read_csv(url)",
+    "crumbs": [
+      "Reference Pages",
+      "Cheat Sheet"
+    ]
+  },
+  {
+    "objectID": "reference/cheat-sheet.html#shortcuts-in-rstudio",
+    "href": "reference/cheat-sheet.html#shortcuts-in-rstudio",
+    "title": "Cheat Sheet",
+    "section": "Shortcuts in RStudio",
+    "text": "Shortcuts in RStudio\n\n\n\nWhat it does\nWindows and Linux\nMac\n\n\n\n\nRun the line\nCtrl + Enter\nCmd + Return\n\n\nNew code chunk\nCtrl + Alt + I\nCmd + Option + I\n\n\nWrite &lt;-\nAlt + -\nOption + -\n\n\nWrite the pipe\nCtrl + Shift + M\nCmd + Shift + M\n\n\nMake a line a comment\nCtrl + Shift + C\nCmd + Shift + C\n\n\nRender the document\nCtrl + Shift + K\nCmd + Shift + K\n\n\nRestart R\nCtrl + Shift + F10\nCmd + Shift + 0\n\n\nOpen the help page\nF1\nF1\n\n\n\nIf the pipe shortcut writes %&gt;%, go to Tools, Global Options, Code and put a tick at Use native pipe operator.",
+    "crumbs": [
+      "Reference Pages",
+      "Cheat Sheet"
+    ]
+  },
+  {
+    "objectID": "reference/cheat-sheet.html#vectors-and-factors",
+    "href": "reference/cheat-sheet.html#vectors-and-factors",
+    "title": "Cheat Sheet",
+    "section": "Vectors and Factors",
+    "text": "Vectors and Factors\nLearn more in Vectors and Factors.\n\nx &lt;- c(12, 15, 9)\nx[2]                      # second value\nx[x &gt; 10]                 # values above 10\nlength(x)                 # how many\nmean(x)\nsd(x)\n\n# a group variable with the control first\ndose &lt;- factor(c(\"low\", \"control\", \"high\"),\n               levels = c(\"control\", \"low\", \"high\"))\nlevels(dose)",
+    "crumbs": [
+      "Reference Pages",
+      "Cheat Sheet"
+    ]
+  },
+  {
+    "objectID": "reference/cheat-sheet.html#read-and-save-files",
+    "href": "reference/cheat-sheet.html#read-and-save-files",
+    "title": "Cheat Sheet",
+    "section": "Read and Save Files",
+    "text": "Read and Save Files\nLearn more in Basic Data Import.\n\nd &lt;- read_csv(\"data/cells.csv\")                     # comma between columns\nd &lt;- read_csv2(\"data/cells.csv\")                    # semicolon, comma as decimal\nd &lt;- readxl::read_excel(\"data/seedlings.xlsx\")      # first sheet\nwrite_csv(d, \"data/clean.csv\")                      # save\n\nfiles &lt;- list.files(\"data/plates\", full.names = TRUE)\nall_plates &lt;- read_csv(files, id = \"file\")          # a whole folder",
+    "crumbs": [
+      "Reference Pages",
+      "Cheat Sheet"
+    ]
+  },
+  {
+    "objectID": "reference/cheat-sheet.html#look-at-your-data",
+    "href": "reference/cheat-sheet.html#look-at-your-data",
+    "title": "Cheat Sheet",
+    "section": "Look at Your Data",
+    "text": "Look at Your Data\n\nhead(penguins)            # first rows\nglimpse(penguins)         # all columns and their types\nsummary(penguins)\nnrow(penguins)\nnames(penguins)\ncount(penguins, species)  # rows in each group\ncolSums(is.na(penguins))  # missing values in each column",
+    "crumbs": [
+      "Reference Pages",
+      "Cheat Sheet"
+    ]
+  },
+  {
+    "objectID": "reference/cheat-sheet.html#change-your-data",
+    "href": "reference/cheat-sheet.html#change-your-data",
+    "title": "Cheat Sheet",
+    "section": "Change Your Data",
+    "text": "Change Your Data\nLearn more in Data Wrangling with dplyr.\n\n# keep rows\npenguins |&gt; filter(species == \"Gentoo\", body_mass_g &gt; 5000)\npenguins |&gt; filter(island %in% c(\"Dream\", \"Biscoe\"))\n\n# keep or remove columns\npenguins |&gt; select(species, sex, body_mass_g)\npenguins |&gt; select(-year)\n\n# sort, largest first\npenguins |&gt; arrange(desc(body_mass_g))\n\n# new columns\npenguins |&gt; mutate(mass_kg = body_mass_g / 1000)\npenguins |&gt; mutate(size = if_else(body_mass_g &gt; 4500, \"large\", \"small\"))\n\n# remove rows with missing values\npenguins |&gt; drop_na(body_mass_g, sex)\n\n\n\n\nSign\nMeaning\n\n\n\n\n== and !=\nEqual and not equal\n\n\n&gt;, &lt;, &gt;=, &lt;=\nLarger, smaller, or equal\n\n\n&\nAnd\n\n\n%in%\nIs one of\n\n\nis.na() and !is.na()\nIs missing and is not missing",
+    "crumbs": [
+      "Reference Pages",
+      "Cheat Sheet"
+    ]
+  },
+  {
+    "objectID": "reference/cheat-sheet.html#summarise-groups",
+    "href": "reference/cheat-sheet.html#summarise-groups",
+    "title": "Cheat Sheet",
+    "section": "Summarise Groups",
+    "text": "Summarise Groups\n\npenguins |&gt;\n  drop_na(body_mass_g) |&gt;\n  group_by(species) |&gt;\n  summarise(\n    n = n(),\n    mean = mean(body_mass_g),\n    sd = sd(body_mass_g),\n    se = sd / sqrt(n),\n    ci_low = mean - qt(0.975, n - 1) * se,\n    ci_high = mean + qt(0.975, n - 1) * se\n  )",
+    "crumbs": [
+      "Reference Pages",
+      "Cheat Sheet"
+    ]
+  },
+  {
+    "objectID": "reference/cheat-sheet.html#join-and-reshape",
+    "href": "reference/cheat-sheet.html#join-and-reshape",
+    "title": "Cheat Sheet",
+    "section": "Join and Reshape",
+    "text": "Join and Reshape\nLearn more in Reshaping and Joining Data.\n\nplants &lt;- read_csv(\"data/seedlings_clean.csv\")\nleaves &lt;- read_csv(\"data/leaves_clean.csv\")\n\nleft_join(plants, leaves, by = \"plant_id\")   # add columns from leaves\nanti_join(plants, leaves, by = \"plant_id\")   # plants without a match\n\ngrowth &lt;- read_csv(\"data/growth_wide.csv\")\nlong &lt;- growth |&gt;\n  pivot_longer(-plant_id, names_to = \"week\", values_to = \"height\")\nlong |&gt;\n  pivot_wider(names_from = week, values_from = height)",
+    "crumbs": [
+      "Reference Pages",
+      "Cheat Sheet"
+    ]
+  },
+  {
+    "objectID": "reference/cheat-sheet.html#plots",
+    "href": "reference/cheat-sheet.html#plots",
+    "title": "Cheat Sheet",
+    "section": "Plots",
+    "text": "Plots\nLearn more in Basic Data Visualization and Plots for Papers.\n\n# points and a line\nggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g, color = species)) +\n  geom_point() +\n  geom_smooth(method = \"lm\") +\n  labs(x = \"Flipper length (mm)\", y = \"Body mass (g)\", color = \"Species\") +\n  scale_color_brewer(palette = \"Dark2\") +\n  theme_classic()\n\n# groups, with all the points\nggplot(penguins, aes(x = species, y = body_mass_g)) +\n  geom_boxplot(outlier.shape = NA) +\n  geom_jitter(width = 0.15, height = 0, alpha = 0.4)\n\n# one variable\nggplot(penguins, aes(x = body_mass_g)) +\n  geom_histogram(bins = 30)\n\n# one small plot for each island\nggplot(penguins, aes(x = species, y = body_mass_g)) +\n  geom_boxplot() +\n  facet_wrap(~island)\n\n# save the last plot, 8.5 cm is often one journal column\nggsave(\"figure1.pdf\", width = 8.5, height = 7, units = \"cm\")",
+    "crumbs": [
+      "Reference Pages",
+      "Cheat Sheet"
+    ]
+  },
+  {
+    "objectID": "reference/cheat-sheet.html#statistics",
+    "href": "reference/cheat-sheet.html#statistics",
+    "title": "Cheat Sheet",
+    "section": "Statistics",
+    "text": "Statistics\nTo choose a test, see Which Test Should I Use?\n\n# two groups\nt.test(len ~ supp, data = ToothGrowth)\n\n# three or more groups\nmodel &lt;- aov(weight ~ group, data = PlantGrowth)\nsummary(model)\nTukeyHSD(model)\n\n# regression, adjusted for species\nmodel &lt;- lm(body_mass_g ~ flipper_length_mm + species, data = penguins)\nbroom::tidy(model, conf.int = TRUE)\n\n# check the model\npar(mfrow = c(1, 2))\nplot(model, which = 1:2)\n\n# number of samples in each group\npower.t.test(delta = 0.5, sd = 0.6, power = 0.8)",
+    "crumbs": [
+      "Reference Pages",
+      "Cheat Sheet"
+    ]
+  },
+  {
+    "objectID": "reference/cheat-sheet.html#functions-and-loops",
+    "href": "reference/cheat-sheet.html#functions-and-loops",
+    "title": "Cheat Sheet",
+    "section": "Functions and Loops",
+    "text": "Functions and Loops\nLearn more in Functions and Repeated Work.\n\nget_cv &lt;- function(x, na.rm = TRUE) {\n  100 * sd(x, na.rm = na.rm) / mean(x, na.rm = na.rm)\n}\nget_cv(c(10, 12, 14))\n\nfor (this_species in unique(penguins$species)) {\n  cat(this_species, \"\\n\")\n}",
+    "crumbs": [
+      "Reference Pages",
+      "Cheat Sheet"
+    ]
+  },
+  {
+    "objectID": "reference/cheat-sheet.html#help",
+    "href": "reference/cheat-sheet.html#help",
+    "title": "Cheat Sheet",
+    "section": "Help",
+    "text": "Help\n\n?mean                     # help page for a function\ncitation(\"dplyr\")         # how to cite a package\nsessionInfo()             # versions you use\n\nIf you get an error, look in Troubleshooting & FAQ. For words you don’t know, look in the Glossary.",
+    "crumbs": [
+      "Reference Pages",
+      "Cheat Sheet"
+    ]
+  },
+  {
+    "objectID": "reference/writing-results.html",
+    "href": "reference/writing-results.html",
+    "title": "Write Up Your Results",
+    "section": "",
+    "text": "The Methods Section\nYou have done the analysis. This page helps you to write it in a thesis or a paper. Your university or journal may have its own rules, so check them first.\nWrite enough for another person to do the same analysis. Answer these questions.\nGet the versions and the references with these commands.\nR.version.string\npackageVersion(\"dplyr\")\ncitation()\ncitation(\"dplyr\")",
+    "crumbs": [
+      "Reference Pages",
+      "Write Up Your Results"
+    ]
+  },
+  {
+    "objectID": "reference/writing-results.html#the-methods-section",
+    "href": "reference/writing-results.html#the-methods-section",
+    "title": "Write Up Your Results",
+    "section": "",
+    "text": "What was measured, in what, and how many?\nWhich test or model did you use for each question?\nWhat did you adjust for, and why?\nHow did you check the model?\nHow did you handle missing values, outliers and many tests?\nWhich versions of R and the packages did you use?\n\n\nPlant weight was compared between the three groups with one-way ANOVA, followed by Tukey’s test for all pairs. The residuals were checked with a Q-Q plot. No values were excluded. Results are given as differences between means with 95% confidence intervals. The analysis was done in R version 4.4.0 with the packages dplyr and ggplot2.",
+    "crumbs": [
+      "Reference Pages",
+      "Write Up Your Results"
+    ]
+  },
+  {
+    "objectID": "reference/writing-results.html#the-results-section",
+    "href": "reference/writing-results.html#the-results-section",
+    "title": "Write Up Your Results",
+    "section": "The Results Section",
+    "text": "The Results Section\nWrite one paragraph for each question. First say what you found, then give the numbers, and then point to the figure or table. Use the past tense. Save the explanation for the discussion.\n\nPlants with treatment 2 weighed more than plants with treatment 1 (difference 0.87, 95% CI 0.17 to 1.56, p = 0.012, n = 10 plants in each group, Figure 1). We found no clear difference between either treatment and the control.\n\n\nSentences You Can Use\n\n\n\n\n\n\n\nAnalysis\nExample\n\n\n\n\nt-test\nTooth cells were 5.25 longer with orange juice than with pure vitamin C (95% CI 1.72 to 8.78, p = 0.006, Welch’s t-test, n = 10 animals in each group).\n\n\nPaired t-test\nBlood pressure fell by 8.3 mmHg after the treatment (95% CI 5.8 to 10.7, p &lt; 0.001, paired t-test, n = 12 patients).\n\n\nANOVA\nPlant weight differed between the groups (F(2, 27) = 4.85, p = 0.016, one-way ANOVA).\n\n\nCounts\nCold treatment increased germination from 60% to 84% (difference 24 percentage points, 95% CI 5 to 43, p = 0.014, chi-squared test, n = 50 seeds in each group).\n\n\nCorrelation\nFlipper length and body mass were positively correlated (r = 0.70, 95% CI 0.60 to 0.78, n = 123 penguins).\n\n\nLinear regression\nSmokers had a 4.9 mmHg higher blood pressure than non-smokers (95% CI 2.1 to 7.8, p &lt; 0.001, adjusted for age, sex and BMI, n = 300).\n\n\nLogistic regression\nHigher BMI was associated with higher odds of diabetes (odds ratio 1.20 per unit, 95% CI 1.11 to 1.31, p &lt; 0.001, adjusted for age and sex, n = 300, 47 cases).\n\n\nNo clear result\nWe found no clear evidence that smoking was associated with diabetes (odds ratio 1.18, 95% CI 0.53 to 2.49, adjusted for age, n = 300, 47 cases).",
+    "crumbs": [
+      "Reference Pages",
+      "Write Up Your Results"
+    ]
+  },
+  {
+    "objectID": "reference/writing-results.html#words-to-be-careful-with",
+    "href": "reference/writing-results.html#words-to-be-careful-with",
+    "title": "Write Up Your Results",
+    "section": "Words to Be Careful With",
+    "text": "Words to Be Careful With\n\n\n\n\n\n\n\n\nDon’t write\nWhy\nWrite this\n\n\n\n\nThe treatment had no effect (p = 0.30)\nA high p-value doesn’t show that\nWe found no clear evidence of an effect, and then give the interval\n\n\nThe effect was highly significant\nA small p-value doesn’t mean a large effect\nGive the size of the effect\n\n\nThe result was close to significant\nThe limit of 0.05 is not a wall\nGive the effect, the interval and the p-value\n\n\nThis proves that\nOne study is rarely enough to prove something\nThis supports, this suggests\n\n\nSmoking increased the risk, in an observational study\nIt sounds like a cause\nSmoking was associated with a higher risk",
+    "crumbs": [
+      "Reference Pages",
+      "Write Up Your Results"
+    ]
+  },
+  {
+    "objectID": "reference/writing-results.html#numbers",
+    "href": "reference/writing-results.html#numbers",
+    "title": "Write Up Your Results",
+    "section": "Numbers",
+    "text": "Numbers\n\nRound them. Use the precision of your measurement. A weight of 5.0324 g is not useful if your scale shows 0.1 g.\nGive p-values with two or three decimals, such as p = 0.012. Write p &lt; 0.001 for very small ones, never p = 0.000.\nSay what comes after ±. 5.0 ± 0.6 can be the SD or the SE. Write “mean 5.0 (SD 0.6)”.\nAlways give n, and what it counts.\nGive the count with a percentage, such as 42 of 50 (84%).\nWrite “to” in an interval, such as -0.98 to -0.01. A dash is easy to mix up with a minus sign.",
+    "crumbs": [
+      "Reference Pages",
+      "Write Up Your Results"
+    ]
+  },
+  {
+    "objectID": "reference/writing-results.html#let-r-write-the-numbers",
+    "href": "reference/writing-results.html#let-r-write-the-numbers",
+    "title": "Write Up Your Results",
+    "section": "Let R Write the Numbers",
+    "text": "Let R Write the Numbers\nWhen you copy numbers by hand, you make mistakes. And when the data changes, you must find and correct all of them. Quarto can put the numbers in the text for you.\nFirst save the result.\n\nresult &lt;- t.test(len ~ supp, data = subset(ToothGrowth, dose == 0.5))\n\ndifference &lt;- result$estimate[1] - result$estimate[2]\nci &lt;- result$conf.int\n\nThen write R code inside your sentence. It begins with a backtick and the letter r, and ends with a backtick.\nTooth cells were `r round(difference, 2)` longer\n(95% CI `r round(ci[1], 2)` to `r round(ci[2], 2)`).\nWhen you render the document, the reader sees this.\n\nTooth cells were 5.25 longer (95% CI 1.72 to 8.78).\n\nThis small function writes p-values in the right way.\n\nwrite_p &lt;- function(p) {\n  if (p &lt; 0.001) {\n    \"p &lt; 0.001\"\n  } else {\n    paste(\"p =\", format(round(p, 3), nsmall = 3, scientific = FALSE))\n  }\n}\n\nwrite_p(0.0123)\n\n[1] \"p = 0.012\"\n\nwrite_p(0.0000004)\n\n[1] \"p &lt; 0.001\"\n\nwrite_p(result$p.value)\n\n[1] \"p = 0.006\"",
+    "crumbs": [
+      "Reference Pages",
+      "Write Up Your Results"
+    ]
+  },
+  {
+    "objectID": "reference/writing-results.html#figures-and-tables",
+    "href": "reference/writing-results.html#figures-and-tables",
+    "title": "Write Up Your Results",
+    "section": "Figures and Tables",
+    "text": "Figures and Tables\nA reader should understand a figure without reading the text. The legend needs these things.\n\nA title that says what the figure shows\nWhat the points, lines and error bars are\nn, and what it counts\nThe test, if you show p-values\n\n\nFigure 1. Plant weight in three groups. Each point is one plant (n = 10 in each group). Lines show the means. Groups were compared with one-way ANOVA and Tukey’s test.\n\nSee Plots for Papers for error bars, colors and file types.\nUse a table when the reader needs exact numbers, and a figure to show a pattern. Don’t show the same numbers in both. knitr::kable() turns a data frame into a table in your document.\n\nlibrary(tidyverse)\n\nPlantGrowth |&gt;\n  group_by(group) |&gt;\n  summarise(n = n(), mean = mean(weight), sd = sd(weight)) |&gt;\n  knitr::kable(digits = 2, col.names = c(\"Group\", \"n\", \"Mean weight\", \"SD\"))\n\n\n\n\nGroup\nn\nMean weight\nSD\n\n\n\n\nctrl\n10\n5.03\n0.58\n\n\ntrt1\n10\n4.66\n0.79\n\n\ntrt2\n10\n5.53\n0.44",
+    "crumbs": [
+      "Reference Pages",
+      "Write Up Your Results"
+    ]
+  },
+  {
+    "objectID": "reference/writing-results.html#in-a-thesis",
+    "href": "reference/writing-results.html#in-a-thesis",
+    "title": "Write Up Your Results",
+    "section": "In a Thesis",
+    "text": "In a Thesis\nA thesis has more space than a paper, and the examiners want to see that you understand your choices.\n\nExplain why you chose each test, not only which one.\nShow the plots you used to check the models in an appendix.\nWrite what you tried that didn’t work, and all the tests you did, not only those with a low p-value.\nSay clearly what the study can’t answer.\nPut your code in an archive or an appendix. See Reproducible Research.",
+    "crumbs": [
+      "Reference Pages",
+      "Write Up Your Results"
+    ]
+  },
+  {
+    "objectID": "reference/writing-results.html#checklist",
+    "href": "reference/writing-results.html#checklist",
+    "title": "Write Up Your Results",
+    "section": "Checklist",
+    "text": "Checklist\n\nEvery result has an effect, a confidence interval and n.\nThe unit is there, such as mmHg or g.\nThe methods name every test I used.\nI say what the error bars are.\nI don’t write “no effect” only because p is above 0.05.\nThe numbers in the text, tables and figures are the same.\nI cite R and the most important packages.\nA colleague has read it.",
+    "crumbs": [
+      "Reference Pages",
+      "Write Up Your Results"
     ]
   },
   {
