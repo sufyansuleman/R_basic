@@ -1,5 +1,8 @@
 project:
   type: book
+  # Old pages and data that moved to the other courses keep their addresses.
+  # R/redirects.R sends the old pages on. The data files stay for saved code.
+  post-render: R/redirects.R
   resources:
     - data/plate_export.csv
     - data/seedlings.xlsx
@@ -17,6 +20,15 @@ book:
   title: "Getting Started with R"
   subtitle: "An Introduction to R and RStudio for beginners"
   site-url: "https://sufyansuleman.github.io/R_basic/"
+  navbar:
+    title: false
+    left:
+      - text: "1. Getting Started with R"
+        href: https://sufyansuleman.github.io/R_basic/
+      - text: "2. Data Analysis with R"
+        href: https://sufyansuleman.github.io/R_analysis/
+      - text: "3. Research with R"
+        href: https://sufyansuleman.github.io/R_research/
   author:
     - name: "Sufyan Suleman"
       affiliation: "Novo Nordisk Foundation Center for Basic Metabolic Research, University of Copenhagen Denmark"
@@ -24,45 +36,28 @@ book:
       affiliation: "Department of Biomedicine, Faculty of Health, Aarhus University Denmark"
   chapters:
   - index.qmd
-  - part: "Course Roadmap"
+  - part: "Start Here"
     chapters:
     - programme/roadmap.qmd
-  - part: "Part 1, R for Beginners"
+  - part: "Module 1, Getting Started"
     chapters:
     - sessions/introduction.qmd
     - sessions/projects-quarto.qmd
     - sessions/basic-syntax.qmd
+  - part: "Module 2, Working with Data"
+    chapters:
     - sessions/vectors.qmd
     - sessions/df-lists.qmd
     - sessions/packages-libraries.qmd
+  - part: "Module 3, Data in Action"
+    chapters:
     - sessions/basic-import.qmd
     - sessions/data-wrangling.qmd
     - sessions/basic-visualization.qmd
     - sessions/mini-project.qmd
-  - part: "Part 2, R for Your Research"
-    chapters:
-    - sessions/research-data.qmd
-    - sessions/reshape-join.qmd
-    - sessions/paper-plots.qmd
-    - sessions/stats-design.qmd
-    - sessions/stats-tests.qmd
-    - sessions/regression.qmd
-    - sessions/functions-loops.qmd
-    - sessions/reproducible.qmd
-  - part: "Part 3, R in Real Research"
-    chapters:
-    - case-studies/epidemiology.qmd
-    - case-studies/clinical-trial.qmd
-    - case-studies/cancer-survival.qmd
-    - case-studies/tuberculosis.qmd
-  - part: "Reference Pages"
-    chapters:
-    - reference/which-test.qmd
-    - reference/cheat-sheet.qmd
-    - reference/writing-results.qmd
 
   appendices:
-    - LICENSE.md
+    - appendix/license.qmd
     - appendix/glossary.qmd
     - appendix/troubleshooting.qmd
     - appendix/reflection.qmd
@@ -71,7 +66,7 @@ book:
   page-footer:
     center:
       - text: "License: CC BY 4.0"
-        href: LICENSE.html
+        href: appendix/license.html
     right: '<span id="visitor-count"></span>'
 
 bibliography:

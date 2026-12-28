@@ -28,28 +28,7 @@ flowchart TD
         S7["7. Data Import"] --> S8["8. Data Wrangling"] --> S9["9. Visualization"] --> S10["10. Mini Project"]
     end
 
-    M3 --> M4
-
-    subgraph M4["Part 2, Data and Figures"]
-        direction LR
-        S11["11. Organising Research Data"] --> S12["12. Reshaping & Joining"] --> S13["13. Plots for Papers"]
-    end
-
-    M4 --> M5
-
-    subgraph M5["Part 2, Statistics"]
-        direction LR
-        S14["14. Design & Estimates"] --> S15["15. Choosing & Running Tests"] --> S16["16. Regression"]
-    end
-
-    M5 --> M6
-
-    subgraph M6["Part 2, Workflow"]
-        direction LR
-        S17["17. Functions & Repeated Work"] --> S18["18. Reproducible Research"]
-    end
-
-    M6 --> M7(["Part 3, Case studies in your field"])
+    M3 --> M4(["Next course, Data Analysis with R"])
 ```
 
 ::: callout-tip
@@ -90,50 +69,15 @@ session assumes you already have open.
 
 **Module 3 reflection checkpoint** [Pause & Reflect after Module 3](../appendix/reflection.qmd#reflect-module-3)
 
-## Part 2, R for Your Research
+## After This Course
 
-You can stop after Part 1 and have a complete beginner course. Part 2 is for
-those who want to use R in a research project. It has 8 sessions and takes about
-10 hours. 
-
-| # | Session | Estimated time | What you'll be able to do |
-|---|---------|:---:|---|
-| 11 | [Organising Research Data](../sessions/research-data.qmd) | ~60 min | Set up good spreadsheets, clean a messy Excel file with code, and check your data. |
-| 12 | [Reshaping and Joining Data](../sessions/reshape-join.qmd) | ~60 min | Join tables by ID, change between wide and long data, and analyse a plate layout. |
-| 13 | [Plots for Papers](../sessions/paper-plots.qmd) | ~75 min | Choose the right error bars, combine plots, and save figures for a journal. |
-| 14 | [Statistics 1, Design and Estimates](../sessions/stats-design.qmd) | ~75 min | Plan a fair experiment, count replicates correctly, and estimate an effect with a confidence interval. |
-| 15 | [Statistics 2, Choosing and Running Tests](../sessions/stats-tests.qmd) | ~90 min | Choose a test that fits your data, check it, correct for many tests, and report the result. |
-| 16 | [Regression](../sessions/regression.qmd) | ~90 min | Fit and check linear and logistic models, adjust for other variables, and explain the result. |
-| 17 | [Functions and Repeated Work](../sessions/functions-loops.qmd) | ~75 min | Write your own functions, and read and analyse a whole folder of files at once. |
-| 18 | [Reproducible Research](../sessions/reproducible.qmd) | ~75 min | Save package versions, write a README, use Git, and share your code and data. |
-
-## Part 3, R in Real Research
-
-Each case study is a small project with real data. You can do them in any order.
-
-| Case study | Estimated time | What you practise |
-|---|:---:|---|
-| [Epidemiology, Obesity and Diabetes](../case-studies/epidemiology.qmd) | ~90 min | Join files, make a Table 1, logistic regression, survey weights |
-| [Clinical Trial, Streptomycin for Tuberculosis](../case-studies/clinical-trial.qmd) | ~30 min | Compare two groups with a yes or no result |
-| [Cancer Research, Survival after Treatment](../case-studies/cancer-survival.qmd) | ~45 min | Kaplan-Meier curves and Cox regression |
-| [Infectious Disease, Tuberculosis in the World](../case-studies/tuberculosis.qmd) | ~30 min | Rates, countries and changes over time |
-
-: {tbl-colwidths="[42,18,40]"}
-
-## Reference Pages
-
-Open these while you work with your own data.
-
-| Page | Use it when |
-|---|---|
-| [Which Test Should I Use?](../reference/which-test.qmd) | You have data and need to find a test. |
-| [Cheat Sheet](../reference/cheat-sheet.qmd) | You have forgotten how to write something. |
-| [Write Up Your Results](../reference/writing-results.qmd) | You write your thesis or paper. |
+When you finish, continue to [Data Analysis with R](https://sufyansuleman.github.io/R_analysis/). You learn to organise research data, make figures for a paper and choose the
+right statistical test. After that, [Research with R](https://sufyansuleman.github.io/R_research/) shows you 12 whole projects with real data.
 
 ## Pacing Ideas
 
 The estimates above (~8 hours total) cover reading and following along.
-Add extra time for exercises and the self-check questions. Most learners spend **8-11 hours** on Part 1. Here are some ways to spread that out.
+Add extra time for exercises and the self-check questions. Most learners spend **8-11 hours** on the course. Here are some ways to spread that out.
 
 ::: {.callout-note title="Pick a pace that suits you"}
 -   **Sprint.** Two focused days, e.g. Module 1 + 2 on day one, Module

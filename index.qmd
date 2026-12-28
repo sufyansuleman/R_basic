@@ -1,12 +1,12 @@
 ---
-description: "A free, self-paced R course for master's students, PhD students and researchers in biology and health. Start from zero and learn to clean, plot and analyse your own data."
+description: "A free, self-paced R course for master's students, PhD students and researchers in biology and health. Start from zero and learn to read, clean and plot your own data."
 ---
 
 # Course Overview {.unnumbered}
 
 You don't need any experience with programming. You start by installing R and
-writing your first lines of code. By the end you can clean the data from your own experiment, make
-figures for a paper and choose the right statistical test.
+writing your first lines of code. By the end you can read a data file, clean it, summarise it, make plots and put
+everything in a report.
 
 [Start with Session 1](sessions/introduction.qmd){.btn .btn-primary role="button"}
 [See all the sessions](programme/roadmap.qmd){.btn .btn-outline-primary role="button"}
@@ -17,23 +17,13 @@ figures for a paper and choose the right statistical test.
 |---|---|
 | I have never used R | [Session 1, Overview of R and RStudio](sessions/introduction.qmd) |
 | I know a little R, but I don't use projects or Quarto | [Session 2, Projects and Quarto](sessions/projects-quarto.qmd) |
-| I can use `dplyr` and `ggplot2`, and I have my own data | [Session 11, Organising Research Data](sessions/research-data.qmd) |
-| I am planning an experiment | [Session 14, Design and Estimates](sessions/stats-design.qmd) |
-| I have data and need to choose a test | [Session 15, Choosing and Running Tests](sessions/stats-tests.qmd) |
-| I want to adjust for age, sex or other variables | [Session 16, Regression](sessions/regression.qmd) |
-| I work with a cohort, a register or a survey | [Epidemiology](case-studies/epidemiology.qmd) |
-| I want to see a whole project in my field | [Part 3, R in Real Research](programme/roadmap.qmd#part-3-r-in-real-research) |
-| I have many files or repeat the same code | [Session 17, Functions and Repeated Work](sessions/functions-loops.qmd) |
-| I am getting ready to publish | [Session 18, Reproducible Research](sessions/reproducible.qmd) |
-| I need to write up my results | [Write Up Your Results](reference/writing-results.qmd) |
+| I can use `dplyr` and `ggplot2`, and I have my own data | [Data Analysis with R](https://sufyansuleman.github.io/R_analysis/), the second course |
+| I need to choose a statistical test | [Which Test Should I Use?](https://sufyansuleman.github.io/R_analysis/reference/which-test.html) in the second course |
+| I want to see whole projects in my field | [Research with R](https://sufyansuleman.github.io/R_research/), the third course |
 
-## How the Course Is Built {.unnumbered}
+## What You Learn {.unnumbered}
 
-The course has three parts. Each session builds on the ones before it.
-
-### Part 1, R for Beginners {.unnumbered}
-
-Part 1 has 10 sessions and is a complete course on its own. Most learners need
+The course has 10 sessions in three modules. Each session builds on the ones before it. Most learners need
 **8-11 hours**.
 
 | Module | What you do |
@@ -44,44 +34,17 @@ Part 1 has 10 sessions and is a complete course on its own. Most learners need
 
 : {tbl-colwidths="[30,70]"}
 
-### Part 2, R for Your Research {.unnumbered}
+## Three Courses {.unnumbered}
 
-Part 2 has 8 sessions and follows a research project from the first spreadsheet to
-the published paper. It takes about **10 hours**.
+This is course 1 of three. Each one works on its own, and together they take you from zero to your own research.
 
-| Topic | What you do |
+| Course | For you if |
 |---|---|
-| **Your data** | Set up good spreadsheets, clean messy files, and join and reshape tables. |
-| **Your figures** | Choose the right error bars, combine plots and save figures for a journal. |
-| **Your statistics** | Plan a fair experiment, count replicates correctly, choose a test, and use regression. |
-| **Your workflow** | Write your own functions, analyse many files at once, keep the history with Git and share your work. |
+| [1. Getting Started with R](https://sufyansuleman.github.io/R_basic/) | You have never used R |
+| [2. Data Analysis with R](https://sufyansuleman.github.io/R_analysis/) | You know the basics and want to analyse your own data |
+| [3. Research with R](https://sufyansuleman.github.io/R_research/) | You want to see whole projects with real data in your field |
 
-: {tbl-colwidths="[30,70]"}
-
-### Part 3, R in Real Research {.unnumbered}
-
-Each case study is a small project with real data, from the question to the sentence you write in your paper. The
-code is short and simple, so you can copy it and use it for your own data. Choose the ones that are close to your field.
-
-| Field | Question |
-|---|---|
-| [Epidemiology](case-studies/epidemiology.qmd) | Do adults with obesity have diabetes more often? |
-| [Clinical trial](case-studies/clinical-trial.qmd) | Did streptomycin help patients with tuberculosis? |
-| [Cancer research](case-studies/cancer-survival.qmd) | Do patients live longer with medicine after the operation? |
-| [Infectious disease](case-studies/tuberculosis.qmd) | Are there fewer new cases of tuberculosis in the world? |
-
-: {tbl-colwidths="[30,70]"}
-
-We add more fields as they are ready.
-
-### Reference Pages {.unnumbered}
-
-Three short pages that you can open while you work.
-
--   [Which Test Should I Use?](reference/which-test.qmd) helps you find a test for your question.
--   [Cheat Sheet](reference/cheat-sheet.qmd) has the most useful code on one page.
--   [Write Up Your Results](reference/writing-results.qmd) has sentences and rules for your thesis
-    or paper.
+: {tbl-colwidths="[40,60]"}
 
 ## What a Session Looks Like {.unnumbered}
 
@@ -128,9 +91,8 @@ You don't need to know any programming or statistics.
 
 ## What This Course Is Not {.unnumbered}
 
-Part 2 teaches the statistics that many research projects need, but it doesn't replace
-a full course in statistics or advice from a statistician. Ask for that advice when you
-plan your study, before you collect the data.
+This course teaches you to use R. It doesn't teach statistics. For that, take the second course, [Data Analysis with R](https://sufyansuleman.github.io/R_analysis/),
+when you have finished this one.
 
 ## Why R? {.unnumbered}
 

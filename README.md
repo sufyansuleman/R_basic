@@ -5,14 +5,22 @@
 **An Introduction to R and RStudio for beginners**
 
 A free, self-paced Quarto book for master's students, PhD students and other
-researchers in biology and health. It takes complete beginners from installing R to cleaning their own data,
-making figures for papers and choosing a statistical test.
+researchers in biology and health. It takes complete beginners from installing R to cleaning, summarising and plotting
+their own data.
 
 **Live site** https://sufyansuleman.github.io/R_basic/
 
+## Three Courses
+
+| Course | Website | Repository |
+| --- | --- | --- |
+| 1. Getting Started with R | [Open](https://sufyansuleman.github.io/R_basic/) | R_basic |
+| 2. Data Analysis with R | [Open](https://sufyansuleman.github.io/R_analysis/) | R_analysis |
+| 3. Research with R | [Open](https://sufyansuleman.github.io/R_research/) | R_research |
+
 ## About
 
-Part 1 is organised into **3 modules** made up of **10 sessions**,
+The course is organised into **3 modules** made up of **10 sessions**,
 designed to be worked through independently at your own pace (roughly
 8-11 hours in total). Each session follows the same pattern, with a short
 "Session Overview" with learning goals and a time estimate, worked
@@ -27,12 +35,6 @@ and suggested pacing options.
 | **1 - Getting Started** | [Overview of R and RStudio](sessions/introduction.qmd), [Projects and Quarto](sessions/projects-quarto.qmd), [Basic R Syntax and Operations](sessions/basic-syntax.qmd) |
 | **2 - Working with Data** | [Vectors and Factors](sessions/vectors.qmd), [Data Frames and Lists](sessions/df-lists.qmd), [Packages and Getting Help](sessions/packages-libraries.qmd) |
 | **3 - Data in Action** | [Importing Data](sessions/basic-import.qmd), [Data Wrangling with dplyr](sessions/data-wrangling.qmd), [Data Visualization](sessions/basic-visualization.qmd), [Mini Project](sessions/mini-project.qmd) |
-| **Part 2 - R for Your Research** | [Organising Research Data](sessions/research-data.qmd), [Reshaping and Joining Data](sessions/reshape-join.qmd), [Plots for Papers](sessions/paper-plots.qmd), [Statistics 1, Design and Estimates](sessions/stats-design.qmd), [Statistics 2, Choosing and Running Tests](sessions/stats-tests.qmd), [Regression](sessions/regression.qmd), [Functions and Repeated Work](sessions/functions-loops.qmd), [Reproducible Research](sessions/reproducible.qmd) |
-| **Part 3 - R in Real Research** (in progress) | [Epidemiology](case-studies/epidemiology.qmd), [Clinical Trial](case-studies/clinical-trial.qmd), [Cancer Research](case-studies/cancer-survival.qmd), [Infectious Disease](case-studies/tuberculosis.qmd) |
-
-The reference pages are [Which Test Should I Use?](reference/which-test.qmd),
-[Cheat Sheet](reference/cheat-sheet.qmd) and
-[Write Up Your Results](reference/writing-results.qmd).
 
 Additional reference material is available in the appendices.
 [Glossary](appendix/glossary.qmd),
@@ -49,8 +51,7 @@ Additional reference material is available in the appendices.
    install.packages(c(
      "here", "tidyverse", "dplyr", "ggplot2", "readr",
      "usethis", "webexercises", "plotly", "knitr", "rmarkdown",
-     "readxl", "janitor", "patchwork",
-     "gtsummary", "survey", "medicaldata"
+     "readxl"
    ))
    ```
 
@@ -70,13 +71,11 @@ The rendered site is written to `_book/`.
 | Path | Description |
 | --- | --- |
 | `sessions/` | The course session files (`.qmd`) |
-| `case-studies/` | Whole projects with real data |
-| `reference/` | Test guide, cheat sheet and help with writing up results |
 | `programme/` | Course roadmap |
 | `appendix/` | Glossary, troubleshooting, reflection, references, acknowledgements |
 | `includes/` | Shared assets (bibliography, CSL style, webexercises CSS/JS) |
-| `data/` | Sample datasets used in the sessions |
-| `R/` | Helper scripts (package loading, custom functions) |
+| `data/` | Sample datasets used in the sessions, and older files that moved to the other courses |
+| `R/` | Helper scripts (package loading, custom functions, and redirects for pages that moved to the other courses) |
 | `images/` | Screenshots and figures used in the book |
 | `slides/` | Standalone RevealJS slide deck |
 
