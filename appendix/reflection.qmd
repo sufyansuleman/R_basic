@@ -9,7 +9,7 @@ learners like to jot down their answers in their `workbook.qmd` (perhaps
 in a final "Reflections" section), in a separate notebook, or just think
 them through. If you'd like to discuss any of these questions with
 others, the R community links in [Overview of R and
-RStudio](../sessions/introduction.qmd#community-and-support) (Stack Overflow, the RStudio Community and R-bloggers) are a great place to
+RStudio](../sessions/introduction.qmd#community-and-support) (Stack Overflow, the Posit Community and R-bloggers) are a great place to
 connect.
 
 ## After Module 1, Getting Started {#reflect-module-1}

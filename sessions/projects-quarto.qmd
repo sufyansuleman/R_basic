@@ -131,6 +131,11 @@ This is my **first** Quarto document.
 ```
 ````
 
+Later, when you have added more code, your workbook will look like this in
+RStudio.
+
+![A workbook in RStudio](../images/rstudio-workbook.png){fig-alt="The Source pane in RStudio with the file workbook.qmd open. It shows a heading, two code chunks, and the Source and Visual buttons at the top"}
+
 The file has three parts.
 
 -   **Header.** The lines between the two `---` marks hold settings such as
@@ -153,7 +158,8 @@ The result appears below the chunk or in the console.
 
 ## Render Your Document
 
-Click **Render** at the top of the file. Quarto runs all the code from top
+Click **Render** at the top of the file. It has a blue arrow, and in a narrow
+window you only see the arrow. Quarto runs all the code from top
 to bottom and makes a web page with your text, code and results. If RStudio
 asks to install a package such as `rmarkdown`, click **Yes**.
 

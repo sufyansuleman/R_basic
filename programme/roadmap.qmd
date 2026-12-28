@@ -42,7 +42,7 @@ session assumes you already have open.
 
 | # | Session | Estimated time | What you'll be able to do |
 |---|---------|:---:|---|
-| 1 | [Overview of R and RStudio](../sessions/introduction.qmd) | ~45 min | Install R and RStudio, and find your way around the RStudio interface. |
+| 1 | [Overview of R and RStudio](../sessions/introduction.qmd) | ~30 min | Install R and RStudio, and find your way around the RStudio interface. |
 | 2 | [Projects and Quarto](../sessions/projects-quarto.qmd) | ~30 min | Keep your files in a project, and write and run code in a Quarto workbook. |
 | 3 | [Basic R Syntax and Operations](../sessions/basic-syntax.qmd) | ~60 min | Do arithmetic in R, create and reassign variables, and check the type of your data. |
 
@@ -71,7 +71,7 @@ session assumes you already have open.
 
 ## Pacing Ideas
 
-The estimates above (~8.5 hours total) cover reading and following along.
+The estimates above (~8 hours total) cover reading and following along.
 Add extra time for exercises and the self-check questions. Most learners spend **8-11 hours** on the whole course. Here are some ways to spread that out.
 
 ::: {.callout-note title="Pick a pace that suits you"}

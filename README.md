@@ -4,9 +4,9 @@
 
 **An Introduction to R and RStudio for beginners**
 
-A free, self-paced Quarto book that takes complete beginners from
-installing R and RStudio through to importing, exploring, and
-visualising their own data.
+A free, self-paced Quarto book for master's students, PhD students and other
+researchers in biology and health. It takes complete beginners from
+installing R to turning a raw data file into a finished report.
 
 **Live site** https://sufyansuleman.github.io/R_basic/
 

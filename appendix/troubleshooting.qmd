@@ -102,6 +102,6 @@ error like `cannot open file` or `No such file or directory`.
     Help](../sessions/packages-libraries.qmd#read-a-help-page).
 -   Search for the exact error message on [Stack
     Overflow](https://stackoverflow.com/questions/tagged/r) or the
-    [RStudio Community](https://community.rstudio.com/).
+    [Posit Community](https://forum.posit.co/).
 -   Take a break! A surprising number of bugs become obvious after
     stepping away for a few minutes.

@@ -1,6 +1,13 @@
 # Course Overview {.unnumbered}
 
-This course is an introduction to R and RStudio for beginners. It is written for people who have used tools like STATA or Excel and want to start working in R. We cover the basics step by step, so that you understand how R works and can use it with your own data. After the course you will be ready to move on to more advanced programming and statistical analysis in R.
+This course teaches R to complete beginners in biology and health research.
+It is written for master's students, PhD students and other researchers who
+want to analyse their own data. You don't need any experience with
+programming.
+
+You start by installing R and end by turning a raw data file into a finished
+report. The examples come from research, such as a cell experiment, gene
+expression, patient data, plant growth and penguins in Antarctica.
 
 ## How to Use This Course {.unnumbered}
 
@@ -58,30 +65,34 @@ expect.
 -   **Look up unfamiliar terms** in the [Glossary](appendix/glossary.qmd)
     at any time. You don't need to memorise definitions before moving
     on.
--   **Still stuck?** The R community is large and friendly. See the
-    Community and Support links in the first session.
+-   **Still stuck?** The R community is large and friendly. See
+    [Community and
+    Support](sessions/introduction.qmd#community-and-support) in the first
+    session.
 :::
 
 ## What You Will Learn {.unnumbered}
 
--   Grasp the fundamentals of R and RStudio.
--   Learn to do effective data documentation in R.
--   Understand and manage data using R's data structures.
--   Install R and manage packages.
--   Import, wrangle and visualize data.
--   How to get help.
+-   Set up R, RStudio and a project folder for your work.
+-   Write code and notes together in a Quarto document.
+-   Store your data in vectors, factors and data frames.
+-   Read data files and fix common problems in them.
+-   Filter, sort and summarise data with `dplyr`.
+-   Make clear plots with `ggplot2`.
+-   Find help when you are stuck.
 
 ## What You Will Not Learn {.unnumbered}
 
--   Intermediate or Advanced R programming.
--   Complex data analysis.
--   Statistical analysis.
--   Machine learning.
--   For these topics please look at our other upcoming courses.
+This course doesn't teach you which statistical test to use or how to build
+models. It gives you the skills you need before you start with statistics in R.
 
 ## Why Choose R? {.unnumbered}
 
-R is free and was built for statistics. It handles large data sets well, and there are thousands of packages for different kinds of analysis. It is widely used in research, healthcare, finance and many other fields that work with data. If you are comfortable with Excel or STATA, R is a natural next step. It takes some time to learn, but it gives you more flexibility and a large community to learn from.
+R is free and was made for working with data. It is widely used in biology and
+health research, so you will find packages, examples and colleagues who can
+help. Your analysis is written as code, which means that you and others can
+check it and run it again. It takes some time to learn, but you will use it
+throughout your research.
 
 # Aims {#Aims}
 
@@ -103,12 +114,12 @@ After completing this course, you will be able to work with the following.
 2.  Installation of R and RStudio.
 3.  R syntax, including variables, vectors and operations.
 4.  RStudio projects and Quarto documents.
-5.  Vectors, data frames and lists.
+5.  Vectors, factors, data frames and lists.
 6.  Installing, loading and using R packages.
 7.  Importing, wrangling and visualizing data, and finding help in RStudio.
 
 # Prerequisites {#Prerequisites}
 
-A computer with a stable internet connection is required. Any operating
-system (Windows, Mac, or Linux) is suitable, but Windows or Mac is
-recommended for the best experience.
+You need a computer with Windows, macOS or Linux, an internet connection and
+permission to install programs. You don't need to know any programming or
+statistics.

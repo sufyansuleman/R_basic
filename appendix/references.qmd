@@ -4,9 +4,8 @@
     statistical computing*. R Foundation for Statistical Computing.
     <https://www.R-project.org/>.
 
-2.  **Wickham, H., & Grolemund, G.** (2017). *R for Data Science:
-    Import, Tidy, Transform, Visualize, and Model Data*. O'Reilly Media,
-    Inc. <https://r4ds.had.co.nz/>.
+2.  **Wickham, H., Çetinkaya-Rundel, M., & Grolemund, G.** (2023). *R for
+    Data Science*. 2nd edition. O'Reilly Media. <https://r4ds.hadley.nz>.
 
 3.  **Chang, W.** (2018). *R Graphics Cookbook: Practical Recipes for
     Visualizing Data*. O'Reilly Media. <https://r-graphics.org/>.
