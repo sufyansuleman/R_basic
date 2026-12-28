@@ -92,7 +92,7 @@ session assumes you already have open.
 
 You can stop after Part 1 and have a complete beginner course. Part 2 is for
 those who want to use R in a research project. It has 8 sessions and takes about
-10 hours. We are now writing short case studies from different fields.
+10 hours. 
 
 | # | Session | Estimated time | What you'll be able to do |
 |---|---------|:---:|---|
@@ -104,6 +104,14 @@ those who want to use R in a research project. It has 8 sessions and takes about
 | 16 | [Regression](../sessions/regression.qmd) | ~90 min | Fit and check linear and logistic models, adjust for other variables, and explain the result. |
 | 17 | [Functions and Repeated Work](../sessions/functions-loops.qmd) | ~75 min | Write your own functions, and read and analyse a whole folder of files at once. |
 | 18 | [Reproducible Research](../sessions/reproducible.qmd) | ~75 min | Save package versions, write a README, use Git, and share your code and data. |
+
+## Case Studies
+
+A whole project with real data, from the question to the text for a paper.
+
+| Case study | Estimated time | What you practise |
+|---|:---:|---|
+| [Epidemiology, Obesity and Diabetes](../case-studies/epidemiology.qmd) | ~90 min | Join survey files, choose participants, make a Table 1, adjust with logistic regression and use survey weights. |
 
 ## Reference Pages
 

@@ -11,6 +11,7 @@ project:
     - data/mouse_cells.csv
     - data/cohort.csv
     - data/plates/*.csv
+    - data/nhanes/*.csv
 
 book:
   title: "Getting Started with R"
@@ -48,6 +49,9 @@ book:
     - sessions/regression.qmd
     - sessions/functions-loops.qmd
     - sessions/reproducible.qmd
+  - part: "Case Studies"
+    chapters:
+    - case-studies/epidemiology.qmd
   - part: "Reference Pages"
     chapters:
     - reference/which-test.qmd

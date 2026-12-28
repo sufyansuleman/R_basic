@@ -65,6 +65,11 @@ through a session, check here first.
     See [Statistics 1, Design and
     Estimates](../sessions/stats-design.qmd).
 
+**Exposure and outcome**
+:   The exposure is what you think may matter, such as smoking. The
+    outcome is what it may lead to, such as a disease. See [Epidemiology,
+    Obesity and Diabetes](../case-studies/epidemiology.qmd).
+
 **Factor**
 :   A data structure used to represent categorical data. A factor
     stores its values as a fixed set of categories, called *levels*.

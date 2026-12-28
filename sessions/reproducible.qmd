@@ -425,4 +425,5 @@ True or false? If you delete a file with patient data and commit again, it is go
 **What's next.** This was the last session of Part 2. You can now take a project from the first spreadsheet
 to a paper that others can check. Use it on your own data. Keep the [Cheat
 Sheet](../reference/cheat-sheet.qmd) next to you, and see [Write Up Your
-Results](../reference/writing-results.qmd) when you start on your thesis or paper. We are writing short case studies from different fields, and they will be added here.
+Results](../reference/writing-results.qmd) when you start on your thesis or paper. Then try the first case study, [Epidemiology, Obesity and
+Diabetes](../case-studies/epidemiology.qmd), where you do a whole study with real data.

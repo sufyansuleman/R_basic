@@ -21,6 +21,7 @@ figures for a paper and choose the right statistical test.
 | I am planning an experiment | [Session 14, Design and Estimates](sessions/stats-design.qmd) |
 | I have data and need to choose a test | [Session 15, Choosing and Running Tests](sessions/stats-tests.qmd) |
 | I want to adjust for age, sex or other variables | [Session 16, Regression](sessions/regression.qmd) |
+| I work with a cohort, a register or a survey | [Case study, Epidemiology](case-studies/epidemiology.qmd) |
 | I have many files or repeat the same code | [Session 17, Functions and Repeated Work](sessions/functions-loops.qmd) |
 | I am getting ready to publish | [Session 18, Reproducible Research](sessions/reproducible.qmd) |
 | I need to write up my results | [Write Up Your Results](reference/writing-results.qmd) |
@@ -56,8 +57,14 @@ the published paper. It takes about **10 hours**.
 
 : {tbl-colwidths="[30,70]"}
 
-We are now writing short case studies from different fields, such as lab experiments,
-ecology and clinical research.
+### Case Studies {.unnumbered}
+
+A case study is a whole project with real data, from the question to the text for a paper.
+
+-   [Epidemiology, Obesity and Diabetes](case-studies/epidemiology.qmd) uses a national health survey
+    with more than 9000 people. It takes about 90 minutes.
+
+More case studies will follow.
 
 ### Reference Pages {.unnumbered}
 

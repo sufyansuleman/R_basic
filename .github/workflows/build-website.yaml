@@ -43,6 +43,8 @@ jobs:
             any::readxl
             any::janitor
             any::patchwork
+            any::gtsummary
+            any::survey
 
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
