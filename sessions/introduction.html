@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../sessions/basic-syntax.html" rel="next">
+<link href="../sessions/projects-quarto.html" rel="next">
 <link href="../programme/roadmap.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -153,14 +153,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../sessions/basic-syntax.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Basic R Syntax and Operations</span></span></a>
+  <a href="../sessions/projects-quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Projects and Quarto</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../sessions/rmarkdown-basics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">R Markdown Basics</span></span></a>
+  <a href="../sessions/basic-syntax.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Basic R Syntax and Operations</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -370,9 +370,9 @@ ul.task-list li input[type="checkbox"] {
 <h3 data-number="1.2.2" class="anchored" data-anchor-id="rstudio-the-dashboard"><span class="header-section-number">1.2.2</span> RStudio, the Dashboard</h3>
 <p>RStudio is an Integrated Development Environment (IDE) for R. It provides a user-friendly interface to interact with R. It doesn’t replace R, but rather, it complements R to make data analysis tasks easier and more interactive.</p>
 <p>Here’s how they work together.</p>
-<p><strong>Writing Code.</strong> In RStudio, you write your R code in an R script or R Markdown file (we will learn shortly). This is like having a notepad where you write down the instructions you want the R engine to execute.</p>
+<p><strong>Writing Code.</strong> In RStudio, you write your R code in an R script or Quarto document (we will learn shortly). This is like having a notepad where you write down the instructions you want the R engine to execute.</p>
 <p><strong>Running Code.</strong> Once you’ve written your code, you can run it within RStudio. When you do this, RStudio sends your code to the R engine for execution.</p>
-<p><strong>Viewing Results.</strong> The results of your code are then displayed within RStudio, either in the console (we will learn shortly), in plots, or within your R Markdown document. <strong>Interactive Features.</strong> RStudio provides various interactive features like the ability to inspect data objects, view plots, manage your R packages, and even debug your code.</p>
+<p><strong>Viewing Results.</strong> The results of your code are then displayed within RStudio, either in the console (we will learn shortly), in plots, or within your Quarto document. <strong>Interactive Features.</strong> RStudio provides various interactive features like the ability to inspect data objects, view plots, manage your R packages, and even debug your code.</p>
 <p><strong>Additional Tools.</strong> RStudio also provides additional tools that make working with R easier, such as auto-completion of code, integrated help and documentation, and support for version control systems like Git. <strong>Learning and Debugging.</strong> With its user-friendly interface, RStudio makes it easier to learn R and debug your code. It provides helpful error messages and debugging tools to help you find and fix errors in your code.</p>
 <p>R is the core engine where all your data analysis happens, and RStudio is the friendly dashboard that helps you interact with R efficiently. By using RStudio, you can focus more on your data analysis tasks and less on managing the technicalities of the R language.</p>
 </section>
@@ -458,14 +458,14 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong>RStudio’s interface has four main panes</strong></li>
 </ul>
-<p><strong>Console Pane.</strong> The console is the area where R code is run (we will work in console shortly, in Section 2). By default, it is located at the bottom left of the screen, but this can be adjusted in the settings. However, we will keep it in its default position for this demonstration.</p>
+<p><strong>Console Pane.</strong> The console is the area where R code is run (we will work in the console in <a href="../sessions/basic-syntax.html">Basic R Syntax and Operations</a>). By default, it is located at the bottom left of the screen, but this can be adjusted in the settings. However, we will keep it in its default position for this demonstration.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../images/Console.PNG" class="img-fluid figure-img"></p>
 <figcaption>Console</figcaption>
 </figure>
 </div>
-<p><strong>Script Pane.</strong> Compose and preserve scripts of R code, which will be your primary works pace. Here, you can perform various tasks such as opening files, writing and executing code, and saving your files, including R scripts and R Markdown documents. Additionally, this area provides the ability to inspect your data by opening the objects you have created. Normally this located at top left of the interface. We will also learn how to open new files write code and save them.</p>
+<p><strong>Script Pane.</strong> Compose and preserve scripts of R code, which will be your primary works pace. Here, you can perform various tasks such as opening files, writing and executing code, and saving your files, including R scripts and Quarto documents. Additionally, this area provides the ability to inspect your data by opening the objects you have created. Normally this located at top left of the interface. We will also learn how to open new files write code and save them.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -536,7 +536,7 @@ Note
 <p>Which of these best describes the relationship between R and RStudio? <select class="webex-select"><option value="blank"></option><option value="">They are two unrelated programming languages</option><option value="">RStudio replaces R entirely and you no longer need R</option><option value="answer">RStudio is an interface (IDE) that makes R easier to use</option><option value="">R is a package installed inside RStudio</option></select></p>
 <p>True or false? You must have RStudio installed before you can use R at all. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
 <p>The pane where you can type R code directly and see results immediately is called the <input class="webex-solveme nospaces ignorecase" size="7" data-answer="[&quot;console&quot;,&quot;Console&quot;]"> pane.</p>
-<p><strong>What’s next.</strong> Head to <a href="../sessions/basic-syntax.html">Basic R Syntax and Operations</a> to write your first lines of R code.</p>
+<p><strong>What’s next.</strong> Head to <a href="../sessions/projects-quarto.html">Projects and Quarto</a> to set up a folder and a workbook for the course.</p>
 
 
 </section>
@@ -1254,8 +1254,8 @@ window.onload = function() {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../sessions/basic-syntax.html" class="pagination-link" aria-label="Basic R Syntax and Operations">
-        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Basic R Syntax and Operations</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../sessions/projects-quarto.html" class="pagination-link" aria-label="Projects and Quarto">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Projects and Quarto</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

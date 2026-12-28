@@ -149,14 +149,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../sessions/basic-syntax.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Basic R Syntax and Operations</span></span></a>
+  <a href="../sessions/projects-quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Projects and Quarto</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../sessions/rmarkdown-basics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">R Markdown Basics</span></span></a>
+  <a href="../sessions/basic-syntax.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Basic R Syntax and Operations</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -318,7 +318,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Common causes</strong></p>
 <ul>
 <li><strong>Typo or different capitalisation.</strong> <code>my_data</code> and <code>My_Data</code> are different objects in R. See the “Common Mistakes” box in <a href="../sessions/basic-syntax.html">Basic R Syntax and Operations</a>.</li>
-<li><strong>The object hasn’t been created yet (or the chunk wasn’t run).</strong> In R Markdown / Quarto documents, code chunks must be run in order. If you skipped an earlier chunk, objects it created won’t exist yet.</li>
+<li><strong>The object hasn’t been created yet (or the chunk wasn’t run).</strong> In Quarto documents, code chunks must be run in order. If you skipped an earlier chunk, objects it created won’t exist yet.</li>
 <li><strong>The object was removed.</strong> If you ran <code>rm(my_data)</code> or <code>my_data &lt;- NULL</code>, the object (or its contents) is gone and needs to be recreated.</li>
 </ul>
 </section>
@@ -342,6 +342,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>What it means.</strong> <code>read_csv()</code> (or another import function) gives an error like <code>cannot open file</code> or <code>No such file or directory</code>.</p>
 <p><strong>Common causes and fixes</strong></p>
 <ul>
+<li><strong>Open your project first.</strong> Double-click the <code>.Rproj</code> file, so R starts in the right folder. See <a href="../sessions/projects-quarto.html">Projects and Quarto</a>.</li>
 <li><strong>Check your working directory</strong> with <code>getwd()</code>. Relative paths (like <code>"data/fruit_data.csv"</code>) are interpreted relative to this folder.</li>
 <li><strong>Check the path is relative to the right place.</strong> If your file is in <code>data/</code> but your script is in <code>sessions/</code>, you may need <code>"../data/fruit_data.csv"</code> (the <code>../</code> means “go up one folder first”). See “Different Scenarios for Importing Data” in <a href="../sessions/basic-import.html">Importing Data</a>.</li>
 <li><strong>Check the file extension and spelling.</strong> Windows sometimes hides file extensions, so a file you think is named <code>data.csv</code> might actually be <code>data.csv.txt</code>.</li>

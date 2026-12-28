@@ -2,74 +2,74 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sufyansuleman.github.io/R_basic/index.html</loc>
-    <lastmod>2026-12-26T14:11:40.802Z</lastmod>
+    <lastmod>2026-12-28T11:51:25.268Z</lastmod>
   </url>
   <url>
     <loc>https://sufyansuleman.github.io/R_basic/programme/roadmap.html</loc>
-    <lastmod>2026-12-26T14:11:40.802Z</lastmod>
+    <lastmod>2026-12-28T11:51:25.268Z</lastmod>
   </url>
   <url>
     <loc>https://sufyansuleman.github.io/R_basic/sessions/introduction.html</loc>
-    <lastmod>2026-12-26T14:11:40.803Z</lastmod>
+    <lastmod>2026-12-28T11:51:25.269Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sufyansuleman.github.io/R_basic/sessions/projects-quarto.html</loc>
+    <lastmod>2026-12-28T11:51:25.269Z</lastmod>
   </url>
   <url>
     <loc>https://sufyansuleman.github.io/R_basic/sessions/basic-syntax.html</loc>
-    <lastmod>2026-12-26T14:11:40.803Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sufyansuleman.github.io/R_basic/sessions/rmarkdown-basics.html</loc>
-    <lastmod>2026-12-26T14:11:40.803Z</lastmod>
+    <lastmod>2026-12-28T11:51:25.269Z</lastmod>
   </url>
   <url>
     <loc>https://sufyansuleman.github.io/R_basic/sessions/vectors.html</loc>
-    <lastmod>2026-12-26T14:11:40.804Z</lastmod>
+    <lastmod>2026-12-28T11:51:25.269Z</lastmod>
   </url>
   <url>
     <loc>https://sufyansuleman.github.io/R_basic/sessions/df-lists.html</loc>
-    <lastmod>2026-12-26T14:11:40.803Z</lastmod>
+    <lastmod>2026-12-28T11:51:25.269Z</lastmod>
   </url>
   <url>
     <loc>https://sufyansuleman.github.io/R_basic/sessions/packages-libraries.html</loc>
-    <lastmod>2026-12-26T14:11:40.803Z</lastmod>
+    <lastmod>2026-12-28T11:51:25.269Z</lastmod>
   </url>
   <url>
     <loc>https://sufyansuleman.github.io/R_basic/sessions/basic-import.html</loc>
-    <lastmod>2026-12-26T14:11:40.802Z</lastmod>
+    <lastmod>2026-12-28T11:51:25.268Z</lastmod>
   </url>
   <url>
     <loc>https://sufyansuleman.github.io/R_basic/sessions/data-wrangling.html</loc>
-    <lastmod>2026-12-26T14:11:40.803Z</lastmod>
+    <lastmod>2026-12-28T11:51:25.269Z</lastmod>
   </url>
   <url>
     <loc>https://sufyansuleman.github.io/R_basic/sessions/basic-visualization.html</loc>
-    <lastmod>2026-12-26T14:11:40.803Z</lastmod>
+    <lastmod>2026-12-28T11:51:25.269Z</lastmod>
   </url>
   <url>
     <loc>https://sufyansuleman.github.io/R_basic/sessions/help-docs.html</loc>
-    <lastmod>2026-12-26T14:11:40.803Z</lastmod>
+    <lastmod>2026-12-28T11:51:25.269Z</lastmod>
   </url>
   <url>
     <loc>https://sufyansuleman.github.io/R_basic/LICENSE.html</loc>
-    <lastmod>2026-12-26T14:11:40.744Z</lastmod>
+    <lastmod>2026-12-28T11:51:25.216Z</lastmod>
   </url>
   <url>
     <loc>https://sufyansuleman.github.io/R_basic/appendix/glossary.html</loc>
-    <lastmod>2026-12-26T14:11:40.797Z</lastmod>
+    <lastmod>2026-12-28T11:51:25.264Z</lastmod>
   </url>
   <url>
     <loc>https://sufyansuleman.github.io/R_basic/appendix/troubleshooting.html</loc>
-    <lastmod>2026-12-26T14:11:40.797Z</lastmod>
+    <lastmod>2026-12-28T11:51:25.264Z</lastmod>
   </url>
   <url>
     <loc>https://sufyansuleman.github.io/R_basic/appendix/reflection.html</loc>
-    <lastmod>2026-12-26T14:11:40.797Z</lastmod>
+    <lastmod>2026-12-28T11:51:25.264Z</lastmod>
   </url>
   <url>
     <loc>https://sufyansuleman.github.io/R_basic/appendix/references.html</loc>
-    <lastmod>2026-12-26T14:11:40.797Z</lastmod>
+    <lastmod>2026-12-28T11:51:25.264Z</lastmod>
   </url>
   <url>
     <loc>https://sufyansuleman.github.io/R_basic/appendix/acknowledgements.html</loc>
-    <lastmod>2026-12-26T14:11:40.796Z</lastmod>
+    <lastmod>2026-12-28T11:51:25.263Z</lastmod>
   </url>
 </urlset>

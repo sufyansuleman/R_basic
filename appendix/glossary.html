@@ -149,14 +149,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../sessions/basic-syntax.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Basic R Syntax and Operations</span></span></a>
+  <a href="../sessions/projects-quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Projects and Quarto</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../sessions/rmarkdown-basics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">R Markdown Basics</span></span></a>
+  <a href="../sessions/basic-syntax.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Basic R Syntax and Operations</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -323,9 +323,21 @@ A general term for anything stored in R’s environment, such as a number, a vec
 <dd>
 A bundle of functions, data, and documentation that extends R’s capabilities, e.g.&nbsp;<code>ggplot2</code> or <code>readr</code>. Install once with <code>install.packages()</code>, then load each session with <code>library()</code>. See <a href="../sessions/packages-libraries.html">R Packages and Libraries</a>.
 </dd>
+<dt><strong>Pipe</strong></dt>
+<dd>
+The operator <code>|&gt;</code>. It takes the result on its left and gives it to the function on its right. See <a href="../sessions/data-wrangling.html">Data Wrangling with dplyr</a>.
+</dd>
+<dt><strong>Project</strong></dt>
+<dd>
+A folder that RStudio knows about, with an <code>.Rproj</code> file inside. R starts in this folder when you open the project. See <a href="../sessions/projects-quarto.html">Projects and Quarto</a>.
+</dd>
+<dt><strong>Quarto document</strong></dt>
+<dd>
+A file (<code>.qmd</code>) that holds text, code and results together. Render it to make a web page, PDF or Word file. See <a href="../sessions/projects-quarto.html">Projects and Quarto</a>.
+</dd>
 <dt><strong>Script</strong></dt>
 <dd>
-A plain-text file (<code>.R</code>) containing only R code, with no narrative text. Compare with <em>R Markdown</em>. See <a href="../sessions/rmarkdown-basics.html">R Markdown Basics</a>.
+A plain-text file (<code>.R</code>) containing only R code, with no narrative text. Compare with <em>Quarto document</em>. See <a href="../sessions/projects-quarto.html">Projects and Quarto</a>.
 </dd>
 <dt><strong>Variable</strong></dt>
 <dd>
@@ -337,7 +349,7 @@ An ordered collection of values that are all the same type (e.g. all numeric, or
 </dd>
 <dt><strong>Working directory</strong></dt>
 <dd>
-The folder on your computer that R treats as its “home base” for the current session. Relative file paths (like <code>"data/file.csv"</code>) are interpreted relative to this folder. Check it with <code>getwd()</code> and set it with <code>setwd()</code>. See <a href="../sessions/rmarkdown-basics.html">R Markdown Basics</a>.
+The folder on your computer that R treats as its “home base” for the current session. Relative file paths (like <code>"data/file.csv"</code>) are interpreted relative to this folder. Check it with <code>getwd()</code>. In an RStudio <em>project</em> it is the project folder. See <a href="../sessions/projects-quarto.html">Projects and Quarto</a>.
 </dd>
 </dl>
 
