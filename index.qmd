@@ -34,8 +34,8 @@ breakdown, time estimates, and a few suggested pacing plans.
 -   **Module 3, Data in Action.** Import real data, clean and summarise
     it, plot it, and bring it all together in a mini project.
 -   **Part 2, R for Your Research.** Set up, clean and check data from your
-    own experiments, put tables together and make figures for papers. More
-    topics will follow.
+    own experiments, put tables together, make figures for papers and plan a
+    study. More topics will follow.
 
 ### What every session looks like
 
@@ -88,8 +88,9 @@ expect.
 
 ## What You Will Not Learn {.unnumbered}
 
-This course doesn't teach you which statistical test to use or how to build
-models. It gives you the skills you need before you start with statistics in R.
+Part 1 has no statistics. It gives you the skills you need before you start.
+Part 2 teaches the basics for research, but it doesn't replace a course in
+statistics or advice from a statistician.
 
 ## Why Choose R? {.unnumbered}
 

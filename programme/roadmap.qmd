@@ -32,7 +32,7 @@ flowchart TD
 
     subgraph M4["Part 2, R for Your Research"]
         direction LR
-        S11["11. Organising Research Data"] --> S12["12. Reshaping & Joining"] --> S13["13. Plots for Papers"] --> S14["More sessions coming"]
+        S11["11. Organising Research Data"] --> S12["12. Reshaping & Joining"] --> S13["13. Plots for Papers"] --> S14["14. Statistics 1"] --> S15["More sessions coming"]
     end
 ```
 
@@ -85,6 +85,7 @@ ready.
 | 11 | [Organising Research Data](../sessions/research-data.qmd) | ~60 min | Set up good spreadsheets, clean a messy Excel file with code, and check your data. |
 | 12 | [Reshaping and Joining Data](../sessions/reshape-join.qmd) | ~60 min | Join tables by ID, change between wide and long data, and analyse a plate layout. |
 | 13 | [Plots for Papers](../sessions/paper-plots.qmd) | ~75 min | Choose the right error bars, combine plots, and save figures for a journal. |
+| 14 | [Statistics 1, Design and Estimates](../sessions/stats-design.qmd) | ~75 min | Plan a fair experiment, count replicates correctly, and estimate an effect with a confidence interval. |
 
 ## Pacing Ideas
 

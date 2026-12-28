@@ -8,6 +8,7 @@ project:
     - data/growth_wide.csv
     - data/plate_values.csv
     - data/plate_layout.csv
+    - data/mouse_cells.csv
 
 book:
   title: "Getting Started with R"
@@ -40,6 +41,7 @@ book:
     - sessions/research-data.qmd
     - sessions/reshape-join.qmd
     - sessions/paper-plots.qmd
+    - sessions/stats-design.qmd
 
   appendices:
     - LICENSE.md

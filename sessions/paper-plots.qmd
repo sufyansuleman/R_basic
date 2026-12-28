@@ -395,5 +395,6 @@ Which file type stays sharp at any size?
 True or false? If two 95% confidence intervals overlap a little, there is no
 difference between the groups. `r torf(FALSE)`
 
-**What's next.** The next session is the first about statistics. It is being
-written and will be added here soon.
+**What's next.** Continue to [Statistics 1, Design and
+Estimates](stats-design.qmd), where you learn to plan an experiment and
+estimate an effect.
