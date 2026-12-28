@@ -1,0 +1,13 @@
+well,treatment,absorbance
+A1,blank,0.078
+A2,blank,0.085
+A3,blank,0.08
+B1,control,1.37
+B2,control,1.375
+B3,control,1.332
+C1,low,1.274
+C2,low,1.283
+C3,low,1.286
+D1,high,0.808
+D2,high,0.894
+D3,high,0.932
