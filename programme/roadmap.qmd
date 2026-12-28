@@ -11,7 +11,7 @@ flowchart TD
 
     subgraph M1["Module 1, Getting Started"]
         direction LR
-        S1["1. Overview of R & RStudio"] --> S2["2. Basic R Syntax & Operations"] --> S3["3. R Markdown Basics"]
+        S1["1. Overview of R & RStudio"] --> S2["2. Projects & Quarto"] --> S3["3. Basic R Syntax & Operations"]
     end
 
     M1 --> M2
@@ -33,8 +33,8 @@ flowchart TD
 
 ::: callout-tip
 **Already comfortable with some of this?** It's fine to skim rather than
-read every word, but try not to skip Module 1 entirely. Session 3
-walks you through creating the `workbook.Rmd` file that every later
+read every word, but try not to skip Module 1 entirely. Session 2
+walks you through creating the `workbook.qmd` file that every later
 session assumes you already have open.
 :::
 
@@ -43,8 +43,8 @@ session assumes you already have open.
 | # | Session | Estimated time | What you'll be able to do |
 |---|---------|:---:|---|
 | 1 | [Overview of R and RStudio](../sessions/introduction.qmd) | ~45 min | Install R and RStudio, and find your way around the RStudio interface. |
-| 2 | [Basic R Syntax and Operations](../sessions/basic-syntax.qmd) | ~45 min | Do arithmetic in R, create and reassign variables, and identify R's basic data types. |
-| 3 | [R Markdown Basics](../sessions/rmarkdown-basics.qmd) | ~30 min | Create an organised R Markdown workbook to write and run your code. |
+| 2 | [Projects and Quarto](../sessions/projects-quarto.qmd) | ~30 min | Keep your files in a project, and write and run code in a Quarto workbook. |
+| 3 | [Basic R Syntax and Operations](../sessions/basic-syntax.qmd) | ~60 min | Do arithmetic in R, create and reassign variables, and check the type of your data. |
 
 **Module 1 reflection checkpoint** [Pause & Reflect after Module 1](../appendix/reflection.qmd#reflect-module-1)
 

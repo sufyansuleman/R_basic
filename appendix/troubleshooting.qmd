@@ -39,7 +39,7 @@ used.
     different objects in R. See the "Common Mistakes" box in [Basic R
     Syntax and Operations](../sessions/basic-syntax.qmd).
 -   **The object hasn't been created yet (or the chunk wasn't run).** In
-    R Markdown / Quarto documents, code chunks must be run in order. If you skipped an earlier chunk, objects it created won't exist yet.
+    Quarto documents, code chunks must be run in order. If you skipped an earlier chunk, objects it created won't exist yet.
 -   **The object was removed.** If you ran `rm(my_data)` or
     `my_data <- NULL`, the object (or its contents) is gone and needs to
     be recreated.
@@ -77,6 +77,9 @@ error like `cannot open file` or `No such file or directory`.
 
 **Common causes and fixes**
 
+-   **Open your project first.** Double-click the `.Rproj` file, so R
+    starts in the right folder. See [Projects and
+    Quarto](../sessions/projects-quarto.qmd).
 -   **Check your working directory** with `getwd()`. Relative paths
     (like `"data/fruit_data.csv"`) are interpreted relative to this
     folder.

@@ -24,7 +24,7 @@ and suggested pacing options.
 
 | Module | Sessions |
 | --- | --- |
-| **1 - Getting Started** | [Overview of R and RStudio](sessions/introduction.qmd), [Basic R Syntax and Operations](sessions/basic-syntax.qmd), [R Markdown Basics](sessions/rmarkdown-basics.qmd) |
+| **1 - Getting Started** | [Overview of R and RStudio](sessions/introduction.qmd), [Projects and Quarto](sessions/projects-quarto.qmd), [Basic R Syntax and Operations](sessions/basic-syntax.qmd) |
 | **2 - Working with Data** | [Vectors and Factors](sessions/vectors.qmd), [Data Frames and Lists](sessions/df-lists.qmd), [R Packages and Libraries](sessions/packages-libraries.qmd) |
 | **3 - Data in Action** | [Importing Data](sessions/basic-import.qmd), [Data Wrangling with dplyr](sessions/data-wrangling.qmd), [Data Visualization](sessions/basic-visualization.qmd), [Help and Documentation](sessions/help-docs.qmd) |
 

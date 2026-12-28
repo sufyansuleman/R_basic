@@ -16,9 +16,9 @@ The course is organised into **3 modules** made up of **10 sessions**.
 Head to the [Course Roadmap](programme/roadmap.qmd) for the full
 breakdown, time estimates, and a few suggested pacing plans.
 
--   **Module 1, Getting Started.** Install R and RStudio, learn the
-    basic building blocks of the language, and start writing your work
-    in R Markdown.
+-   **Module 1, Getting Started.** Install R and RStudio, set up a
+    project and a Quarto workbook, and learn the basic building blocks of
+    the language.
 -   **Module 2, Working with Data.** Store and manipulate data using
     vectors, factors, data frames, and lists, and learn how to extend R
     with packages.
@@ -88,7 +88,7 @@ R is free and was built for statistics. It handles large data sets well, and the
 1.  Introduce R and RStudio to learners.
 2.  Guide through R and RStudio installation, including package
     management.
-3.  Teach basic R syntax, operations, and R Markdown usage.
+3.  Teach basic R syntax, operations, and Quarto usage.
 4.  Equip learners to manage R data structures for analysis.
 5.  Actively engage learners throughout the course.
 6.  Support independent, self-paced learning with built-in checkpoints,
@@ -102,7 +102,7 @@ After completing this course, you will be able to work with the following.
 1.  R fundamentals and the RStudio IDE.
 2.  Installation of R and RStudio.
 3.  R syntax, including variables, vectors and operations.
-4.  R Markdown for documentation.
+4.  RStudio projects and Quarto documents.
 5.  Vectors, data frames and lists.
 6.  Installing, loading and using R packages.
 7.  Importing and visualizing data, and finding help in RStudio.

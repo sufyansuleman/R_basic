@@ -5,7 +5,7 @@ about memorising functions. These short reflection breaks, one after each module
 isn't), and connect the material back to your own work.
 
 There are no right or wrong answers here, and nothing to submit. Some
-learners like to jot down their answers in their `workbook.Rmd` (perhaps
+learners like to jot down their answers in their `workbook.qmd` (perhaps
 in a final "Reflections" section), in a separate notebook, or just think
 them through. If you'd like to discuss any of these questions with
 others, the R community links in [Overview of R and
@@ -15,7 +15,7 @@ connect.
 ## After Module 1, Getting Started {#reflect-module-1}
 
 You've installed R and RStudio, written your first lines of R code, and
-created a `workbook.Rmd` to keep working in.
+created a `workbook.qmd` to keep working in.
 
 -   Why are you learning R, and what did you hope to get out of this
     course? Has anything surprised you so far?
@@ -23,7 +23,7 @@ created a `workbook.Rmd` to keep working in.
     Excel, SPSS, Python)? What felt familiar about R so far, and what
     felt different?
 -   At this point, how comfortable do you feel typing code directly into
-    the console versus writing it in `workbook.Rmd`? Is there anything
+    the console versus writing it in `workbook.qmd`? Is there anything
     from this module you want to revisit before moving on?
 
 ## After Module 2, Working with Data {#reflect-module-2}

@@ -22,8 +22,9 @@ source(here::here("R/load-packages.R"))
 -   Create an ordered factor and convert between factors, characters,
     and numbers.
 
-**Before you start.** Complete [R Markdown Basics](rmarkdown-basics.qmd). You
-should have a `workbook.Rmd` file ready to type your code into.
+**Before you start.** Complete [Basic R Syntax and
+Operations](basic-syntax.qmd). Have your `workbook.qmd` file open, ready to
+type your code into.
 
 **Self-paced tip.** This session introduces a small "fruit shop"
 dataset that we'll keep coming back to in later sessions as a data

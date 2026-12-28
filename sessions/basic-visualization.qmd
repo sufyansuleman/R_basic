@@ -269,7 +269,8 @@ This is the final stop for our "fruit shop" data, and a chance to
 practice the whole **import, wrangle and plot** workflow in one go.
 
 **1. Import** the `fruit_data.csv` file you created in the [Importing
-Data](basic-import.qmd) session.
+Data](basic-import.qmd) session. In your workbook, use the path
+`"data/fruit_data.csv"`.
 
 ```{r}
 fruit_data <- read_csv("../data/fruit_data.csv")

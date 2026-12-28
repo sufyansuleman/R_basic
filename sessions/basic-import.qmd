@@ -109,7 +109,15 @@ Important things to know before importing data from a local file
     files
 -   You can check the current working directory using the getwd()
     function
--   You can change the working directory using the setwd() function
+-   In an RStudio project, the working directory is the project folder, so
+    you don't need to set it with `setwd()`
+
+::: callout-note
+The code on this page uses paths that start with `../data/`, because the
+page is stored in a subfolder. Your `workbook.qmd` is at the top of the
+`learning_R` folder, so write `data/` instead, for example
+`"data/fruit_data.csv"`.
+:::
 
 In this example, we'll use the variable name iris. You'll need
 to provide the file path on your computer. By doing this, the data will
@@ -196,7 +204,7 @@ project/
 
 Import it like this.
 
-`data <- read_csv("../../data/data_file.csv")`
+`data <- read_csv("../data/data_file.csv")`
 
 5.  Nested Subdirectories. Here your script is in a nested subdirectory.
 
@@ -211,7 +219,7 @@ project/
 
 Import it like this.
 
-`data <- read_csv("../../../data/data_file.csv")`
+`data <- read_csv("../../data/data_file.csv")`
 
 Have look at the iris data with function `head()`
 

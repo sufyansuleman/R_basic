@@ -18,8 +18,8 @@ book:
   - part: "Sessions"
     chapters:
     - sessions/introduction.qmd
+    - sessions/projects-quarto.qmd
     - sessions/basic-syntax.qmd
-    - sessions/rmarkdown-basics.qmd
     - sessions/vectors.qmd
     - sessions/df-lists.qmd
     - sessions/packages-libraries.qmd

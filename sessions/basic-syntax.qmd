@@ -10,7 +10,7 @@ source(here::here("R/load-packages.R"))
 ::: {.callout-note appearance="default" icon="false"}
 ## Session Overview
 
-**Estimated time.** About 45 minutes
+**Estimated time.** About 60 minutes
 
 **By the end of this session you'll be able to**
 
@@ -21,14 +21,14 @@ source(here::here("R/load-packages.R"))
 -   Apply R's variable naming rules, including why R is case-sensitive.
 -   Create simple vectors with `c()` and identify R's three basic data
     types (numeric, character and logical).
+-   Check the data type of an object with `class()`.
 
-**Before you start.** Complete [Overview of R
-and RStudio](introduction.qmd). Make sure R and RStudio are installed and
-you know how to find the Console pane.
+**Before you start.** Complete [Projects and
+Quarto](projects-quarto.qmd). Open your `learning_R` project and your
+`workbook.qmd` file.
 
-**Self-paced tip.** Work directly in the RStudio Console for this
-session. Type each example yourself rather than copy-pasting. It's
-the fastest way to build muscle memory for R syntax.
+**Self-paced tip.** Type each example yourself instead of copying it. You learn the
+syntax faster, and you get used to finding small typing mistakes.
 :::
 
 ## Arithmetic / Mathematical Operations
@@ -39,10 +39,9 @@ this section, we will explore the primary arithmetic operators available
 in R.
 
 ::: callout-note
-Please note that there is no need to save any part of this course or
-create a new file at this moment. We will initially work in the console,
-and later, we will proceed to create a new R R Script / R Markdown file,
-where we will write and save our code.
+Write the code you want to keep in chunks in your `workbook.qmd`. Use the
+console for quick tests. Code you type in the console is not saved in your
+file.
 :::
 
 ### Operators
@@ -57,12 +56,10 @@ Here are the basic arithmetic operators in R.
 
 ## Using basic operators in R
 
-Let's examine these operators and observe how they function. We will use
-the console to execute the code. The console is the panel at the bottom
-left of your RStudio window. You can type code directly into the console
-and press enter to execute it. The console is a great place to
-experiment with code, but it is not a good place to save your code. We
-will learn how to save our code in a later section.
+Let's examine these operators and observe how they function. We start in the console, the panel at the bottom left of your RStudio
+window. Type the code there and press Enter to run it. The console is good
+for trying things out. When you want to keep something, put it in a chunk in
+your workbook.
 
 ### Addition
 
@@ -408,6 +405,100 @@ log2 <- (5 > 3)         # TRUE, because 5 is greater than 3
 
 ```
 
+### Check the Type with `class()`
+
+The `class()` function tells you the data type of an object. R treats
+numbers and text differently, so this is a good first check when code
+doesn't do what you expect.
+
+```{r}
+class(5.5)
+```
+
+## Exercise 1
+
+Use `class()` to find the data type of `num1`, `char1` and `log1`. You
+created them in the section above.
+
+::: {.callout-tip collapse="true" title="Exercise 1, click to see solution"}
+```{r}
+class(num1)
+class(char1)
+class(log1)
+```
+
+If R says `object not found`, run the chunks that create the objects first.
+:::
+
+## Exercise 2
+
+1.  Create a numeric variable and perform a basic arithmetic operation.
+2.  Create a character variable containing your name.
+3.  Create a logical variable by comparing two numbers.
+4.  Use `class()` to check the type of each one.
+
+::: {.callout-warning title="Variable names to avoid"}
+You have the flexibility to choose any name for your variables. However,
+it is recommended not to use names of functions and
+objects from base R to prevent any potential conflicts or unexpected
+behavior. Here are some examples to consider.
+
+1.  `c`
+2.  `df`
+3.  `mean`
+4.  `sum`
+5.  `data`
+6.  `matrix`
+7.  `vector`
+8.  `list`
+9.  `factor`
+10. `library`
+
+These names are commonly used in R for various purposes, and using them
+as variable names can lead to confusion or errors in your code. It's
+generally a good practice to choose descriptive and unique names for
+your variables to avoid any issues.
+:::
+
+::: {.callout-tip collapse="true" title="Exercise 2, click to see solution"}
+1.  
+
+```{r}
+numeric_variable <- 10
+arithmetic_result <- numeric_variable + 5  # Adding 5 to the numeric_variable
+```
+
+2.  
+
+```{r}
+name_variable <- "Your Name"
+```
+
+3.  
+
+```{r}
+comparison_variable <- (10 > 5)  # Checking if 10 is greater than 5
+```
+
+-   **In this solution**
+
+1.  A numeric variable named `numeric_variable` is created and assigned
+    a value of 10. A basic arithmetic operation (addition) is then
+    performed on this variable.
+2.  A character variable named `name_variable` is created and assigned
+    the value "Your Name".
+3.  A logical variable named `comparison_variable` is created by
+    comparing two numbers using the greater than (`>`) operator.
+
+Check the type of each one.
+
+```{r}
+class(arithmetic_result)
+class(name_variable)
+class(comparison_variable)
+```
+:::
+
 ## Summary & Self-Check
 
 **Main points**
@@ -424,7 +515,8 @@ log2 <- (5 > 3)         # TRUE, because 5 is greater than 3
 -   Variable names start with a letter, can contain letters, numbers,
     `_` and `.`, cannot contain spaces, and are case-sensitive.
 -   R's three basic data types are **numeric** (numbers), **character**
-    (text, in quotes), and **logical** (`TRUE`/`FALSE`).
+    (text, in quotes), and **logical** (`TRUE`/`FALSE`). Check the type with
+    `class()`.
 
 **Check your understanding**
 
@@ -436,5 +528,8 @@ this course? `r mcq(c("=", answer = "<-", "->", "=="))`
 True or false? In R, `my_var` and `My_Var` refer to the same object.
 `r torf(FALSE)`
 
-**What's next.** Continue to [R Markdown Basics](rmarkdown-basics.qmd)
-to start saving your code in a workbook instead of just the console.
+Which function tells you whether an object is numeric, character or
+logical? `r fitb(c("class()", "class"), ignore_case = TRUE)`
+
+**What's next.** Continue to [Vectors and Factors](vectors.qmd), where
+you'll store and work with collections of values.

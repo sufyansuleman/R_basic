@@ -65,10 +65,25 @@ through a session, check here first.
     `install.packages()`, then load each session with `library()`. See
     [R Packages and Libraries](../sessions/packages-libraries.qmd).
 
+**Pipe**
+:   The operator `|>`. It takes the result on its left and gives it to the
+    function on its right. See [Data Wrangling with
+    dplyr](../sessions/data-wrangling.qmd).
+
+**Project**
+:   A folder that RStudio knows about, with an `.Rproj` file inside. R
+    starts in this folder when you open the project. See [Projects and
+    Quarto](../sessions/projects-quarto.qmd).
+
+**Quarto document**
+:   A file (`.qmd`) that holds text, code and results together. Render it
+    to make a web page, PDF or Word file. See [Projects and
+    Quarto](../sessions/projects-quarto.qmd).
+
 **Script**
 :   A plain-text file (`.R`) containing only R code, with no narrative
-    text. Compare with *R Markdown*. See [R Markdown
-    Basics](../sessions/rmarkdown-basics.qmd).
+    text. Compare with *Quarto document*. See [Projects and
+    Quarto](../sessions/projects-quarto.qmd).
 
 **Variable**
 :   The name you give to an object so you can refer to it later, e.g.
@@ -85,6 +100,6 @@ through a session, check here first.
 **Working directory**
 :   The folder on your computer that R treats as its "home base" for
     the current session. Relative file paths (like `"data/file.csv"`)
-    are interpreted relative to this folder. Check it with `getwd()`
-    and set it with `setwd()`. See [R Markdown
-    Basics](../sessions/rmarkdown-basics.qmd).
+    are interpreted relative to this folder. Check it with `getwd()`. In an
+    RStudio *project* it is the project folder. See [Projects and
+    Quarto](../sessions/projects-quarto.qmd).

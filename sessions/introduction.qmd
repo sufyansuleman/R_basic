@@ -102,7 +102,7 @@ easier and more interactive.
 Here's how they work together.
 
 **Writing Code.** In RStudio, you write your R code in an R script or
-R Markdown file (we will learn shortly). This is like having a notepad
+Quarto document (we will learn shortly). This is like having a notepad
 where you write down the instructions you want the R engine to execute.
 
 **Running Code.** Once you've written your code, you can run it within
@@ -111,7 +111,7 @@ execution.
 
 **Viewing Results.** The results of your code are then displayed
 within RStudio, either in the console (we will learn shortly), in plots,
-or within your R Markdown document. **Interactive Features.** RStudio
+or within your Quarto document. **Interactive Features.** RStudio
 provides various interactive features like the ability to inspect data
 objects, view plots, manage your R packages, and even debug your code.
 
@@ -221,7 +221,8 @@ When you open RStudio it looks like this
 -   **RStudio's interface has four main panes**
 
 **Console Pane.** The console is the area where R code is run (we will
-work in console shortly, in Section 2). By default, it is located at the
+work in the console in [Basic R Syntax and
+Operations](basic-syntax.qmd)). By default, it is located at the
 bottom left of the screen, but this can be adjusted in the settings.
 However, we will keep it in its default position for this demonstration.
 
@@ -230,7 +231,7 @@ However, we will keep it in its default position for this demonstration.
 **Script Pane.** Compose and preserve scripts of R code, which will be
 your primary works pace. Here, you can perform various tasks such as
 opening files, writing and executing code, and saving your files,
-including R scripts and R Markdown documents. Additionally, this area
+including R scripts and Quarto documents. Additionally, this area
 provides the ability to inspect your data by opening the objects you
 have created. Normally this located at top left of the interface. We
 will also learn how to open new files write code and save them.
@@ -328,5 +329,5 @@ The pane where you can type R code directly and see results immediately
 is called the `r fitb(c("console", "Console"), ignore_case = TRUE)`
 pane.
 
-**What's next.** Head to [Basic R Syntax and
-Operations](basic-syntax.qmd) to write your first lines of R code.
+**What's next.** Head to [Projects and Quarto](projects-quarto.qmd) to set
+up a folder and a workbook for the course.
