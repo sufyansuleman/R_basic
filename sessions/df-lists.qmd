@@ -1,10 +1,4 @@
----
-execute: 
-  warning: false
----
-
 # Data Frames and Lists {#sec-df-lists}
-
 
 ```{r setup}
 #| include: false
@@ -20,424 +14,286 @@ source(here::here("R/load-packages.R"))
 
 **By the end of this session you'll be able to**
 
--   Explain what a data frame is, in terms of rows (observations) and
-    columns (variables).
--   Create, access, modify, and subset a data frame.
--   Explain the difference between `$`/`[[ ]]` (extract one element) and
-    `[ ]` (extract a subset).
--   Create a list, including a nested list, and access elements by
-    position or by name.
+-   Explain what the rows and columns of a data frame stand for.
+-   Create a data frame and look at its structure.
+-   Pick, add and remove columns, and keep the rows you need.
+-   Recognise a list and take values out of it.
 
 **Before you start.** Complete [Vectors and Factors](vectors.qmd). You should
-be comfortable creating vectors with `c()` and indexing them with
-`[ ]`.
+be able to make a vector with `c()` and pick values with `[ ]`.
 
-**Self-paced tip.** This session turns the `fruits` and `counts` vectors
-from the previous session into a proper data frame. It is the same "fruit
-shop" data, just organised differently.
+**Self-paced tip.** Data frames are what you will work with most in your
+research, so spend most of your time there. The part about lists is short.
 :::
 
-## Introduction to Data Frames
+## What Is a Data Frame?
 
-Data frames are one of the most important data structures in R, especially for data analysis and statistical modeling. They are used to store tabular data, which is data that's organized in rows and columns, much like a spreadsheet or a database table. Each `column` in a data frame represents a unique `variable`, and each `row `represents an unique  `observation`.
+A data frame is a table, like a sheet in Excel. It follows three rules.
 
-### Why Do We Need Data Frames?
+-   Each **row** is one observation, for example one well, one patient or one
+    plant.
+-   Each **column** is one variable, for example treatment or viability.
+-   All values in a column have the same type.
 
-1. **Organized Storage.** Data frames allow for the organized storage of data where you can have different types of variables (e.g., numeric, character, logical) all in one place.
-2. **Easy Manipulation.** They provide a structured way to manipulate data, making it easier to perform operations on groups of data.
-3. **Compatibility.** Many R functions and packages are designed to work with data frames, making them a standard for working with data in R.
+Data in this shape is called **tidy**, and most R functions expect it.
 
-### How Does R Handle Data Frames?
+## Create a Data Frame
 
-- **Column-Based Structure.** R stores data frames in a column-based structure, which makes it efficient to access and manipulate entire columns of data.
-- **Different Data Types.** Unlike matrices, data frames can have columns of different data types.
-- **Named Columns and Rows.** The columns and rows in a data frame can have names, which is useful for data indexing and retrieval.
+In the last session you had three vectors from the cell experiment. Put them
+together with `data.frame()`.
 
-The diagram below shows the basic shape of a data frame. Each **column**
-is a variable (and can be a different type), and each **row** is one
-observation.
-
-```{mermaid}
-flowchart TD
-    DF["Data frame"] --> C1["Column: Name<br/>(character)"]
-    DF --> C2["Column: Color<br/>(character)"]
-    DF --> C3["Column: Price_Per_Pound<br/>(numeric)"]
-    DF --> R["Each row = one observation<br/>(e.g. one fruit)"]
-```
-
-## Example of a dataframe
-
-In the previous session you created `fruits` and `counts` vectors and
-combined them into a `fruit_data` data frame for plotting. Here's
-another `fruits` data frame for our fruit shop, this time with extra
-columns describing each fruit's color, price, and origin.
-```{r echo=FALSE}
-# Example data frame
-fruits <- data.frame(
-  Name = c("Apple", "Banana", "Cherry", "Dragon fruit", "Mango"),
-  Color = c("Red", "Yellow", "Red", "Pink-red", "Yellow"),
-  Price_Per_Pound = c(1.2, 0.5, 2.5, 2, 3),
-  origin=c("USA", "S Africa", "Japan", "India", "Pakistan")
+```{r}
+cells <- data.frame(
+  well = c("A1", "A2", "A3", "B1", "B2", "B3", "C1", "C2", "C3"),
+  treatment = rep(c("Control", "Low", "High"), each = 3),
+  viability = c(96, 94, 97, 85, 88, 82, 61, 55, 64)
 )
 
-# Printing the data frame
-print(fruits)
-
+cells
 ```
-A dataframe of [5 rows × 4 columns]
 
+Before you do anything else with a data frame, look at its structure.
 
-## Working with Data Frames
-
-Working with data frames in R is straightforward. You can do the following.
-
-- **Create** a data frame using the `data.frame()` function.
-
-- **Access** columns using the `$` operator or by indexing with `[]`.
-
-- **Modify** data frames by adding or removing columns or rows.
-
-- **Subset** data frames based on conditions.
-
-
-**Create**
 ```{r}
-students <- data.frame(
-  Name = c("Alice", "Bob", "Charlie"),
-  Age = c(24, 27, 22),
-  Major = c("Biology", "Math", "Physics"),
-  GPA = c(3.8, 3.2, 3.9)
-)
-
-students
+str(cells)
 ```
 
-**Access**
+`str()` shows 9 observations (rows) of 3 variables (columns), and the type of
+each one. `chr` is text and `num` is numbers.
+
+## Pick Columns and Rows
+
+Use `$` to take out one column. You get a vector, so everything from the last
+session works.
+
 ```{r}
-students$Name # access the Names of the students
+cells$viability
+mean(cells$viability)
 ```
 
-:::{.callout-tip}
-When you press the dollar sign ($) while coding in R, a helpful autocomplete feature pops up. This tool suggests column names for you to choose from, which can be particularly useful when dealing with columns that have long names, reducing the risk of typos that could cause errors. To take advantage of this, simply scroll through the suggestions, select the desired column name, and then press Ctrl + Enter to execute the code. It's a convenient shortcut that can save time and avoid mistakes.
+::: callout-tip
+Type `cells$` in RStudio and a list of the columns appears. Press `Tab` to
+choose one. This saves you from spelling mistakes.
 :::
 
-Can you access the information from all other columns one by one ??
-
-**Modify**
-The dollar sign ($) in R is used to access a column within a data frame. If you refer to a column name that doesn't exist, R will create a new column with that name and assign values to it, as demonstrated below.
-```{r}
-# Adding a new column
-
-students$Graduation_Year <- c(2022, 2023, 2022)
-students
-```
+With square brackets you give the row first and then the column, with a comma
+between them. Leave one empty to get all of it.
 
 ```{r}
-# Removing a column, setting it to NULL will remove the column
-students$Age <- NULL
-students
+cells[1, 3]                       # row 1, column 3
+cells[1:2, ]                      # rows 1 and 2, all columns
+cells[, c("well", "viability")]   # all rows, two columns
 ```
 
-**Subset**
+## Add and Remove Columns
 
-The `==` Operator
-The equality operator == checks if the value on its left is equal to the value on its right and returns a logical/boolean value (TRUE if the values are equal, FALSE otherwise).
-It's important to note that == is for comparison, while = is often used for assignment (though in R, <- is the conventional assignment operator).
+Give a new column a name after `$` and assign values to it.
+
 ```{r}
-# Filtering rows based on condition
-biology_students <- subset(students, Major == "Biology")
-biology_students
+cells$proportion <- cells$viability / 100
+head(cells, 3)
 ```
+
+Assign `NULL` to remove a column.
+
+```{r}
+cells$proportion <- NULL
+names(cells)
+```
+
+Replacing a column works in the same way. Here we turn `treatment` into a
+factor with the control first.
+
+```{r}
+cells$treatment <- factor(cells$treatment,
+                          levels = c("Control", "Low", "High"))
+levels(cells$treatment)
+```
+
+## Keep Some of the Rows
+
+`subset()` keeps the rows where a condition is `TRUE`.
+
+```{r}
+high_dose <- subset(cells, treatment == "High")
+high_dose
+
+mean(high_dose$viability)
+```
+
+Note the two equal signs. `==` asks if two things are equal. In [Data
+Wrangling with dplyr](data-wrangling.qmd) you will learn an easier way to do
+this for all groups at once.
 
 ::: {.callout-warning title="Common Mistakes"}
--   **`$` vs `[[ ]]`.** `students$Name` and `students[["Name"]]` both
-    extract the `Name` column. `$` is shorthand for `[[ ]]` with a
-    column name. Single brackets `[ ]`, e.g. `students["Name"]`, return
-    a data frame (still wrapped in columns) rather than the column's
-    values directly.
--   **`df$col <- NULL` permanently deletes the column.** As soon as you
-    run it, that column is gone from `students`, and there's no undo
-    short of re-creating the data frame. Double-check the column name
-    before running it.
--   **`=` vs `==` in `subset()`.** `subset(students, Major == "Biology")`
-    uses `==` to *compare*. Writing `Major = "Biology"` (a single `=`)
-    would try to *assign* instead, which is not what `subset()` expects
-    here.
+-   **`=` and `==`.** Use `==` to compare. `subset(cells, treatment = "High")`
+    doesn't filter anything. You get a warning and all the rows.
+-   **Forgetting the comma.** `cells[1, ]` is the first row. `cells[1]` is the
+    first column.
+-   **Columns of different length.** `data.frame()` gives an error if the
+    vectors don't have the same length. Use `NA` for a missing value.
+-   **Meaning stored as color.** Marking bad samples with a color in Excel
+    doesn't reach R. Add a column such as `excluded` instead.
 :::
 
 ## Exercise 5
 
-Countries Analysis
+Five people took part in a health study. The numbers are made up.
 
-**Objective**
-Gain hands-on experience with creating, modifying, and querying data frames in R.
+| id | sex | age | weight_kg | height_m |
+|---|---|---:|---:|---:|
+| P01 | female | 34 | 62 | 1.68 |
+| P02 | male | 51 | 95 | 1.80 |
+| P03 | female | 47 | 88 | 1.65 |
+| P04 | male | 29 | 74 | 1.83 |
+| P05 | female | 62 | 70 | 1.60 |
 
-**Background**
-Data frames are one of the most commonly used data structures in R. They are used to store tabular data and are similar to matrices but can contain different types of data.
+1.  Create a data frame called `patients`.
+2.  Check the structure. How many observations and variables are there?
+3.  Add a column `bmi`. BMI is the weight in kg divided by the height in m
+    squared.
+4.  Make a new data frame with the people who have a BMI above 25.
+5.  Sort `patients` by BMI, with the highest first. Search the help for
+    `order`.
+6.  Remove the `age` column.
 
-**Tasks**
+::: {.callout-tip collapse="true" title="Exercise 5, click to see solution"}
+```{r}
+# 1
+patients <- data.frame(
+  id = c("P01", "P02", "P03", "P04", "P05"),
+  sex = c("female", "male", "female", "male", "female"),
+  age = c(34, 51, 47, 29, 62),
+  weight_kg = c(62, 95, 88, 74, 70),
+  height_m = c(1.68, 1.80, 1.65, 1.83, 1.60)
+)
 
-1. **Create a Data Frame**
+# 2
+str(patients)
 
-- Create a data frame named `countries_df` with the columns `Country`, `Continent`, `Population`, and `UN_Member`, using the following information.
-- Countries= Brazil, Sweden, India, Canada, Nigeria
-- Continent = South America, Europe, Asia, North America, Africa
-- Population_in_M = 212.6, 10.3, 1380, 37.7, 206
-- UN_Member = TRUE, TRUE, TRUE, TRUE, TRUE
+# 3
+patients$bmi <- patients$weight_kg / patients$height_m^2
+patients
 
-2. **Add New Information**
-   - Add a new column to `countries_df` named `GDP_Per_Capita` (in USD).
-   - Populate this column with fictional or real GDP per capita figures for each country.
+# 4
+high_bmi <- subset(patients, bmi > 25)
+high_bmi
 
-3. **Data Cleanup**
-   - Suppose you no longer need the `UN_Member` column. Remove this column from `countries_df`.
+# 5
+patients[order(patients$bmi, decreasing = TRUE), ]
 
-4. **Analysis & Filtering**
-   - Create a new data frame named `high_gdp_df` that only includes countries with a GDP per capita greater than $20,000.
+# 6
+patients$age <- NULL
+names(patients)
+```
 
-5. **Sorting**
-   - Sort `high_gdp_df` in descending order based on the `GDP_Per_Capita` column.
+There are 5 observations of 5 variables. Three people have a BMI above 25.
+:::
 
+::: callout-important
+Use study IDs in your data, never names or national ID numbers. The file that
+links IDs to people should be stored in another place, following the rules at
+your institution.
+:::
 
-**Questions for Further Analysis**
+## Lists
 
-1. Which continent is represented most among the countries with a high GDP per capita?
-2. Is there a correlation between the population of a country and its GDP per capita in your dataset? Hypothesize why this might be the case.
-
-
-:::{.callout-tip collapse="true" title="Exercise 5, click to see solution"}
+A list can hold things of different types and sizes, such as a number, a
+vector and a whole data frame.
 
 ```{r}
-countries_df <- data.frame(
-  Country = c('Brazil', 'Sweden', 'India', 'Canada', 'Nigeria'),
-  Continent = c('South America', 'Europe', 'Asia', 'North America', 'Africa'),
-  Population = c(212.6, 10.3, 1380, 37.7, 206),
-  UN_Member = c(TRUE, TRUE, TRUE, TRUE, TRUE)
+experiment <- list(
+  name = "Drug test 1",
+  hours = 24,
+  data = cells
 )
 ```
 
+Take things out by name with `$`, or by position with double square brackets.
 
 ```{r}
-# Here, I am using example GDP per capita figures
-countries_df$GDP_Per_Capita <- c(57395, 8920, 46212, 59819, 3036)
+experiment$name
+experiment[[2]]
+head(experiment$data, 2)
 ```
 
+You will rarely make lists yourself as a beginner. You will meet them often,
+because many functions return their results as a list. A statistical test is
+one example.
 
 ```{r}
-countries_df <- subset(countries_df, select = -UN_Member)
+control <- subset(cells, treatment == "Control")
+high <- subset(cells, treatment == "High")
+
+result <- t.test(control$viability, high$viability)
+names(result)
 ```
+
+`names()` shows what is inside. You can take out just the part you need, such
+as the mean of each group or the 95% confidence interval for the difference.
 
 ```{r}
-high_gdp_df <- subset(countries_df, GDP_Per_Capita > 20000)
+result$estimate
+result$conf.int
 ```
 
-```{r}
-high_gdp_df <- high_gdp_df[order(-high_gdp_df$GDP_Per_Capita),]
-```
-:::
-
-## Working with Lists
-
-A list in R is a data structure that allows you to create a collection of elements under a single variable. These elements can be of any type, including numbers, strings, vectors, and even other lists. This flexibility makes lists particularly useful for organizing and managing complex data sets.
-
-
-Before we start creating lists lets first understand what are lists.
-
-Imagine you have a backpack where you can put all sorts of things, like a water bottle, some books, a sandwich, and even another smaller bag with your gym clothes. In R, a list is like that backpack. You can put different things in it, like numbers, words, or even other backpacks (lists). And just like you can take things out of your backpack one at a time, you can do the same with a list in R.
-
-### Why Do We Need Lists?
-
-**Mix and Match.** You can have different types of things in a list. So if you're collecting different kinds of information, you can keep them all in one place.
-
-**Keep Things Organized.** Sometimes, you have stuff that belongs together, like a pair of socks. Lists let you keep things that belong together, close together.
-
-**They're Flexible.** You might have just a few things to carry one day, and a lot the next day. Lists can grow with you and can hold just a few things or lots of things, and it's easy to add or take away.
-
-**They Remember.** In a list, each spot has a name, like a pocket in your backpack. You can find what you need by remembering the pocket's name, so you don't have to dig through everything.
-
-Let's say you're going on a treasure hunt, and you have a map, a compass, some snacks, and a camera to take pictures of the treasure. You put all these in your backpack. In R, you would put all these into a list, and when you want to use your camera, you just say "Hey list, give me the camera!" and you're ready to snap photos.
-
-### Creating Lists
-
-To create a list, you can use the list() function. Here's an example.
-
-
-Notice that in the list we can add different types of data for example in the above example we added characters, numeric and logical data
-
-```{r}
-my_list <- list(name = "Statistics", sections = 1:10, medium = "online", data = TRUE)
-```
-
-:::{.callout-note}
-Notice that the list is versatile, allowing the inclusion of various data types; for instance, in the above example, characters, numbers, and logical or Boolean values have been incorporated.
-:::
-
-### Accessing List Elements
-
-- You can access the elements of a list using double square brackets [[ ]] for a single element or the $ operator to access elements by name.
-
-```{r}
-my_list[[1]]
-my_list[[2]]
-my_list[[3]]
-```
-
-- Access elements by name
-
-```{r}
-my_list$name
-my_list$sections
-my_list$data
-```
-
-
-### Modifying Lists
-
-Lists can be modified after creation. You can change elements, add new ones, or remove existing ones.
-
-**Change the first element**
-```{r}
-my_list[[1]] <- "Learning R for beginners"
-
-```
-
-**Add a new element**
-```{r}
-my_list$new_element <- " Basic Statistics"
-```
-
-**Remove an element**
-```{r}
-my_list$data <- NULL
-```
-
-### Nested Lists
-Lists can contain other lists. This allows for the creation of complex structures known as nested lists.
-
-Going back to the backpack analogy, a nested list is like a backpack
-with a smaller bag inside it, which itself has its own pockets.
-
-```{mermaid}
-flowchart TD
-    L["my_nested_list"] --> A["course<br/>(a list)"]
-    L --> B["participants<br/>(a list)"]
-    A --> A1["name"]
-    A --> A2["sections"]
-    A --> A3["medium"]
-    B --> B1["names"]
-    B --> B2["count"]
-```
-
-**Create a nested list**
-
-```{r}
-
-my_nested_list <- list(
-  course = my_list,
-  participants = list(names = c("Asieh", "Alice", "Bob", "Bil", "Fie", "Ria", "Mia"), count = 4)
-)
-
-
-my_nested_list
-
-```
-Lists are an incredibly versatile and important data structure in R. They can store collections of objects of various types and sizes, making them indispensable for handling complex data sets.
+A list can also hold another list. Put one `$` after the other to go deeper,
+as in `experiment$data$viability`.
 
 ## Exercise 6
 
-1. Create a list containing a numeric vector, a character vector, and a logical.
-2. Access and modify the second element of the list.
-3. Add a new boolean element to the list.
-4. Create a nested list 
-5. Access one of the inner list's elements 
+1.  Create a list called `sample_info` with a sample name, a vector of three
+    pH measurements and a logical value that says if the sample passed quality
+    control.
+2.  Take out the pH values and calculate the mean.
+3.  Add the name of the person who took the sample.
+4.  Use `names()` to see everything in the list.
 
-:::{.callout-tip collapse="true" title="Exercise 6, click to see solution"}
-
-Step 1. Create a List
-
+::: {.callout-tip collapse="true" title="Exercise 6, click to see solution"}
 ```{r}
-# Create a list with a numeric vector, a character vector, and a logical vector
-my_list <- list(
-  numeric_vector = c(1, 2, 3, 4, 5),
-  character_vector = c("apple", "banana", "cherry"),
-  logical_vector = c(TRUE, FALSE, TRUE)
+# 1
+sample_info <- list(
+  sample = "Soil_01",
+  ph = c(6.8, 7.1, 6.9),
+  passed = TRUE
 )
 
+# 2
+mean(sample_info$ph)
+
+# 3
+sample_info$collected_by <- "Maria"
+
+# 4
+names(sample_info)
 ```
-
-
-Step 2. Access and Modify the Second Element of the List
-```{r}
-# Modify the second element of the list
-my_list$character_vector <- c("grape", "watermelon", "kiwi")
-
-```
-
-
-Step 3. Add a New Boolean Element to the List
-To add a new boolean element (TRUE or FALSE), you can simply assign it to a new element in the list.
-```{r}
-# Add a new boolean element to the list
-my_list$new_boolean <- TRUE
-```
-
-Step 4. Create a Nested List and Access an Element
-A nested list is a list within a list. Here's how you can create one and then access an element from the inner list.
-```{r}
-# Create a nested list
-my_list$nested_list <- list(
-  inner_numeric = c(10, 20, 30),
-  inner_character = c("red", "green", "blue")
-)
-```
-
-Step 5. Access inner elements
-```{r}
-# Access the first element of the inner numeric vector of the nested list
-inner_element <- my_list$nested_list$inner_numeric[1]
-
-```
-
-Print it to see the changes
-```{r}
-# Print the entire list to see the changes
-print(my_list)
-
-# Print the accessed inner element
-print(inner_element)
-```
-
 :::
 
 ## Summary & Self-Check
 
 **Main points**
 
--   A **data frame** stores tabular data. Each **column** is a variable
-    (its own type), and each **row** is one observation.
--   `$` and `[[ ]]` extract a single column's values, while `[ ]` (e.g.
-    `students["Name"]`) keeps the result as a data frame.
--   Add a column with `df$new_col <- ...` and remove one with
-    `df$col <- NULL` (this cannot be undone).
--   `subset(df, condition)` filters rows. Remember `==` for
-    comparison, not `=`.
--   A **list** (created with `list()`) can hold elements of different
-    types and sizes, including other lists (a *nested list*). Access
-    elements with `[[ ]]` (by position) or `$` (by name).
+-   In a data frame each row is one observation and each column is one
+    variable.
+-   Use `str()` to check the structure before you start.
+-   `$` takes out one column. `[row, column]` picks rows and columns.
+-   `df$new <- ...` adds a column, and `df$old <- NULL` removes one.
+-   `subset()` keeps the rows that meet a condition. Use `==` to compare.
+-   A list holds things of different types. Many functions return one.
 
 **Check your understanding**
 
-Which operator extracts a single column from a data frame as a vector of values, `students$Name` or `students["Name"]`?
-`r mcq(c(answer = "students$Name", "students[\"Name\"]"))`
+In a tidy data frame, what is one row?
+`r mcq(c("One variable", answer = "One observation", "One treatment group", "One file"))`
 
-If `students$Age <- NULL` has been run, what happens to the `Age`
-column? `r mcq(c("It is hidden but can be restored", answer = "It is permanently removed from students", "It is set to NA for every row", "Nothing changes until you save the file"))`
+Which code takes out the viability column as a vector?
+`r mcq(c(answer = "cells$viability", "cells[viability]", "cells(viability)", "viability$cells"))`
 
-After running
-`biology_students <- subset(students, Major == "Biology")`, what type
-of object is `biology_students`? `r fitb(c("data frame", "data.frame", "dataframe"), ignore_case = TRUE)`
+Which code gives the first row of `cells`?
+`r mcq(c("cells[1]", answer = "cells[1, ]", "cells[, 1]", "cells$1"))`
+
+True or false? A list can hold a data frame. `r torf(TRUE)`
 
 **What's next.** Continue to [Packages and Getting
 Help](packages-libraries.qmd), where you'll install extra tools for working
 with data and learn how to look things up.
-

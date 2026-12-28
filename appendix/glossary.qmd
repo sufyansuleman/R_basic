@@ -39,8 +39,8 @@ through a session, check here first.
 
 **Level**
 :   One of the distinct categories that a *factor* can take. For
-    example, a factor for "fruit type" might have the levels "Apple",
-    "Banana", and "Cherry". See [Vectors and
+    example, a factor for treatment might have the levels "Control",
+    "Low" and "High". See [Vectors and
     Factors](../sessions/vectors.qmd).
 
 **Library**

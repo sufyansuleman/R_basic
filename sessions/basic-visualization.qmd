@@ -5,334 +5,329 @@
 #| eval: true
 source(here::here("R/functions.R"))
 source(here::here("R/load-packages.R"))
+knitr::opts_knit$set(root.dir = here::here())
 ```
 
 ::: {.callout-note appearance="default" icon="false"}
 ## Session Overview
 
-**Estimated time.** About 45 minutes
+**Estimated time.** About 60 minutes
 
 **By the end of this session you'll be able to**
 
--   Explain the three building blocks of a `ggplot2` plot, which are data,
-    aesthetics (`aes`), and geometries (`geom_`).
--   Create scatter plots, line plots, bar plots, histograms, and
-    boxplots with `ggplot2`.
--   Customize a plot with titles, axis labels, colors, and fill.
--   Combine importing, wrangling, and plotting a dataset from start to
-    finish.
+-   Build a plot with `ggplot2` from data, aesthetics and geoms.
+-   Choose a plot that fits your data and your question.
+-   Add labels, colors and panels.
+-   Save a plot as a file.
 
-**Before you start.** Complete [Data Wrangling](data-wrangling.qmd). Make sure
-`ggplot2` and `dplyr` are installed. Load them with `library(ggplot2)`
-and `library(dplyr)`.
+**Before you start.** Complete [Data Wrangling with
+dplyr](data-wrangling.qmd). You need the `data/cells.csv` file from [Basic
+Data Import](basic-import.qmd).
 
-**Self-paced tip.** Don't just read the code. Run each plot yourself
-and try tweaking one argument (a color, a column name, a label) to see
-what changes.
+**Self-paced tip.** Change one thing in each plot and run it again. This is
+the fastest way to see what each part does.
 :::
 
-In this section, we focus on the fundamentals of data visualization in R using `ggplot2`. Plots help you see patterns in your data and show them to others.
-
-## Introduction to ggplot2
-
-### What is ggplot2?
-
-ggplot2 is one of the most widely used packages for data visualization in R. Part of the tidyverse collection of packages, ggplot2 is based on the Grammar of Graphics, a framework for creating graphics in a structured way. With ggplot2, you can create a wide range of static and interactive plots, from simple scatter plots to complex multi-layered graphics.
-
-### Main Features of ggplot2
-1- Layered Approach. ggplot2 uses a layering system, allowing you to add elements to a plot incrementally. Each layer can consist of data points, statistical summaries, axes, legends, and more.
-2- Aesthetic Mappings. You can map variables in your data to visual properties (aesthetics) like color, size, and shape.
-3- Extensible. ggplot2 can be easily extended with numerous add-on packages, making it adaptable to a wide range of visualization needs.
-4- Theme System. Customize the appearance of your plots with adjustable themes.
-
-:::{.callout-note}
-Before using ggplot2, it must be installed and loaded into your R environment. To install ggplot2, use the command `install.packages("ggplot2")`. To load ggplot2, use the command `library(ggplot2)`.
-:::
-
-## Creating Simple Plots
-
-### Understanding the Basic Plot Structure in `ggplot2`
-
-In this section, we go through the basics of making a plot with `ggplot2`.
-
-**The Three Parts of a `ggplot2` Plot**
-
-1. **Data.** The foundation of every `ggplot2` plot is your data. Your dataset provides the variables to be visualized.
-
-2. **Aesthetics (`aes`).** Aesthetics are the visual properties that represent your data, such as color, size, and shape. 
-
-3. **Geometries (`geom_`).** These are the types of plots you can create, like scatter plots, bar charts, etc. Each `geom_` function in `ggplot2` is a different way to visually represent your data.
-
-### Making a Scatter Plot
-
-**Data Preparation**
-
-Consider a dataset `df` with two numeric variables, `x` and `y`, representing coordinates on a graph.
+Load the packages and the penguin data.
 
 ```{r}
-# Create a dataframe with two numeric variables
-df <- data.frame(x = c(1, 2, 3, 4, 5),
-                 y = c(1, 2, 3, 4, 5))
+#| message: false
+library(readr)
+library(dplyr)
+library(ggplot2)
 
+url <- "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv"
+penguins <- read_csv(url, show_col_types = FALSE)
 ```
 
+## The Parts of a Plot
 
-**Plot Creation**
+Every `ggplot2` plot has three parts.
 
-To create a scatter plot, we use `geom_point()`, which plots points for each data pair in `df`.
+1.  **Data.** The data frame you want to plot.
+2.  **Aesthetics**, written `aes()`. They say which column goes where, for
+    example on the x axis, the y axis or as a color.
+3.  **Geoms**, written `geom_...()`. They say what to draw, such as points,
+    lines or boxes.
+
+You build a plot in layers and join them with `+`. Start with the data and the
+aesthetics.
 
 ```{r}
-# Create a scatter plot
-ggplot(df, aes(x = x, y = y)) +
+#| fig-alt: "An empty plot with flipper length on the x axis and body mass on the y axis"
+ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g))
+```
+
+You get the axes but no data, because you haven't said what to draw. Add
+points.
+
+```{r}
+#| fig-alt: "Scatter plot of flipper length and body mass in penguins. Penguins with longer flippers are heavier"
+ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +
   geom_point()
 ```
 
+Penguins with longer flippers are heavier. R also gives a warning that 2 rows
+were removed. These are the two penguins that were not measured.
 
-**Customizing Your Plot**
+## Add Color and Labels
 
-***Adding Titles and Labels**
-
-Adding a title and axis labels helps in providing context and making the plot informative.
+To give each species its own color, put `color = species` inside `aes()`. We
+also use a different shape for each species, so readers who don't see colors
+well can tell them apart. `labs()` changes the labels.
 
 ```{r}
-ggplot(df, aes(x = x, y = y)) +
+#| warning: false
+#| fig-alt: "Scatter plot of flipper length and body mass with one color and shape for each species. Gentoo penguins are the largest"
+ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g,
+                     color = species, shape = species)) +
   geom_point() +
-  labs(title = "My Scatter Plot",
-       x = "X Axis",
-       y = "Y Axis")
+  scale_color_brewer(palette = "Dark2") +
+  labs(title = "Larger penguins have longer flippers",
+       x = "Flipper length (mm)",
+       y = "Body mass (g)",
+       color = "Species",
+       shape = "Species") +
+  theme_minimal()
 ```
 
+-   `scale_color_brewer(palette = "Dark2")` picks a set of colors that most
+    people can tell apart.
+-   `theme_minimal()` gives a white background.
+-   Always write the unit on the axis.
 
-**Color and Size Customizations**
+::: callout-important
+Put a color inside `aes()` when it depends on the data, as in
+`aes(color = species)`. Put it outside when all the points should look the
+same, as in `geom_point(color = "darkblue")`.
+:::
 
-Modifying the color and size of points can highlight specific aspects of the data.
+## Choose the Right Plot
 
-```{r}
-ggplot(df, aes(x = x, y = y)) +
-  geom_point(color = "red", size = 3)
+| You want to show | Plot | Geom |
+|---|---|---|
+| How two measurements are related | Scatter plot | `geom_point()` |
+| How one measurement is spread out | Histogram | `geom_histogram()` |
+| A measurement in different groups | Boxplot with points | `geom_boxplot()`, `geom_jitter()` |
+| A change over time | Line plot | `geom_line()` |
+| How many there are in each group | Bar plot | `geom_bar()` |
 
-```
-## Examples of Plots types with iris dataset
-
-
-### Scatter Plot
-
-A scatter plot is ideal for visualizing the relationship between two continuous variables. For the `iris` dataset, we can plot sepal length against sepal width.
-
-```{r}
-ggplot(iris, aes(x = Sepal.Length, y = Sepal.Width)) +
-  geom_point() +
-  ggtitle("Scatter Plot of Sepal Dimensions") +
-  xlab("Sepal Length") +
-  ylab("Sepal Width")
-```
-
-
-### Line Plot
-
-Line plots are great for showing trends over a variable, usually time. However, as the `iris` dataset doesn't contain a time variable, we can use it to show how sepal length varies with sepal width for different species, using species as a grouping variable.
-
-```{r}
-ggplot(iris, aes(x = Sepal.Length, y = Sepal.Width, color = Species)) +
-  geom_line() +
-  ggtitle("Line Plot of Sepal Dimensions") +
-  xlab("Sepal Length") +
-  ylab("Sepal Width")
-```
-
-
-### Bar Plot
-
-Bar plots are used for categorical data. We can use it to show the count of iris for each species in the `iris` dataset.
-
-```{r}
-ggplot(iris, aes(x = Species)) +
-  geom_bar(fill = "green", color = "black") +
-  ggtitle("Bar Plot of Species") +
-  xlab("Species") +
-  ylab("Count")
-```
-
+You have already made a scatter plot. Here are the others.
 
 ### Histogram
 
-Histograms are used to visualize the distribution of a single continuous variable. Let's create a histogram for sepal length.
+A histogram shows how the values are spread out. Each bar counts the penguins
+within a range, and `binwidth` sets how wide the range is.
 
 ```{r}
-ggplot(iris, aes(x = Sepal.Length)) +
-  geom_histogram(fill = "blue", color = "black") +
-  ggtitle("Histogram of Sepal Length") +
-  xlab("Sepal Length") +
-  ylab("Count")
+#| warning: false
+#| fig-alt: "Histogram of body mass. Most penguins weigh between 3000 and 5000 grams"
+ggplot(penguins, aes(x = body_mass_g)) +
+  geom_histogram(binwidth = 250, fill = "#1b9e77", color = "white") +
+  labs(x = "Body mass (g)", y = "Number of penguins") +
+  theme_minimal()
 ```
 
+Try a few values for `binwidth`. If it is too large it hides patterns, and if
+it is too small it shows a lot of noise.
 
-### Boxplot
+### Boxplot with Points
 
-Boxplots are useful for showing the distribution of a continuous variable and detecting outliers. We can create a boxplot for sepal width across the different species.
+A boxplot compares groups. The line in the box is the median, and the box
+holds the middle half of the values. Points far away from the box are drawn on
+their own.
+
+A box can hide how many samples you have, so add the points on top.
+`geom_jitter()` spreads them out a little so they don't cover each other.
 
 ```{r}
-ggplot(iris, aes(x = Species, y = Sepal.Width)) +
-  geom_boxplot(fill = "orange", color = "black") +
-  ggtitle("Boxplot of Sepal Width") +
-  xlab("Species") +
-  ylab("Sepal Width")
-
+#| warning: false
+#| fig-alt: "Boxplot of body mass for three penguin species with a point for each penguin. Gentoo penguins are heavier than the other two"
+ggplot(penguins, aes(x = species, y = body_mass_g)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(width = 0.15, height = 0, alpha = 0.4) +
+  labs(x = "Species", y = "Body mass (g)") +
+  theme_minimal()
 ```
 
+`outlier.shape = NA` stops the boxplot from drawing the same points twice.
+`alpha` makes the points see-through. `height = 0` makes sure that the points
+only move sideways, so the values stay correct.
 
-These examples illustrate the basic types of plots you can create using `ggplot2` and the `iris` dataset. Each type of plot has a different purpose, so choose the one that fits your data and what you want to show.
+### Line Plot
+
+Use lines when the values follow each other, most often over time.
+`ChickWeight` comes with R and holds the weight of 50 chicks on four diets,
+measured until day 21. `group = Chick` draws one line for each chick.
+
+```{r}
+#| fig-alt: "Line plot of the weight of 50 chicks over 21 days, with one line for each chick and one panel for each diet"
+ggplot(ChickWeight, aes(x = Time, y = weight, group = Chick)) +
+  geom_line(alpha = 0.6) +
+  facet_wrap(~Diet, labeller = label_both) +
+  labs(x = "Days since birth", y = "Weight (g)") +
+  theme_minimal()
+```
+
+`facet_wrap()` makes one panel for each group. This is often clearer than many
+colors in one plot. Some lines stop early, because not all the chicks were
+followed to day 21.
+
+### Bar Plot
+
+A bar plot is good for counts. `geom_bar()` counts the rows for you.
+
+```{r}
+#| fig-alt: "Bar plot of the number of penguins of each species on each island"
+ggplot(penguins, aes(x = island, fill = species)) +
+  geom_bar() +
+  scale_fill_brewer(palette = "Dark2") +
+  labs(x = "Island", y = "Number of penguins", fill = "Species") +
+  theme_minimal()
+```
+
+Bars and boxes are colored with `fill`. Points and lines use `color`.
+
+::: callout-note
+Many papers show the mean of each group as a bar. This hides the data, because
+very different samples can have the same mean. Show the points if you can.
+:::
+
+## Save a Plot
+
+`ggsave()` saves the last plot you made. The end of the file name decides the
+file type.
+
+```{r}
+#| eval: false
+ggsave("penguins.png", width = 6, height = 4, dpi = 300)
+ggsave("penguins.pdf", width = 6, height = 4)
+```
+
+The width and height are in inches. Use PNG with `dpi = 300` for slides and
+Word. PDF stays sharp at any size, and many journals ask for it.
+
+::: {.callout-warning title="Common Mistakes"}
+-   **`+` at the start of a line.** The `+` goes at the end of a line, so R
+    knows that more is coming.
+-   **`|>` instead of `+`.** Use `|>` between data steps and `+` between plot
+    layers.
+-   **`aes(color = "blue")`.** The points don't turn blue. Write
+    `geom_point(color = "blue")`, outside `aes()`.
+-   **`object 'species' not found`.** Column names must be inside `aes()`.
+-   **Groups in the wrong order.** Make a factor and set the levels, as you did
+    in [Vectors and Factors](vectors.qmd).
+:::
 
 ## Exercise 10
 
-**Tasks**
+`ToothGrowth` comes with R. Sixty guinea pigs got vitamin C at one of three
+doses (0.5, 1 or 2 mg per day). They got it as orange juice (`OJ`) or as
+ascorbic acid (`VC`). The column `len` is the length of the cells that make
+teeth grow.
 
-1. Load the ggplot2 package using the command library(ggplot2).
+1.  Look at the data with `str()`. What type is `dose`?
+2.  Make a boxplot of `len` for each dose. Write `x = factor(dose)`, so R
+    treats the doses as groups.
+3.  Add the points on top.
+4.  Make one panel for each value of `supp`.
+5.  Add labels with units.
+6.  What does the plot tell you?
 
-2. Explore the mtcars dataset by viewing the first few rows using head(mtcars). Understand the variables like mpg (miles per gallon), cyl (number of cylinders), hp (horsepower), etc.
-
-3. Create a Scatter Plot
-
-- Plot mpg against hp (miles per gallon vs. horsepower).
-- Use ggplot() function with aes(x = hp, y = mpg) to specify aesthetics.
-- Add geom_point() to create the scatter plot.
-- Optionally, add labs(title = "MPG vs Horsepower", x = "Horsepower", y = "Miles per Gallon") to add labels and a title to your plot.
-
-4. Create a Box Plot
-
-- Create a box plot to visualize the distribution of mpg across different numbers of cyl (cylinders).
-- Use ggplot() with aes(x = factor(cyl), y = mpg).
-- Add geom_boxplot() to create the box plot.
-- Optionally, add labels and a title as in the previous step.
-
-5. Bonus Task 
-
-- Experiment with customizing your plots. Try changing the color of the points in the scatter plot or the fill color of the box plot. Use color or fill arguments within geom_point() or geom_boxplot()
-
-:::{.callout-tip collapse="true" title="Exercise 10, click to see solution"}
-
-1. 
+::: {.callout-tip collapse="true" title="Exercise 10, click to see solution"}
 ```{r}
-library(ggplot2)
+# 1
+str(ToothGrowth)
 ```
 
-2. 
-```{r}
-head(mtcars)
-
-```
-
-3. 
-```{r}
-ggplot(mtcars, aes(x = hp, y = mpg)) +
-  geom_point() +
-  labs(title = "MPG vs Horsepower",
-       x = "Horsepower",
-       y = "Miles per Gallon")
-
-```
-
-4. 
-```{r}
-ggplot(mtcars, aes(x = factor(cyl), y = mpg)) +
-  geom_boxplot() +
-  labs(title = "MPG vs Cylinders",
-       x = "Cylinders",
-       y = "Miles per Gallon")
-
-
-```
-
-5.
-```{r}
-ggplot(mtcars, aes(x = hp, y = mpg)) +
-  geom_point(color = "red") +
-  labs(title = "MPG vs Horsepower",
-       x = "Horsepower",
-       y = "Miles per Gallon")
-```
+`dose` is a number.
 
 ```{r}
-ggplot(mtcars, aes(x = factor(cyl), y = mpg, fill = factor(cyl))) +
-  geom_boxplot() +
-  labs(title = "MPG Distribution Across Cylinder Counts",
-       x = "Number of Cylinders",
-       y = "Miles per Gallon") +
-  scale_fill_brewer(palette = "Pastel1")
+#| fig-alt: "Boxplots with points of cell length for three doses of vitamin C, with one panel for ascorbic acid and one for orange juice. Length goes up with dose in both"
+# 2 to 5
+ggplot(ToothGrowth, aes(x = factor(dose), y = len)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(width = 0.1, height = 0, alpha = 0.5) +
+  facet_wrap(~supp) +
+  labs(x = "Vitamin C (mg per day)",
+       y = "Cell length") +
+  theme_minimal()
 ```
 
+The help page `?ToothGrowth` gives no unit for length, so we can't write one.
+
+6.  Length goes up with the dose. At 0.5 and 1 mg, the animals that got orange
+    juice had longer cells. At 2 mg the two are about the same.
 :::
 
 ## Putting It All Together
 
-This is the final stop for our "fruit shop" data, and a chance to
-practice the whole **import, wrangle and plot** workflow in one go.
+Now go back to the cell experiment and do the whole workflow, from the file to
+the plot.
 
-**1. Import** the `fruit_data.csv` file you created in the [Importing
-Data](basic-import.qmd) session. In your workbook, use the path
-`"data/fruit_data.csv"`.
+**1. Import** the file you saved in [Basic Data Import](basic-import.qmd).
 
 ```{r}
-fruit_data <- read_csv("../data/fruit_data.csv")
-fruit_data
+cells <- read_csv("data/cells.csv", show_col_types = FALSE)
 ```
 
-**2. Wrangle.** Add a new column that flags fruits with a count of 15
-or more as `"High"` stock, and the rest as `"Low"`.
+**2. Wrangle.** The file doesn't store the order of the groups, so make the
+factor again. Then calculate the mean of each group.
 
 ```{r}
-library(dplyr)
+cells <- cells |>
+  mutate(treatment = factor(treatment, levels = c("Control", "Low", "High")))
 
-fruit_data <- fruit_data |>
-  mutate(Stock_Level = if_else(Count >= 15, "High", "Low"))
-
-fruit_data
+cells |>
+  group_by(treatment) |>
+  summarise(n = n(), mean = mean(viability), sd = sd(viability))
 ```
 
-**3. Plot.** Create a bar chart of fruit counts, coloured by stock
-level.
+**3. Plot.** There are only three wells in each group, which is too few for a
+boxplot. Show every point and add a line for the mean.
 
 ```{r}
-ggplot(fruit_data, aes(x = Fruit, y = Count, fill = Stock_Level)) +
-  geom_bar(stat = "identity") +
-  labs(title = "Fruit Shop Stock Levels",
-       x = "Fruit",
-       y = "Count") +
+#| fig-alt: "Viability of cells for control, low dose and high dose, with three points and a line for the mean in each group. Viability falls as the dose goes up"
+ggplot(cells, aes(x = treatment, y = viability)) +
+  stat_summary(fun = mean, geom = "crossbar", width = 0.4, color = "grey50") +
+  geom_point(size = 2.5, color = "#1b9e77") +
+  scale_y_continuous(limits = c(0, 100)) +
+  labs(x = "Treatment", y = "Viability (%)") +
   theme_minimal()
 ```
 
+`stat_summary()` calculates the mean for you, and `limits = c(0, 100)` makes
+the axis go from 0 to 100%.
+
 ::: {.callout-tip title="Try it yourself"}
-Using your own small dataset (or the `fruit_data` above), try the same
-three steps. Import a CSV with `read_csv()`, add or change a column,
-and create a plot with `ggplot()`. This is the core workflow you'll use
-again and again in R.
+Do the same three steps with a small dataset of your own. Save it as a CSV
+file, read it, set the order of the groups and plot it.
 :::
 
 ## Summary & Self-Check
 
 **Main points**
 
--   Every `ggplot2` plot starts with `ggplot(data, aes(...))`, then adds
-    one or more `geom_` layers (e.g. `geom_point()`, `geom_bar()`,
-    `geom_boxplot()`, `geom_histogram()`).
--   `aes()` maps columns in your data to visual properties like `x`,
-    `y`, `color`, and `fill`.
--   `labs(title = ..., x = ..., y = ...)` adds titles and axis labels, while arguments like `color =` or `fill =` inside `geom_*()` set a fixed
-    appearance.
--   Most data analysis in R follows the same **import, wrangle and plot** workflow. You read data with `read_csv()`, change it with `dplyr`, then visualize it with `ggplot()`.
+-   A plot starts with `ggplot(data, aes(...))`. Add layers with `+`.
+-   Inside `aes()` you connect columns to the plot. Outside you set a fixed
+    look.
+-   Choose the plot from the question you ask, and show the data points when
+    you have few samples.
+-   Label the axes and include the units.
+-   Save your plot with `ggsave()`.
 
 **Check your understanding**
 
-Which `ggplot2` function would you add to a plot to create a bar chart?
-`r mcq(c("geom_point()", answer = "geom_bar()", "geom_line()", "geom_boxplot()"))`
+Which geom makes a scatter plot?
+`r mcq(c(answer = "geom_point()", "geom_bar()", "geom_line()", "geom_boxplot()"))`
 
-In `ggplot(fruit_data, aes(x = Fruit, y = Count, fill = Stock_Level))`,
-which argument controls the fill color of the bars?
-`r fitb(c("fill", "fill = Stock_Level"), ignore_case = TRUE)`
+You have three samples in each group. What should you show?
+`r mcq(c("Only the mean as a bar", "A boxplot", answer = "Every data point", "A pie chart"))`
 
-True or false? `labs()` is used to add a title and axis labels to a
-`ggplot2` plot. `r torf(TRUE)`
+Which argument sets the color inside bars and boxes?
+`r fitb(c("fill"), ignore_case = TRUE)`
 
-**What's next.** Continue to the [Mini Project](mini-project.qmd), the
-final session, where you use everything you have learned in one analysis.
+True or false? You join the layers of a plot with `|>`. `r torf(FALSE)`
 
+**What's next.** Continue to the [Mini Project](mini-project.qmd), where you
+use everything you have learned in one analysis.

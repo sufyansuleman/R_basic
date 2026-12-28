@@ -255,7 +255,7 @@ vector using the `c()` function, which stands for 'combine'.
 numbers <- c(1, 2, 3, 4, 5)
 
 # Creating a character vector
-words <- c("apple", "banana", "cherry")
+words <- c("liver", "kidney", "heart")
 ```
 
 ### Manipulating Vectors
@@ -270,7 +270,7 @@ numbers + 2  # Output: 3, 4, 5, 6, 7
 
 ```{r}
 # Concatenating strings
-paste(words, "fruit")  
+paste(words, "tissue")  
 ```
 
 ### Variables in R

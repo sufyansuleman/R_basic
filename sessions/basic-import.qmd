@@ -5,8 +5,7 @@
 #| eval: true
 source(here::here("R/functions.R"))
 source(here::here("R/load-packages.R"))
-iris <- read_csv(here::here("data/iris.csv"))
-
+knitr::opts_knit$set(root.dir = here::here())
 ```
 
 ::: {.callout-note appearance="default" icon="false"}
@@ -16,518 +15,314 @@ iris <- read_csv(here::here("data/iris.csv"))
 
 **By the end of this session you'll be able to**
 
--   Import a CSV file into R from your computer or directly from the
-    web using `readr::read_csv()`.
--   Save a data frame to a CSV file with `write_csv()` and read it back
-    in.
--   Use `head()`, `tail()`, `summary()`, `str()`, `dim()`, `names()`, and
-    `class()` to explore an imported dataset.
+-   Tell R where to find a file.
+-   Read a CSV file from your computer or from the web with `read_csv()`.
+-   Save a data frame with `write_csv()`.
+-   Check that the data was read correctly.
+-   Fix common problems, such as decimal commas and extra title rows.
 
 **Before you start.** Complete [Packages and Getting
-Help](packages-libraries.qmd). Make sure `readr` is installed and loaded with `library(readr)`.
+Help](packages-libraries.qmd). Open your `learning_R` project and make sure
+it has a folder called `data`.
 
-**Self-paced tip.** File paths are one of the most common stumbling
-blocks for beginners. Take your time with the "Different Scenarios for
-Importing Data" section below, and check `getwd()` if a `read_csv()`
-call can't find your file.
+**Self-paced tip.** File paths are the most common problem for beginners. If
+R can't find your file, read the "Tell R Where the File Is" part again.
 :::
 
-## Introduction
+Start by loading the package.
 
-In this section, we explore importing data into R, focusing on the
-`readr` package. `readr` is part of the tidyverse, providing an
-efficient way to read tabular data like CSV and TSV files. There are
-many packages designed for specific type of data import. For example,
-`readxl` package is designed to read excel files, `haven` package is
-designed to read SAS, SPSS and Stata files. We will explore only `readr`
-package in the next section.
+```{r}
+library(readr)
+```
 
-We will focus on the following topics.
+## Which Function Do You Need?
 
-1.  Understanding the basics of the `readr` package.
-2.  Import data into R using `readr` functions.
-3.  Explore the structure of imported data.
+Data comes in many file types. This table shows which function reads each
+one.
 
-::: callout-important
-Please install and load the `readr` package before proceeding. If you
-have not done so already please follow the instructions in the previous
-session's [Exercise 7](packages-libraries.qmd#exercise-7).
-:::
+| File | Function | Package |
+|---|---|---|
+| `.csv` with commas | `read_csv()` | `readr` |
+| `.csv` with semicolons and decimal commas | `read_csv2()` | `readr` |
+| `.tsv` or `.txt` with tabs | `read_tsv()` | `readr` |
+| Excel, `.xlsx` or `.xls` | `read_excel()` | `readxl` |
+| SPSS, Stata or SAS | `read_sav()`, `read_dta()`, `read_sas()` | `haven` |
 
-### Main Features of `readr` package
+CSV is short for comma-separated values. It is a plain text file that almost
+every program can open, which makes it a good format for sharing data. We use
+CSV files in this session.
 
-`readr` is part of the tidyverse suite in R and is designed to
-efficiently read and write tabular data. It is known for its simplicity
-and speed compared to base R functions. These are its main features.
+## Tell R Where the File Is
 
--   Fast and user-friendly reading of CSV, TSV, and other delimited
-    files.
--   Produces tibble output, which is a modern approach to data frames in
-    R.  
--   Handles text and file connections, and can even read from compressed
-    files directly.
+A **file path** is the address of a file. There are two kinds.
 
-### Importing data with `readr`
+-   An **absolute** path is the full address, such as
+    `"C:/Users/me/Documents/learning_R/data/cells.csv"`. It only works on
+    your computer.
+-   A **relative** path starts from the folder you are working in, such as
+    `"data/cells.csv"`. It also works when you move or share the project.
 
-**Methods of importing data**
+Use relative paths. In your project, the starting point is the `learning_R`
+folder.
 
-There are two primary methods for importing data into R.
+``` plaintext
+learning_R/
+├── learning_R.Rproj
+├── workbook.qmd
+└── data/
+    └── cells.csv
+```
 
-1 - From local file on a computer 2 - From the Web directly
-
-I have generated simulated data similar to `iris` data set and saved it
-in the data folder on my computer. You can use the iris `data` available
-in R, OR read in any data in CSV or TSV file format.
+So `"data/cells.csv"` means "go into the `data` folder and take `cells.csv`".
 
 ::: callout-tip
-`iris` data set is a famous real world data set that is available in R.
-It is a data set that contains information about iris. It contains 150
-observations and 5 variables. The variables are sepal length, sepal
-width, petal length, petal width, and species. The species variable has
-three levels, setosa, versicolor, and virginica. The data set is
-available in R and can be loaded using the data() function. The data set
-is also available in CSV format on the internet.
+Type `read_csv("")`, put your cursor between the quotes and press `Tab`.
+RStudio shows your files, so you can choose one without typing the path.
 :::
-
-We will use the simulated data set to demonstrate how to import data
-into R from a local file.
-
-**1- Importing data from local file**
-
-Important things to know before importing data from a local file
-
--   Import data from a local file
--   read_csv() function is used to read a csv file
--   read_csv() function takes the file path as an argument
--   The file path is the location of the file on your computer
--   The file path is a string, so it must be enclosed in quotes ""
--   The file path can be absolute or relative
--   Absolute file paths start with the root directory for example
-    "(C:/projects/dir1/dir2/learnR/data/)", C is root directory here
--   Relative file paths start with the current working directory "data/"
--   The working directory is the default location where R looks for
-    files
--   You can check the current working directory using the getwd()
-    function
--   In an RStudio project, the working directory is the project folder, so
-    you don't need to set it with `setwd()`
 
 ::: callout-note
-The code on this page uses paths that start with `../data/`, because the
-page is stored in a subfolder. Your `workbook.qmd` is at the top of the
-`learning_R` folder, so write `data/` instead, for example
-`"data/fruit_data.csv"`.
+If you save a Quarto document in a subfolder, its paths start from that
+subfolder. Two dots mean "go up one folder", so you would write
+`"../data/cells.csv"`. Keep your workbook at the top of the project and you
+won't need this.
 :::
 
-In this example, we'll use the variable name iris. You'll need
-to provide the file path on your computer. By doing this, the data will
-be loaded into R and assigned to the variable iris. You also get a brief
-summary of the data set.
+## Save and Read Your Own Data
+
+Take the cell experiment from the last sessions and save it as a CSV file.
 
 ```{r}
-# Import data from local file
-iris <- readr::read_csv("../data/iris.csv")
+cells <- data.frame(
+  well = c("A1", "A2", "A3", "B1", "B2", "B3", "C1", "C2", "C3"),
+  treatment = rep(c("Control", "Low", "High"), each = 3),
+  viability = c(96, 94, 97, 85, 88, 82, 61, 55, 64)
+)
 
+write_csv(cells, "data/cells.csv")
 ```
 
-::: {.callout-tip collapse="true" title="Want to know what the description means?"}
--   The first line of the output tells you that the data set has 150
-    rows and 5 columns.
--   The second line tells you the data is comma separated.
--   The third line tells you to one column names "species" contains data
-    of type character.
--   The fourth line tells you that the other four columns contain data
-    of type double.
--   Next two are to get full specification of data or suppress this
-    message.
-:::
-
-While you will be working with your projects in R you will face
-different scenarios where you will need to import data from a local
-file.
-
-### Different Scenarios for Importing Data
-
-Below are a few examples of different scenarios for importing data from a
-local file.
-
-1.  Script and Data File in the Same Directory. Here script.R and
-    data_file.csv are in the same directory.
-
-``` plaintext
-project/
-├── data_file.csv
-└── script.R
-```
-
-Import it like this.
-
-`data <- read_csv("./data_file.csv")`
-
-2.  Data File in a Subdirectory. Here data_file.csv is in a subdirectory.
-
-``` plaintext
-project/
-├── data/
-│   └── data_file.csv
-└── script.R
-```
-
-Import it like this.
-
-`data <- read_csv("./data/data_file.csv")`
-
-3.  Script in a Subdirectory. Here script.R is in a subdirectory, and
-    data_file.csv is in the parent directory.
-
-``` plaintext
-project/
-├── data_file.csv
-└── session/
-    └── script.R
-```
-
-Import it like this.
-
-`data <- read_csv("../data_file.csv")`
-
-4.  Both in Different Subdirectories. Here both are in different
-    subdirectories of the same parent directory.
-
-``` plaintext
-project/
-├── data/
-│   └── data_file.csv
-└── session/
-    └── script.R
-```
-
-Import it like this.
-
-`data <- read_csv("../data/data_file.csv")`
-
-5.  Nested Subdirectories. Here your script is in a nested subdirectory.
-
-``` plaintext
-project/
-├── data/
-│   └── data_file.csv
-└── session/
-    └── subfolder/
-        └── script.R
-```
-
-Import it like this.
-
-`data <- read_csv("../../data/data_file.csv")`
-
-Have look at the iris data with function `head()`
-
-We can use the iris data for further exploration load the iris data set
-using the data() function
+Look in your `data` folder. The file is there, and you can open it in Excel or
+send it to a colleague. Now read it back into R.
 
 ```{r}
-data(iris)
+cells_from_file <- read_csv("data/cells.csv")
 ```
 
-You will see the iris data set in the environment pane. You can also use
-the `head()` function to view the first few rows of the data set.
+`read_csv()` tells you what it found. There are 9 rows and 3 columns. `chr`
+means text and `dbl` means numbers. Always read this message, because it is
+your first check.
 
 ```{r}
-head(iris)
-
+cells_from_file
 ```
 
-**2- Importing data from web**
+The result is a **tibble**. This is a data frame that prints in a tidier way
+and shows the type of each column.
 
-In this section, we will learn how to import data from the web. We will
-use the `read_csv()` function to import data from the web. The
-`read_csv()` function takes the URL of the data as an argument. The URL
-is the location of the data on the web. The URL is a string, so it must
-be enclosed in quotes "".
+## Read Data from the Web
+
+`read_csv()` can also read a file from a web address. This file has
+measurements of 344 penguins from three islands in Antarctica, collected by
+Kristen Gorman and the Palmer Station research program.
 
 ```{r}
-# URL of the dataset
 url <- "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv"
-
-# Read the data into R
-penguins_data <- read_csv(url)
-
+penguins <- read_csv(url, show_col_types = FALSE)
 ```
 
-In this example we first stored the web address into a variable **url**.
-Then we used the `read_csv()` function to read the data from **url**
-into R. We assigned the data to the variable **penguins_data**. We can
-now use the variable penguins_data to access the data.
+`show_col_types = FALSE` hides the message about columns. You will use this
+data in the next sessions.
+
+## Check Your Data
+
+Never start an analysis before you have looked at the data. These functions
+help.
+
+| Function | What it shows |
+|---|---|
+| `head()` | The first six rows |
+| `tail()` | The last six rows |
+| `dim()` | The number of rows and columns |
+| `names()` | The column names |
+| `str()` | The type and first values of each column |
+| `summary()` | The smallest, middle, mean and largest values, and missing values |
 
 ```{r}
-head(penguins_data)
-
+dim(penguins)
+names(penguins)
+summary(penguins)
 ```
 
-**3- Saving and reloading your own data**
+Ask yourself these questions.
 
-So far we've imported data that already existed as a file. But you can
-also go the other way and take a data frame you've built in R and save it
-as a CSV file with `write_csv()`, ready to share or reopen later. Let's
-do this with the `fruit_data` data frame from the [Vectors and
-Factors](vectors.qmd) session.
+1.  Is the number of rows what I expected?
+2.  Are the numbers read as numbers? A number column that shows
+    `Class :character` has text in it somewhere.
+3.  Are the smallest and largest values possible? A body mass of 0 g or a
+    patient aged 250 is a mistake.
+4.  How many values are missing? Look for `NA's`.
+
+In the penguin data the body mass goes from 2700 to 6300 g, which is possible,
+and 2 values are missing.
+
+## When the File Is Messy
+
+Files from lab instruments and from Excel are often not ready to use. Here is
+a file from a plate reader.
 
 ```{r}
-# Recreate the fruit_data data frame from the Vectors and Factors session
-fruits <- c("Apple", "Banana", "Cherry", "Date", "Elderberry")
-counts <- c(23, 15, 19, 10, 5)
-fruit_data <- data.frame(Fruit = fruits, Count = counts)
+#| echo: false
+cat(readLines("data/plate_export.csv"), sep = "\n")
+```
 
-# Save fruit_data to a CSV file in the data folder
-write_csv(fruit_data, "../data/fruit_data.csv")
+It has four problems.
+
+-   The first two lines are not data.
+-   The columns are separated by semicolons.
+-   The numbers have decimal commas.
+-   One value is written as `n.d.`, for "not detected".
+
+Excel makes files like this when your computer uses Danish, German or many
+other European settings. If you use `read_csv()`, everything ends up in the
+wrong place.
+
+```{r}
+#| include: false
+if (!file.exists("data/plate_export.csv")) stop("plate_export.csv is missing")
 ```
 
 ```{r}
-# Now read it back in. This is exactly what you'd do if a
-# colleague sent you this CSV file
-fruit_data_reloaded <- read_csv("../data/fruit_data.csv")
-fruit_data_reloaded
+#| warning: false
+#| message: false
+read_csv("data/plate_export.csv")
 ```
 
-::: {.callout-tip title="Try it yourself"}
-Add a new fruit and count to `fruit_data` (e.g.
-`rbind(fruit_data, data.frame(Fruit = "Fig", Count = 8))`), save it to
-CSV again, and read it back in. Does the new row appear when you reload
-it?
+Each problem has a solution.
+
+-   `read_csv2()` reads semicolons and decimal commas.
+-   `skip = 2` leaves out the first two lines.
+-   `na = c("", "NA", "n.d.")` tells R which values mean missing.
+
+```{r}
+#| message: false
+plate <- read_csv2("data/plate_export.csv",
+                   skip = 2,
+                   na = c("", "NA", "n.d."))
+plate
+```
+
+Now `absorbance` is a number column, so you can calculate with it.
+
+To try this yourself, download the file into your `data` folder first. Type
+this in the console.
+
+```{r}
+#| eval: false
+url <- "https://raw.githubusercontent.com/sufyansuleman/R_basic/main/data/plate_export.csv"
+download.file(url, "data/plate_export.csv")
+```
+
+::: callout-important
+"Not detected" is not the same as "not measured". The value may be too low
+for the instrument to see. If you turn it into `NA`, write this down, because
+leaving out all the low values can change your results.
 :::
 
-### Exploring the structure of imported data
+## Read an Excel File
 
-Before you analyze or plot a dataset, you need to know how it is structured. R has several functions for this, and we go through the most common ones here.
-
-**Basic Functions for Data Exploration**
-
-**Viewing Data**
-
-**head() and tail().** These functions show the first and last parts of your
-data, respectively.
+You can read Excel files without changing them to CSV first. The `readxl`
+package is installed with the tidyverse, but you need to load it yourself.
 
 ```{r}
-head(iris)
+#| eval: false
+library(readxl)
+my_data <- read_excel("data/my_file.xlsx", sheet = 1)
 ```
 
-```{r}
-tail(iris)
+`sheet` is the number or the name of the sheet. Like `read_csv()`, it has
+`skip` and `na`.
 
-```
-
-**Summarizing Data**
-
-**summary().** This function gives a quick summary of the data in each
-column, such as mean, median, min, max for numeric data, and frequency
-for categorical data.
-
-```{r}
-summary(iris)
-```
-
-::: {.callout-tip collapse="true" title="Want to know what the summary output means?"}
-The numerical columns of the dataset are Sepal.Length, Sepal.Width, Petal.Length and Petal.Width. For each of these columns, the summary output shows the following. **Min.** The smallest value in the column. **1st Qu.** The first quartile
-(25th percentile), meaning 25% of the values in the column are below
-this number. **Median.** The middle value of the column when the values are
-sorted in ascending order. It divides the data into two halves. **Mean.**
-The average of all the values in the column. **3rd Qu.** The third quartile
-(75th percentile), indicating 75% of the values are below this number.
-**Max.** The largest value in the column. For example, for Sepal.Length,
-the smallest value is 4.3, the median is 6.0, and the largest value is
-7.9.
-
-**species.** This is a categorical column, as indicated by the data types
-Class :character and Mode :character. The summary for this kind of
-column is different.
-
-**Length.** The total number of entries in the column. In this case, there
-are 150 species entries. **Class and Mode.** These indicate the data type of
-the column, which is character in this case, suggesting that the species
-names are text data.
+::: {.callout-warning title="Common Mistakes"}
+-   **`does not exist in current working directory`.** R can't find the file.
+    Check that your project is open, then check the spelling and the folder.
+-   **Backslashes in the path.** Windows shows paths with `\`. In R, use `/`.
+-   **Everything is in one column.** The file uses semicolons. Try
+    `read_csv2()`.
+-   **Gene names that turned into dates.** Excel changes names such as MARCH1
+    and SEPT2 to dates. Check your gene names, and set the column to Text in
+    Excel before you type or paste them.
+-   **Changing the raw file by hand.** Keep it as it is and fix problems in
+    code, so everyone can see what you did.
 :::
-
-**Understanding Data Structure**
-
-**str().** This function displays the structure of your data, including the
-type of each column, the first few entries in each column, and the total
-number of observations.
-
-```{r}
-str(iris)
-```
-
-**dim().** Use this to find out the dimensions of your data (number of rows
-and columns).
-
-```{r}
-dim(iris)
-```
-
-**names().** This returns the names of the columns in your data.
-
-```{r}
-names(iris)
-```
-
-**class().** This function tells you the class of the data object (e.g.,
-data.frame, matrix).
-
-```{r}
-class(iris)
-```
-
-Practice Exercise Load a dataset into R (this can be any dataset of your
-choice, such as the built-in mtcars or iris datasets) and use the
-functions mentioned above to explore its structure. Write down your
-observations about the dataset's size, structure, and types of data it
-contains.
 
 ## Exercise 8
 
-More than the above described two methods you can also use the data from
-R. R has some built-in datasets. You can use these datasets to practice
-your data analysis skills. The mtcars dataset is a classic dataset
-available in R, containing data extracted from the 1974 Motor Trend US
-magazine. It comprises fuel consumption and 10 aspects of automobile
-design and performance for 32 automobiles.
+R comes with some datasets. `PlantGrowth` holds the dried weight of plants
+grown under a control condition and two treatments.
 
-**Tasks**
-
-1- Load the Data
-
-```         
-- Use the data() function to load the mtcars dataset into your R environment.
-```
-
-2- View the Data
-
-3- Summarize the Data
-
-4- Explore the Data Structure
-
-5- Determine the Data Dimensions
-
-6- Retrieve the Column Names
-
-7- Identify the Data Type
-
-**Questions for Reflection**
-
--   What are the dimensions of the mtcars dataset?
--   Can you identify any categorical variables in the dataset? If so,
-    which are they?
--   What is the average (mean) value of the mpg (miles per gallon)
-    column?
+1.  Save `PlantGrowth` as `data/plant_growth.csv`.
+2.  Read it back in and call it `plants`.
+3.  How many rows and columns are there?
+4.  What type is each column? Is `group` still a factor?
+5.  What are the smallest, mean and largest weights?
+6.  How many plants are there in each group? Use `table()`.
 
 ::: {.callout-tip collapse="true" title="Exercise 8, click to see solution"}
-Solution
-
-Load the Data
-
 ```{r}
-data(mtcars)
+# 1
+write_csv(PlantGrowth, "data/plant_growth.csv")
+
+# 2
+plants <- read_csv("data/plant_growth.csv", show_col_types = FALSE)
+
+# 3
+dim(plants)
+
+# 4
+str(PlantGrowth$group)
+str(plants$group)
+
+# 5
+summary(plants$weight)
+
+# 6
+table(plants$group)
 ```
 
-View the Data
-
-To view the first few rows of the dataset, use the head() function.
-
-```{r}
-head(mtcars)
-```
-
-Summarize the Data
-
-For a statistical summary of the dataset, use the summary() function.
-
-```{r}
-summary(mtcars)
-```
-
-Explore the Data Structure
-
-To understand the structure of the dataset, use the str() function.
-
-```{r}
-str(mtcars)
-```
-
-Determine the Data Dimensions
-
-The dim() function provides the dimensions of the dataset.
-
-```{r}
-dim(mtcars)
-```
-
-Retrieve the Column Names
-
-Use the names() function to get the column names.
-
-```{r}
-names(mtcars)
-```
-
-Identify the Data Type
-
-The class() function reveals the data type of the dataset.
-
-```{r}
-class(mtcars)
-```
-
-Questions for Reflection
-
-**Dimensions of the mtcars Dataset**
-
-Use dim(mtcars) to find the dimensions. The mtcars dataset has 32 rows
-(cars) and 11 columns (variables).
-
-**Categorical Variables**
-
-By examining the dataset using str(mtcars) or summary(mtcars), you can
-identify that the mtcars dataset does not explicitly contain categorical
-variables as all columns are either integer or numeric. However, some
-variables like gear and cyl (number of gears and cylinders,
-respectively) can be considered as categorical in certain contexts.
-
-**Average Value of MPG**
-
-To find the average value of the mpg column, use the mean() function.
-
-```{r}
-mean(mtcars$mpg)
-```
+There are 30 rows and 2 columns. `group` was a factor, but now it is text. A
+CSV file only stores the values, not the type or the order of the levels. If
+you need a factor, make it again after you read the file.
 :::
 
 ## Summary & Self-Check
 
 **Main points**
 
--   `read_csv()` (from `readr`) imports a CSV file from a local path or
-    a web URL into a data frame; `write_csv()` saves a data frame back
-    to a CSV file.
--   File paths can be **absolute** (start from the root, e.g.
-    `C:/...`) or **relative** (start from the working directory, e.g.
-    `../data/file.csv`). Check `getwd()` if R can't find your file.
--   `head()`, `tail()`, `summary()`, `str()`, `dim()`, `names()`, and
-    `class()` all help you understand a newly imported dataset.
+-   Keep data in the `data` folder of your project and use relative paths,
+    such as `"data/cells.csv"`.
+-   `read_csv()` reads a file from your computer or the web, and
+    `write_csv()` saves one.
+-   Use `read_csv2()` for files with semicolons and decimal commas.
+-   `skip` leaves out lines at the top, and `na` tells R what a missing value
+    looks like.
+-   Check the size, the types and the range of the values before you go on.
 
 **Check your understanding**
 
-Which `readr` function would you use to read a CSV file located at
-`../data/fruit_data.csv`?
-`r fitb(c("read_csv()", "read_csv"), ignore_case = TRUE)`
+Your file `plants.csv` is in the `data` folder of your project. Which path
+should you use?
+`r mcq(c("C:/Users/me/learning_R/data/plants.csv", answer = "data/plants.csv", "plants.csv", "data plants.csv"))`
 
-True or false? `"../data/file.csv"` is an example of an absolute file
-path. `r torf(FALSE)`
+Your data has semicolons between the columns and decimal commas. Which
+function do you use?
+`r mcq(c("read_csv()", answer = "read_csv2()", "read_tsv()", "write_csv()"))`
 
-Which function shows the type and first values of every column in a data frame?
-`r mcq(c("dim()", answer = "str()", "names()", "class()"))`
+True or false? A CSV file remembers the order of your factor levels.
+`r torf(FALSE)`
+
+Which function shows the type and first values of every column?
+`r mcq(c("dim()", answer = "str()", "names()", "head()"))`
 
 **What's next.** Continue to [Data Wrangling with
 dplyr](data-wrangling.qmd), where you'll filter, sort and summarise the
 penguin data.
-

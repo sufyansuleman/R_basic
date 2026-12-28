@@ -52,8 +52,8 @@ session assumes you already have open.
 
 | # | Session | Estimated time | What you'll be able to do |
 |---|---------|:---:|---|
-| 4 | [Vectors and Factors](../sessions/vectors.qmd) | ~45 min | Create, access, and modify vectors; explain what factors and levels are. |
-| 5 | [Data Frames and Lists](../sessions/df-lists.qmd) | ~45 min | Build and modify data frames, subset rows, and work with lists and nested lists. |
+| 4 | [Vectors and Factors](../sessions/vectors.qmd) | ~45 min | Work with vectors, and store groups such as treatments in a factor. |
+| 5 | [Data Frames and Lists](../sessions/df-lists.qmd) | ~45 min | Build a data table, pick rows and columns, and take results out of a list. |
 | 6 | [Packages and Getting Help](../sessions/packages-libraries.qmd) | ~45 min | Install and load packages, read a help page, and search for help. |
 
 **Module 2 reflection checkpoint** [Pause & Reflect after Module 2](../appendix/reflection.qmd#reflect-module-2)
@@ -62,16 +62,16 @@ session assumes you already have open.
 
 | # | Session | Estimated time | What you'll be able to do |
 |---|---------|:---:|---|
-| 7 | [Basic Data Import](../sessions/basic-import.qmd) | ~45 min | Import data from a file or the web, and explore its structure. |
+| 7 | [Basic Data Import](../sessions/basic-import.qmd) | ~45 min | Read and save data files, check them, and fix common file problems. |
 | 8 | [Data Wrangling with dplyr](../sessions/data-wrangling.qmd) | ~60 min | Filter, sort and summarise data, and handle missing values. |
-| 9 | [Basic Data Visualization](../sessions/basic-visualization.qmd) | ~45 min | Create and customise plots with `ggplot2`. |
+| 9 | [Basic Data Visualization](../sessions/basic-visualization.qmd) | ~60 min | Choose, make and save plots with `ggplot2`. |
 | 10 | [Mini Project](../sessions/mini-project.qmd) | ~75 min | Take a raw data file and turn it into a finished report. |
 
 **Module 3 reflection checkpoint** [Pause & Reflect after Module 3](../appendix/reflection.qmd#reflect-module-3)
 
 ## Pacing Ideas
 
-The estimates above (~8 hours total) cover reading and following along.
+The estimates above (~8.5 hours total) cover reading and following along.
 Add extra time for exercises and the self-check questions. Most learners spend **8-11 hours** on the whole course. Here are some ways to spread that out.
 
 ::: {.callout-note title="Pick a pace that suits you"}

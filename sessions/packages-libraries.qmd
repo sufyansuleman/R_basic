@@ -82,7 +82,7 @@ from.
 
 ```{r}
 #| eval: false
-readr::read_csv("data/fruit_data.csv")
+readr::read_csv("data/cells.csv")
 ```
 
 ### Where Packages Come From

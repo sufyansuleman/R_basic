@@ -81,13 +81,13 @@ error like `cannot open file` or `No such file or directory`.
     starts in the right folder. See [Projects and
     Quarto](../sessions/projects-quarto.qmd).
 -   **Check your working directory** with `getwd()`. Relative paths
-    (like `"data/fruit_data.csv"`) are interpreted relative to this
+    (like `"data/cells.csv"`) are interpreted relative to this
     folder.
 -   **Check the path is relative to the right place.** If your file is
     in `data/` but your script is in `sessions/`, you may need
-    `"../data/fruit_data.csv"` (the `../` means "go up one folder
-    first"). See "Different Scenarios for Importing Data" in [Importing
-    Data](../sessions/basic-import.qmd).
+    `"../data/cells.csv"` (the `../` means "go up one folder
+    first"). See [Basic Data
+    Import](../sessions/basic-import.qmd#tell-r-where-the-file-is).
 -   **Check the file extension and spelling.** Windows sometimes hides
     file extensions, so a file you think is named `data.csv` might
     actually be `data.csv.txt`.
