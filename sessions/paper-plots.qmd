@@ -1,0 +1,399 @@
+# Plots for Papers {#sec-paper-plots}
+
+```{r setup}
+#| include: false
+#| eval: true
+source(here::here("R/functions.R"))
+source(here::here("R/load-packages.R"))
+knitr::opts_knit$set(root.dir = here::here())
+```
+
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
+
+**Estimated time.** About 75 minutes
+
+**By the end of this session you'll be able to**
+
+-   Show your data together with a mean and error bars.
+-   Choose between SD, SE and a confidence interval, and explain your choice.
+-   Give all your figures the same clean style.
+-   Put several plots together in one figure.
+-   Save a figure in the size and format a journal asks for.
+
+**Before you start.** Complete [Reshaping and Joining
+Data](reshape-join.qmd). You also need the `patchwork` package, so type
+`install.packages("patchwork")` in the console.
+
+**Self-paced tip.** Find a paper you like in your own field and keep it open.
+Compare its figures with what you learn here.
+:::
+
+```{r}
+#| message: false
+#| warning: false
+library(tidyverse)
+library(patchwork)
+```
+
+We use `PlantGrowth`, which comes with R. It has the dried weight of plants from
+a control group and two treatments, with 10 plants in each. First give the
+groups names that a reader understands.
+
+```{r}
+plants <- PlantGrowth |>
+  mutate(group = factor(group,
+                        levels = c("ctrl", "trt1", "trt2"),
+                        labels = c("Control", "Treatment 1", "Treatment 2")))
+```
+
+`labels` gives each level a new name, in the same order as `levels`.
+
+## Error Bars
+
+An error bar can show three different things. They look the same in a plot, so
+you must always write which one you use.
+
+| Error bar | What it tells the reader | When to use it |
+|---|---|---|
+| **SD**, standard deviation | How much the samples differ from each other | To describe your samples |
+| **SE**, standard error | How precise the mean is | Often used, but easy to misunderstand |
+| **95% CI**, confidence interval | A range of values for the true mean that fit well with your data | To compare groups |
+
+The SE is the SD divided by the square root of the number of samples. The 95% CI
+is about two SEs on each side of the mean, and more than that when you have few
+samples. `qt()` gives the exact number.
+
+```{r}
+plant_summary <- plants |>
+  group_by(group) |>
+  summarise(
+    n = n(),
+    mean = mean(weight),
+    sd = sd(weight),
+    se = sd / sqrt(n),
+    ci = qt(0.975, df = n - 1) * se
+  )
+
+plant_summary
+```
+
+Here is the same data with each kind of error bar.
+
+```{r}
+#| echo: false
+#| fig-width: 8
+#| fig-height: 3.3
+#| fig-alt: "Three plots of the same means with different error bars. The SD bars are the longest, the SE bars are the shortest and the 95% CI bars are in between"
+plant_summary |>
+  pivot_longer(c(sd, se, ci), names_to = "type", values_to = "width") |>
+  mutate(type = factor(type, levels = c("sd", "se", "ci"),
+                       labels = c("SD", "SE", "95% CI"))) |>
+  ggplot(aes(x = group, y = mean)) +
+  geom_errorbar(aes(ymin = mean - width, ymax = mean + width), width = 0.15) +
+  geom_point(size = 2.5) +
+  facet_wrap(~type) +
+  scale_x_discrete(labels = c("Control", "Tr. 1", "Tr. 2")) +
+  labs(x = NULL, y = "Dried weight") +
+  theme_minimal(base_size = 12)
+```
+
+The SE bars are the shortest, so they make the result look most certain. This is
+why some people choose them, and why a reader needs to know which one you used.
+
+::: callout-important
+**Don't judge a difference by looking at the bars.** If two 95% confidence
+intervals don't overlap, the groups are different at the 5% level. If they do
+overlap a little, the groups can still be different. Use a test or a
+confidence interval for the difference. You will learn this in the statistics
+sessions.
+:::
+
+## Show the Data and the Summary
+
+The best plot shows both. The small points are the plants. The large point is
+the mean, and the line is the 95% CI.
+
+```{r}
+#| fig-width: 5
+#| fig-height: 4
+#| fig-alt: "Dried weight of plants in three groups. Each plant is a grey point, and a black point with a line next to them shows the mean and the 95% confidence interval"
+ggplot(plants, aes(x = group, y = weight)) +
+  geom_jitter(width = 0.08, height = 0, color = "grey60") +
+  geom_pointrange(
+    data = plant_summary,
+    aes(y = mean, ymin = mean - ci, ymax = mean + ci),
+    position = position_nudge(x = 0.25)
+  ) +
+  labs(x = NULL, y = "Dried weight") +
+  theme_classic()
+```
+
+-   `geom_pointrange()` draws a point with a line. It uses its own data, the
+    summary table.
+-   `position_nudge()` moves the mean a little to the side, so it doesn't cover
+    the plants.
+-   `x = NULL` removes the axis title. The names of the groups say enough.
+
+The help page for `PlantGrowth` doesn't give the unit. In your own figure, always
+write it, for example `Dried weight (g)`.
+
+### Why Not a Bar Plot?
+
+A bar with an error bar is common in biology, but it hides a lot.
+
+-   You can't see how many samples there are.
+-   You can't see if one sample is very different from the others.
+-   Very different data can give the same bar.
+
+If you do use bars, for example for counts, the axis must start at 0. The reader
+compares the length of the bars, so cutting the axis is misleading. With points,
+the axis doesn't have to start at 0.
+
+## One Style for All Your Figures
+
+Figures in a paper should look like they belong together. Save your style once
+and add it to every plot.
+
+```{r}
+paper_theme <- theme_classic(base_size = 9) +
+  theme(
+    axis.text = element_text(color = "black"),
+    legend.position = "top",
+    plot.tag = element_text(face = "bold")
+  )
+```
+
+`base_size` is the size of the text in points. Most journals want text between 6
+and 9 points in the printed figure.
+
+### Colors Everyone Can Read
+
+About 1 in 12 men and 1 in 200 women have reduced color vision, and red and
+green are the most common problem. Some of your readers will be among
+them.
+
+-   Don't use red and green to show a contrast.
+-   Use a palette made for this, such as Okabe-Ito.
+-   Also use shape, line type or a label, so color isn't the only difference.
+-   Use the same color for the same group in all your figures.
+
+```{r}
+group_colors <- c("Control" = "#000000",
+                  "Treatment 1" = "#E69F00",
+                  "Treatment 2" = "#0072B2")
+```
+
+These are three colors from the Okabe-Ito palette. With the names in the vector,
+each group always gets the same color.
+
+## Several Plots in One Figure
+
+Give each plot a name.
+
+```{r}
+plot_a <- ggplot(plants, aes(x = group, y = weight, color = group)) +
+  geom_jitter(width = 0.08, height = 0, alpha = 0.5, size = 1) +
+  geom_pointrange(
+    data = plant_summary,
+    aes(y = mean, ymin = mean - ci, ymax = mean + ci),
+    position = position_nudge(x = 0.25), size = 0.3
+  ) +
+  scale_color_manual(values = group_colors) +
+  scale_x_discrete(labels = c("Control", "Tr. 1", "Tr. 2")) +
+  labs(x = NULL, y = "Dried weight") +
+  paper_theme +
+  theme(legend.position = "none")
+
+plot_b <- ggplot(plants, aes(x = weight, color = group, linetype = group)) +
+  stat_ecdf() +
+  scale_color_manual(values = group_colors) +
+  labs(x = "Dried weight", y = "Proportion of plants",
+       color = NULL, linetype = NULL) +
+  paper_theme
+```
+
+`stat_ecdf()` draws a line that goes up one step for each plant. It shows how
+many of the plants weigh less than a given value.
+
+With `patchwork` you put plots together with `+`. `plot_annotation()` adds the
+letters.
+
+```{r}
+#| fig-width: 6.7
+#| fig-height: 3
+#| fig-alt: "A figure with two panels. Panel A shows the weight of each plant with the mean and 95% confidence interval for three groups. Panel B shows the proportion of plants below each weight"
+figure_1 <- plot_a + plot_b +
+  plot_annotation(tag_levels = "A")
+
+figure_1
+```
+
+-   `plot_a + plot_b` puts them next to each other.
+-   `plot_a / plot_b` puts one above the other.
+-   `(plot_a + plot_b) / plot_c` puts two on top and one below.
+
+## Save It for a Journal
+
+Look at the author guidelines of the journal before you start. They tell you the
+width, the file type and the smallest text. These are common values.
+
+| What | Common value |
+|---|---|
+| Width, one column | 85 to 90 mm |
+| Width, two columns | 170 to 180 mm |
+| Text size | 6 to 9 points |
+| Resolution for PNG or TIFF | 300 dpi for photos, 600 dpi or more for plots |
+| File type | PDF or EPS for plots, TIFF for photos |
+
+```{r}
+#| eval: false
+ggsave("results/figure_1.pdf", figure_1,
+       width = 170, height = 75, units = "mm")
+
+ggsave("results/figure_1.tiff", figure_1,
+       width = 170, height = 75, units = "mm",
+       dpi = 600, compression = "lzw")
+```
+
+A PDF is a **vector** file. It stores lines and text, so it is sharp at any size,
+and you can edit it in a program such as Inkscape or Illustrator. PNG and TIFF
+are made of dots and get blurred if you make them larger.
+
+::: callout-tip
+Make the figure in its final size from the start. If you make it large and shrink
+it later, the text becomes too small to read. Open the saved file at 100% to
+check.
+:::
+
+## Write the Figure Legend
+
+A reader should understand the figure without reading the rest of the paper. Say
+what is shown, the number of samples, what the points are, and what the error
+bars are.
+
+> **Figure 1. Dried weight of plants after two treatments.** (A) Each small point
+> is one plant (n = 10 in each group). Large points show the mean and lines show
+> the 95% confidence interval. (B) Cumulative distribution of the weights. Tr.,
+> treatment.
+
+Say what `n` counts. Ten plants are 10 samples. One plant measured ten times is
+still one sample.
+
+::: {.callout-warning title="Common Mistakes"}
+-   **Not saying what the error bars are.** "Mean ± error" tells the reader
+    nothing. Write SD, SE or 95% CI.
+-   **`n` that counts repeated measurements.** Three readings of the same tube
+    are not three samples.
+-   **Taking a screenshot of the plot.** It is blurred in print. Use `ggsave()`.
+-   **Changing data points in a drawing program.** You can move labels, but never
+    the data.
+-   **Showing only the best experiment.** Show all of them, or say how you chose.
+-   **The `results` folder doesn't exist.** Create it before you use `ggsave()`.
+:::
+
+## Exercise 14
+
+Make a figure for a paper from `ToothGrowth`, which you used in [Basic Data
+Visualization](basic-visualization.qmd). Sixty guinea pigs got one of three
+doses of vitamin C, as orange juice (`OJ`) or ascorbic acid (`VC`).
+
+1.  Give `supp` the names `Orange juice` and `Ascorbic acid`.
+2.  Make a summary table with `n`, the mean and the 95% CI for each combination of
+    `supp` and `dose`.
+3.  Plot the mean and the 95% CI against the dose, with a line for each
+    supplement. Use different colors and shapes.
+4.  Use `paper_theme` and write good axis titles.
+5.  Save the figure as a PDF that fits in one column.
+6.  Write the legend.
+
+::: {.callout-tip collapse="true" title="Exercise 14, click to see solution"}
+```{r}
+#| fig-width: 3.5
+#| fig-height: 3.2
+#| fig-alt: "Mean length of tooth cells with 95% confidence intervals against the dose of vitamin C, with one line for orange juice and one for ascorbic acid. Length goes up with dose, and the two lines meet at 2 mg"
+# 1
+tooth <- ToothGrowth |>
+  mutate(supp = factor(supp, levels = c("OJ", "VC"),
+                       labels = c("Orange juice", "Ascorbic acid")))
+
+# 2
+tooth_summary <- tooth |>
+  group_by(supp, dose) |>
+  summarise(
+    n = n(),
+    mean = mean(len),
+    ci = qt(0.975, df = n - 1) * sd(len) / sqrt(n),
+    .groups = "drop"
+  )
+tooth_summary
+
+# 3 and 4
+tooth_plot <- ggplot(tooth_summary,
+                     aes(x = dose, y = mean, color = supp, shape = supp)) +
+  geom_line(position = position_dodge(width = 0.08)) +
+  geom_pointrange(aes(ymin = mean - ci, ymax = mean + ci),
+                  position = position_dodge(width = 0.08), size = 0.4) +
+  scale_color_manual(values = c("Orange juice" = "#E69F00",
+                                "Ascorbic acid" = "#0072B2")) +
+  labs(x = "Vitamin C (mg per day)", y = "Cell length",
+       color = NULL, shape = NULL) +
+  paper_theme
+
+tooth_plot
+```
+
+```{r}
+#| eval: false
+# 5
+ggsave("results/figure_2.pdf", tooth_plot,
+       width = 85, height = 80, units = "mm")
+```
+
+6.  **Figure 2. Vitamin C and the length of tooth cells in guinea pigs.** Animals
+    got vitamin C as orange juice or as ascorbic acid. Points show the mean and
+    lines show the 95% confidence interval (n = 10 animals in each group, 60 in
+    total).
+
+`position_dodge()` moves the two groups a little apart, so the error bars don't
+cover each other.
+:::
+
+## Checklist for a Figure
+
+-   [ ] The data points are shown, or there is a good reason not to.
+-   [ ] The axes have titles and units.
+-   [ ] The legend says what the error bars are and what `n` counts.
+-   [ ] The colors work for people with reduced color vision.
+-   [ ] The same group has the same color in every figure.
+-   [ ] Bars start at 0.
+-   [ ] The text can be read in the final size.
+-   [ ] The size and file type follow the author guidelines.
+-   [ ] The code that made the figure is saved.
+
+## Summary & Self-Check
+
+**Main points**
+
+-   SD shows how much the samples differ. SE and the 95% CI show how precise the
+    mean is. Always write which one you use.
+-   Show the data points together with the summary.
+-   Save your theme and colors once and use them in all your figures.
+-   `patchwork` puts plots together in one figure.
+-   Save figures with `ggsave()` in their final size, as PDF if you can.
+
+**Check your understanding**
+
+You want to show how much the patients in your study differ from each other.
+Which error bar do you use? `r mcq(c(answer = "SD", "SE", "95% CI"))`
+
+You measure each of 5 mice three times. What is `n`? `r fitb(c("5", "five"), ignore_case = TRUE)`
+
+Which file type stays sharp at any size?
+`r mcq(c("PNG", "TIFF", answer = "PDF", "JPEG"))`
+
+True or false? If two 95% confidence intervals overlap a little, there is no
+difference between the groups. `r torf(FALSE)`
+
+**What's next.** The next session is the first about statistics. It is being
+written and will be added here soon.

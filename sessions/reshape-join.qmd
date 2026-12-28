@@ -441,5 +441,5 @@ many rows does the long table have? `r fitb(c("30"))`
 True or false? If a join gives no error, the result is correct.
 `r torf(FALSE)`
 
-**What's next.** The next session is about making plots for papers. It is being
-written and will be added here soon.
+**What's next.** Continue to [Plots for Papers](paper-plots.qmd), where you make
+figures that are ready for a journal.

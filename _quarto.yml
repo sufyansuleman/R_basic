@@ -39,6 +39,7 @@ book:
     chapters:
     - sessions/research-data.qmd
     - sessions/reshape-join.qmd
+    - sessions/paper-plots.qmd
 
   appendices:
     - LICENSE.md

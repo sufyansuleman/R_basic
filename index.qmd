@@ -34,7 +34,8 @@ breakdown, time estimates, and a few suggested pacing plans.
 -   **Module 3, Data in Action.** Import real data, clean and summarise
     it, plot it, and bring it all together in a mini project.
 -   **Part 2, R for Your Research.** Set up, clean and check data from your
-    own experiments, and put tables together. More topics will follow.
+    own experiments, put tables together and make figures for papers. More
+    topics will follow.
 
 ### What every session looks like
 
