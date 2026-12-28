@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -261,23 +296,12 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#introduction-to-r" id="toc-introduction-to-r" class="nav-link active" data-scroll-target="#introduction-to-r"><span class="header-section-number">1.1</span> Introduction to R</a>
-  <ul class="collapse">
-  <li><a href="#main-features-of-r" id="toc-main-features-of-r" class="nav-link" data-scroll-target="#main-features-of-r"><span class="header-section-number">1.1.1</span> Main Features of R</a></li>
-  </ul></li>
-  <li><a href="#introduction-to-rstudio" id="toc-introduction-to-rstudio" class="nav-link" data-scroll-target="#introduction-to-rstudio"><span class="header-section-number">1.2</span> Introduction to RStudio</a>
-  <ul class="collapse">
-  <li><a href="#r-the-engine" id="toc-r-the-engine" class="nav-link" data-scroll-target="#r-the-engine"><span class="header-section-number">1.2.1</span> R, the Engine</a></li>
-  <li><a href="#rstudio-the-dashboard" id="toc-rstudio-the-dashboard" class="nav-link" data-scroll-target="#rstudio-the-dashboard"><span class="header-section-number">1.2.2</span> RStudio, the Dashboard</a></li>
-  </ul></li>
-  <li><a href="#installing-r-and-rstudio" id="toc-installing-r-and-rstudio" class="nav-link" data-scroll-target="#installing-r-and-rstudio"><span class="header-section-number">1.3</span> Installing R and RStudio</a>
-  <ul class="collapse">
-  <li><a href="#installing-r" id="toc-installing-r" class="nav-link" data-scroll-target="#installing-r"><span class="header-section-number">1.3.1</span> Installing R</a></li>
-  <li><a href="#installing-rstudio" id="toc-installing-rstudio" class="nav-link" data-scroll-target="#installing-rstudio"><span class="header-section-number">1.3.2</span> Installing RStudio</a></li>
-  </ul></li>
-  <li><a href="#navigating-the-rstudio-interface" id="toc-navigating-the-rstudio-interface" class="nav-link" data-scroll-target="#navigating-the-rstudio-interface"><span class="header-section-number">1.4</span> Navigating the RStudio Interface</a></li>
-  <li><a href="#checking-your-installation" id="toc-checking-your-installation" class="nav-link" data-scroll-target="#checking-your-installation"><span class="header-section-number">1.5</span> Checking Your Installation</a></li>
-  <li><a href="#common-troubleshooting-tips" id="toc-common-troubleshooting-tips" class="nav-link" data-scroll-target="#common-troubleshooting-tips"><span class="header-section-number">1.6</span> Common Troubleshooting Tips</a></li>
+  <li><a href="#what-is-r" id="toc-what-is-r" class="nav-link active" data-scroll-target="#what-is-r"><span class="header-section-number">1.1</span> What Is R?</a></li>
+  <li><a href="#what-is-rstudio" id="toc-what-is-rstudio" class="nav-link" data-scroll-target="#what-is-rstudio"><span class="header-section-number">1.2</span> What Is RStudio?</a></li>
+  <li><a href="#install-r" id="toc-install-r" class="nav-link" data-scroll-target="#install-r"><span class="header-section-number">1.3</span> Install R</a></li>
+  <li><a href="#install-rstudio" id="toc-install-rstudio" class="nav-link" data-scroll-target="#install-rstudio"><span class="header-section-number">1.4</span> Install RStudio</a></li>
+  <li><a href="#find-your-way-around-rstudio" id="toc-find-your-way-around-rstudio" class="nav-link" data-scroll-target="#find-your-way-around-rstudio"><span class="header-section-number">1.5</span> Find Your Way Around RStudio</a></li>
+  <li><a href="#run-your-first-code" id="toc-run-your-first-code" class="nav-link" data-scroll-target="#run-your-first-code"><span class="header-section-number">1.6</span> Run Your First Code</a></li>
   <li><a href="#community-and-support" id="toc-community-and-support" class="nav-link" data-scroll-target="#community-and-support"><span class="header-section-number">1.7</span> Community and Support</a></li>
   <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">1.8</span> Summary &amp; Self-Check</a></li>
   </ul>
@@ -315,36 +339,33 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Estimated time.</strong> About 45 minutes (plus time to download and install R and RStudio)</p>
+<p><strong>Estimated time.</strong> About 30 minutes, plus the time to download and install R and RStudio</p>
 <p><strong>By the end of this session you’ll be able to</strong></p>
 <ul>
-<li>Explain what R and RStudio are, and how they work together.</li>
-<li>Install R and RStudio on your computer.</li>
-<li>Identify the four main panes of the RStudio interface.</li>
-<li>Know where to look if something goes wrong during installation.</li>
+<li>Explain what R and RStudio are and how they work together.</li>
+<li>Install both on your computer.</li>
+<li>Find your way around the four panes in RStudio.</li>
+<li>Run your first line of R code.</li>
 </ul>
-<p><strong>Before you start.</strong> Nothing is needed, this is the first session!</p>
-<p><strong>Self-paced tip.</strong> Downloading and installing software can take a while, depending on your internet connection. If R and RStudio are already installed on your computer, skim the installation steps to make sure your versions are reasonably up to date, then focus on the interface tour.</p>
+<p><strong>Before you start.</strong> You need a computer where you are allowed to install programs. On a work computer you may have to ask your IT department, or find R and RStudio in their software center.</p>
+<p><strong>Self-paced tip.</strong> If you already have R and RStudio, go straight to “Find Your Way Around RStudio”.</p>
 </div>
 </div>
-<section id="introduction-to-r" class="level2" data-number="1.1">
-<h2 data-number="1.1" class="anchored" data-anchor-id="introduction-to-r"><span class="header-section-number">1.1</span> Introduction to R</h2>
-<p>R is a programming language primarily used for statistical computing and graphics. It’s a popular choice among statisticians, data analysts, and researchers for data analysis, statistical modeling, and data visualization. Being able to analyze data is useful in almost every scientific field, from health and life sciences to physical sciences, technology, business and humanities. Experiments and observations produce data that must be processed, visualized and interpreted, and R is a good tool for this. In this chapter, we will learn what R and RStudio can do, how to install them, and how to find your way around the RStudio interface.</p>
-<section id="main-features-of-r" class="level3" data-number="1.1.1">
-<h3 data-number="1.1.1" class="anchored" data-anchor-id="main-features-of-r"><span class="header-section-number">1.1.1</span> Main Features of R</h3>
-<p>There are several reasons to choose R for data analysis.</p>
-<p><strong>Comprehensive.</strong> R provides a wide range of statistical and graphical techniques needed for data handling, analysis and visualization, and more.</p>
-<p><strong>Open Source.</strong> Most importantly, as a free, open-source software, R is accessible to anyone and can be customized to meet specific research needs.</p>
-<p><strong>Community Support.</strong> R has a large community of users and developers who contribute to its growth by sharing code, creating packages, and providing support through forums and social media platforms (That’s also free, isn’t it amazing!!).</p>
-<p><strong>Versatility.</strong> R is versatile and can handle data from various formats, including CSV, Excel, SQL, and more.</p>
-<p><strong>Integration.</strong> R can be integrated with other software and programming languages, such as Python, C++, and Java, to enhance its capabilities.</p>
-<p><strong>Visualization.</strong> R excels at data visualization, providing numerous options for creating graphs, charts, and plots that can help to better understand and communicate data insights.</p>
-<p><strong>Extensibility.</strong> R can be extended with over 18,000 packages available on CRAN, which cover a wide range of disciplines and applications.</p>
+<section id="what-is-r" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="what-is-r"><span class="header-section-number">1.1</span> What Is R?</h2>
+<p>R is a free programming language made for working with data. You write instructions as code, and R carries them out. Researchers use it to clean data, make plots and run statistical analyses.</p>
+<p>You may wonder why you should write code when you can click in Excel. These are the main reasons.</p>
+<ul>
+<li><strong>You can see what was done.</strong> The code is a record of every step, from the raw data to the figure in your paper.</li>
+<li><strong>You can do it again.</strong> When new samples arrive, you run the same code once more.</li>
+<li><strong>You can share it.</strong> Your supervisor, a reviewer or your future self can check and repeat your work.</li>
+<li><strong>It has tools for your field.</strong> There are more than 20,000 free packages, with methods for ecology, epidemiology, genetics and much more.</li>
+</ul>
+<p>It takes some time to learn, and everyone gets error messages. That is a normal part of using R.</p>
 </section>
-</section>
-<section id="introduction-to-rstudio" class="level2" data-number="1.2">
-<h2 data-number="1.2" class="anchored" data-anchor-id="introduction-to-rstudio"><span class="header-section-number">1.2</span> Introduction to RStudio</h2>
-<p>RStudio is an integrated development environment (IDE) for R. It provides a user-friendly interface to R, making it easier for individuals to interact with and learn R. Let’s understand this with an example. R and RStudio are like a car and its dashboard respectively. R is the engine that powers your data analysis tasks, while RStudio is the dashboard that helps you interact with that engine more easily.</p>
+<section id="what-is-rstudio" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="what-is-rstudio"><span class="header-section-number">1.2</span> What Is RStudio?</h2>
+<p>RStudio is a program that makes R easier to use. Think of a car. R is the engine that does the work, and RStudio is the dashboard you use to control it.</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -352,81 +373,57 @@ ul.task-list li input[type="checkbox"] {
 <div>
 
 <pre class="mermaid mermaid-js">flowchart LR
-    You(["You"]) -- "1. write code in" --&gt; RStudio["RStudio&lt;br/&gt;(the dashboard)"]
-    RStudio -- "2. sends code to" --&gt; R["R&lt;br/&gt;(the engine)"]
-    R -- "3. returns results to" --&gt; RStudio
-    RStudio -- "4. displays results to" --&gt; You
+    You(["You"]) -- "write code in" --&gt; RStudio["RStudio&lt;br/&gt;(the dashboard)"]
+    RStudio -- "sends code to" --&gt; R["R&lt;br/&gt;(the engine)"]
+    R -- "returns results to" --&gt; RStudio
+    RStudio -- "shows results to" --&gt; You
 </pre>
 </div>
 <p></p></figure><p></p>
 </div>
 </div>
 </div>
-<section id="r-the-engine" class="level3" data-number="1.2.1">
-<h3 data-number="1.2.1" class="anchored" data-anchor-id="r-the-engine"><span class="header-section-number">1.2.1</span> R, the Engine</h3>
-<p>R is a programming language designed for statistical analysis, graphics, and data visualization. When you write and run a script in R, the R software processes your commands and returns the results. However, R by itself doesn’t provide a very user-friendly interface.</p>
+<p>You need both. After you have installed them, you only open RStudio, and it starts R for you.</p>
 </section>
-<section id="rstudio-the-dashboard" class="level3" data-number="1.2.2">
-<h3 data-number="1.2.2" class="anchored" data-anchor-id="rstudio-the-dashboard"><span class="header-section-number">1.2.2</span> RStudio, the Dashboard</h3>
-<p>RStudio is an Integrated Development Environment (IDE) for R. It provides a user-friendly interface to interact with R. It doesn’t replace R, but rather, it complements R to make data analysis tasks easier and more interactive.</p>
-<p>Here’s how they work together.</p>
-<p><strong>Writing Code.</strong> In RStudio, you write your R code in an R script or Quarto document (we will learn shortly). This is like having a notepad where you write down the instructions you want the R engine to execute.</p>
-<p><strong>Running Code.</strong> Once you’ve written your code, you can run it within RStudio. When you do this, RStudio sends your code to the R engine for execution.</p>
-<p><strong>Viewing Results.</strong> The results of your code are then displayed within RStudio, either in the console (we will learn shortly), in plots, or within your Quarto document. <strong>Interactive Features.</strong> RStudio provides various interactive features like the ability to inspect data objects, view plots, manage your R packages, and even debug your code.</p>
-<p><strong>Additional Tools.</strong> RStudio also provides additional tools that make working with R easier, such as auto-completion of code, integrated help and documentation, and support for version control systems like Git. <strong>Learning and Debugging.</strong> With its user-friendly interface, RStudio makes it easier to learn R and debug your code. It provides helpful error messages and debugging tools to help you find and fix errors in your code.</p>
-<p>R is the core engine where all your data analysis happens, and RStudio is the friendly dashboard that helps you interact with R efficiently. By using RStudio, you can focus more on your data analysis tasks and less on managing the technicalities of the R language.</p>
-</section>
-</section>
-<section id="installing-r-and-rstudio" class="level2" data-number="1.3">
-<h2 data-number="1.3" class="anchored" data-anchor-id="installing-r-and-rstudio"><span class="header-section-number">1.3</span> Installing R and RStudio</h2>
-<section id="installing-r" class="level3" data-number="1.3.1">
-<h3 data-number="1.3.1" class="anchored" data-anchor-id="installing-r"><span class="header-section-number">1.3.1</span> Installing R</h3>
-<p>To start using R, you first need to install it on your computer. Here’s how to do it.</p>
+<section id="install-r" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="install-r"><span class="header-section-number">1.3</span> Install R</h2>
+<p>Install R first. Go to <a href="https://cloud.r-project.org/">cloud.r-project.org</a> and follow the steps for your computer.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Windows</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Mac</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Linux</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <ol type="1">
-<li><p><strong>Visit the CRAN website.</strong> Go to the <a href="https://cran.r-project.org/">Official CRAN website</a> to download R. CRAN is the Comprehensive R Archive Network, which hosts the R software.</p></li>
-<li><p><strong>Choose your Operating System.</strong> On the CRAN website, select the version of R suitable for your operating system (Linux, macOS, or Windows).</p></li>
-<li><p><strong>Download and Install for Windows</strong></p>
+<li>Click <strong>Download R for Windows</strong>, then <strong>base</strong>.</li>
+<li>Click the large download link at the top.</li>
+<li>Open the file you downloaded.</li>
+<li>Click <strong>Next</strong> in each window to keep the standard settings, then <strong>Finish</strong>.</li>
+</ol>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<ol type="1">
+<li>Click <strong>Download R for macOS</strong>.</li>
+<li>Choose the file for your computer. Click the Apple menu and <strong>About This Mac</strong> to see which one you have.
 <ul>
-<li><p>If you’re using Windows, click on “Download R for Windows.”</p></li>
-<li><p>Select “install R for the first time” if this is your initial installation.</p></li>
-<li><p>Grant the installer administrative permissions if prompted.</p></li>
-<li><p>Choose your preferred language when asked.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../images/select_language.PNG" class="img-fluid figure-img"></p>
-<figcaption>Select Language</figcaption>
-</figure>
-</div></li>
-<li><p>Follow the on-screen instructions. R is typically installed in the C drive, but you can choose a different location if you prefer.</p></li>
-<li><p>Complete the installation process.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../images/installation_process.PNG" class="img-fluid figure-img"></p>
-<figcaption>Installation Process</figcaption>
-</figure>
-</div></li>
-<li><p>Click “Finish” upon completion.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../images/setup_complete.PNG" class="img-fluid figure-img"></p>
-<figcaption>Setup Complete</figcaption>
-</figure>
-</div></li>
-<li><p>You’ll find R in your start menu.</p></li>
+<li>For an Apple chip (M1 or newer), choose the file with <code>arm64</code> in the name.</li>
+<li>For an Intel processor, choose the file with <code>x86_64</code> in the name.</li>
 </ul></li>
-<li><p><strong>Verify Installation.</strong> Once installed, R can be found in the start menu of your computer. However, we’ll primarily use RStudio for interacting with R.</p></li>
+<li>Open the file and follow the steps.</li>
 </ol>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<p>Click <strong>Download R for Linux</strong>, choose your distribution and follow the instructions on the page.</p>
+</div>
+</div>
+</div>
 </section>
-<section id="installing-rstudio" class="level3" data-number="1.3.2">
-<h3 data-number="1.3.2" class="anchored" data-anchor-id="installing-rstudio"><span class="header-section-number">1.3.2</span> Installing RStudio</h3>
-<p>RStudio provides a user-friendly interface for working with R. Here’s how to install it.</p>
+<section id="install-rstudio" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="install-rstudio"><span class="header-section-number">1.4</span> Install RStudio</h2>
 <ol type="1">
-<li><p><strong>Visit the RStudio website.</strong> Navigate to the <a href="https://posit.co/download/rstudio-desktop/">Official RStudio website</a> to download RStudio.</p></li>
-<li><p><strong>Download and Install.</strong> Scroll down and click on the blue button that says <code>DOWNLOAD RSTUDIO DESKTOP FOR WINDOWS</code> / OR Scroll down more and Select the version of RStudio that matches your operating system and follow the installation instructions. <img src="../images/posit-page.PNG" class="img-fluid" alt="Rstudio"></p></li>
-<li><p><strong>Accessing RStudio.</strong> After installation, you can find RStudio in your computer’s start menu. Open RStudio by navigating to the start button (or searching in the search bar) and selecting the RStudio app.</p></li>
-<li><p><strong>Integration with R.</strong> Now that both R and RStudio are installed, they will work together, as explained in Section 1.2.</p></li>
+<li>Go to <a href="https://posit.co/download/rstudio-desktop/">posit.co/download/rstudio-desktop</a>.</li>
+<li>You have already installed R, so go to the step for installing RStudio.</li>
+<li>Download the version for your computer. RStudio Desktop is free.</li>
+<li>Open the file and follow the steps. On a Mac, drag the RStudio icon to the Applications folder.</li>
 </ol>
-<p>This setup ensures you have both R and RStudio ready for use, providing everything you need for the rest of this course.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -438,105 +435,91 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li><strong>Installing RStudio without installing R first.</strong> RStudio is just the dashboard and needs R (the engine) to actually run. Always install R first, then RStudio.</li>
-<li><strong>Downloading from an unofficial site.</strong> Only download R from <a href="https://cran.r-project.org/">CRAN</a> and RStudio from <a href="https://posit.co/download/rstudio-desktop/">posit.co</a>. Other sites may host outdated or modified versions.</li>
-<li><strong>Opening “R” instead of “RStudio”.</strong> Windows installs both as separate programs. For this course, always open <strong>RStudio</strong>. It will use the R engine in the background automatically.</li>
+<li><strong>Installing RStudio but not R.</strong> RStudio can’t do anything without R.</li>
+<li><strong>Opening R and not RStudio.</strong> Both are in your list of programs. Always open <strong>RStudio</strong> in this course.</li>
+<li><strong>Downloading from another website.</strong> Only use the two addresses above.</li>
 </ul>
 </div>
 </div>
 </section>
-</section>
-<section id="navigating-the-rstudio-interface" class="level2" data-number="1.4">
-<h2 data-number="1.4" class="anchored" data-anchor-id="navigating-the-rstudio-interface"><span class="header-section-number">1.4</span> Navigating the RStudio Interface</h2>
-<p>When you open RStudio it looks like this</p>
+<section id="find-your-way-around-rstudio" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="find-your-way-around-rstudio"><span class="header-section-number">1.5</span> Find Your Way Around RStudio</h2>
+<p>Open RStudio. It looks like this the first time. Your files and version numbers will be different.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="../images/RStudio_interface.PNG" class="img-fluid figure-img"></p>
-<figcaption>RStudio Interface on Start</figcaption>
+<p><img src="../images/rstudio-start.png" class="img-fluid figure-img" alt="The RStudio window with the Console on the left, the Environment at the top right and the Files pane at the bottom right"></p>
+<figcaption>RStudio when you open it for the first time</figcaption>
 </figure>
 </div>
-<ul>
-<li><strong>RStudio’s interface has four main panes</strong></li>
-</ul>
-<p><strong>Console Pane.</strong> The console is the area where R code is run (we will work in the console in <a href="../sessions/basic-syntax.html">Basic R Syntax and Operations</a>). By default, it is located at the bottom left of the screen, but this can be adjusted in the settings. However, we will keep it in its default position for this demonstration.</p>
+<p>There are three panes now. A fourth one appears when you open a file. This is how RStudio looks when you are working.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="../images/Console.PNG" class="img-fluid figure-img"></p>
-<figcaption>Console</figcaption>
+<p><img src="../images/rstudio-panes.png" class="img-fluid figure-img" alt="The RStudio window with four numbered panes. 1 is the Source pane with a Quarto document, 2 is the Console, 3 is the Environment and 4 is the pane with Files, Plots, Packages and Help"></p>
+<figcaption>The four panes in RStudio</figcaption>
 </figure>
 </div>
-<p><strong>Script Pane.</strong> Compose and preserve scripts of R code, which will be your primary works pace. Here, you can perform various tasks such as opening files, writing and executing code, and saving your files, including R scripts and Quarto documents. Additionally, this area provides the ability to inspect your data by opening the objects you have created. Normally this located at top left of the interface. We will also learn how to open new files write code and save them.</p>
-<div class="callout callout-style-default callout-note callout-titled">
+<ol type="1">
+<li><strong>Source.</strong> Here you write and save your code. You will create your first file in the next session.</li>
+<li><strong>Console.</strong> Here R runs the code and shows the results. The <code>&gt;</code> sign means that R is ready.</li>
+<li><strong>Environment.</strong> Here you see the data and values that R remembers right now.</li>
+<li><strong>Files, Plots, Packages and Help.</strong> Here you find your files, see your plots and read help pages. Click the tabs to change between them.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note
+Tip
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>You won’t see the Script pane at this moment, don’t worry. It will appear once you open a file or script.</p>
+<p>You can make the text larger with <code>Ctrl</code> and <code>+</code> (<code>Cmd</code> and <code>+</code> on a Mac). If a pane disappears, go to <strong>View</strong>, <strong>Panes</strong>, <strong>Show All Panes</strong>.</p>
 </div>
-</div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../images/Script_pane.PNG" class="img-fluid figure-img"></p>
-<figcaption>Script pane</figcaption>
-</figure>
-</div>
-<p><strong>Environment/History Pane.</strong> The Environment pane in RStudio displays the current working environment, listing data objects, variables, and functions in the R Section. It provides an easy way to track, interact with, and manage data sets and variables, as well as options to import data, clear the environment, and search for specific variables, simplifying the data analysis process. This is located at top right of the interface. We will soon see how the objects appear in the Environment pane, and how can we interact with them.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../images/Env_pane.PNG" class="img-fluid figure-img"></p>
-<figcaption>Environment pane</figcaption>
-</figure>
-</div>
-<p><strong>Files/Plots/Packages/Help Pane.</strong> Access files, view plots, manage packages, and access R help documentation. The Files pane in RStudio helps you navigate and manage project files directly within the interface. The History pane, on the other hand, logs your past R console commands, making it easy to review and re-run them as needed. These features streamline your workflow and enhance reproducibility.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../images/Files_pane.PNG" class="img-fluid figure-img"></p>
-<figcaption>Files pane</figcaption>
-</figure>
 </div>
 </section>
-<section id="checking-your-installation" class="level2" data-number="1.5">
-<h2 data-number="1.5" class="anchored" data-anchor-id="checking-your-installation"><span class="header-section-number">1.5</span> Checking Your Installation</h2>
-<p>Please launch RStudio on your computer. Observe the interface - you should see it divided into three or four panes. This is the standard layout of RStudio.</p>
+<section id="run-your-first-code" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="run-your-first-code"><span class="header-section-number">1.6</span> Run Your First Code</h2>
+<p>Click in the Console next to the <code>&gt;</code> sign, type this and press Enter.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span> <span class="sc">+</span> <span class="dv">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 5</code></pre>
+</div>
+</div>
+<p>If you see <code>[1] 5</code>, then R and RStudio work, and you have run your first R code.</p>
+<p>If it doesn’t work, try these steps.</p>
 <ul>
-<li>If you can see the RStudio interface as described, you’re ready to proceed to the next section.</li>
-<li>If you do not see the RStudio interface or the panes are not visible, please revisit the previous sections to ensure that R and RStudio are correctly installed on your system.</li>
-</ul>
-</section>
-<section id="common-troubleshooting-tips" class="level2" data-number="1.6">
-<h2 data-number="1.6" class="anchored" data-anchor-id="common-troubleshooting-tips"><span class="header-section-number">1.6</span> Common Troubleshooting Tips</h2>
-<p>If you encounter issues, here are some tips.</p>
-<ul>
-<li>Ensure that you have the latest version of R and RStudio. You can check the latest version of R <a href="https://cran.r-project.org/">here</a> and the latest version of RStudio <a href="https://posit.co/downloads/">here</a>.</li>
-<li>Check that your script syntax is correct, especially missing parentheses or commas.</li>
-<li>Use the help() function to understand more about R functions and their usage.</li>
-<li>Use the RStudio IDE’s built-in help and documentation features.</li>
+<li>If RStudio says it can’t find R, install R and open RStudio again.</li>
+<li>If you see a <code>+</code> instead of <code>&gt;</code>, R is waiting for more. Press <code>Esc</code> and type it again.</li>
+<li>Look in the <a href="../appendix/troubleshooting.html">Troubleshooting &amp; FAQ</a>.</li>
 </ul>
 </section>
 <section id="community-and-support" class="level2" data-number="1.7">
 <h2 data-number="1.7" class="anchored" data-anchor-id="community-and-support"><span class="header-section-number">1.7</span> Community and Support</h2>
-<p>The R community is large and supportive. You can find it in these places.</p>
-<p>Stack Overflow for programming questions and answers <a href="https://stackoverflow.com/questions/tagged/r">stackoverflow</a> RStudio Community for RStudio specific questions <a href="https://community.rstudio.com/">RStudio Community</a> R-bloggers for articles and tutorials from various R bloggers <a href="https://www.r-bloggers.com/">R-bloggers</a> Twitter for the latest news and updates <a href="https://twitter.com/rstats">Twitter</a></p>
+<p>R has a large and friendly community. These are good places to find help.</p>
+<ul>
+<li><a href="https://forum.posit.co/">Posit Community</a> for questions about R, RStudio and Quarto.</li>
+<li><a href="https://stackoverflow.com/questions/tagged/r">Stack Overflow</a> for answers to most programming questions.</li>
+<li><a href="https://www.r-bloggers.com/">R-bloggers</a> for tutorials.</li>
+</ul>
+<p>Many universities also have an R user group or a statistics help desk. Ask your colleagues.</p>
 </section>
 <section id="summary-self-check" class="level2" data-number="1.8">
 <h2 data-number="1.8" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">1.8</span> Summary &amp; Self-Check</h2>
 <p><strong>Main points</strong></p>
 <ul>
-<li>R is the engine that does the calculations, and RStudio is the dashboard you use to control it. You write code in RStudio, which sends it to R and displays the results back to you.</li>
-<li>You install R first, then RStudio, always from their official sites (CRAN and posit.co).</li>
-<li>RStudio’s interface has four main panes, <strong>Console</strong> (run code directly), <strong>Script/Source</strong> (write and save code), <strong>Environment/ History</strong> (see your objects), and <strong>Files/Plots/Packages/Help</strong>.</li>
-<li>If something doesn’t look right, the <a href="../appendix/troubleshooting.html">Troubleshooting &amp; FAQ</a> appendix and the R community links above are good places to ask for help.</li>
+<li>R does the work and RStudio is the program you use to control it.</li>
+<li>Install R first and then RStudio. After that, always open RStudio.</li>
+<li>RStudio has four panes. They are Source, Console, Environment, and the one with Files, Plots, Packages and Help.</li>
+<li>Code is a record of your analysis, so others can check and repeat it.</li>
 </ul>
 <p><strong>Check your understanding</strong></p>
-<p>Which of these best describes the relationship between R and RStudio? <select class="webex-select"><option value="blank"></option><option value="">They are two unrelated programming languages</option><option value="">RStudio replaces R entirely and you no longer need R</option><option value="answer">RStudio is an interface (IDE) that makes R easier to use</option><option value="">R is a package installed inside RStudio</option></select></p>
-<p>True or false? You must have RStudio installed before you can use R at all. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
-<p>The pane where you can type R code directly and see results immediately is called the <input class="webex-solveme nospaces ignorecase" size="7" data-answer="[&quot;console&quot;,&quot;Console&quot;]"> pane.</p>
-<p><strong>What’s next.</strong> Head to <a href="../sessions/projects-quarto.html">Projects and Quarto</a> to set up a folder and a workbook for the course.</p>
+<p>What is the relationship between R and RStudio? <select class="webex-select"><option value="blank"></option><option value="">They are two different programming languages</option><option value="">RStudio replaces R</option><option value="answer">RStudio is a program that makes R easier to use</option><option value="">R is a package inside RStudio</option></select></p>
+<p>Which one do you install first? <select class="webex-select"><option value="blank"></option><option value="answer">R</option><option value="">RStudio</option></select></p>
+<p>In which pane do you see the results when you type code and press Enter? <input class="webex-solveme nospaces ignorecase" size="11" data-answer="[&quot;console&quot;,&quot;the console&quot;]"></p>
+<p>True or false? You can see your plots in the Environment pane. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
+<p><strong>What’s next.</strong> Continue to <a href="../sessions/projects-quarto.html">Projects and Quarto</a>, where you set up a folder and a workbook for the course.</p>
 
 
 </section>
