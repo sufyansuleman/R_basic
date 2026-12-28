@@ -7,7 +7,7 @@ This course is an introduction to R and RStudio for beginners. It is written for
 This is a **self-paced course** with no instructor, no fixed
 schedule and no deadline. You decide when to start, when to pause, and
 when to continue. Most learners complete the whole course in roughly
-**7-10 hours**, but take whatever pace feels comfortable. Little and
+**8-11 hours**, but take whatever pace feels comfortable. Little and
 often (e.g. one session a day) tends to work better than cramming.
 
 ### The course at a glance
@@ -21,9 +21,9 @@ breakdown, time estimates, and a few suggested pacing plans.
     the language.
 -   **Module 2, Working with Data.** Store and manipulate data using
     vectors, factors, data frames, and lists, and learn how to extend R
-    with packages.
--   **Module 3, Data in Action.** Import real data, explore and clean
-    it, visualise it, and learn how to find help when you get stuck.
+    with packages and find help.
+-   **Module 3, Data in Action.** Import real data, clean and summarise
+    it, plot it, and bring it all together in a mini project.
 
 ### What every session looks like
 
@@ -68,7 +68,7 @@ expect.
 -   Learn to do effective data documentation in R.
 -   Understand and manage data using R's data structures.
 -   Install R and manage packages.
--   Import and visualize data.
+-   Import, wrangle and visualize data.
 -   How to get help.
 
 ## What You Will Not Learn {.unnumbered}
@@ -105,7 +105,7 @@ After completing this course, you will be able to work with the following.
 4.  RStudio projects and Quarto documents.
 5.  Vectors, data frames and lists.
 6.  Installing, loading and using R packages.
-7.  Importing and visualizing data, and finding help in RStudio.
+7.  Importing, wrangling and visualizing data, and finding help in RStudio.
 
 # Prerequisites {#Prerequisites}
 

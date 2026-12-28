@@ -333,7 +333,6 @@ which argument controls the fill color of the bars?
 True or false? `labs()` is used to add a title and axis labels to a
 `ggplot2` plot. `r torf(TRUE)`
 
-**What's next.** Continue to [Help and
-Documentation](help-docs.qmd) to learn how to find documentation and
-troubleshoot on your own. It is the final session of the course.
+**What's next.** Continue to the [Mini Project](mini-project.qmd), the
+final session, where you use everything you have learned in one analysis.
 

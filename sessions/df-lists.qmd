@@ -437,7 +437,7 @@ After running
 `biology_students <- subset(students, Major == "Biology")`, what type
 of object is `biology_students`? `r fitb(c("data frame", "data.frame", "dataframe"), ignore_case = TRUE)`
 
-**What's next.** Continue to [Packages and
-Libraries](packages-libraries.qmd), where you'll install and load extra
-tools that make working with data frames like `fruits` even easier.
+**What's next.** Continue to [Packages and Getting
+Help](packages-libraries.qmd), where you'll install extra tools for working
+with data and learn how to look things up.
 

@@ -12,7 +12,8 @@ through a session, check here first.
 **CRAN (Comprehensive R Archive Network)**
 :   The main online repository of R packages. When you run
     `install.packages()`, R usually downloads the package from CRAN.
-    See [R Packages and Libraries](../sessions/packages-libraries.qmd).
+    See [Packages and Getting
+    Help](../sessions/packages-libraries.qmd).
 
 **Data frame**
 :   A table-like data structure where each column is a variable (and
@@ -45,8 +46,8 @@ through a session, check here first.
 **Library**
 :   The folder on your computer where installed R packages are stored.
     Load a package from your library into your session with
-    `library()`. See [R Packages and
-    Libraries](../sessions/packages-libraries.qmd).
+    `library()`. See [Packages and Getting
+    Help](../sessions/packages-libraries.qmd).
 
 **List**
 :   A flexible data structure that can hold elements of different types
@@ -63,7 +64,8 @@ through a session, check here first.
 :   A bundle of functions, data, and documentation that extends R's
     capabilities, e.g. `ggplot2` or `readr`. Install once with
     `install.packages()`, then load each session with `library()`. See
-    [R Packages and Libraries](../sessions/packages-libraries.qmd).
+    [Packages and Getting
+    Help](../sessions/packages-libraries.qmd).
 
 **Pipe**
 :   The operator `|>`. It takes the result on its left and gives it to the

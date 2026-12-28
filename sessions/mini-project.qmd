@@ -1,0 +1,401 @@
+# Mini Project {#sec-mini-project}
+
+```{r setup}
+#| include: false
+#| eval: true
+source(here::here("R/functions.R"))
+source(here::here("R/load-packages.R"))
+```
+
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
+
+**Estimated time.** About 75 minutes
+
+**By the end of this session you'll be able to**
+
+-   Take a raw data file and turn it into a finished report.
+-   Clean column names and values so the data is easy to use.
+-   Answer a question with a summary table and a plot.
+-   Save your clean data and your plot as files.
+
+**Before you start.** Complete [Basic Data
+Visualization](basic-visualization.qmd). Open your `learning_R` project.
+You need the `tidyverse` package installed.
+
+**Self-paced tip.** Try each step yourself before you read the code. You
+have already used most of the functions. Look back at earlier sessions when
+you need to.
+:::
+
+## The Question
+
+You have worked with a clean version of the penguin data. This time you get
+the raw file from the researchers, and you answer this question.
+
+> Do penguins with longer bills also have deeper bills?
+
+Bill length is measured from the base to the tip. Bill depth is the height
+of the bill from top to bottom.
+
+These are the steps, and most small projects follow the same ones.
+
+```{mermaid}
+flowchart LR
+    A["Set up"] --> B["Import"] --> C["Look"] --> D["Clean"] --> E["Summarise<br/>and plot"] --> F["Report"]
+```
+
+Before you start, write down what you expect the answer to be.
+
+## Step 1, Set Up
+
+1.  Create a new Quarto document in your `learning_R` project and save it
+    as `penguin_report.qmd`.
+2.  Delete the example text, but keep the header. Set the title to
+    `Bill size in penguins`.
+3.  In the Files pane, make a new folder called `results`. You should
+    already have one called `data`.
+
+Next, download the raw data into your `data` folder. Type this in the
+console, because you only need to do it once.
+
+```{r}
+#| eval: false
+url <- "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins_raw.csv"
+download.file(url, "data/penguins_raw.csv")
+```
+
+Never change the raw file. If you make a mistake later, you can always
+start again from it.
+
+## Step 2, Import
+
+Add this as the first chunk in your report. From here on, all the code goes
+in the report.
+
+```{r}
+#| eval: false
+library(tidyverse)
+
+penguins_raw <- read_csv("data/penguins_raw.csv", show_col_types = FALSE)
+```
+
+```{r}
+#| include: false
+#| eval: true
+library(tidyverse)
+penguins_raw <- read_csv(
+  "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins_raw.csv",
+  show_col_types = FALSE
+)
+```
+
+`library(tidyverse)` loads `readr`, `dplyr`, `tidyr`, `ggplot2` and a few
+others in one go.
+
+## Step 3, Look at the Data
+
+```{r}
+glimpse(penguins_raw)
+```
+
+Before you read on, look for things that would make this data hard to use.
+
+::: {.callout-tip collapse="true" title="What did you find? Click to compare"}
+-   The column names have spaces, capital letters and units in brackets.
+-   Bill size is called "Culmen", which is another word for the upper ridge
+    of the bill.
+-   The species names are long and include the Latin name.
+-   Sex is written in capital letters.
+-   There are 17 columns, and we only need a few.
+-   Some values are missing.
+:::
+
+Check the species names and count the missing values in the bill columns.
+
+```{r}
+penguins_raw |>
+  count(Species)
+
+penguins_raw |>
+  select(`Culmen Length (mm)`, `Culmen Depth (mm)`) |>
+  is.na() |>
+  colSums()
+```
+
+When a column name has spaces, you need backticks around it. That is one
+good reason to change the names.
+
+## Step 4, Clean the Data
+
+You need one new thing here. `select()` can change names while it picks
+columns. Write the new name first, then `=`, then the old name.
+
+You also need a new function. `word()` picks a word from a text, so
+`word("Adelie Penguin", 1)` gives `"Adelie"`. It comes from `stringr`, which
+is part of the tidyverse. To learn more, type `?word`.
+
+```{r}
+penguins_clean <- penguins_raw |>
+  select(
+    species = Species,
+    island = Island,
+    sex = Sex,
+    bill_length_mm = `Culmen Length (mm)`,
+    bill_depth_mm = `Culmen Depth (mm)`,
+    body_mass_g = `Body Mass (g)`
+  ) |>
+  mutate(
+    species = word(species, 1),
+    sex = tolower(sex)
+  ) |>
+  drop_na(bill_length_mm, bill_depth_mm)
+
+penguins_clean
+```
+
+Always check your work after cleaning.
+
+```{r}
+nrow(penguins_raw)
+nrow(penguins_clean)
+
+penguins_clean |>
+  count(species)
+```
+
+Two penguins had no bill measurements, so 342 of the 344 are left. Write
+this in your report, so readers know what you removed.
+
+Save the clean data.
+
+```{r}
+#| eval: false
+write_csv(penguins_clean, "data/penguins_clean.csv")
+```
+
+## Step 5, Summarise and Plot
+
+Start with a plot of all the penguins together. `geom_smooth(method = "lm")`
+adds a straight line that fits the points as well as possible. The grey band
+shows how uncertain the line is.
+
+```{r}
+#| message: false
+#| fig-alt: "Scatter plot of bill length and bill depth for all penguins, with a line that slopes down"
+ggplot(penguins_clean, aes(x = bill_length_mm, y = bill_depth_mm)) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  labs(title = "All penguins together",
+       x = "Bill length (mm)",
+       y = "Bill depth (mm)") +
+  theme_minimal()
+```
+
+The line goes down. It looks as if penguins with longer bills have less deep
+bills. Is that what you expected?
+
+The points seem to form groups. Look at each species in a table.
+
+```{r}
+bill_summary <- penguins_clean |>
+  group_by(species) |>
+  summarise(
+    n = n(),
+    mean_length = mean(bill_length_mm),
+    sd_length = sd(bill_length_mm),
+    mean_depth = mean(bill_depth_mm),
+    sd_depth = sd(bill_depth_mm)
+  )
+
+bill_summary
+```
+
+Gentoo penguins have long bills that are not very deep. Adelie penguins have
+short, deep bills. So the species are different, and the first plot mixed
+them. Make the plot again with one color for each species.
+
+```{r}
+#| message: false
+#| fig-alt: "Scatter plot of bill length and bill depth with one color and one line for each penguin species. All three lines slope up"
+bill_plot <- ggplot(penguins_clean,
+                    aes(x = bill_length_mm, y = bill_depth_mm,
+                        color = species, shape = species)) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  scale_color_brewer(palette = "Dark2") +
+  labs(title = "Each species on its own",
+       x = "Bill length (mm)",
+       y = "Bill depth (mm)",
+       color = "Species",
+       shape = "Species") +
+  theme_minimal()
+
+bill_plot
+```
+
+Now all three lines go up. Within each species, penguins with longer bills
+also have deeper bills. The first plot gave the opposite answer because it
+left out the species.
+
+This is called **Simpson's paradox**. A pattern in the whole data can
+disappear or turn around when you look at the groups inside it.
+
+`scale_color_brewer()` sets the colors. We also use a different shape for each
+species, so the plot can be read without color.
+
+Save the plot.
+
+```{r}
+#| eval: false
+ggsave("results/bill_plot.png", plot = bill_plot, width = 6, height = 4)
+```
+
+The width and height are in inches.
+
+## Step 6, Write the Report
+
+Code alone is not a report. Add headings and a few sentences around it, so
+someone who doesn't know R can follow. This is one way to do it.
+
+-   **Question.** What did you want to know?
+-   **Data.** Where does it come from, how many penguins are there, and what
+    did you remove?
+-   **Results.** The table, the plot and what they show.
+-   **Conclusion.** The answer in one or two sentences, and what you can't
+    tell from this data.
+
+To hide the code and show only the results, change the header to this.
+
+``` yaml
+---
+title: "Bill size in penguins"
+author: "Your name"
+format: html
+execute:
+  echo: false
+---
+```
+
+Click **Render** and read the page as if you see it for the first time.
+
+::: {.callout-tip collapse="true" title="Example text, click to see"}
+**Question.** Do penguins with longer bills also have deeper bills?
+
+**Data.** The data has 344 penguins of three species from the Palmer
+Archipelago in Antarctica. Two penguins had no bill measurements and were
+removed, which leaves 342.
+
+**Results.** In all three species, penguins with longer bills also had deeper
+bills. When all penguins were plotted together the pattern was the opposite.
+Gentoo penguins have long bills that are not very deep (mean depth 15.0 mm, SD
+1.0, n = 123), while Adelie penguins have shorter, deeper bills (mean depth 18.3
+mm, SD 1.2, n = 151).
+
+**Conclusion.** Yes, within a species longer bills are also deeper. The
+penguins come from three islands, so we can't say if the same is true in
+other places.
+:::
+
+::: {.callout-warning title="Common Mistakes"}
+-   **`cannot open file`.** Check that your project is open and that the file
+    is in the `data` folder.
+-   **The report doesn't render, but the code runs.** An object probably
+    exists only in your console. Add the code that makes it to a chunk.
+-   **`object 'Culmen' not found` or `unexpected symbol`.** Column names with
+    spaces need backticks, not quotes.
+-   **`ggsave()` can't find the folder.** Create the `results` folder first.
+:::
+
+## Exercise 11
+
+Now it is your turn. Use `penguins_clean` to answer a new question and add
+it to your report.
+
+> Are male penguins heavier than female penguins in every species?
+
+1.  Remove the penguins with unknown sex. How many are left?
+2.  Make a table with the number of penguins, the mean and the standard
+    deviation of body mass for each species and sex.
+3.  Make a boxplot of body mass with species on the x axis and one color for
+    each sex.
+4.  Write two sentences that answer the question.
+
+::: {.callout-tip collapse="true" title="Exercise 11, click to see solution"}
+1.  Use `drop_na()` with the column name.
+
+```{r}
+penguins_sexed <- penguins_clean |>
+  drop_na(sex)
+
+nrow(penguins_sexed)
+```
+
+2.  Group by two columns.
+
+```{r}
+penguins_sexed |>
+  group_by(species, sex) |>
+  summarise(
+    n = n(),
+    mean_mass = mean(body_mass_g),
+    sd_mass = sd(body_mass_g),
+    .groups = "drop"
+  )
+```
+
+3.  Use `fill` for the color inside the boxes.
+
+```{r}
+#| fig-alt: "Boxplot of body mass for female and male penguins of each species. Males are heavier in all three species"
+ggplot(penguins_sexed, aes(x = species, y = body_mass_g, fill = sex)) +
+  geom_boxplot() +
+  scale_fill_brewer(palette = "Dark2") +
+  labs(x = "Species", y = "Body mass (g)", fill = "Sex") +
+  theme_minimal()
+```
+
+4.  On average, males were heavier than females in all three species. The
+    difference was about 670 g in Adelie, 410 g in Chinstrap and 800 g in
+    Gentoo penguins.
+:::
+
+## Try It with Your Own Data
+
+The best way to keep learning is to use data that matters to you. Start
+small, with one file and one question.
+
+1.  Make a new project for it.
+2.  Put the raw file in a `data` folder and don't change it.
+3.  Follow the same six steps.
+
+If your data is about people, check that you are allowed to use it and keep
+it in an approved place.
+
+## Summary & Self-Check
+
+**Main points**
+
+-   Most small projects follow the same steps. Set up, import, look, clean,
+    summarise and plot, then report.
+-   Keep the raw data unchanged and do all the cleaning in code.
+-   Say how many rows you removed and why.
+-   Look at the groups in your data before you trust an overall pattern.
+-   `write_csv()` saves data and `ggsave()` saves a plot.
+
+**Check your understanding**
+
+Which function saves a plot as a file?
+`r mcq(c("write_csv()", answer = "ggsave()", "geom_smooth()", "select()"))`
+
+True or false? You should fix mistakes directly in the raw data file.
+`r torf(FALSE)`
+
+In the first plot the line went down, but in each species it went up. What
+had we left out? `r mcq(c("Body mass", "The year", answer = "The species", "The missing values"))`
+
+**What's next.** Congratulations, you've completed all 10 sessions! Take a
+few minutes for [Pause &
+Reflect](../appendix/reflection.qmd#reflect-module-3). To learn more, read
+[R for Data Science](https://r4ds.hadley.nz), a free online book that
+continues where this course ends.

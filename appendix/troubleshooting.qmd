@@ -22,8 +22,8 @@ the [Glossary](glossary.qmd) for unfamiliar terms.
     is not the same as `read_csv()`.
 -   **The package isn't loaded yet.** Functions like `read_csv()` (from
     `readr`) or `ggplot()` (from `ggplot2`) only become available after
-    you run `library(readr)` or `library(ggplot2)`. See [R Packages and
-    Libraries](../sessions/packages-libraries.qmd).
+    you run `library(readr)` or `library(ggplot2)`. See [Packages and Getting
+    Help](../sessions/packages-libraries.qmd).
 -   **The package isn't installed.** If `library(packageName)` itself
     gives an error like `there is no package called 'packageName'`, you
     need to run `install.packages("packageName")` first.
@@ -67,8 +67,8 @@ hasn't been installed on this computer yet.
 
 **Fix.** Run `install.packages("packageName")` once (it needs an
 internet connection), then `library(packageName)` will work for the
-rest of this session and every future session. See [R Packages and
-Libraries](../sessions/packages-libraries.qmd).
+rest of this session and every future session. See [Packages and Getting
+    Help](../sessions/packages-libraries.qmd).
 
 ## Working directory and file path issues
 
@@ -98,7 +98,8 @@ error like `cannot open file` or `No such file or directory`.
 ## Still stuck?
 
 -   Use `?functionName` or `help(functionName)` to check a function's
-    arguments. See [Help and Documentation](../sessions/help-docs.qmd).
+    arguments. See [Packages and Getting
+    Help](../sessions/packages-libraries.qmd#read-a-help-page).
 -   Search for the exact error message on [Stack
     Overflow](https://stackoverflow.com/questions/tagged/r) or the
     [RStudio Community](https://community.rstudio.com/).

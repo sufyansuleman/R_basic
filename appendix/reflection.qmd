@@ -29,7 +29,8 @@ created a `workbook.qmd` to keep working in.
 ## After Module 2, Working with Data {#reflect-module-2}
 
 You've worked with vectors, factors, data frames and lists, which are the core
-building blocks for storing data in R.
+building blocks for storing data in R. You've also installed packages and
+learned how to look things up.
 
 -   Think about a dataset from your own work or studies. How might you
     represent it as a data frame? What would the columns be?
@@ -41,10 +42,10 @@ building blocks for storing data in R.
 
 ## After Module 3, Data in Action {#reflect-module-3}
 
-You've imported data, visualised it with `ggplot2`, and learned how to
-find help when you're stuck. That completes the full **import, wrangle and plot** workflow.
+You've imported data, changed it with `dplyr`, plotted it with `ggplot2` and
+finished a small project of your own.
 
--   Now that you've seen R applied end-to-end on the "fruit shop" data,
+-   Now that you've taken the penguin data from a raw file to a report,
     do you think R could help with your own work? Why or why not?
 -   What's one type of plot from this module (scatter plot, bar chart,
     histogram, boxplot, etc.) that you'd like to try on your own data?

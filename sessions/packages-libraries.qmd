@@ -1,4 +1,9 @@
-# R Packages and Libraries {#sec-packages-libraries}
+---
+aliases:
+  - help-docs.html
+---
+
+# Packages and Getting Help {#sec-packages-libraries}
 
 ```{r setup}
 #| include: false
@@ -10,369 +15,235 @@ source(here::here("R/load-packages.R"))
 ::: {.callout-note appearance="default" icon="false"}
 ## Session Overview
 
-**Estimated time.** About 30 minutes
+**Estimated time.** About 45 minutes
 
 **By the end of this session you'll be able to**
 
--   Explain the difference between an R **package** and a **library**.
--   Install a package from CRAN with `install.packages()`.
--   Load an installed package into your session with `library()`.
--   Use RStudio's Help tab to look up a package or function's
-    documentation.
+-   Install a package with `install.packages()` and load it with
+    `library()`.
+-   Explain the difference between a package and a library.
+-   Open a help page and use it to work out how a function works.
+-   Search for help when you don't know the name of a function.
 
-**Before you start.** Complete [Data Frames and Lists](df-lists.qmd). No new
-objects are required, but a working RStudio setup is.
+**Before you start.** Complete [Data Frames and Lists](df-lists.qmd). You
+need an internet connection to install packages.
 
-**Self-paced tip.** You only need to install a package once, but you
-need to `library()` it every time you start a new R session. Installing
-`ggplot2` and `readr` here sets you up for the sessions that follow.
+**Self-paced tip.** Installing the `tidyverse` can take several minutes.
+Start it, then read on while it runs.
 :::
 
-## Understanding R Packages and Libraries
+## What Is a Package?
 
-When working with R, you'll often hear about "packages" and "libraries."
-It's important to understand what these are and how they are used in the
-R programming environment.
+A package is a set of functions, data and help pages that someone has
+bundled together for others to use. R comes with many functions, and
+packages add more. For example, `ggplot2` makes plots and `readr` reads data
+files.
 
-### What Are R Packages?
+Think of a package as a toolbox. A **library** is the shelf where your
+toolboxes are kept, which is a folder on your computer. To see where yours
+is, type `.libPaths()` in the console.
 
-Think of a package as a toolbox that contains a set of tools
-(functions), materials (data sets), and an instruction manual
-(documentation). Just as you might have different toolboxes for
-different types of work (like electrical work or carpentry), in R, you
-have different packages for different types of tasks, like creating
-graphs, analyzing statistical data, or manipulating text.
+## Install and Load a Package
 
-Packages in R are created by the community, by people like you and me who
-need a set of functions and decide to bundle them together for everyone
-to use. Once a package is created, it can be shared with others.
+Using a package takes two steps.
 
-### What Are R Libraries?
+| Step | Function | How often |
+|---|---|---|
+| Install | `install.packages("readr")` | Once on each computer |
+| Load | `library(readr)` | Every time you start R |
 
-Now, if packages are like toolboxes, then libraries are like the shelves
-where you store these toolboxes. In R, a library is a directory on your
-computer where packages are stored. When you install a package, it's
-like putting a toolbox on one of these shelves. And when you want to use
-a package, you have to take it off the shelf and open it, which in R,
-you do by "loading" the package.
+Installing puts the toolbox on your shelf. Loading takes it down and opens
+it.
 
-### Where Are Libraries Stored?
+Note the quotes. `install.packages()` needs them around the name, and
+`library()` works without them.
 
-On your computer, the R libraries are stored in a place that R knows and
-can access when you ask it to. This is usually a folder named "R" in
-your system's library folder or in a location that you specify. You
-don't usually have to worry about where this is unless you're managing
-multiple versions of R or you have special security settings on your
-computer.
+To install several packages at once, put the names inside `c()`.
+
+```{r}
+#| eval: false
+install.packages(c("ggplot2", "readr"))
+```
+
+R also installs any other packages that these need.
+
+::: callout-important
+Type `install.packages()` in the console, not in your workbook. If it is in
+the workbook, R tries to install the package again each time you render.
+Put `library()` in a chunk at the top of your workbook, because rendering
+needs it.
+:::
+
+### Use One Function without Loading the Package
+
+You can write the package name and `::` before a function. This is useful
+if you need it only once. It also shows readers where the function comes
+from.
+
+```{r}
+#| eval: false
+readr::read_csv("data/fruit_data.csv")
+```
+
+### Where Packages Come From
+
+| Source | What you find there | How to install |
+|---|---|---|
+| CRAN | Most packages, checked before release | `install.packages("name")` |
+| Bioconductor | Packages for biology and genomics | `BiocManager::install("name")` |
+| GitHub | New or test versions | `pak::pak("user/repository")` |
+
+You only need CRAN for this course. To use the other two, first install
+`BiocManager` or `pak` from CRAN.
+
+::: {.callout-warning title="Common Mistakes"}
+-   **`there is no package called ...`** The package is not installed, or the
+    name is misspelled. Check the spelling, then install it.
+-   **`could not find function ...`** The package is installed but not
+    loaded. Run `library()` first.
+-   **`package ... is not available for this version of R`** The name may be
+    misspelled, the package may not be on CRAN, or your R may be too old.
+-   **Red text in the console.** Not all red text is an error. R also uses it
+    for messages and warnings. Look for the word "Error".
+:::
+
+## Read a Help Page
+
+Everyone looks things up, including people who have used R for years. To
+open the help page for a function, type `?` and its name in the console.
+
+```{r}
+#| eval: false
+?round
+```
+
+The page opens in the Help pane at the bottom right. Help pages can look
+difficult at first. You rarely need to read all of it, so start with these
+parts.
+
+| Part | What it tells you |
+|---|---|
+| Description | What the function does |
+| Usage | How to write it, with the default values |
+| Arguments | What each input means |
+| Examples | Code you can copy and run |
+
+For `round`, the Usage part shows `round(x, digits = 0, ...)`. This tells
+you two things.
+
+-   `x` has no default, so you must give it a value.
+-   `digits` has the default value 0. If you leave it out, R rounds to a
+    whole number.
+
+```{r}
+round(3.14159)
+round(3.14159, digits = 2)
+```
+
+Here is part of the help page for `read_csv()` from `readr`.
+
+![Help page for read_csv](../images/read_csv_help.PNG)
+
+The argument `col_names` has the default value `TRUE`. This means that R
+uses the first row of the file as column names, unless you say something
+else.
 
 ::: callout-tip
-If you want to check where the libraries are installed on computer run
-this command in your console `.libPaths()`
+To run the examples from a help page, use `example()`. Try `example(mean)`
+in the console.
 :::
 
-## Installing, Loading, and Managing R Packages
+## Search for Help
 
-### What Are the Sources of R Packages?
+You may not know the name of the function you need. Here are some ways to
+find it.
 
-Packages can come from several places.
+-   **Search your installed packages** with two question marks, for example
+    `??regression`.
+-   **See everything in a package** with `help(package = "readr")`.
+-   **Visit the package website.** Many packages have one with guides and
+    examples, such as [readr](https://readr.tidyverse.org) and
+    [ggplot2](https://ggplot2.tidyverse.org).
+-   **Search the web for the error message.** Copy the message, add the
+    letter R, and leave out your own file and object names.
+-   **Look in the [Troubleshooting &
+    FAQ](../appendix/troubleshooting.qmd)** for the errors beginners meet
+    most often.
 
-1.  **CRAN (Comprehensive R Archive Network).** This is the main
-    repository where R packages are stored. Think of it as the official
-    app store for R. When you use install.packages(), you're usually
-    downloading from CRAN.
+If you still can't solve it, ask on [Stack
+Overflow](https://stackoverflow.com/questions/tagged/r) or the [Posit
+Community](https://forum.posit.co/). You get better answers if you include
+these three things.
 
-2.  **Bioconductor.** This is a repository that's focused on
-    bioinformatics packages.
-
-3.  **GitHub.** Some developers choose to put their packages on GitHub,
-    a platform for developers to share code. These aren't always
-    officially released on CRAN, but you can still install them using
-    tools like devtools. This requires first install devtools from
-    `CRAN website`, load its libraries before using it install packages
-    from Github
-
-4.  **Local Files.** Sometimes, you might have a package file (with a
-    .tar.gz extension for Mac/Linux or .zip for Windows) on your
-    computer that you can install directly.
-
-**Summary**
-
--   A package is a collection of functions, data, and documentation that
-    extends R's capabilities.
--   A library is a place on your computer where R packages are stored.
--   You can get packages from places like CRAN, Bioconductor, GitHub, or
-    even local files on your computer.
--   Once you get the hold of installing and loading packages, you'll have access to many more tools in R.
-
-### Installing and Loading R Packages
-
-In this section, we'll cover how to install and load packages in R. R packages are collections of
-functions, data, and compiled code that extend the basic functionality
-of R.
-
-By the end of this section, students will be able to 1. Install R
-packages from CRAN and other repositories. 2. Load packages into an R
-session. 3. Troubleshoot common issues related to package installation.
-
-### Installing R Packages from CRAN
-
-**Accessing CRAN.** CRAN (Comprehensive R Archive Network) is the main
-repository for R packages. To install a package from CRAN, use the
-`install.packages()` function in R.
-
-**Example Command.** For example, to install the package `ggplot2`, you
-would use the command `install.packages("ggplot2")`.
-
-**Internet Connection.** Ensure you have an active internet connection,
-as R will need to download the package files.
-
-**Dependencies.** When installing a package, R automatically installs
-any other packages (dependencies) that are required.
-
-::: callout-note
-If you use the command `install.packages("ggdag package")`, to install a
-package of your choice `ggdag` as an example, and you get the following
-error message.
-
-Warning in install.packages : package 'ggdag package' is not available
-for this version of R
-
-A version of this package for your version of R might be available
-elsewhere, see the ideas at
-`https://cran.r-project.org/doc/manuals/r-patched/R-admin.html#Installing-packages`
-
-You will get this error message because the package is not available on
-CRAN repositiory. Search it on web and see where this package is
-available and then try the below two methods You can try installing it
-from GitHub using the `devtools` package or from Bioconductor.
-:::
-
-### Installing Packages from GitHub
-
-**Using DevTools.** The `devtools` package in R is designed to
-facilitate package development and installation from sources like
-GitHub. First, install `devtools` from CRAN using
-`install.packages("devtools")`. Then load the package using
-`library(devtools)`.
-
-**Install from GitHub.** With `devtools` installed, and loaded you can
-use the `install_github()` function to install packages directly from
-GitHub. The syntax is
-`devtools::install_github("username/repository")`, where `username` is
-the GitHub username and `repository` is the name of the repository.
-
-**Example Command.** For instance, if you want to install a package
-named `leaflet` from a GitHub user `rstudio`, use
-`devtools::install_github("rstudio/leaflet")`.
-
-**Note on Private Repositories.** For private repositories, you may
-need to configure additional authentication settings.
-
-### Installing Packages from Bioconductor
-
-**Bioconductor for Bioinformatics.** Bioconductor is a project
-providing tools for the analysis and comprehension of high-throughput
-genomic data in R. It has its own set of packages, particularly
-focused on bioinformatics.
-
-**Install Bioconductor Packages.** To install packages from
-Bioconductor, first install the `BiocManager` package from CRAN using
-`install.packages("BiocManager")`. Then, use `BiocManager::install()`
-to install packages from Bioconductor.
-
-**Example Command.** For example, to install the `GenomicFeatures`
-package from Bioconductor, use
-`BiocManager::install("GenomicFeatures")`.
-
-**Bioconductor Versioning.** Bioconductor releases are semi-annual and
-tied to specific versions of R. Ensure that your version of R is
-compatible with the version of Bioconductor you are using.
-
-### Loading Packages into R Session
-
-**Using `library()`.** Once a package is installed, load it into your R
-session using the `library()` function. For example, to load
-`ggplot2`, use `library(ggplot2)`.
-
-**Checking Installed Packages.** Use `installed.packages()` to get a
-list of all packages installed in your R environment.
-
-### Troubleshooting Package Installation
-
-**Error Messages.** Pay close attention to any error messages during
-installation. They often provide clues about the issue.
-
-**Dependency Issues.** If there are missing dependencies, try
-installing those packages separately.
-
-**Compatibility with R Version.** Some packages may not be compatible
-with your current version of R. Check the package documentation for
-version requirements.
-
-**Internet Connection and Firewalls.** Ensure a stable internet
-connection. Firewalls or network policies may sometimes block R from
-accessing external servers.
-
-::: callout-tip
-**Additional Resources.** Type the following commands into your R
-console and hit enter. This will open an R documentation window in the
-Files pane, specifically in the Help Tab. This window provides detailed
-information about these commands. At this stage, you don't need to understand every part of these commands. It is still a good way of learning more about packages and
-functions in R as you progress. For R documentation, use
-`?install.packages` and `?library`
-:::
+1.  What you want to do.
+2.  The shortest code that shows the problem, with a little made-up data.
+    Never post private data.
+3.  The full error message.
 
 ## Exercise 7
 
-This exercise is designed to familiarize you with the process of
-installing and loading R packages, and exploring their functions. You'll
-get hands-on experience with some of the basic data analysis packages in
-R.
-
-1.  **Install Package**
-    -   Install the following popular R packages for data analysis.
-        -   `ggplot2` for data visualization.
-        -   `readr` for reading rectangular data.
-    -   Install your chosen package using the command
-        `install.packages("packageName")`, replacing `"packageName"`
-        with the name of the package.
-    -   We will use these two packages in next two sections
-2.  **Load the Package**
-    -   Load the package into your R session using
-        `library(packageName)`.
-3.  **Explore Package Functions**
-
--   Use RStudio's Help tab.
-
-In RStudio, locate the Help tab, which is typically found in the lower
-right panel in the File pane. Type the name of the package or a specific
-function from the package in the search bar. Press enter, and a new page
-will open, displaying detailed information about the package or
-function.
+1.  Install the `tidyverse` package. It installs `ggplot2`, `readr`,
+    `dplyr`, `tidyr` and others that you will use in the next sessions.
+2.  Load `readr` and `ggplot2`.
+3.  Open the help page for `mean`. Which argument tells R to leave out
+    missing values, and what is its default?
+4.  Use what you found to calculate the mean of `c(4, 8, NA, 6)`.
+5.  Find a function in `readr` that saves a data frame as a CSV file.
 
 ::: {.callout-tip collapse="true" title="Exercise 7, click to see solution"}
-1.  **Install**
+1.  Type this in the console. It can take several minutes.
 
-Install one by one
+```{r}
+#| eval: false
+install.packages("tidyverse")
+```
 
-`install.packages("ggplot2")`
+2.  Put this in a chunk in your workbook. If there is no error, the
+    packages are loaded.
 
-`install.packages("readr")`
+```{r}
+library(readr)
+library(ggplot2)
+```
 
-OR install in one go
+3.  Type `?mean`. The argument is `na.rm`, and its default is `FALSE`. R
+    keeps the missing values unless you tell it to leave them out.
 
-`install.packages(c("ggplot2", "readr"))`
+4.  Set `na.rm` to `TRUE`.
 
-The `c()` is needed here. Without it, R only treats the first name as
-a package.
+```{r}
+mean(c(4, 8, NA, 6), na.rm = TRUE)
+```
 
-When you run the above codes you will see the following text (or
-something similar) in your console It may take sometime if it is also
-installing the dependencies (other packages required for ggplot2)
-
-`trying URL 'https://cran.rstudio.com/bin/windows/contrib/3.6/ggplot2_3.2.1.zip`
-`Content type 'application/zip' length 3976166 bytes (3.8 MB)`
-`downloaded 3.8 MB`
-
-`package ‘ggplot2’ successfully unpacked and MD5 sums checked`
-
-`The downloaded binary packages are in` `C:\Users\...\your\directory`
-
-If you see this message it means that the package is installed
-successfully. Do not be afraid of the text in red color that mostly
-symbolize the Error or Warning message.
-
-2.  **Load the packages**
-
-Use the library() function to load the packages ggplot2 and readr as
-shown below
-
-`library(ggplot2)`
-
-`library(readr)`
-
-When you run these commands, they should execute without any errors or
-warning messages, and typically, you won't see any output in the
-console. If the packages are loaded successfully, R proceeds silently,
-indicating that everything is functioning correctly.
-
-3.  **Explore**
-
-Using RStudio's Help Tab
-
-1.  **Locating the Help Tab**
-    -   In RStudio, find the Help tab in the lower right panel,
-        typically under the File pane.
-2.  **Searching for Package or Function Documentation**
-    -   In the search bar, type `ggplot2` and press enter. A new
-        documentation page opens, showing detailed information about the
-        `ggplot2` package. It has its own webpage and GitHub page please
-        click on link `https://ggplot2.tidyverse.org` to explore more
-        about ggplot usage.
-
-    -   In the search bar, type `ggplot`, which is a function in the
-        `ggplot2`, package and press enter. A new documentation page
-        opens with Description, Usage, Arguments, Details and Examples
-        on information page.
-
-    -   In the search bar, type `readr` and press enter. You will see
-        again a page open up with links to web pages. You can click on
-        `https://readr.tidyverse.org` to get more information on the
-        readr package.
-
-    -   In the search bar, type `read_csv` and press enter. You will see
-        again a page open up with information all `read` function
-        available in the `readr` package.
-
-Navigate down and find the `read_csv` function and read the arguments it
-can take.
-
-![](../images/read_csv_help.PNG)
-
-Here `read_csv()` is function that performs a specific task. Everything
-inside the `read_csv()` within the small closed brackets, separated by
-comma is an argument. For example `col_names` is an argument and it can
-take logical values either `TRUE` or `FALSE`. If you do not specify the
-argument, it will take the default value. For example, if you do not
-specify the argument `col_names` it will take the default value `FALSE`
-and will not read the first row of the data as column names.
-
-**Summary**
-
--   Through the Help tab, you can access a wealth of information about R
-    packages and their functions.
--   This process helps in understanding how specific functions work,
-    including their required inputs (arguments) and what they return.
--   By exploring these resources, you gain insights into how to
-    effectively use these packages in your R programming tasks.
+5.  Type `help(package = "readr")` and look through the list. The function
+    is `write_csv()`.
 :::
 
 ## Summary & Self-Check
 
 **Main points**
 
--   A **package** is a bundle of functions, data and documentation. A
-    **library** is the folder on your computer where installed packages
-    are stored.
--   `install.packages("name")` downloads and installs a package (usually
-    from CRAN). You only need to do this once per computer.
--   `library(name)` loads an already-installed package into your current
-    R session. You need to do this every time you start a new session.
--   The Help tab (or `?function_name`) shows a function's description,
-    arguments, and examples.
+-   Install a package once with `install.packages("name")`. Load it with
+    `library(name)` every time you start R.
+-   A package is a set of functions, data and help pages. A library is the
+    folder where packages are stored.
+-   `?name` opens the help page for a function. Start with Usage, Arguments
+    and Examples.
+-   `??word` searches the help pages when you don't know the function name.
 
 **Check your understanding**
 
-Which function downloads and installs a package from CRAN?
-`r mcq(c(answer = "install.packages()", "library()", "require()", "download.packages()"))`
+Which function downloads a package from CRAN?
+`r mcq(c(answer = "install.packages()", "library()", "help()", "source()"))`
 
-True or false? Once you've installed a package, you need to run
-`library()` again at the start of every new R session to use it.
+True or false? You need to run `library()` again each time you start R.
 `r torf(TRUE)`
 
-To open the help page for the `read_csv` function, you can type
-`r fitb(c("?read_csv"), ignore_case = TRUE)` in the console.
+What do you type to open the help page for `read_csv`?
+`r fitb(c("?read_csv", "help(read_csv)", "?read_csv()"), ignore_case = TRUE)`
 
-**What's next.** Continue to [Importing
-Data](basic-import.qmd), where you'll use the `readr` package you just
-installed to load real data into R.
+Which part of a help page shows the default values?
+`r mcq(c("Description", answer = "Usage", "See Also", "References"))`
+
+**What's next.** Continue to [Basic Data Import](basic-import.qmd), where
+you'll use `readr` to load data into R.

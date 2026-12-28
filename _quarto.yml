@@ -26,7 +26,7 @@ book:
     - sessions/basic-import.qmd
     - sessions/data-wrangling.qmd
     - sessions/basic-visualization.qmd
-    - sessions/help-docs.qmd
+    - sessions/mini-project.qmd
 
   appendices:
     - LICENSE.md

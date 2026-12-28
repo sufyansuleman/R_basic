@@ -23,8 +23,8 @@ iris <- read_csv(here::here("data/iris.csv"))
 -   Use `head()`, `tail()`, `summary()`, `str()`, `dim()`, `names()`, and
     `class()` to explore an imported dataset.
 
-**Before you start.** Complete [R Packages and
-Libraries](packages-libraries.qmd). Make sure `readr` is installed and loaded with `library(readr)`.
+**Before you start.** Complete [Packages and Getting
+Help](packages-libraries.qmd). Make sure `readr` is installed and loaded with `library(readr)`.
 
 **Self-paced tip.** File paths are one of the most common stumbling
 blocks for beginners. Take your time with the "Different Scenarios for

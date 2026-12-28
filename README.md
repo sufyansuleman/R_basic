@@ -14,7 +14,7 @@ visualising their own data.
 
 This course is organised into **3 modules** made up of **10 sessions**,
 designed to be worked through independently at your own pace (roughly
-7-10 hours in total). Each session follows the same pattern, with a short
+8-11 hours in total). Each session follows the same pattern, with a short
 "Session Overview" with learning goals and a time estimate, worked
 examples, hands-on exercises, and a "Summary & Self-Check" with
 interactive quiz questions.
@@ -25,8 +25,8 @@ and suggested pacing options.
 | Module | Sessions |
 | --- | --- |
 | **1 - Getting Started** | [Overview of R and RStudio](sessions/introduction.qmd), [Projects and Quarto](sessions/projects-quarto.qmd), [Basic R Syntax and Operations](sessions/basic-syntax.qmd) |
-| **2 - Working with Data** | [Vectors and Factors](sessions/vectors.qmd), [Data Frames and Lists](sessions/df-lists.qmd), [R Packages and Libraries](sessions/packages-libraries.qmd) |
-| **3 - Data in Action** | [Importing Data](sessions/basic-import.qmd), [Data Wrangling with dplyr](sessions/data-wrangling.qmd), [Data Visualization](sessions/basic-visualization.qmd), [Help and Documentation](sessions/help-docs.qmd) |
+| **2 - Working with Data** | [Vectors and Factors](sessions/vectors.qmd), [Data Frames and Lists](sessions/df-lists.qmd), [Packages and Getting Help](sessions/packages-libraries.qmd) |
+| **3 - Data in Action** | [Importing Data](sessions/basic-import.qmd), [Data Wrangling with dplyr](sessions/data-wrangling.qmd), [Data Visualization](sessions/basic-visualization.qmd), [Mini Project](sessions/mini-project.qmd) |
 
 Additional reference material is available in the appendices.
 [Glossary](appendix/glossary.qmd),
