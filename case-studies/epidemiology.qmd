@@ -51,21 +51,8 @@ We don't adjust for blood pressure or cholesterol. Obesity can change them, so t
 NHANES asks people about their health, measures them and takes blood samples. The data is free for everyone. We use the
 years 2017 and 2018.
 
-As in many studies, the data comes in several files. We made small copies with only the columns you need. Type this in the
-console to download them.
-
-```{r}
-#| eval: false
-dir.create("data/nhanes")
-
-for (name in c("demographics", "body_measures", "diabetes", "hba1c", "smoking")) {
-  file_name <- paste0("data/nhanes/", name, ".csv")
-  download.file(
-    paste0("https://sufyansuleman.github.io/R_basic/", file_name),
-    file_name
-  )
-}
-```
+As in many studies, the data comes in several files. We made small copies with only the columns you need, and you read them
+from our website in a moment.
 
 ::: {.callout-note collapse="true" title="How to read the original files"}
 The original files are on the [NHANES website](https://wwwn.cdc.gov/nchs/nhanes/) in a format called XPT. The `haven` package
@@ -92,38 +79,40 @@ library(survey)
 "survey"))`.
 
 ```{r}
-demographics <- read_csv("data/nhanes/demographics.csv", show_col_types = FALSE)
-body_measures <- read_csv("data/nhanes/body_measures.csv", show_col_types = FALSE)
-diabetes <- read_csv("data/nhanes/diabetes.csv", show_col_types = FALSE)
-hba1c <- read_csv("data/nhanes/hba1c.csv", show_col_types = FALSE)
-smoking <- read_csv("data/nhanes/smoking.csv", show_col_types = FALSE)
+#| message: false
+folder <- "https://sufyansuleman.github.io/R_basic/data/nhanes/"
+
+demographics <- read_csv(paste0(folder, "demographics.csv"))
+body_measures <- read_csv(paste0(folder, "body_measures.csv"))
+diabetes <- read_csv(paste0(folder, "diabetes.csv"))
+hba1c <- read_csv(paste0(folder, "hba1c.csv"))
+smoking <- read_csv(paste0(folder, "smoking.csv"))
 ```
+
+`paste0()` puts the address of the folder and the name of the file together.
 
 ## Step 3, Join the Files
 
-`SEQN` is the ID of each person. First check that no ID is there twice. Then join everything to the demographics, because that
-file has all the people.
+`SEQN` is the ID of each person. First check that no ID is there twice. The two numbers should be the same.
 
 ```{r}
-stopifnot(
-  !anyDuplicated(demographics$SEQN),
-  !anyDuplicated(body_measures$SEQN),
-  !anyDuplicated(diabetes$SEQN),
-  !anyDuplicated(hba1c$SEQN),
-  !anyDuplicated(smoking$SEQN)
-)
+nrow(demographics)
+n_distinct(demographics$SEQN)
+```
 
+Then join everything to the demographics, because that file has all the people.
+
+```{r}
 nhanes <- demographics %>%
   left_join(body_measures, by = "SEQN") %>%
   left_join(diabetes, by = "SEQN") %>%
   left_join(hba1c, by = "SEQN") %>%
   left_join(smoking, by = "SEQN")
 
-nrow(demographics)
 nrow(nhanes)
 ```
 
-The number of rows is the same before and after, so the joins worked.
+There are still 9254 rows, so no person was lost or added twice.
 
 ## Step 4, Read the Codebook
 

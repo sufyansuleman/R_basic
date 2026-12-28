@@ -49,9 +49,12 @@ book:
     - sessions/regression.qmd
     - sessions/functions-loops.qmd
     - sessions/reproducible.qmd
-  - part: "Case Studies"
+  - part: "Part 3, R in Real Research"
     chapters:
     - case-studies/epidemiology.qmd
+    - case-studies/clinical-trial.qmd
+    - case-studies/cancer-survival.qmd
+    - case-studies/tuberculosis.qmd
   - part: "Reference Pages"
     chapters:
     - reference/which-test.qmd

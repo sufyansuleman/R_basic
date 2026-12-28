@@ -28,7 +28,7 @@ and suggested pacing options.
 | **2 - Working with Data** | [Vectors and Factors](sessions/vectors.qmd), [Data Frames and Lists](sessions/df-lists.qmd), [Packages and Getting Help](sessions/packages-libraries.qmd) |
 | **3 - Data in Action** | [Importing Data](sessions/basic-import.qmd), [Data Wrangling with dplyr](sessions/data-wrangling.qmd), [Data Visualization](sessions/basic-visualization.qmd), [Mini Project](sessions/mini-project.qmd) |
 | **Part 2 - R for Your Research** | [Organising Research Data](sessions/research-data.qmd), [Reshaping and Joining Data](sessions/reshape-join.qmd), [Plots for Papers](sessions/paper-plots.qmd), [Statistics 1, Design and Estimates](sessions/stats-design.qmd), [Statistics 2, Choosing and Running Tests](sessions/stats-tests.qmd), [Regression](sessions/regression.qmd), [Functions and Repeated Work](sessions/functions-loops.qmd), [Reproducible Research](sessions/reproducible.qmd) |
-| **Case Studies** | [Epidemiology, Obesity and Diabetes](case-studies/epidemiology.qmd) |
+| **Part 3 - R in Real Research** (in progress) | [Epidemiology](case-studies/epidemiology.qmd), [Clinical Trial](case-studies/clinical-trial.qmd), [Cancer Research](case-studies/cancer-survival.qmd), [Infectious Disease](case-studies/tuberculosis.qmd) |
 
 The reference pages are [Which Test Should I Use?](reference/which-test.qmd),
 [Cheat Sheet](reference/cheat-sheet.qmd) and
@@ -50,7 +50,7 @@ Additional reference material is available in the appendices.
      "here", "tidyverse", "dplyr", "ggplot2", "readr",
      "usethis", "webexercises", "plotly", "knitr", "rmarkdown",
      "readxl", "janitor", "patchwork",
-     "gtsummary", "survey"
+     "gtsummary", "survey", "medicaldata"
    ))
    ```
 

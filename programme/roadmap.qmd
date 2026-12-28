@@ -48,6 +48,8 @@ flowchart TD
         direction LR
         S17["17. Functions & Repeated Work"] --> S18["18. Reproducible Research"]
     end
+
+    M6 --> M7(["Part 3, Case studies in your field"])
 ```
 
 ::: callout-tip
@@ -105,13 +107,18 @@ those who want to use R in a research project. It has 8 sessions and takes about
 | 17 | [Functions and Repeated Work](../sessions/functions-loops.qmd) | ~75 min | Write your own functions, and read and analyse a whole folder of files at once. |
 | 18 | [Reproducible Research](../sessions/reproducible.qmd) | ~75 min | Save package versions, write a README, use Git, and share your code and data. |
 
-## Case Studies
+## Part 3, R in Real Research
 
-A whole project with real data, from the question to the text for a paper.
+Each case study is a small project with real data. You can do them in any order.
 
 | Case study | Estimated time | What you practise |
 |---|:---:|---|
-| [Epidemiology, Obesity and Diabetes](../case-studies/epidemiology.qmd) | ~90 min | Join survey files, choose participants, make a Table 1, adjust with logistic regression and use survey weights. |
+| [Epidemiology, Obesity and Diabetes](../case-studies/epidemiology.qmd) | ~90 min | Join files, make a Table 1, logistic regression, survey weights |
+| [Clinical Trial, Streptomycin for Tuberculosis](../case-studies/clinical-trial.qmd) | ~30 min | Compare two groups with a yes or no result |
+| [Cancer Research, Survival after Treatment](../case-studies/cancer-survival.qmd) | ~45 min | Kaplan-Meier curves and Cox regression |
+| [Infectious Disease, Tuberculosis in the World](../case-studies/tuberculosis.qmd) | ~30 min | Rates, countries and changes over time |
+
+: {tbl-colwidths="[42,18,40]"}
 
 ## Reference Pages
 
