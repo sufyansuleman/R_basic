@@ -71,7 +71,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../reference/which-test.html" rel="next">
+<link href="../case-studies/epidemiology.html" rel="next">
 <link href="../sessions/functions-loops.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -297,9 +297,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Reference Pages</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Case Studies</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../case-studies/epidemiology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Epidemiology, Obesity and Diabetes</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Reference Pages</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/which-test.html" class="sidebar-item-text sidebar-link">
@@ -322,10 +336,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../LICENSE.html" class="sidebar-item-text sidebar-link">
@@ -507,11 +521,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 72 23 66</code></pre>
+<pre><code>[1] 54 83 38</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 80 14 93</code></pre>
+<pre><code>[1] 42 22 32</code></pre>
 </div>
 </div>
 <p>With <code>set.seed()</code> you get the same answer each time.</p>
@@ -916,7 +930,7 @@ Important
 <p>Which command installs the saved package versions on a new computer? <select class="webex-select"><option value="blank"></option><option value="">renv::init()</option><option value="">renv::snapshot()</option><option value="answer">renv::restore()</option></select></p>
 <p>What is a saved version in Git called? <input class="webex-solveme nospaces ignorecase" size="8" data-answer="[&quot;commit&quot;,&quot;a commit&quot;]"></p>
 <p>True or false? If you delete a file with patient data and commit again, it is gone from the history. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
-<p><strong>What’s next.</strong> This was the last session of Part 2. You can now take a project from the first spreadsheet to a paper that others can check. Use it on your own data. Keep the <a href="../reference/cheat-sheet.html">Cheat Sheet</a> next to you, and see <a href="../reference/writing-results.html">Write Up Your Results</a> when you start on your thesis or paper. We are writing short case studies from different fields, and they will be added here.</p>
+<p><strong>What’s next.</strong> This was the last session of Part 2. You can now take a project from the first spreadsheet to a paper that others can check. Use it on your own data. Keep the <a href="../reference/cheat-sheet.html">Cheat Sheet</a> next to you, and see <a href="../reference/writing-results.html">Write Up Your Results</a> when you start on your thesis or paper. Then try the first case study, <a href="../case-studies/epidemiology.html">Epidemiology, Obesity and Diabetes</a>, where you do a whole study with real data.</p>
 
 
 </section>
@@ -1634,8 +1648,8 @@ window.onload = function() {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../reference/which-test.html" class="pagination-link" aria-label="Which Test Should I Use?">
-        <span class="nav-page-text">Which Test Should I Use?</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../case-studies/epidemiology.html" class="pagination-link" aria-label="Epidemiology, Obesity and Diabetes">
+        <span class="nav-page-text">Epidemiology, Obesity and Diabetes</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
