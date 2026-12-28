@@ -4,47 +4,77 @@
     "href": "index.html",
     "title": "Getting Started with R",
     "section": "",
-    "text": "Course Overview\nThis course teaches R to complete beginners in biology and health research. It is written for master’s students, PhD students and other researchers who want to analyse their own data. You don’t need any experience with programming.\nYou start by installing R and end by turning a raw data file into a finished report. The examples come from research, such as a cell experiment, gene expression, patient data, plant growth and penguins in Antarctica.",
+    "text": "Course Overview\nYou don’t need any experience with programming. You start by installing R and writing your first lines of code. By the end you can clean the data from your own experiment, make figures for a paper and choose the right statistical test.\nStart with Session 1 See all the sessions",
     "crumbs": [
       "Course Overview"
     ]
   },
   {
-    "objectID": "index.html#how-to-use-this-course",
-    "href": "index.html#how-to-use-this-course",
+    "objectID": "index.html#where-should-you-start",
+    "href": "index.html#where-should-you-start",
     "title": "Getting Started with R",
-    "section": "How to Use This Course",
-    "text": "How to Use This Course\nThis is a self-paced course with no instructor, no fixed schedule and no deadline. You decide when to start, when to pause, and when to continue. Most learners complete Part 1 in roughly 8-11 hours, but take whatever pace feels comfortable. Little and often (e.g. one session a day) tends to work better than cramming.\n\nThe course at a glance\nThe course has two parts. Part 1, R for Beginners has 10 sessions in 3 modules, and it is a complete course on its own. Part 2, R for Your Research builds on it. We are writing Part 2 now and add new sessions as they are ready. Head to the Course Roadmap for the full breakdown, time estimates, and a few suggested pacing plans.\n\nModule 1, Getting Started. Install R and RStudio, set up a project and a Quarto workbook, and learn the basic building blocks of the language.\nModule 2, Working with Data. Store and manipulate data using vectors, factors, data frames, and lists, and learn how to extend R with packages and find help.\nModule 3, Data in Action. Import real data, clean and summarise it, plot it, and bring it all together in a mini project.\nPart 2, R for Your Research. Set up, clean and check data from your own experiments, put tables together, make figures for papers and plan a study. More topics will follow.\n\n\n\nWhat every session looks like\nEvery session follows the same pattern, so you always know what to expect.\n\nSession Overview. A box at the top telling you the estimated time, what you’ll be able to do by the end, and what you should already know before starting.\nLesson content. Explanations, analogies, and code examples you can follow along with in RStudio.\n“Try it yourself” prompts. Small, ungraded tweaks to try immediately after an example, before moving on.\nExercises. Numbered practice tasks with a click-to-reveal solution, so you can attempt them yourself first.\nSummary & Self-Check. A recap of the key points plus a couple of short self-check questions to confirm the ideas have landed, finishing with a link to what’s next.\n\n\n\nTips for learning on your own\n\n\n\n\n\n\nTip\n\n\n\n\nType the code yourself rather than copy-pasting. It builds muscle memory and helps errors stick in your memory too.\nAttempt exercises before checking the solution. Getting it “wrong” first is part of how you learn.\nUse the self-check questions at the end of each session as a signal. If something doesn’t click, re-read that section before moving on.\nDon’t panic about errors. They’re a normal part of coding. The Troubleshooting & FAQ appendix covers the errors beginners hit most often.\nLook up unfamiliar terms in the Glossary at any time. You don’t need to memorise definitions before moving on.\nStill stuck? The R community is large and friendly. See Community and Support in the first session.",
+    "section": "Where Should You Start?",
+    "text": "Where Should You Start?\n\n\n\nIf this is you\nStart here\n\n\n\n\nI have never used R\nSession 1, Overview of R and RStudio\n\n\nI know a little R, but I don’t use projects or Quarto\nSession 2, Projects and Quarto\n\n\nI can use dplyr and ggplot2, and I have my own data\nSession 11, Organising Research Data\n\n\nI am planning an experiment\nSession 14, Design and Estimates\n\n\nI have data and need to choose a test\nSession 15, Choosing and Running Tests",
     "crumbs": [
       "Course Overview"
     ]
   },
   {
-    "objectID": "index.html#what-you-will-learn",
-    "href": "index.html#what-you-will-learn",
+    "objectID": "index.html#how-the-course-is-built",
+    "href": "index.html#how-the-course-is-built",
     "title": "Getting Started with R",
-    "section": "What You Will Learn",
-    "text": "What You Will Learn\n\nSet up R, RStudio and a project folder for your work.\nWrite code and notes together in a Quarto document.\nStore your data in vectors, factors and data frames.\nRead data files and fix common problems in them.\nFilter, sort and summarise data with dplyr.\nMake clear plots with ggplot2.\nFind help when you are stuck.",
+    "section": "How the Course Is Built",
+    "text": "How the Course Is Built\nThe course has two parts. Each session builds on the ones before it.\n\nPart 1, R for Beginners\nPart 1 has 10 sessions and is a complete course on its own. Most learners need 8-11 hours.\n\n\n\n\n\n\n\nModule\nWhat you do\n\n\n\n\n1. Getting Started\nInstall R and RStudio, set up a project and write your first code.\n\n\n2. Working with Data\nStore data in vectors and tables, use packages and find help.\n\n\n3. Data in Action\nRead, clean, summarise and plot data. Then do a mini project, from a raw file to a finished report.\n\n\n\n\n\nPart 2, R for Your Research\nPart 2 follows a research project from the first spreadsheet to the results. The sessions that are ready take about 6 hours.\n\n\n\n\n\n\n\nTopic\nWhat you do\n\n\n\n\nYour data\nSet up good spreadsheets, clean messy files, and join and reshape tables.\n\n\nYour figures\nChoose the right error bars, combine plots and save figures for a journal.\n\n\nYour statistics\nPlan a fair experiment, count replicates correctly, and choose and report a test.\n\n\n\nWe are still writing Part 2 and add new sessions when they are ready. The next ones are about regression, writing your own functions and sharing your analysis.",
     "crumbs": [
       "Course Overview"
     ]
   },
   {
-    "objectID": "index.html#what-you-will-not-learn",
-    "href": "index.html#what-you-will-not-learn",
+    "objectID": "index.html#what-a-session-looks-like",
+    "href": "index.html#what-a-session-looks-like",
     "title": "Getting Started with R",
-    "section": "What You Will Not Learn",
-    "text": "What You Will Not Learn\nPart 1 has no statistics. It gives you the skills you need before you start. Part 2 teaches the basics for research, but it doesn’t replace a course in statistics or advice from a statistician.",
+    "section": "What a Session Looks Like",
+    "text": "What a Session Looks Like\nAll sessions are built in the same way, so you always know what to expect.\n\nSession Overview. How long it takes, what you will learn and what you need to know first.\nLesson. Short explanations with code that you run yourself in RStudio.\nCommon Mistakes. The errors that beginners often make, and how to avoid them.\nExercises. Tasks with a solution that you can open when you have tried. They begin in session 3.\nSummary & Self-Check. The main points and a short quiz that gives you the answer at once.\n\nThe examples come from research, such as cell experiments, gene expression, patient data, plant growth and penguins in Antarctica.",
     "crumbs": [
       "Course Overview"
     ]
   },
   {
-    "objectID": "index.html#why-choose-r",
-    "href": "index.html#why-choose-r",
+    "objectID": "index.html#how-to-learn-on-your-own",
+    "href": "index.html#how-to-learn-on-your-own",
     "title": "Getting Started with R",
-    "section": "Why Choose R?",
-    "text": "Why Choose R?\nR is free and was made for working with data. It is widely used in biology and health research, so you will find packages, examples and colleagues who can help. Your analysis is written as code, which means that you and others can check it and run it again. It takes some time to learn, but you will use it throughout your research.",
+    "section": "How to Learn on Your Own",
+    "text": "How to Learn on Your Own\nThere is no teacher, no schedule and no deadline. One session a day works better for most people than many sessions in one day. The Course Roadmap has some plans you can follow.\n\n\n\n\n\n\nTipTips\n\n\n\n\nType the code yourself. You learn more than when you copy it.\nTry the exercises before you open the solution. It is fine to get them wrong.\nDon’t worry about errors. Everybody gets them. The Troubleshooting & FAQ page explains the most common ones.\nLook up new words in the Glossary.\nUse your own data as soon as you can. It is the best way to learn.\nAsk for help when you are stuck. See Community and Support in the first session.",
+    "crumbs": [
+      "Course Overview"
+    ]
+  },
+  {
+    "objectID": "index.html#what-you-need",
+    "href": "index.html#what-you-need",
+    "title": "Getting Started with R",
+    "section": "What You Need",
+    "text": "What You Need\n\nA computer with Windows, macOS or Linux\nAn internet connection\nPermission to install programs\n\nYou don’t need to know any programming or statistics.",
+    "crumbs": [
+      "Course Overview"
+    ]
+  },
+  {
+    "objectID": "index.html#what-this-course-is-not",
+    "href": "index.html#what-this-course-is-not",
+    "title": "Getting Started with R",
+    "section": "What This Course Is Not",
+    "text": "What This Course Is Not\nPart 2 teaches the statistics that many research projects need, but it doesn’t replace a full course in statistics or advice from a statistician. Ask for that advice when you plan your study, before you collect the data.",
+    "crumbs": [
+      "Course Overview"
+    ]
+  },
+  {
+    "objectID": "index.html#why-r",
+    "href": "index.html#why-r",
+    "title": "Getting Started with R",
+    "section": "Why R?",
+    "text": "Why R?\nR is free and was made for working with data. It is widely used in biology and health research, so you will find packages, examples and colleagues who can help. Your analysis is written as code, so you and others can check it and run it again.",
     "crumbs": [
       "Course Overview"
     ]
@@ -98,7 +128,7 @@
     "href": "programme/roadmap.html#part-2-r-for-your-research",
     "title": "Course Roadmap",
     "section": "Part 2, R for Your Research",
-    "text": "Part 2, R for Your Research\nYou can stop after Part 1 and have a complete beginner course. Part 2 is for those who want to use R in a research project. We add new sessions as they are ready.\n\n\n\n#\nSession\nEstimated time\nWhat you’ll be able to do\n\n\n\n\n11\nOrganising Research Data\n~60 min\nSet up good spreadsheets, clean a messy Excel file with code, and check your data.\n\n\n12\nReshaping and Joining Data\n~60 min\nJoin tables by ID, change between wide and long data, and analyse a plate layout.\n\n\n13\nPlots for Papers\n~75 min\nChoose the right error bars, combine plots, and save figures for a journal.\n\n\n14\nStatistics 1, Design and Estimates\n~75 min\nPlan a fair experiment, count replicates correctly, and estimate an effect with a confidence interval.",
+    "text": "Part 2, R for Your Research\nYou can stop after Part 1 and have a complete beginner course. Part 2 is for those who want to use R in a research project. We add new sessions as they are ready.\n\n\n\n#\nSession\nEstimated time\nWhat you’ll be able to do\n\n\n\n\n11\nOrganising Research Data\n~60 min\nSet up good spreadsheets, clean a messy Excel file with code, and check your data.\n\n\n12\nReshaping and Joining Data\n~60 min\nJoin tables by ID, change between wide and long data, and analyse a plate layout.\n\n\n13\nPlots for Papers\n~75 min\nChoose the right error bars, combine plots, and save figures for a journal.\n\n\n14\nStatistics 1, Design and Estimates\n~75 min\nPlan a fair experiment, count replicates correctly, and estimate an effect with a confidence interval.\n\n\n15\nStatistics 2, Choosing and Running Tests\n~90 min\nChoose a test that fits your data, check it, correct for many tests, and report the result.",
     "crumbs": [
       "Course Roadmap",
       "Course Roadmap"
@@ -1484,10 +1514,131 @@
     "href": "sessions/stats-design.html#summary-self-check",
     "title": "14  Statistics 1, Design and Estimates",
     "section": "14.10 Summary & Self-Check",
-    "text": "14.10 Summary & Self-Check\nMain points\n\nA good design has a control, randomisation, blinding and enough real replicates.\nn is the number of units that got the treatment independently. Measuring the same sample again doesn’t increase it.\nEvery estimate is uncertain. Give the effect with its 95% confidence interval and n.\nA p-value doesn’t tell you how large or important an effect is.\nCalculate the number of samples before you start.\n\nCheck your understanding\nYou give a drug to 5 mice and measure 100 cells in each. What is n in the drug group? \nA study finds p = 0.20. What can you say? There is no effectThe effect is smallThe study didn’t find clear evidence of an effectThe study was done wrongly\nWhich one makes a confidence interval narrower? More independent samplesA larger SDMore technical replicates onlyA smaller p-value limit\nTrue or false? p = 0.01 means that there is a 1% chance that the result is wrong. TRUEFALSE\nWhat’s next. The next session is about choosing and running statistical tests. It is being written and will be added here soon.",
+    "text": "14.10 Summary & Self-Check\nMain points\n\nA good design has a control, randomisation, blinding and enough real replicates.\nn is the number of units that got the treatment independently. Measuring the same sample again doesn’t increase it.\nEvery estimate is uncertain. Give the effect with its 95% confidence interval and n.\nA p-value doesn’t tell you how large or important an effect is.\nCalculate the number of samples before you start.\n\nCheck your understanding\nYou give a drug to 5 mice and measure 100 cells in each. What is n in the drug group? \nA study finds p = 0.20. What can you say? There is no effectThe effect is smallThe study didn’t find clear evidence of an effectThe study was done wrongly\nWhich one makes a confidence interval narrower? More independent samplesA larger SDMore technical replicates onlyA smaller p-value limit\nTrue or false? p = 0.01 means that there is a 1% chance that the result is wrong. TRUEFALSE\nWhat’s next. Continue to Statistics 2, Choosing and Running Tests, where you learn which test fits your data.",
     "crumbs": [
       "Part 2, R for Your Research",
       "<span class='chapter-number'>14</span>  <span class='chapter-title'>Statistics 1, Design and Estimates</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/stats-tests.html",
+    "href": "sessions/stats-tests.html",
+    "title": "15  Statistics 2, Choosing and Running Tests",
+    "section": "",
+    "text": "15.1 Which Test Do You Need?\nAnswer three questions about your data.\nIf you want to know how one number changes with another, such as weight with age, you need regression. That is the topic of the next session.\nAll these tests need independent samples. If you measured several cells from the same mouse, first calculate one mean for each mouse, as you did in the last session.",
+    "crumbs": [
+      "Part 2, R for Your Research",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Statistics 2, Choosing and Running Tests</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/stats-tests.html#which-test-do-you-need",
+    "href": "sessions/stats-tests.html#which-test-do-you-need",
+    "title": "15  Statistics 2, Choosing and Running Tests",
+    "section": "",
+    "text": "What did you measure? A number, such as weight, or a category, such as alive or dead?\nHow many groups do you compare? Two, or more than two?\nAre the measurements paired? They are paired if each value in one group belongs to one value in the other, such as the same patient before and after.\n\n\n\n\n\n\n\n\n\n\nYou measured\nYou compare\nTest\nIn R\n\n\n\n\nA number\nTwo separate groups\nWelch’s t-test\nt.test()\n\n\nA number\nTwo paired measurements\nPaired t-test\nt.test(paired = TRUE)\n\n\nA number\nThree or more separate groups\nOne-way ANOVA\naov()\n\n\nA category\nTwo or more separate groups\nChi-squared test\nchisq.test()\n\n\nA category, few samples\nTwo or more separate groups\nFisher’s exact test\nfisher.test()",
+    "crumbs": [
+      "Part 2, R for Your Research",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Statistics 2, Choosing and Running Tests</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/stats-tests.html#two-separate-groups",
+    "href": "sessions/stats-tests.html#two-separate-groups",
+    "title": "15  Statistics 2, Choosing and Running Tests",
+    "section": "15.2 Two Separate Groups",
+    "text": "15.2 Two Separate Groups\nYou have already used this test. Here is a new example with ToothGrowth, which comes with R. Guinea pigs got vitamin C as orange juice (OJ) or as pure vitamin C (VC), and the length of their tooth cells was measured. We use the lowest dose.\n\nlow_dose &lt;- ToothGrowth |&gt;\n  filter(dose == 0.5)\n\nt.test(len ~ supp, data = low_dose)\n\n\n    Welch Two Sample t-test\n\ndata:  len by supp\nt = 3.1697, df = 14.969, p-value = 0.006359\nalternative hypothesis: true difference in means between group OJ and group VC is not equal to 0\n95 percent confidence interval:\n 1.719057 8.780943\nsample estimates:\nmean in group OJ mean in group VC \n           13.23             7.98 \n\n\nYou could write this in a paper.\n\nAt the lowest dose, tooth cells were 5.25 longer with orange juice than with pure vitamin C (95% CI 1.72 to 8.78, p = 0.006, Welch’s t-test, n = 10 animals in each group).\n\nR uses Welch’s t-test unless you say something else. It works also when one group varies more than the other, so you don’t need to test for equal variances first.",
+    "crumbs": [
+      "Part 2, R for Your Research",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Statistics 2, Choosing and Running Tests</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/stats-tests.html#paired-measurements",
+    "href": "sessions/stats-tests.html#paired-measurements",
+    "title": "15  Statistics 2, Choosing and Running Tests",
+    "section": "15.3 Paired Measurements",
+    "text": "15.3 Paired Measurements\nThe blood pressure of 12 patients was measured before and after a treatment.\n\npressure &lt;- tibble(\n  patient = 1:12,\n  before = c(145, 152, 134, 136, 166, 141, 168, 159, 151, 140, 142, 148),\n  after = c(130, 144, 121, 130, 159, 140, 158, 149, 141, 134, 133, 144)\n)\n\nDraw one line for each patient.\n\npressure |&gt;\n  pivot_longer(c(before, after), names_to = \"time\", values_to = \"mmhg\") |&gt;\n  mutate(time = factor(time, levels = c(\"before\", \"after\"))) |&gt;\n  ggplot(aes(x = time, y = mmhg, group = patient)) +\n  geom_line(color = \"grey60\") +\n  geom_point(color = \"#0072B2\", size = 2) +\n  labs(x = NULL, y = \"Blood pressure (mmHg)\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nThe patients are very different from each other, but the pressure goes down in all of them. A paired test looks at the change inside each patient.\n\nt.test(pressure$after, pressure$before, paired = TRUE)\n\n\n    Paired t-test\n\ndata:  pressure$after and pressure$before\nt = -7.4876, df = 11, p-value = 1.219e-05\nalternative hypothesis: true mean difference is not equal to 0\n95 percent confidence interval:\n -10.675097  -5.824903\nsample estimates:\nmean difference \n          -8.25 \n\n\nThe pressure fell by 8.25 mmHg on average (95% CI 5.8 to 10.7, n = 12 patients). The result is negative because R takes the first column minus the second.\nWhat if you forget that the data is paired?\n\nt.test(pressure$after, pressure$before)$p.value\n\n[1] 0.08751712\n\n\nNow the large differences between the patients hide the effect. The way you collected the data decides if the test is paired. You can’t choose the one with the lowest p-value.\n\n\n\n\n\n\nNote\n\n\n\nThis study has no control group. The pressure may have fallen for other reasons, for example because the patients were less nervous the second time. The test can’t tell you the reason. Only a better design can.",
+    "crumbs": [
+      "Part 2, R for Your Research",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Statistics 2, Choosing and Running Tests</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/stats-tests.html#three-or-more-groups",
+    "href": "sessions/stats-tests.html#three-or-more-groups",
+    "title": "15  Statistics 2, Choosing and Running Tests",
+    "section": "15.4 Three or More Groups",
+    "text": "15.4 Three or More Groups\nPlantGrowth has a control and two treatments. Always look at the data first.\n\nggplot(PlantGrowth, aes(x = group, y = weight)) +\n  geom_jitter(width = 0.1, height = 0, color = \"#0072B2\", alpha = 0.7) +\n  stat_summary(fun = mean, geom = \"crossbar\", width = 0.4) +\n  labs(x = \"Group\", y = \"Dried weight\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nYou could do three t-tests, one for each pair of groups. But every test has a 5% chance of finding a difference that isn’t there, and the chance grows with each test. ANOVA begins with one question for all the groups. Is there any difference between the means?\n\nmodel &lt;- aov(weight ~ group, data = PlantGrowth)\nsummary(model)\n\n            Df Sum Sq Mean Sq F value Pr(&gt;F)  \ngroup        2  3.766  1.8832   4.846 0.0159 *\nResiduals   27 10.492  0.3886                 \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nLook at Pr(&gt;F), which is the p-value. It is 0.016, so there is evidence that the groups are not all the same. ANOVA doesn’t tell you which groups are different. For that you use Tukey’s test, which compares all the pairs and corrects for the number of comparisons.\n\nTukeyHSD(model)\n\n  Tukey multiple comparisons of means\n    95% family-wise confidence level\n\nFit: aov(formula = weight ~ group, data = PlantGrowth)\n\n$group\n            diff        lwr       upr     p adj\ntrt1-ctrl -0.371 -1.0622161 0.3202161 0.3908711\ntrt2-ctrl  0.494 -0.1972161 1.1852161 0.1979960\ntrt2-trt1  0.865  0.1737839 1.5562161 0.0120064\n\n\n\n\n\nColumn\nMeaning\n\n\n\n\ndiff\nThe difference between the two means\n\n\nlwr and upr\nThe 95% confidence interval\n\n\np adj\nThe corrected p-value\n\n\n\nOnly treatment 2 and treatment 1 are clearly different. The difference is 0.87 (95% CI 0.17 to 1.56, p = 0.012, n = 10 plants in each group).\n\n15.4.1 Why Is This Different from the Last Session?\nIn the last session we compared treatment 2 with the control and got p = 0.048. Now the same two groups give p = 0.20. The data is the same, but the question isn’t.\nBefore, we used two groups and did one test. Tukey’s test does three comparisons, so it asks for stronger evidence. The experiment has three groups, so if you compare all of them, you must correct for it. It is not honest to pick out the one pair that looks best and report it alone.\nDecide which comparisons you need before you see the data. If you only want to compare each treatment with the control, Dunnett’s test is a good choice. You find it in the multcomp package.",
+    "crumbs": [
+      "Part 2, R for Your Research",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Statistics 2, Choosing and Running Tests</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/stats-tests.html#check-if-the-test-fits",
+    "href": "sessions/stats-tests.html#check-if-the-test-fits",
+    "title": "15  Statistics 2, Choosing and Running Tests",
+    "section": "15.5 Check If the Test Fits",
+    "text": "15.5 Check If the Test Fits\nThe t-test and ANOVA work best when the values are spread evenly around the mean of their group, without extreme values. The distance from a value to its group mean is called a residual.\nYou check this with a plot. In a Q-Q plot the points should be close to the line.\n\nqqnorm(residuals(model))\nqqline(residuals(model))\n\n\n\n\n\n\n\n\nMost points follow the line, but the largest values lie a little above it. With 30 plants this is not a serious problem. If you are in doubt, also run a test based on ranks, as we do below, and see if the answer changes.\n\n\n\n\n\n\n\nWhat you see\nWhat you can do\n\n\n\n\nPoints close to the line\nUse the t-test or ANOVA\n\n\nMany small values and a few very large ones\nTake the logarithm with log() and check again\n\n\nOne group varies much more than the others\nUse Welch’s ANOVA, oneway.test()\n\n\nExtreme values that are correct\nUse a test based on ranks\n\n\n\n\n\n\n\n\n\nTip\n\n\n\nMany guides tell you to run a test for normality, such as shapiro.test(). It isn’t very helpful. With few samples it finds almost nothing, and with many samples it reacts to small deviations that don’t matter. Look at a plot instead.\n\n\n\n15.5.1 Tests Based on Ranks\nThese tests use the order of the values and not the values themselves, so one extreme value has little influence. They are also called non-parametric tests.\n\n\n\n\n\n\n\n\nInstead of\nUse\nIn R\n\n\n\n\nWelch’s t-test\nWilcoxon rank-sum test (Mann-Whitney)\nwilcox.test()\n\n\nPaired t-test\nWilcoxon signed-rank test\nwilcox.test(paired = TRUE)\n\n\nOne-way ANOVA\nKruskal-Wallis test\nkruskal.test()\n\n\n\n\nkruskal.test(weight ~ group, data = PlantGrowth)\n\n\n    Kruskal-Wallis rank sum test\n\ndata:  weight by group\nKruskal-Wallis chi-squared = 7.9882, df = 2, p-value = 0.01842\n\n\nThe p-value is 0.018, close to the 0.016 from ANOVA, so our conclusion is the same. Rank tests are not a solution for very small studies. With 3 samples in each group, a two-sided Wilcoxon test can never give a p-value below 0.1, no matter how large the difference is.",
+    "crumbs": [
+      "Part 2, R for Your Research",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Statistics 2, Choosing and Running Tests</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/stats-tests.html#counts-and-percentages",
+    "href": "sessions/stats-tests.html#counts-and-percentages",
+    "title": "15  Statistics 2, Choosing and Running Tests",
+    "section": "15.6 Counts and Percentages",
+    "text": "15.6 Counts and Percentages\nSometimes you count instead of measure. You sow 100 seeds, each in its own pot. You choose 50 at random and keep them cold for two weeks first. Then you count how many germinate.\n\nseeds &lt;- tibble(\n  treatment = rep(c(\"cold\", \"no cold\"), each = 50),\n  result = c(rep(c(\"yes\", \"no\"), times = c(42, 8)),\n             rep(c(\"yes\", \"no\"), times = c(30, 20)))\n) |&gt;\n  mutate(result = factor(result, levels = c(\"yes\", \"no\")))\n\nseed_table &lt;- table(seeds$treatment, seeds$result)\nseed_table\n\n         \n          yes no\n  cold     42  8\n  no cold  30 20\n\n\nTurn the counts into proportions. margin = 1 means that each row adds up to 1.\n\nprop.table(seed_table, margin = 1)\n\n         \n           yes   no\n  cold    0.84 0.16\n  no cold 0.60 0.40\n\n\nWith cold, 84% germinated. Without cold it was 60%. Now test the difference.\n\nchisq.test(seed_table)\n\n\n    Pearson's Chi-squared test with Yates' continuity correction\n\ndata:  seed_table\nX-squared = 6.002, df = 1, p-value = 0.01429\n\n\nThe chi-squared test gives a p-value but not the size of the effect. When you have two groups and two results, prop.test() gives the same p-value and a confidence interval for the difference.\n\nprop.test(seed_table)$conf.int\n\n[1] 0.05039798 0.42960202\nattr(,\"conf.level\")\n[1] 0.95\n\n\n\nCold treatment increased germination from 60% to 84%, a difference of 24 percentage points (95% CI 5 to 43, p = 0.014, chi-squared test, n = 50 seeds in each group).\n\nGive the test the counts, never the percentages. 84% of 50 seeds and 84% of 5000 seeds are not the same evidence.\nIf you have few samples, R may give the warning Chi-squared approximation may be incorrect. Then use Fisher’s exact test.\n\nfisher.test(seed_table)$p.value\n\n[1] 0.01348219",
+    "crumbs": [
+      "Part 2, R for Your Research",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Statistics 2, Choosing and Running Tests</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/stats-tests.html#many-tests-at-the-same-time",
+    "href": "sessions/stats-tests.html#many-tests-at-the-same-time",
+    "title": "15  Statistics 2, Choosing and Running Tests",
+    "section": "15.7 Many Tests at the Same Time",
+    "text": "15.7 Many Tests at the Same Time\nIn biology you often test many things at once, such as thousands of genes. Here we make 1000 genes on the computer. There are 5 samples in each group, and no gene has a real difference.\n\nset.seed(5)\n\np_values &lt;- replicate(1000, t.test(rnorm(5), rnorm(5))$p.value)\n\nsum(p_values &lt; 0.05)\n\n[1] 54\n\n\nThere are 54 genes with p below 0.05, and all of them are false. This is what you should expect, because 5% of 1000 is 50.\np.adjust() corrects the p-values.\n\nsum(p.adjust(p_values, method = \"BH\") &lt; 0.05)\n\n[1] 0\n\n\nAfter the correction there are none left, which is right.\n\n\n\n\n\n\n\n\nMethod\nWhat it does\nWhen to use it\n\n\n\n\n\"holm\"\nKeeps the chance of even one false result below 5%\nA few tests, when each one is important\n\n\n\"BH\"\nKeeps the expected share of false results among your findings below 5%\nMany tests, such as genes or proteins\n\n\n\nBH stands for Benjamini and Hochberg. The corrected values are often called the false discovery rate, or FDR.\nHere is a small example with five p-values.\n\np &lt;- c(0.001, 0.008, 0.02, 0.04, 0.3)\n\ntibble(\n  p = p,\n  holm = p.adjust(p, method = \"holm\"),\n  bh = p.adjust(p, method = \"BH\")\n)\n\n# A tibble: 5 × 3\n      p  holm     bh\n  &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;\n1 0.001 0.005 0.005 \n2 0.008 0.032 0.02  \n3 0.02  0.06  0.0333\n4 0.04  0.08  0.05  \n5 0.3   0.3   0.3   \n\n\nAlways write how many tests you did and how you corrected them.",
+    "crumbs": [
+      "Part 2, R for Your Research",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Statistics 2, Choosing and Running Tests</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/stats-tests.html#how-to-report-a-test",
+    "href": "sessions/stats-tests.html#how-to-report-a-test",
+    "title": "15  Statistics 2, Choosing and Running Tests",
+    "section": "15.8 How to Report a Test",
+    "text": "15.8 How to Report a Test\nInclude these five things.\n\nThe size of the effect, with its unit\nThe 95% confidence interval\nThe exact p-value, or p &lt; 0.001 if it is very small\nThe name of the test\nn, and what it counts\n\nDon’t write only “the difference was significant (p &lt; 0.05)”. The reader can’t see if the difference is large or small.\n\n\n\n\n\n\nWarningCommon Mistakes\n\n\n\n\nTrying several tests and reporting the one with the lowest p-value. Choose the test before you see the results.\nDoing many t-tests when you have several groups. Use ANOVA and Tukey’s test.\nUsing a group variable that is stored as a number. If the dose is 0.5, 1 and 2, aov() fits a straight line instead of comparing three groups. Write factor(dose).\nIgnoring pairs. Before and after in the same patient needs a paired test.\nComparing two p-values. If the drug works in men (p = 0.03) but not in women (p = 0.08), you haven’t shown that men and women are different. You must test that difference directly.",
+    "crumbs": [
+      "Part 2, R for Your Research",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Statistics 2, Choosing and Running Tests</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/stats-tests.html#exercise-16",
+    "href": "sessions/stats-tests.html#exercise-16",
+    "title": "15  Statistics 2, Choosing and Running Tests",
+    "section": "15.9 Exercise 16",
+    "text": "15.9 Exercise 16\nPart A. Which test would you use?\n\nYou measure the height of 15 plants in sun and 15 other plants in shade.\nYou count how many of 80 vaccinated and 80 unvaccinated mice get sick.\nYou measure the heart rate of 20 people before and after running.\nYou measure the enzyme activity in liver samples from 8 mice on each of four diets.\nYou compare the level of 5000 proteins in patients and healthy people.\n\nPart B. Use the animals in ToothGrowth that got pure vitamin C.\n\nKeep only the rows where supp is \"VC\", and make dose a factor.\nPlot the length for each dose.\nIs there a difference between the doses? Which doses are different?\nCheck the residuals with a Q-Q plot.\nWrite one sentence about the highest and the lowest dose, as in a paper.\n\n\n\n\n\n\n\nTipExercise 16, click to see solution\n\n\n\n\n\nPart A\n\nWelch’s t-test. The plants are two separate groups.\nChi-squared test, because sick or not sick is a category.\nPaired t-test. The same people are measured twice.\nOne-way ANOVA, and then Tukey’s test.\nOne t-test for each protein, and then correct the p-values with \"BH\". For real data of this kind, there are special packages such as limma.\n\nPart B\n\n# 6\nvitamin_c &lt;- ToothGrowth |&gt;\n  filter(supp == \"VC\") |&gt;\n  mutate(dose = factor(dose))\n\n# 7\nggplot(vitamin_c, aes(x = dose, y = len)) +\n  geom_jitter(width = 0.1, height = 0, color = \"#0072B2\") +\n  stat_summary(fun = mean, geom = \"crossbar\", width = 0.4) +\n  labs(x = \"Dose (mg per day)\", y = \"Length of tooth cells\") +\n  theme_classic()\n\n\n\n\n\n\n\n\n\n# 8\ndose_model &lt;- aov(len ~ dose, data = vitamin_c)\nsummary(dose_model)\n\n            Df Sum Sq Mean Sq F value   Pr(&gt;F)    \ndose         2   1650   824.7   67.07 3.36e-11 ***\nResiduals   27    332    12.3                     \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nTukeyHSD(dose_model)\n\n  Tukey multiple comparisons of means\n    95% family-wise confidence level\n\nFit: aov(formula = len ~ dose, data = vitamin_c)\n\n$dose\n       diff       lwr      upr    p adj\n1-0.5  8.79  4.901765 12.67824 1.75e-05\n2-0.5 18.16 14.271765 22.04824 0.00e+00\n2-1    9.37  5.481765 13.25824 6.60e-06\n\n\nAll three doses are different from each other. R shows 0.00e+00 when a p-value is too small to print. Write p &lt; 0.001, never p = 0.\n\n# 9\nqqnorm(residuals(dose_model))\nqqline(residuals(dose_model))\n\n\n\n\n\n\n\n\nThe points are close to the line, so ANOVA is suitable.\n\nYou could write this.\n\n\nTooth cells were 18.2 longer with 2 mg than with 0.5 mg of vitamin C per day (95% CI 14.3 to 22.0, p &lt; 0.001, ANOVA with Tukey’s test, n = 10 animals in each group).",
+    "crumbs": [
+      "Part 2, R for Your Research",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Statistics 2, Choosing and Running Tests</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/stats-tests.html#summary-self-check",
+    "href": "sessions/stats-tests.html#summary-self-check",
+    "title": "15  Statistics 2, Choosing and Running Tests",
+    "section": "15.10 Summary & Self-Check",
+    "text": "15.10 Summary & Self-Check\nMain points\n\nThe type of data, the number of groups and the pairing decide which test you use.\nPlot the data before you test it, and check the residuals after.\nWith three or more groups, use ANOVA and then Tukey’s test.\nGive counts, not percentages, to chisq.test() and fisher.test().\nWhen you do many tests, correct the p-values with p.adjust().\nReport the effect, the confidence interval, the p-value, the test and n.\n\nCheck your understanding\nYou measure the weight of the same 10 mice before and after a diet. Which test fits? Welch’s t-testPaired t-testOne-way ANOVAChi-squared test\nYou test 200 genes and none of them has a real difference. About how many will have p below 0.05? \nANOVA gives p = 0.01 for four groups. What do you know? All four groups are differentThe first group is different from the othersThere is evidence that the groups are not all the sameThe effect is large\nTrue or false? You can choose between a paired and an unpaired test by looking at which p-value is lower. TRUEFALSE\nWhat’s next. The next session is about regression, where you study how one variable changes with others. It is being written and will be added here soon.",
+    "crumbs": [
+      "Part 2, R for Your Research",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Statistics 2, Choosing and Running Tests</span>"
     ]
   },
   {
@@ -1506,7 +1657,7 @@
     "href": "appendix/glossary.html",
     "title": "Appendix B — Glossary",
     "section": "",
-    "text": "A quick reference for terms used throughout this course, in alphabetical order. If you come across a word you don’t recognise while working through a session, check here first.\n\nConfidence interval\n\nA range around an estimate that shows how uncertain it is. In the long run, 95 of 100 such 95% intervals contain the true value. See Statistics 1, Design and Estimates.\n\nConsole\n\nThe pane in RStudio where you type R code directly and see results immediately, without saving it to a file. Introduced in Overview of R and RStudio.\n\nCRAN (Comprehensive R Archive Network)\n\nThe main online repository of R packages. When you run install.packages(), R usually downloads the package from CRAN. See Packages and Getting Help.\n\nData dictionary\n\nA small table that explains every column in a dataset, with units and allowed values. See Organising Research Data.\n\nData frame\n\nA table-like data structure where each column is a variable (and can be a different type) and each row is an observation, similar to a spreadsheet. See Data Frames and Lists.\n\nEnvironment\n\nThe current collection of objects (variables, data frames, functions, etc.) that R has stored in memory for your session. Visible in RStudio’s Environment pane. See Overview of R and RStudio.\n\nExperimental unit\n\nThe thing that gets the treatment independently of the others, such as a mouse or a tank. The number of units is your n. See Statistics 1, Design and Estimates.\n\nFactor\n\nA data structure used to represent categorical data. A factor stores its values as a fixed set of categories, called levels. See Vectors and Factors.\n\nFunction\n\nA reusable piece of code that performs a specific task, e.g. c(), mean(), or read_csv(). Functions take arguments (inputs) inside parentheses and usually return a result.\n\nKey\n\nA column that connects two tables, such as a sample ID. See Reshaping and Joining Data.\n\nLevel\n\nOne of the distinct categories that a factor can take. For example, a factor for treatment might have the levels “Control”, “Low” and “High”. See Vectors and Factors.\n\nLibrary\n\nThe folder on your computer where installed R packages are stored. Load a package from your library into your session with library(). See Packages and Getting Help.\n\nList\n\nA flexible data structure that can hold elements of different types and lengths, including other lists (a nested list). Access elements with [[ ]] or $. See Data Frames and Lists.\n\nLong and wide data\n\nIn long data each measurement has its own row. In wide data several measurements are in the same row, for example one column for each week. See Reshaping and Joining Data.\n\nObject\n\nA general term for anything stored in R’s environment, such as a number, a vector, a data frame, a function, and so on. Every object has a name (its variable) and a value.\n\nPackage\n\nA bundle of functions, data, and documentation that extends R’s capabilities, e.g. ggplot2 or readr. Install once with install.packages(), then load each session with library(). See Packages and Getting Help.\n\nPipe\n\nThe operator |&gt;. It takes the result on its left and gives it to the function on its right. See Data Wrangling with dplyr.\n\nProject\n\nA folder that RStudio knows about, with an .Rproj file inside. R starts in this folder when you open the project. See Projects and Quarto.\n\nPseudoreplication\n\nCounting repeated measurements of the same sample as if they were separate samples. See Statistics 1, Design and Estimates.\n\nP-value\n\nHow often you would see a difference at least this large by chance if there was no real difference. See Statistics 1, Design and Estimates.\n\nQuarto document\n\nA file (.qmd) that holds text, code and results together. Render it to make a web page, PDF or Word file. See Projects and Quarto.\n\nScript\n\nA plain-text file (.R) containing only R code, with no narrative text. Compare with Quarto document. See Projects and Quarto.\n\nVariable\n\nThe name you give to an object so you can refer to it later, e.g. my_number in my_number &lt;- 10. Created with the assignment operator &lt;-. See Basic R Syntax and Operations.\n\nVector\n\nAn ordered collection of values that are all the same type (e.g. all numeric, or all character), created with c(). The most basic data structure in R. See Vectors and Factors.\n\nWorking directory\n\nThe folder on your computer that R treats as its “home base” for the current session. Relative file paths (like \"data/file.csv\") are interpreted relative to this folder. Check it with getwd(). In an RStudio project it is the project folder. See Projects and Quarto.",
+    "text": "A quick reference for terms used throughout this course, in alphabetical order. If you come across a word you don’t recognise while working through a session, check here first.\n\nANOVA\n\nA test that compares the means of three or more groups at once. See Statistics 2, Choosing and Running Tests.\n\nConfidence interval\n\nA range around an estimate that shows how uncertain it is. In the long run, 95 of 100 such 95% intervals contain the true value. See Statistics 1, Design and Estimates.\n\nConsole\n\nThe pane in RStudio where you type R code directly and see results immediately, without saving it to a file. Introduced in Overview of R and RStudio.\n\nCRAN (Comprehensive R Archive Network)\n\nThe main online repository of R packages. When you run install.packages(), R usually downloads the package from CRAN. See Packages and Getting Help.\n\nData dictionary\n\nA small table that explains every column in a dataset, with units and allowed values. See Organising Research Data.\n\nData frame\n\nA table-like data structure where each column is a variable (and can be a different type) and each row is an observation, similar to a spreadsheet. See Data Frames and Lists.\n\nEnvironment\n\nThe current collection of objects (variables, data frames, functions, etc.) that R has stored in memory for your session. Visible in RStudio’s Environment pane. See Overview of R and RStudio.\n\nExperimental unit\n\nThe thing that gets the treatment independently of the others, such as a mouse or a tank. The number of units is your n. See Statistics 1, Design and Estimates.\n\nFactor\n\nA data structure used to represent categorical data. A factor stores its values as a fixed set of categories, called levels. See Vectors and Factors.\n\nFalse discovery rate (FDR)\n\nThe expected share of false results among the findings you call significant. It is used when you do many tests. See Statistics 2, Choosing and Running Tests.\n\nFunction\n\nA reusable piece of code that performs a specific task, e.g. c(), mean(), or read_csv(). Functions take arguments (inputs) inside parentheses and usually return a result.\n\nKey\n\nA column that connects two tables, such as a sample ID. See Reshaping and Joining Data.\n\nLevel\n\nOne of the distinct categories that a factor can take. For example, a factor for treatment might have the levels “Control”, “Low” and “High”. See Vectors and Factors.\n\nLibrary\n\nThe folder on your computer where installed R packages are stored. Load a package from your library into your session with library(). See Packages and Getting Help.\n\nList\n\nA flexible data structure that can hold elements of different types and lengths, including other lists (a nested list). Access elements with [[ ]] or $. See Data Frames and Lists.\n\nLong and wide data\n\nIn long data each measurement has its own row. In wide data several measurements are in the same row, for example one column for each week. See Reshaping and Joining Data.\n\nObject\n\nA general term for anything stored in R’s environment, such as a number, a vector, a data frame, a function, and so on. Every object has a name (its variable) and a value.\n\nPackage\n\nA bundle of functions, data, and documentation that extends R’s capabilities, e.g. ggplot2 or readr. Install once with install.packages(), then load each session with library(). See Packages and Getting Help.\n\nPaired data\n\nTwo measurements that belong together, such as the same patient before and after a treatment. See Statistics 2, Choosing and Running Tests.\n\nPipe\n\nThe operator |&gt;. It takes the result on its left and gives it to the function on its right. See Data Wrangling with dplyr.\n\nProject\n\nA folder that RStudio knows about, with an .Rproj file inside. R starts in this folder when you open the project. See Projects and Quarto.\n\nPseudoreplication\n\nCounting repeated measurements of the same sample as if they were separate samples. See Statistics 1, Design and Estimates.\n\nP-value\n\nHow often you would see a difference at least this large by chance if there was no real difference. See Statistics 1, Design and Estimates.\n\nQuarto document\n\nA file (.qmd) that holds text, code and results together. Render it to make a web page, PDF or Word file. See Projects and Quarto.\n\nResidual\n\nThe distance from a value to the value the model expects, such as the mean of its group. See Statistics 2, Choosing and Running Tests.\n\nScript\n\nA plain-text file (.R) containing only R code, with no narrative text. Compare with Quarto document. See Projects and Quarto.\n\nVariable\n\nThe name you give to an object so you can refer to it later, e.g. my_number in my_number &lt;- 10. Created with the assignment operator &lt;-. See Basic R Syntax and Operations.\n\nVector\n\nAn ordered collection of values that are all the same type (e.g. all numeric, or all character), created with c(). The most basic data structure in R. See Vectors and Factors.\n\nWorking directory\n\nThe folder on your computer that R treats as its “home base” for the current session. Relative file paths (like \"data/file.csv\") are interpreted relative to this folder. Check it with getwd(). In an RStudio project it is the project folder. See Projects and Quarto.",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>B</span>  <span class='chapter-title'>Glossary</span>"
