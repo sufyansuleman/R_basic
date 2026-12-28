@@ -146,6 +146,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+    <a href="https://github.com/sufyansuleman/R_basic" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
 </div>
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
@@ -334,7 +335,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#name-your-files-well" id="toc-name-your-files-well" class="nav-link" data-scroll-target="#name-your-files-well"><span class="header-section-number">2.7</span> Name Your Files Well</a></li>
   <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">2.8</span> Summary &amp; Self-Check</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_basic/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -383,7 +384,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="why-use-a-project" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="why-use-a-project"><span class="header-section-number">2.1</span> Why Use a Project?</h2>
 <p>A project is a folder that RStudio knows about. Your code, data and results for one piece of work all live inside it. When you open the project, R starts in that folder and looks for your files there.</p>
-<p>This folder is called the <strong>working directory</strong>. Without a project, you have to tell R where it is each time with <code>setwd()</code> and a long path such as <code>C:/Users/me/Documents/learning_R</code>. That path only works on your own computer. With a project you can move the folder or send it to someone else, and the code still works.</p>
+<p>This folder is called the <strong>working directory</strong>. Without a project, you have to tell R where it is each time with <code>setwd()</code> and a long path such as <code>C:/Users/me/R_projects/learning_R</code>. That path only works on your own computer. With a project you can move the folder or send it to someone else, and the code still works.</p>
 </section>
 <section id="create-your-project" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="create-your-project"><span class="header-section-number">2.2</span> Create Your Project</h2>
@@ -391,7 +392,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>In RStudio, click <strong>File</strong>, then <strong>New Project</strong>.</li>
 <li>Choose <strong>New Directory</strong>, then <strong>New Project</strong>.</li>
 <li>Type <code>learning_R</code> as the directory name.</li>
-<li>Click <strong>Browse</strong> and choose where to keep it, for example your Documents folder. A folder on your own computer works better than a network drive.</li>
+<li>Click <strong>Browse</strong> and choose where to keep it. A good place is a new folder called <code>R_projects</code> in your user folder, for example <code>C:/Users/me/R_projects</code>. Don’t use a network drive or a folder that syncs with OneDrive, because they can give strange errors. On many work computers the Documents folder syncs with OneDrive.</li>
 <li>Click <strong>Create Project</strong>.</li>
 </ol>
 <p>RStudio restarts and opens the project. You can see its name in the top right corner. The Files pane shows a new file called <code>learning_R.Rproj</code>. Next time, double-click that file to open the project.</p>
@@ -411,6 +412,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
+<p>An <strong>object</strong> is something R remembers under a name, such as a number or a table. You will make your first one in the next session.</p>
 <p>RStudio can save your objects when you close it and load them again later. This can hide mistakes, because your code may depend on an object that it no longer creates. To turn this off, go to <strong>Tools</strong>, <strong>Global Options</strong>, <strong>General</strong>. Untick “Restore .RData into workspace at startup” and set “Save workspace to .RData on exit” to <strong>Never</strong>.</p>
 </div>
 </div>
@@ -1351,7 +1353,7 @@ window.onload = function() {
 </a>
   </li>  
 </ul>
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/sufyansuleman/R_basic/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p><span id="visitor-count"></span></p>
 </div>

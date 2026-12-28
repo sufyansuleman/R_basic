@@ -107,6 +107,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+    <a href="https://github.com/sufyansuleman/R_basic" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
 </div>
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
@@ -292,11 +293,11 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#non-numeric-argument-to-binary-operator" id="toc-non-numeric-argument-to-binary-operator" class="nav-link" data-scroll-target="#non-numeric-argument-to-binary-operator"><span class="header-section-number">C.4</span> <code>non-numeric argument to binary operator</code></a></li>
   <li><a href="#unexpected-symbol" id="toc-unexpected-symbol" class="nav-link" data-scroll-target="#unexpected-symbol"><span class="header-section-number">C.5</span> <code>unexpected symbol</code></a></li>
   <li><a href="#mismatched-quotes-parentheses-or-brackets" id="toc-mismatched-quotes-parentheses-or-brackets" class="nav-link" data-scroll-target="#mismatched-quotes-parentheses-or-brackets"><span class="header-section-number">C.6</span> Mismatched quotes, parentheses, or brackets</a></li>
-  <li><a href="#package-not-found-before-library" id="toc-package-not-found-before-library" class="nav-link" data-scroll-target="#package-not-found-before-library"><span class="header-section-number">C.7</span> <code>package not found</code> before <code>library()</code></a></li>
+  <li><a href="#there-is-no-package-called-..." id="toc-there-is-no-package-called-..." class="nav-link" data-scroll-target="#there-is-no-package-called-..."><span class="header-section-number">C.7</span> <code>there is no package called '...'</code></a></li>
   <li><a href="#working-directory-and-file-path-issues" id="toc-working-directory-and-file-path-issues" class="nav-link" data-scroll-target="#working-directory-and-file-path-issues"><span class="header-section-number">C.8</span> Working directory and file path issues</a></li>
   <li><a href="#still-stuck" id="toc-still-stuck" class="nav-link" data-scroll-target="#still-stuck"><span class="header-section-number">C.9</span> Still stuck?</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_basic/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -388,14 +389,14 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Stuck at a <code>+</code> prompt?</strong> Press <code>Esc</code> in the console to cancel the incomplete command, then fix and re-run it.</li>
 </ul>
 </section>
-<section id="package-not-found-before-library" class="level2" data-number="C.7">
-<h2 data-number="C.7" class="anchored" data-anchor-id="package-not-found-before-library"><span class="header-section-number">C.7</span> <code>package not found</code> before <code>library()</code></h2>
+<section id="there-is-no-package-called-..." class="level2" data-number="C.7">
+<h2 data-number="C.7" class="anchored" data-anchor-id="there-is-no-package-called-..."><span class="header-section-number">C.7</span> <code>there is no package called '...'</code></h2>
 <p><strong>What it means.</strong> You tried to <code>library(packageName)</code> a package that hasn’t been installed on this computer yet.</p>
 <p><strong>Fix.</strong> Run <code>install.packages("packageName")</code> once (it needs an internet connection). After that you only need <code>library(packageName)</code>, but you need it every time you start R. See <a href="../sessions/packages-libraries.html">Packages and Getting Help</a>.</p>
 </section>
 <section id="working-directory-and-file-path-issues" class="level2" data-number="C.8">
 <h2 data-number="C.8" class="anchored" data-anchor-id="working-directory-and-file-path-issues"><span class="header-section-number">C.8</span> Working directory and file path issues</h2>
-<p><strong>What it means.</strong> <code>read_csv()</code> (or another import function) gives an error like <code>cannot open file</code> or <code>No such file or directory</code>.</p>
+<p><strong>What it means.</strong> R can’t find your file. <code>read_csv()</code> says <code>does not exist in current working directory</code>. Other functions may say <code>cannot open file</code> or <code>No such file or directory</code>.</p>
 <p><strong>Common causes and fixes</strong></p>
 <ul>
 <li><strong>Open your project first.</strong> Double-click the <code>.Rproj</code> file, so R starts in the right folder. See <a href="../sessions/projects-quarto.html">Projects and Quarto</a>.</li>
@@ -1148,7 +1149,7 @@ window.onload = function() {
 </a>
   </li>  
 </ul>
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/sufyansuleman/R_basic/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p><span id="visitor-count"></span></p>
 </div>
