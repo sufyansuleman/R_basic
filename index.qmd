@@ -1,131 +1,110 @@
+---
+description: "A free, self-paced R course for master's students, PhD students and researchers in biology and health. Start from zero and learn to clean, plot and analyse your own data."
+---
+
 # Course Overview {.unnumbered}
 
-This course teaches R to complete beginners in biology and health research.
-It is written for master's students, PhD students and other researchers who
-want to analyse their own data. You don't need any experience with
-programming.
+You don't need any experience with programming. You start by installing R and
+writing your first lines of code. By the end you can clean the data from your own experiment, make
+figures for a paper and choose the right statistical test.
 
-You start by installing R and end by turning a raw data file into a finished
-report. The examples come from research, such as a cell experiment, gene
-expression, patient data, plant growth and penguins in Antarctica.
+[Start with Session 1](sessions/introduction.qmd){.btn .btn-primary role="button"}
+[See all the sessions](programme/roadmap.qmd){.btn .btn-outline-primary role="button"}
 
-## How to Use This Course {.unnumbered}
+## Where Should You Start? {.unnumbered}
 
-This is a **self-paced course** with no instructor, no fixed
-schedule and no deadline. You decide when to start, when to pause, and
-when to continue. Most learners complete Part 1 in roughly
-**8-11 hours**, but take whatever pace feels comfortable. Little and
-often (e.g. one session a day) tends to work better than cramming.
+| If this is you | Start here |
+|---|---|
+| I have never used R | [Session 1, Overview of R and RStudio](sessions/introduction.qmd) |
+| I know a little R, but I don't use projects or Quarto | [Session 2, Projects and Quarto](sessions/projects-quarto.qmd) |
+| I can use `dplyr` and `ggplot2`, and I have my own data | [Session 11, Organising Research Data](sessions/research-data.qmd) |
+| I am planning an experiment | [Session 14, Design and Estimates](sessions/stats-design.qmd) |
+| I have data and need to choose a test | [Session 15, Choosing and Running Tests](sessions/stats-tests.qmd) |
 
-### The course at a glance
+## How the Course Is Built {.unnumbered}
 
-The course has two parts. **Part 1, R for Beginners** has **10 sessions** in
-**3 modules**, and it is a complete course on its own. **Part 2, R for Your
-Research** builds on it. We are writing Part 2 now and add new sessions as they
-are ready. Head to the [Course Roadmap](programme/roadmap.qmd) for the full
-breakdown, time estimates, and a few suggested pacing plans.
+The course has two parts. Each session builds on the ones before it.
 
--   **Module 1, Getting Started.** Install R and RStudio, set up a
-    project and a Quarto workbook, and learn the basic building blocks of
-    the language.
--   **Module 2, Working with Data.** Store and manipulate data using
-    vectors, factors, data frames, and lists, and learn how to extend R
-    with packages and find help.
--   **Module 3, Data in Action.** Import real data, clean and summarise
-    it, plot it, and bring it all together in a mini project.
--   **Part 2, R for Your Research.** Set up, clean and check data from your
-    own experiments, put tables together, make figures for papers and plan a
-    study. More topics will follow.
+### Part 1, R for Beginners {.unnumbered}
 
-### What every session looks like
+Part 1 has 10 sessions and is a complete course on its own. Most learners need
+**8-11 hours**.
 
-Every session follows the same pattern, so you always know what to
-expect.
+| Module | What you do |
+|---|---|
+| **1. Getting Started** | Install R and RStudio, set up a project and write your first code. |
+| **2. Working with Data** | Store data in vectors and tables, use packages and find help. |
+| **3. Data in Action** | Read, clean, summarise and plot data. Then do a mini project, from a raw file to a finished report. |
 
-1.  **Session Overview.** A box at the top telling you the estimated
-    time, what you'll be able to do by the end, and what you should
-    already know before starting.
-2.  **Lesson content.** Explanations, analogies, and code examples you
-    can follow along with in RStudio.
-3.  **"Try it yourself" prompts.** Small, ungraded tweaks to try
-    immediately after an example, before moving on.
-4.  **Exercises.** Numbered practice tasks with a click-to-reveal
-    solution, so you can attempt them yourself first.
-5.  **Summary & Self-Check.** A recap of the key points plus a couple
-    of short self-check questions to confirm the ideas have landed,
-    finishing with a link to what's next.
+: {tbl-colwidths="[30,70]"}
 
-### Tips for learning on your own
+### Part 2, R for Your Research {.unnumbered}
+
+Part 2 follows a research project from the first spreadsheet to the results. The
+sessions that are ready take about **6 hours**.
+
+| Topic | What you do |
+|---|---|
+| **Your data** | Set up good spreadsheets, clean messy files, and join and reshape tables. |
+| **Your figures** | Choose the right error bars, combine plots and save figures for a journal. |
+| **Your statistics** | Plan a fair experiment, count replicates correctly, and choose and report a test. |
+
+: {tbl-colwidths="[30,70]"}
+
+We are still writing Part 2 and add new sessions when they are ready. The next ones
+are about regression, writing your own functions and sharing your analysis.
+
+## What a Session Looks Like {.unnumbered}
+
+All sessions are built in the same way, so you always know what to expect.
+
+1.  **Session Overview.** How long it takes, what you will learn and what you need to
+    know first.
+2.  **Lesson.** Short explanations with code that you run yourself in RStudio.
+3.  **Common Mistakes.** The errors that beginners often make, and how to avoid them.
+4.  **Exercises.** Tasks with a solution that you can open when you have tried. They
+    begin in session 3.
+5.  **Summary & Self-Check.** The main points and a short quiz that gives you the
+    answer at once.
+
+The examples come from research, such as cell experiments, gene expression, patient
+data, plant growth and penguins in Antarctica.
+
+## How to Learn on Your Own {.unnumbered}
+
+There is no teacher, no schedule and no deadline. One session a day works better for
+most people than many sessions in one day. The [Course
+Roadmap](programme/roadmap.qmd) has some plans you can follow.
 
 ::: callout-tip
--   **Type the code yourself** rather than copy-pasting. It builds
-    muscle memory and helps errors stick in your memory too.
--   **Attempt exercises before checking the solution.** Getting it
-    "wrong" first is part of how you learn.
--   **Use the self-check questions** at the end of each session as a signal. If something doesn't click, re-read that section before
-    moving on.
--   **Don't panic about errors.** They're a normal part of coding. The
-    [Troubleshooting & FAQ](appendix/troubleshooting.qmd) appendix covers
-    the errors beginners hit most often.
--   **Look up unfamiliar terms** in the [Glossary](appendix/glossary.qmd)
-    at any time. You don't need to memorise definitions before moving
-    on.
--   **Still stuck?** The R community is large and friendly. See
-    [Community and
-    Support](sessions/introduction.qmd#community-and-support) in the first
-    session.
+## Tips
+
+-   **Type the code yourself.** You learn more than when you copy it.
+-   **Try the exercises before you open the solution.** It is fine to get them wrong.
+-   **Don't worry about errors.** Everybody gets them. The [Troubleshooting &
+    FAQ](appendix/troubleshooting.qmd) page explains the most common ones.
+-   **Look up new words** in the [Glossary](appendix/glossary.qmd).
+-   **Use your own data** as soon as you can. It is the best way to learn.
+-   **Ask for help** when you are stuck. See [Community and
+    Support](sessions/introduction.qmd#community-and-support) in the first session.
 :::
 
-## What You Will Learn {.unnumbered}
+## What You Need {.unnumbered}
 
--   Set up R, RStudio and a project folder for your work.
--   Write code and notes together in a Quarto document.
--   Store your data in vectors, factors and data frames.
--   Read data files and fix common problems in them.
--   Filter, sort and summarise data with `dplyr`.
--   Make clear plots with `ggplot2`.
--   Find help when you are stuck.
+-   A computer with Windows, macOS or Linux
+-   An internet connection
+-   Permission to install programs
 
-## What You Will Not Learn {.unnumbered}
+You don't need to know any programming or statistics.
 
-Part 1 has no statistics. It gives you the skills you need before you start.
-Part 2 teaches the basics for research, but it doesn't replace a course in
-statistics or advice from a statistician.
+## What This Course Is Not {.unnumbered}
 
-## Why Choose R? {.unnumbered}
+Part 2 teaches the statistics that many research projects need, but it doesn't replace
+a full course in statistics or advice from a statistician. Ask for that advice when you
+plan your study, before you collect the data.
 
-R is free and was made for working with data. It is widely used in biology and
-health research, so you will find packages, examples and colleagues who can
-help. Your analysis is written as code, which means that you and others can
-check it and run it again. It takes some time to learn, but you will use it
-throughout your research.
+## Why R? {.unnumbered}
 
-# Aims {#Aims}
-
-1.  Introduce R and RStudio to learners.
-2.  Guide through R and RStudio installation, including package
-    management.
-3.  Teach basic R syntax, operations, and Quarto usage.
-4.  Equip learners to manage R data structures for analysis.
-5.  Actively engage learners throughout the course.
-6.  Support independent, self-paced learning with built-in checkpoints,
-    self-check questions, and reference material (glossary,
-    troubleshooting guide).
-
-# Learning Objectives {#Learning-Objectives}
-
-After completing this course, you will be able to work with the following.
-
-1.  R fundamentals and the RStudio IDE.
-2.  Installation of R and RStudio.
-3.  R syntax, including variables, vectors and operations.
-4.  RStudio projects and Quarto documents.
-5.  Vectors, factors, data frames and lists.
-6.  Installing, loading and using R packages.
-7.  Importing, wrangling and visualizing data, and finding help in RStudio.
-
-# Prerequisites {#Prerequisites}
-
-You need a computer with Windows, macOS or Linux, an internet connection and
-permission to install programs. You don't need to know any programming or
-statistics.
+R is free and was made for working with data. It is widely used in biology and health
+research, so you will find packages, examples and colleagues who can help. Your
+analysis is written as code, so you and others can check it and run it again.
