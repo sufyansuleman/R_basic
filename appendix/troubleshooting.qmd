@@ -1,70 +1,63 @@
 # Troubleshooting & FAQ {#sec-troubleshooting}
 
-Errors are a normal part of writing R code. Even experienced
-programmers see them every day. This page collects the errors and
-issues that beginners run into most often, with tips for fixing them
-yourself.
+Something went wrong, and that is why you are here. Take a breath. Everyone who
+writes R code gets errors, and most of them have a simple cause. Find your message
+below, and we go through it together.
 
-::: {.callout-tip title="General advice"}
-Look for the word **Error** and read that line slowly. It often names the function or the object with the problem. Then look at the line of
-code it came from, and at the line just before it. If you're stuck, search
-for the exact error message online (e.g. on Stack Overflow), or check
-the [Glossary](glossary.qmd) for unfamiliar terms.
+::: {.callout-tip title="Read the message first"}
+Look for the word **Error** and read that line slowly. It often names the function
+or the object with the problem. Then look at the line of code it came from, and at
+the line just before it. Is there a word you don't know? Look in the
+[Glossary](glossary.qmd).
 :::
 
 ## `could not find function "..."`
 
-**What it means.** R doesn't recognise the function name you typed.
+R doesn't know a function with that name. Ask yourself these three questions.
 
-**Common causes**
-
--   **Typo in the function name.** R is case-sensitive, so `Read_csv()`
-    is not the same as `read_csv()`.
--   **The package isn't loaded yet.** Functions like `read_csv()` (from
-    `readr`) or `ggplot()` (from `ggplot2`) only become available after
-    you run `library(readr)` or `library(ggplot2)`. See [Packages and Getting
+-   **Did you spell it right?** Capital letters matter, so `Read_csv()` is not the
+    same as `read_csv()`.
+-   **Did you load the package?** You only have `read_csv()` after you run
+    `library(readr)`, and `ggplot()` after `library(ggplot2)`. You have to do this
+    every time you start R, so it is easy to forget. See [Packages and Getting
     Help](../sessions/packages-libraries.qmd).
--   **The package isn't installed.** If `library(packageName)` itself
-    gives an error like `there is no package called 'packageName'`, you
-    need to run `install.packages("packageName")` first.
+-   **Is the package installed?** If `library()` gives you the error
+    `there is no package called`, you have to install it first.
 
 ## `object '...' not found`
 
-**What it means.** R doesn't recognise the variable (object) name you
-used.
+R looked for an object with that name, and there isn't one. These are the usual
+reasons.
 
-**Common causes**
-
--   **Typo or different capitalisation.** `my_data` and `My_Data` are
-    different objects in R. See the "Common Mistakes" box in [Basic R
-    Syntax and Operations](../sessions/basic-syntax.qmd).
--   **The object hasn't been created yet (or the chunk wasn't run).** In
-    Quarto documents, code chunks must be run in order. If you skipped an earlier chunk, objects it created won't exist yet.
--   **The object was removed.** If you ran `rm(my_data)` or
-    `my_data <- NULL`, the object (or its contents) is gone and needs to
-    be recreated.
+-   **The name is not exactly the same.** `my_data` and `My_Data` are two different
+    objects. See the "Common Mistakes" in [Basic R Syntax and
+    Operations](../sessions/basic-syntax.qmd).
+-   **You haven't run the code that makes it.** Did you skip a chunk? The small
+    button to the left of the green arrow runs all the chunks above.
+-   **It should be text.** R thinks that a word without quotes is an object. Write
+    `"liver"` and not `liver`.
+-   **It only happens when you render.** Then you made the object in the console.
+    Put the code in a chunk.
 
 ## `could not find function "%>%"`
 
-**What it means.** R doesn't know the pipe yet.
-
-**Fix.** Run `library(dplyr)` or `library(tidyverse)` first. Put it in the first chunk of your workbook.
+You used the pipe, but R doesn't know it yet. Run `library(dplyr)` or
+`library(tidyverse)`. Put that line in the first chunk of your workbook, and it
+won't happen again.
 
 ## `non-numeric argument to binary operator`
 
-**What it means.** You tried to calculate with text.
-
-**Common causes**
+You tried to calculate with text. How did the text get there?
 
 -   **The number has quotes.** `"5"` is text and `5` is a number.
--   **A column was read as text.** One cell with `n.d.` or `13.1 cm` turns the whole column into text. Check it with
-    `class()`, and see [Basic Data Import](../sessions/basic-import.qmd#when-the-file-is-messy).
+-   **A column was read as text.** One cell with `n.d.` or `13.1 cm` is enough to
+    turn the whole column into text. Check it with `class()`, and see [Basic Data
+    Import](../sessions/basic-import.qmd#when-the-file-is-messy).
 
 ## `unexpected symbol`
 
-**What it means.** R found something it didn't expect, most often because something is missing just before it.
-
-**Common causes**
+R was reading your code and met something it didn't expect. Most often, something is
+missing just before the place that R points to. Look for one of these.
 
 -   **A missing comma** between two arguments.
 -   **A space in a name**, such as `body weight`.
@@ -72,63 +65,55 @@ used.
 
 ## Mismatched quotes, parentheses, or brackets
 
-**What it means.** R is still waiting for you to "close" something you opened. This is often shown as a `+` prompt in the console instead of the
-usual `>`, or an error like `unexpected end of input` or `unexpected ')'`.
+You opened something and didn't close it, so R is still waiting for the rest. In the
+console you see a `+` instead of `>`. You can also get an error such as
+`unexpected end of input`, or `unexpected ')'` if there is one too many.
 
-**Common causes and fixes**
-
--   **Count your brackets.** Every `(`, `[`, and `{` needs a matching
-    `)`, `]`, or `}`. RStudio highlights matching brackets when your
-    cursor is next to one. Use this to spot the mismatch.
--   **Check your quotes.** A string must start and end with the same
-    type of quote (`"..."` or `'...'`). A stray `"` partway through your
-    code will make R think the string continues onto the next line.
--   **Stuck at a `+` prompt?** Press `Esc` in the console to cancel the
-    incomplete command, then fix and re-run it.
+-   **Get out first.** If you see the `+`, press `Esc` in the console. Then you can
+    fix the code and run it again.
+-   **Count your brackets.** Every `(`, `[` and `{` needs a `)`, `]` or `}`. Put
+    your cursor next to one of them, and RStudio shows you its partner.
+-   **Check your quotes.** Text must start and end with the same type of quote,
+    `"..."` or `'...'`. If one is missing, R thinks that the rest of your code is
+    text too.
 
 ## `there is no package called '...'`
 
-**What it means.** You tried to `library(packageName)` a package that
-hasn't been installed on this computer yet.
-
-**Fix.** Run `install.packages("packageName")` once (it needs an
-internet connection). After that you only need `library(packageName)`, but you need it every
-time you start R. See [Packages and Getting
-    Help](../sessions/packages-libraries.qmd).
+The package isn't on your computer yet, or the name is misspelled. Check the
+spelling first. Then run `install.packages("packageName")` in the console. You need
+the internet for this, but you only do it once. After that,
+`library(packageName)` is enough, every time you start R. See [Packages and Getting
+Help](../sessions/packages-libraries.qmd).
 
 ## Working directory and file path issues
 
-**What it means.** R can't find your file. `read_csv()` says
+R can't find your file. `read_csv()` says
 `does not exist in current working directory`. Other functions may say
 `cannot open file` or `No such file or directory`.
 
-**Common causes and fixes**
+This one is annoying, because you can see the file yourself. But R only looks where
+you tell it to. Start at the top of the list and work your way down.
 
--   **Open your project first.** Double-click the `.Rproj` file, so R
-    starts in the right folder. See [Projects and
-    Quarto](../sessions/projects-quarto.qmd).
--   **Check your working directory** with `getwd()`. Relative paths
-    (like `"data/cells.csv"`) are interpreted relative to this
-    folder.
--   **Check the path is relative to the right place.** If your file is
-    in `data/` but your script is in `sessions/`, you may need
-    `"../data/cells.csv"` (the `../` means "go up one folder
-    first"). See [Basic Data
-    Import](../sessions/basic-import.qmd#tell-r-where-the-file-is).
--   **Check the file extension and spelling.** Windows sometimes hides
-    file extensions, so a file you think is named `data.csv` might
-    actually be `data.csv.txt`.
--   **Avoid OneDrive/cloud-synced folders if possible.** These can
-    occasionally cause file-locking issues that produce confusing
-    errors.
+-   **Is your project open?** Double-click the `.Rproj` file, so R starts in the
+    right folder. See [Projects and Quarto](../sessions/projects-quarto.qmd).
+-   **Where is R looking?** Type `getwd()` in the console. A path such as
+    `"data/cells.csv"` starts from the folder you see.
+-   **Is your document in a subfolder?** Then its paths start from there. You may
+    need `"../data/cells.csv"`, where the two dots mean "go up one folder". See
+    [Basic Data Import](../sessions/basic-import.qmd#tell-r-where-the-file-is).
+-   **Is the file name right?** Windows can hide the end of a file name, so a file
+    that looks like `data.csv` may be called `data.csv.txt`.
+-   **Is the folder in OneDrive or another cloud?** This can give strange errors.
+    Move the project to a normal folder on your computer.
 
 ## Still stuck?
 
--   Use `?functionName` or `help(functionName)` to check a function's
+It happens. Try one of these.
+
+-   Open the help page with `?` and the name of the function, and check the
     arguments. See [Packages and Getting
     Help](../sessions/packages-libraries.qmd#read-a-help-page).
--   Search for the exact error message on [Stack
-    Overflow](https://stackoverflow.com/questions/tagged/r) or the
-    [Posit Community](https://forum.posit.co/).
--   Take a break! A surprising number of bugs become obvious after
-    stepping away for a few minutes.
+-   Search for the exact error message, or ask, on [Stack
+    Overflow](https://stackoverflow.com/questions/tagged/r) or the [Posit
+    Community](https://forum.posit.co/).
+-   Take a walk. A mistake is often easy to see when you come back.

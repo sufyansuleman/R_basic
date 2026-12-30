@@ -19,6 +19,7 @@ everything in a report.
 | I know a little R, but I don't use projects or Quarto | [Session 2, Projects and Quarto](sessions/projects-quarto.qmd) |
 | I can use `dplyr` and `ggplot2`, and I have my own data | [Data Analysis with R](https://sufyansuleman.github.io/R_analysis/), the second course |
 | I need to choose a statistical test | [Which Test Should I Use?](https://sufyansuleman.github.io/R_analysis/reference/which-test.html) in the second course |
+| I want to understand p-values and statistical tests | [Statistics with R](https://sufyansuleman.github.io/R_statistics/), the fourth course |
 | I want to see whole projects in my field | [Research with R](https://sufyansuleman.github.io/R_research/), the third course |
 
 ## What You Learn {.unnumbered}
@@ -55,17 +56,25 @@ All sessions are built in the same way, so you always know what to expect.
     know first.
 2.  **Lesson.** Short explanations with code that you run yourself in RStudio.
 3.  **Common Mistakes.** The errors that beginners often make, and how to avoid them.
-4.  **Exercises.** Tasks with a solution that you can open when you have tried. They
-    begin in session 3.
-5.  **Summary & Self-Check.** The main points and a short quiz that gives you the
+4.  **Fix This Code.** A few lines that don't work. You read the error and repair
+    them. This is how you stop being afraid of red text.
+5.  **Exercises.** Tasks with a solution that you can open when you have tried.
+6.  **Summary & Self-Check.** The main points and a short quiz that gives you the
     answer at once.
+
+The exercises and the code to fix begin in session 3.
 
 The examples come from research, such as cell experiments, gene expression, patient
 data, plant growth and penguins in Antarctica.
 
-## How to Learn on Your Own {.unnumbered}
+## How We Work Together {.unnumbered}
 
-There is no teacher, no schedule and no deadline. One session a day works better for
+You decide when to study and how fast. But you are not on your own. We go through
+every session together, as if a teacher sits next to you. We show you what to type,
+what you should see on the screen and what to do when it goes wrong. All you have to
+do is keep RStudio open and type along.
+
+There is no deadline. One session a day works better for
 most people than many sessions in one day. The [Course
 Roadmap](programme/roadmap.qmd) has some plans you can follow.
 
@@ -76,7 +85,8 @@ Roadmap](programme/roadmap.qmd) has some plans you can follow.
 -   **Try the exercises before you open the solution.** It is fine to get them wrong.
 -   **Don't worry about errors.** Everybody gets them. The [Troubleshooting &
     FAQ](appendix/troubleshooting.qmd) page explains the most common ones.
--   **Look up new words** in the [Glossary](appendix/glossary.qmd).
+-   **Look up new words** in the [Glossary](appendix/glossary.qmd), and functions you
+    have forgotten in [Functions in This Course](appendix/functions.qmd).
 -   **Use your own data** as soon as you can. It is the best way to learn.
 -   **Ask for help** when you are stuck. See [Community and
     Support](sessions/introduction.qmd#community-and-support) in the first session.
@@ -92,8 +102,11 @@ You don't need to know any programming or statistics.
 
 ## What This Course Is Not {.unnumbered}
 
-This course teaches you to use R. It doesn't teach statistics. For that, take the second course, [Data Analysis with R](https://sufyansuleman.github.io/R_analysis/),
-when you have finished this one.
+This course teaches you to use R. It doesn't teach statistics. When you have finished
+it, [Data Analysis with R](https://sufyansuleman.github.io/R_analysis/) helps you choose
+and run a test on your own data, and
+[Statistics with R](https://sufyansuleman.github.io/R_statistics/) explains the ideas
+behind the tests.
 
 ## Why R? {.unnumbered}
 

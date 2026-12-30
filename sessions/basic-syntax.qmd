@@ -24,30 +24,31 @@ source(here::here("R/load-packages.R"))
 Quarto](projects-quarto.qmd). Open your `learning_R` project and your
 `workbook.qmd` file.
 
-**Self-paced tip.** Type each example yourself instead of copying it. You learn the
-syntax faster, and you get used to finding small typing mistakes.
+**Type, don't copy.** It feels slow, but you learn the code faster this way. You also get used to finding small
+typing mistakes, and you will need that.
 :::
 
 ## Use R as a Calculator
 
-Click in the console, type this and press Enter.
+R can do everything your calculator can, so let's start there. Click in the console, type this and press Enter.
 
 ```{r}
 3 + 4
 ```
 
-R shows the answer, which is 7. The `[1]` in front is not part of the answer. It is a position number, and it says
-that 7 is the first value in the result. This helps when there are many values, because each line begins with the position of
-its first value.
+R shows the answer, which is 7. But what is the `[1]` in front? It isn't part of the answer. It is a position number, and it says
+that 7 is the first value in the result. With only one value that isn't much help. Ask for more values, and you will see why it is
+there.
 
 ```{r}
 101:140
 ```
 
-The `:` makes all the whole numbers from 101 to 140. The numbers in brackets may be different on your screen, because
+The `:` makes all the whole numbers from 101 to 140. Each line begins with the position of its first value, so you can find your way
+in a long result. The numbers in brackets may be different on your screen, because
 they depend on how wide your console is.
 
-These are the signs you need.
+These are the signs you need to calculate.
 
 | Sign | What it does | Example | Result |
 |:---:|---|---|---:|
@@ -64,8 +65,8 @@ Use the console for quick tests. Code in the console is not saved. Write the cod
 
 ### Write Comments
 
-R ignores everything after `#` on a line. This is called a **comment**. Use it to explain your code to other people and to
-yourself.
+You write the code today, but you may have to read it again in a year. So leave a note to yourself. R ignores everything after `#`
+on a line, and we call this a **comment**.
 
 ```{r}
 # weight in kg divided by height in m squared
@@ -74,14 +75,14 @@ yourself.
 
 ### Order of Operations
 
-R calculates in the same order as you learned in school.
+R calculates in the same order as you learned in school. If that is a while ago, here it is again.
 
 1.  Parentheses `()`
 2.  Powers `^`
 3.  Multiply `*` and divide `/`, from left to right
 4.  Add `+` and subtract `-`, from left to right
 
-If you are not sure, use parentheses. They also make the code easier to read.
+Are you not sure? Then use parentheses. An extra pair does no harm, and it makes the code easier to read.
 
 ::: {.callout-tip title="Try it yourself"}
 Write down what you think the answers are. Then run the lines and compare.
@@ -107,13 +108,14 @@ Write down what you think the answers are. Then run the lines and compare.
 
 ## Save a Value with a Name
 
-You often need a result again later. Give it a name with the arrow `<-`, and R will remember it.
+So far R has forgotten every answer as soon as you got it. Most of the time you need a result again later. Give it a name with the
+arrow `<-`, and R will remember it.
 
 ```{r}
 weight <- 70
 ```
 
-R shows nothing, because it only saved the value. Type the name to see it.
+Nothing happened? That is how it should be. R saved the value and didn't show it. Type the name to see it.
 
 ```{r}
 weight
@@ -124,7 +126,7 @@ is there now.
 
 The arrow is a `<` and a `-`. In RStudio you can press `Alt` and `-` (`Option` and `-` on a Mac) to write it.
 
-You can use the name instead of the number.
+Now you can use the name instead of the number. Let's calculate the BMI again, this time with names.
 
 ```{r}
 height <- 1.75
@@ -132,23 +134,25 @@ bmi <- weight / height^2
 bmi
 ```
 
-If you save a new value with the same name, the old one is gone.
+What if the weight was wrong? Save a new value with the same name, and the old one is gone.
 
 ```{r}
 weight <- 80
 weight
 ```
 
-Now look at `bmi` again.
+Here is a question for you. We changed `weight`, so what is `bmi` now? Make a guess before you look.
 
 ```{r}
 bmi
 ```
 
-It didn't change. R calculated it with the old weight and doesn't go back. Run the line that makes `bmi` again to get
-the new value. This is why you should run your code from top to bottom.
+It didn't change. Did you guess right? R calculated it with the old weight and doesn't go back. Run the line that makes `bmi` again
+to get the new value. This is why we run our code from top to bottom.
 
 ### Choose Good Names
+
+You decide what your objects are called, but R has a few rules.
 
 -   Start with a letter.
 -   Use only letters, numbers, `_` and `.` in the name.
@@ -165,13 +169,14 @@ the new value. This is why you should run your code from top to bottom.
 
 ## Use Functions
 
-A **function** does a job for you. You write its name and then parentheses. Inside the parentheses you give it what it needs.
+There is no sign for a square root in the table above. For that we need a function. A **function** does a job for you. You write its
+name and then parentheses, and inside the parentheses you give it what it needs.
 
 ```{r}
 sqrt(16)
 ```
 
-`sqrt()` calculates the square root. What you put inside the parentheses is called an **argument**. Some functions take more than one, with
+What you put inside the parentheses is called an **argument**. Here it is 16. Some functions take more than one, with
 a comma between them.
 
 ```{r}
@@ -181,39 +186,45 @@ round(3.14159, digits = 2)
 `round()` needs a number, and `digits` says how many decimals to keep. Arguments often have a name, and you give them a value with
 `=`.
 
-You can use a function on an object and save the result.
+You can also use a function on an object and save the result. Look at our BMI. Nobody needs all those decimals.
 
 ```{r}
 bmi_rounded <- round(bmi, digits = 1)
 bmi_rounded
 ```
 
-Almost everything you do in R is done with functions. In [Packages and Getting Help](packages-libraries.qmd) you will learn how to find out
-which arguments a function has.
+Almost everything we do from now on is done with functions. You don't have to remember all their arguments. In [Packages and Getting
+Help](packages-libraries.qmd) you will learn how to look them up.
 
 ## Put Several Values Together
 
-In research you rarely have only one number. The function `c()` puts values together in a **vector**. The name is short for
-combine.
+One patient is not much of a study. You usually have many values, and you want to keep them together. The function `c()` does that.
+It puts them in a **vector**. The name is short for combine.
 
 ```{r}
 weights <- c(70, 82, 65, 91)
 weights
 ```
 
-R can calculate with all of them at once.
+Now see what happens when you calculate with it.
 
 ```{r}
 weights + 2
 mean(weights)
 ```
 
-The first line adds 2 to every value. `mean()` calculates the average. You will learn much more about vectors in the next
-session.
+The first line added 2 to every value, and you only had to write it once. `mean()` calculates the average. We will do much more
+with vectors in the next session.
+
+::: {.callout-warning title="Names to avoid"}
+You now know a few functions, such as `c()`, `mean()` and `round()`. Don't give your own objects the same names. The code can still
+work, but it is hard to read and can give strange errors.
+:::
 
 ## Types of Data
 
-R handles numbers and text in different ways. These are the three types you will meet most.
+You can multiply a weight, but you can't multiply a liver. R knows this too, because every value has a type. These are the three you
+will meet most.
 
 | Type | What it is | Example |
 |---|---|---|
@@ -229,9 +240,9 @@ has_fever <- temperature > 38
 has_fever
 ```
 
-R compared the two numbers. 37.5 is not larger than 38, so the answer is `FALSE`.
+The third line is a question. Is 37.5 larger than 38? It isn't, so R answers `FALSE`.
 
-`class()` tells you the type. It is a good first check when your code doesn't do what you expect.
+Are you in doubt about a type? Ask R with `class()`. It is a good first check when your code doesn't do what you expect.
 
 ```{r}
 class(temperature)
@@ -242,6 +253,35 @@ class(temperature)
     `"liver"`.
 -   **Numbers in quotes.** `"5"` is text. `"5" + 1` gives the error `non-numeric argument to binary operator`.
 -   **A comma as the decimal sign.** Write `37.5` and not `37,5`.
+:::
+
+## Fix This Code
+
+Now let's make some errors on purpose. Each numbered piece of code has one mistake. Run them one at a time, read what R says, and
+then fix the code. You can't break R, so take your time.
+
+``` r
+# 1
+round(3.14159 digits = 2)
+
+# 2
+tissue <- kidney
+
+# 3
+Body_weight <- 80
+body_weight + 5
+
+# 4
+"80" / 2
+```
+
+::: {.callout-tip collapse="true" title="Fix this code, click to see solution"}
+1.  R says `unexpected symbol`. The comma is missing. Write `round(3.14159, digits = 2)`.
+2.  R says `object 'kidney' not found`. Text needs quotes. Write `tissue <- "kidney"`.
+3.  R says `object 'body_weight' not found`. We saved it with a capital B. Use the same name both times.
+4.  R says `non-numeric argument to binary operator`. `"80"` has quotes, so it is text. Write `80 / 2`.
+
+Did you see that R often tells you which name it couldn't find? Always start there.
 :::
 
 ## Exercise 1
@@ -260,18 +300,14 @@ class("37.5")
 
 ## Exercise 2
 
-A patient has a temperature of 101.3 degrees Fahrenheit.
+A colleague in the United States measured a patient's temperature. It was 101.3 degrees Fahrenheit. Is that a fever? Let R help you
+to find out.
 
 1.  Save the temperature with a good name.
 2.  Calculate the temperature in Celsius. Subtract 32, then multiply by 5 and divide by 9. Save the result.
 3.  Round it to one decimal.
 4.  Does the patient have a temperature above 38? Let R give the answer as `TRUE` or `FALSE`.
 5.  Four other patients had 98.6, 100.4, 99.5 and 102.2 degrees Fahrenheit. Put them in a vector and change all of them to Celsius at once.
-
-::: {.callout-warning title="Names to avoid"}
-Don't use the names of functions that you need, such as `c`, `mean`, `sum`, `data` or `library`. The code can still work, but it is
-hard to read and can give strange errors.
-:::
 
 ::: {.callout-tip collapse="true" title="Exercise 2, click to see solution"}
 ```{r}
@@ -322,5 +358,6 @@ logical? `r fitb(c("class()", "class"), ignore_case = TRUE)`
 In `round(3.14159, digits = 2)`, what is `digits`?
 `r mcq(c("A function", answer = "An argument", "An object", "A comment"))`
 
-**What's next.** Continue to [Vectors and Factors](vectors.qmd), where
-you'll store and work with collections of values.
+**What's next.** You can save values, use functions and make a small vector. In
+[Vectors and Factors](vectors.qmd) we go to the lab and use all of it on the
+results of an experiment.

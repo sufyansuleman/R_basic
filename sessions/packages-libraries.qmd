@@ -28,15 +28,18 @@ source(here::here("R/load-packages.R"))
 **Before you start.** Complete [Data Frames and Lists](df-lists.qmd). You
 need an internet connection to install packages.
 
-**Self-paced tip.** Installing the `tidyverse` can take several minutes.
-Start it, then read on while it runs.
+**Have some patience.** Installing the `tidyverse` can take several minutes. Start
+it, then read on while it runs.
 :::
 
 ## What Is a Package?
 
-A package is a set of functions, data and help pages that someone has
-bundled together for others to use. R comes with many functions, and
-packages add more. For example, `ggplot2` makes plots and `readr` reads data
+Until now you have used the functions that come with R. What if you need
+something that isn't there? Then somebody has probably made it already, and shared
+it as a package.
+
+A package is a set of functions, data and help pages that someone has put
+together for others to use. For example, `ggplot2` makes plots and `readr` reads data
 files.
 
 Think of a package as a toolbox. A **library** is the shelf where your
@@ -45,17 +48,18 @@ is, type `.libPaths()` in the console.
 
 ## Install and Load a Package
 
-Using a package takes two steps.
+Using a package takes two steps, and it is easy to mix them up.
 
 | Step | Function | How often |
 |---|---|---|
 | Install | `install.packages("readr")` | Once on each computer |
 | Load | `library(readr)` | Every time you start R |
 
-Installing puts the toolbox on your shelf. Loading takes it down and opens
-it.
+Installing puts the toolbox on your shelf. Loading takes it down and opens it. The
+toolbox stays on the shelf, but you have to take it down each time you want to
+work.
 
-Now install the `tidyverse`. It is a collection of packages that you will use
+Let's install the `tidyverse`. It is a collection of packages that you will use
 in the rest of the course, such as `ggplot2`, `readr`, `dplyr` and `tidyr`. Type
 this in the console and press Enter.
 
@@ -64,10 +68,10 @@ this in the console and press Enter.
 install.packages("tidyverse")
 ```
 
-It can take several minutes, so read on while it runs. R is finished when you
-see `>` again.
+A lot of text will run down your screen. That is normal, so let it work. R is
+finished when you see `>` again.
 
-Note the quotes. `install.packages()` needs them around the name, and
+Did you notice the quotes? `install.packages()` needs them around the name, and
 `library()` works without them.
 
 To install several packages at once, put the names inside `c()`. This is only
@@ -89,9 +93,9 @@ needs it.
 
 ### Use One Function without Loading the Package
 
-You can write the package name and `::` before a function. This is useful
-if you need it only once. It also shows readers where the function comes
-from. Here `parse_number()` takes the number out of a text. Wait until the
+Sometimes you only need one tool from the box. Then write the package name and
+`::` before the function, and you don't have to load anything. It also shows
+readers where the function comes from. Here `parse_number()` takes the number out of a text. Wait until the
 tidyverse is installed before you run it.
 
 ```{r}
@@ -124,16 +128,16 @@ You only need CRAN for this course. To use the other two, first install
 
 ## Read a Help Page
 
-Everyone looks things up, including people who have used R for years. To
-open the help page for a function, type `?` and its name in the console.
+Nobody knows all of R by heart. People who have used it for years still look
+things up, so don't think of it as cheating. To open the help page for a function, type `?` and its name in the console.
 
 ```{r}
 #| eval: false
 ?round
 ```
 
-The page opens in the Help pane at the bottom right. Help pages can look
-difficult at first. You rarely need to read all of it, so start with these
+The page opens in the Help pane at the bottom right. Does it look difficult? Most
+help pages do at first. You rarely need to read all of it, so start with these
 parts.
 
 | Part | What it tells you |
@@ -143,8 +147,8 @@ parts.
 | Arguments | What each input means |
 | Examples | Code you can copy and run |
 
-For `round`, the Usage part shows `round(x, digits = 0, ...)`. This tells
-you two things.
+Let's read one together. For `round`, the Usage part shows
+`round(x, digits = 0, ...)`. That short line tells you two things.
 
 -   `x` has no default, so you must give it a value.
 -   `digits` has the default value 0. If you leave it out, R rounds to a
@@ -155,12 +159,13 @@ round(3.14159)
 round(3.14159, digits = 2)
 ```
 
-Here is part of the help page for `read_csv()` from `readr`.
+Now a harder one. This is part of the help page for `read_csv()` from `readr`. You
+will use this function in the next session.
 
 ![Help page for read_csv](../images/read_csv_help.PNG){fig-alt="The Usage part of the help page for read_csv. It lists the arguments with their default values, such as col_names = TRUE and skip = 0"}
 
-The argument `col_names` has the default value `TRUE`. This means that R
-uses the first row of the file as column names, unless you say something
+It is a long list, but nearly all the arguments have a default value, so you can
+leave them alone. Find `col_names`. Its default is `TRUE`. This means that R uses the first row of the file as column names, unless you say something
 else.
 
 ::: callout-tip
@@ -170,8 +175,8 @@ in the console.
 
 ## Search for Help
 
-You may not know the name of the function you need. Here are some ways to
-find it.
+A help page is only useful when you know what the function is called. What if you
+don't? Here are some ways to find it.
 
 -   **Search your installed packages** with two question marks, for example
     `??regression`.
@@ -185,7 +190,7 @@ find it.
     FAQ](../appendix/troubleshooting.qmd)** for the errors beginners meet
     most often.
 
-If you still can't solve it, ask on [Stack
+Are you still stuck? Then ask on [Stack
 Overflow](https://stackoverflow.com/questions/tagged/r) or the [Posit
 Community](https://forum.posit.co/). You get better answers if you include
 these three things.
@@ -194,6 +199,33 @@ these three things.
 2.  The shortest code that shows the problem, with a little made-up data.
     Never post private data.
 3.  The full error message.
+
+## Fix This Code
+
+You will meet these three errors again and again, so let's get to know them now.
+Type the lines in the console, one at a time.
+
+``` r
+# 1
+library(tidyvese)
+
+# 2
+install.packages(readr)
+
+# 3
+parse_number("13.1 cm")
+```
+
+::: {.callout-tip collapse="true" title="Fix this code, click to see solution"}
+1.  R says `there is no package called 'tidyvese'`. Read the name slowly. There
+    is an `r` missing.
+2.  R says `object 'readr' not found`. `install.packages()` needs quotes. Write
+    `install.packages("readr")`. You don't have to run it, because you already
+    have `readr` from the tidyverse.
+3.  R says `could not find function "parse_number"`. The package is installed but
+    not loaded. Run `library(readr)` first, or write `readr::parse_number("13.1 cm")`.
+    If the line worked, you had already loaded `readr`.
+:::
 
 ## Exercise 7
 
@@ -251,5 +283,6 @@ What do you type to open the help page for `read_csv`?
 Which part of a help page shows the default values?
 `r mcq(c("Description", answer = "Usage", "See Also", "References"))`
 
-**What's next.** Continue to [Basic Data Import](basic-import.qmd), where
-you'll use `readr` to load data into R.
+**What's next.** So far we have typed all our data by hand. With a real dataset
+that would take days. In [Basic Data Import](basic-import.qmd) we use `readr` to
+read whole files into R.

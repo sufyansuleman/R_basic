@@ -24,18 +24,21 @@ and RStudio
 programs. On a work computer you may have to ask your IT department, or find R
 and RStudio in their software center.
 
-**Self-paced tip.** If you already have R and RStudio, go straight to "Find
-Your Way Around RStudio".
+**Already have R and RStudio?** Then go straight to "Find Your Way Around
+RStudio". We will meet you there.
 :::
 
 ## What Is R?
+
+Welcome. Before we install anything, let's look at what you are about to learn.
 
 R is a free programming language made for working with data. You write
 instructions as code, and R carries them out. Researchers use it to clean
 data, make plots and run statistical analyses.
 
-You may wonder why you should write code when you can click in Excel. These are
-the main reasons.
+You may be thinking that you can do all this in Excel, just by clicking. For a
+small table you often can. But think about the last time you had to repeat an
+analysis. Could you remember every click? This is where code helps you.
 
 -   **You can see what was done.** The code is a record of every step, from
     the raw data to the figure in your paper.
@@ -46,13 +49,18 @@ the main reasons.
 -   **It has tools for your field.** There are more than 20,000 free packages,
     with methods for ecology, epidemiology, genetics and much more.
 
-It takes some time to learn, and everyone gets error messages. That is a
-normal part of using R.
+It takes some time to learn, and you will get error messages. Everyone does,
+also people who have used R for many years. An error doesn't mean that you are
+bad at this. It only means that R didn't understand, and we will practise how to
+read what it says.
 
 ## What Is RStudio?
 
-RStudio is a program that makes R easier to use. Think of a car. R is the
-engine that does the work, and RStudio is the dashboard you use to control it.
+This part confuses many beginners. You install two programs, R and RStudio, but
+you only open one of them.
+
+Think of a car. R is the engine that does the work, and RStudio is the dashboard
+you use to control it.
 
 ```{mermaid}
 flowchart LR
@@ -67,8 +75,9 @@ starts R for you.
 
 ## Install R
 
-Install R first. Go to [cloud.r-project.org](https://cloud.r-project.org/)
-and follow the steps for your computer.
+We start with the engine. Go to [cloud.r-project.org](https://cloud.r-project.org/)
+and follow the steps for your computer. Don't worry about the settings. The
+standard ones are fine.
 
 ::: {.panel-tabset}
 
@@ -99,6 +108,8 @@ instructions on the page.
 
 ## Install RStudio
 
+R is in place, so now we add the dashboard.
+
 1.  Go to [posit.co/download/rstudio-desktop](https://posit.co/download/rstudio-desktop/).
 2.  You have already installed R, so go to the step for installing RStudio.
 3.  Download the version for your computer. RStudio Desktop is free.
@@ -114,13 +125,14 @@ instructions on the page.
 
 ## Find Your Way Around RStudio
 
-Open RStudio. It looks like this the first time. Your files and version
-numbers will be different.
+Open RStudio and compare your screen with this picture. Your files and version
+numbers will be different, and that is fine.
 
 ![RStudio when you open it for the first time](../images/rstudio-start.png){fig-alt="The RStudio window with the Console on the left, the Environment at the top right and the Files pane at the bottom right"}
 
-There are three panes now. A fourth one appears when you open a file. This is
-how RStudio looks when you are working.
+There is a lot to look at, but you only need a few things. You have three panes
+now. A fourth one appears when you open a file. This is how RStudio looks when
+you are working.
 
 ![The four panes in RStudio](../images/rstudio-panes.png){fig-alt="The RStudio window with four numbered panes. 1 is the Source pane with a Quarto document, 2 is the Console, 3 is the Environment and 4 is the pane with Files, Plots, Packages and Help"}
 
@@ -133,6 +145,10 @@ how RStudio looks when you are working.
 4.  **Files, Plots, Packages and Help.** Here you find your files, see your
     plots and read help pages. Click the tabs to change between them.
 
+Find each of them on your own screen before you go on. The Source pane has to
+wait until the next session. You don't have to remember it all now. After a few
+sessions you will know where to look.
+
 ::: callout-tip
 You can make the text larger with `Ctrl` and `+` (`Cmd` and `+` on a Mac). If a
 pane disappears, go to **View**, **Panes**, **Show All Panes**.
@@ -140,16 +156,17 @@ pane disappears, go to **View**, **Panes**, **Show All Panes**.
 
 ## Run Your First Code
 
-Click in the Console next to the `>` sign, type this and press Enter.
+Now we let R do some work. Click in the Console next to the `>` sign, type this
+and press Enter.
 
 ```{r}
 2 + 3
 ```
 
-If you see `[1] 5`, then R and RStudio work, and you have run your first R
-code.
+Do you see `[1] 5`? Then everything works, and you have just run your first R
+code. Well done. Try a few sums of your own before you go on.
 
-If it doesn't work, try these steps.
+If it didn't work, don't give up. It is nearly always one of these.
 
 -   If RStudio says it can't find R, install R and open RStudio again.
 -   If you see a `+` instead of `>`, R is waiting for more. Press `Esc` and
@@ -158,7 +175,8 @@ If it doesn't work, try these steps.
 
 ## Community and Support
 
-R has a large and friendly community. These are good places to find help.
+This page can't answer your questions, but many people can. R has a large and
+friendly community, and these are good places to find help.
 
 -   [Posit Community](https://forum.posit.co/) for questions about R, RStudio
     and Quarto.
@@ -166,8 +184,8 @@ R has a large and friendly community. These are good places to find help.
     to most programming questions.
 -   [R-bloggers](https://www.r-bloggers.com/) for tutorials.
 
-Many universities also have an R user group or a statistics help desk. Ask
-your colleagues.
+Look close to home too. Many universities have an R user group or a statistics
+help desk, and there may be a colleague down the hall who is happy to help.
 
 ## Summary & Self-Check
 
@@ -192,5 +210,6 @@ In which pane do you see the results when you type code and press Enter?
 True or false? You can see your plots in the Environment pane.
 `r torf(FALSE)`
 
-**What's next.** Continue to [Projects and Quarto](projects-quarto.qmd), where
-you set up a folder and a workbook for the course.
+**What's next.** You have the tools, and now you need a place to work. In
+[Projects and Quarto](projects-quarto.qmd) we set up a folder and a workbook that
+you will use in the rest of the course.

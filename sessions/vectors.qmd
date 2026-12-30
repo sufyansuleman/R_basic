@@ -20,19 +20,19 @@ source(here::here("R/load-packages.R"))
 -   Use a factor to store groups, such as treatments, in the right order.
 
 **Before you start.** Complete [Basic R Syntax and
-Operations](basic-syntax.qmd). Have your `workbook.qmd` file open, ready to
-type your code into.
+Operations](basic-syntax.qmd). Open your `workbook.qmd` and add a new heading,
+`## Session 4`. We type everything below it.
 
-**Self-paced tip.** This session starts a small cell experiment that comes
-back in later sessions as a data frame, a file and a plot. Keep the code in
-your workbook.
+**Keep your code.** We start a small cell experiment in this session. It comes
+back later as a table, a file and a plot, so you will need it again.
 :::
 
 ## The Experiment
 
-Imagine you grow cells in nine wells of a plate. Three wells get no drug
-(the control), three get a low dose and three get a high dose. After 24 hours
-you measure the viability, which is the percentage of cells that are alive.
+Let's start in the lab. You grow cells in nine wells of a plate. Three wells
+get no drug (the control), three get a low dose and three get a high dose.
+After 24 hours you measure the percentage of cells that are still alive. This is
+called the viability.
 
 | Well | Treatment | Viability (%) |
 |---|---|---:|
@@ -46,12 +46,14 @@ you measure the viability, which is the percentage of cells that are alive.
 | C2 | High | 55 |
 | C3 | High | 64 |
 
-The numbers are made up for this course.
+The numbers are made up, but we will treat them like real data. Look at the
+table for a moment before you go on. What do you think the drug does?
 
 ## Create a Vector
 
-A vector holds several values of the same type in a fixed order. You make
-one with `c()`, which is short for combine.
+The nine numbers belong together, so we don't want nine separate objects. In
+the last session you put values together in a vector with `c()`. Let's do that
+again, once for the viability and once for the names of the wells.
 
 ```{r}
 viability <- c(96, 94, 97, 85, 88, 82, 61, 55, 64)
@@ -61,16 +63,23 @@ viability
 well
 ```
 
-`viability` is a numeric vector and `well` is a character vector. Text needs
-quotes and numbers don't.
+You should see the nine numbers first and then the nine names. Notice the
+quotes. Text needs them and numbers don't.
+
+There are two things to remember about a vector. All its values have the same
+type, so `viability` is numeric and `well` is character. And the values stay in
+the order you typed them, which we will use now.
 
 ## Pick Values
 
-Use square brackets to pick a value by its position. R counts from 1.
+Say you only want the second measurement. Write the name of the vector, and put
+the position in square brackets.
 
 ```{r}
 viability[2]
 ```
+
+You should get 94. R counts from 1, so `[1]` is the first value.
 
 ```{mermaid}
 flowchart LR
@@ -81,28 +90,38 @@ flowchart LR
     Q["viability[2]"] -.-> B
 ```
 
-You can ask for several positions. `1:3` means 1, 2 and 3.
+Do you need more than one? Then ask for several positions. `1:3` means 1, 2 and
+3.
 
 ```{r}
 viability[1:3]
 viability[c(1, 9)]
 ```
 
+In the second line we need `c()`, because 1 and 9 are two separate positions.
+
 ::: {.callout-tip title="Try it yourself"}
-Try `viability[9]` and `viability[10]`. What does R give you when the
-position doesn't exist?
+We only have nine values. What do you think happens if you ask for number 10?
+Make a guess first. Then run `viability[9]` and `viability[10]`.
+:::
+
+::: {.callout-tip collapse="true" title="Try it yourself, click to see the answer"}
+`viability[9]` is 64. `viability[10]` gives `NA`, which is how R writes a
+missing value. You don't get an error. So if an `NA` turns up where you didn't
+expect it, check your positions first.
 :::
 
 ## Calculate with a Vector
 
-R does the calculation on every value at once. Here we change percent to a
-proportion.
+In Excel you write a formula in one cell and drag it down. In R you write it
+once, and R does it for every value. Let's change the percentages to
+proportions.
 
 ```{r}
 viability / 100
 ```
 
-Many functions take a whole vector and return one number.
+Other functions take the whole vector and give you one number back.
 
 ```{r}
 length(viability)
@@ -110,30 +129,41 @@ mean(viability)
 sd(viability)
 ```
 
-`length()` counts the values, `mean()` calculates the average, and `sd()` calculates the standard deviation, which says how spread out the values
-are.
+Let's read the three answers together. `length()` counts the values, and there
+are 9. `mean()` gives the average, which is about 80. `sd()` gives the standard
+deviation, about 16, and it says how spread out the values are.
 
-You can also compare every value with a number. The answer is a **logical**
-vector, with `TRUE` or `FALSE` for each value.
+Now stop and think about that mean. Is it useful? It mixes wells with and
+without the drug, so it doesn't describe any of the three groups. We will
+calculate one mean for each group in [Data Wrangling with
+dplyr](data-wrangling.qmd).
+
+Here is another question. In which wells are more than 90% of the cells alive?
+Let R check every value for you.
 
 ```{r}
 viability > 90
 ```
 
-Put this inside the square brackets to keep only the values where the answer
-is `TRUE`. It works on another vector of the same length too.
+You get one answer for each well. A vector of `TRUE` and `FALSE` is called a
+**logical** vector.
+
+Now put the same question inside the square brackets. R keeps the values where
+the answer is `TRUE`. It works on another vector of the same length too.
 
 ```{r}
 viability[viability > 90]
 well[viability > 90]
 ```
 
-The second line gives the names of the wells where more than 90% of the cells
-are alive.
+The first line gives the values and the second gives the names of the wells.
+Go back to the table and find A1, A2 and A3. They are the three controls, so
+only the cells without the drug are above 90%.
 
 ## Change a Vector
 
-Make a copy first, so you keep the original values.
+Sometimes you have to correct a value or add a new one. Make a copy first. Then
+you still have the original if something goes wrong.
 
 ```{r}
 viability_new <- viability
@@ -144,6 +174,10 @@ viability_new <- viability_new[-2]     # remove the second value
 
 viability_new
 ```
+
+A lot happens in these lines, so take them one at a time. Print `viability_new`
+after each line. You will see it grow to ten values, then change, and then go
+back to nine.
 
 ::: {.callout-warning title="Common Mistakes"}
 -   **Forgetting `c()`.** `x <- 1, 2, 3` gives an error. Write
@@ -159,8 +193,8 @@ viability_new
 
 ## Exercise 3
 
-A lab measured the expression of five genes. Expression is given relative to
-the control, so 1 means no change and 2 means twice as much.
+Now it is your turn, with new data. A lab measured the expression of five
+genes. Expression is given relative to the control, so 1 means no change and 2 means twice as much.
 
 | Gene | Expression |
 |---|---:|
@@ -204,27 +238,32 @@ as much.
 
 ## Factors
 
-Research data is often divided into groups, such as treatment, genotype or
-sex. In R you store groups in a **factor**. The groups in a factor are called
-**levels**.
+Let's go back to our cells. You know that Low comes before High. R doesn't. To R
+they are only words, and it sorts words by the alphabet. That gives Control,
+High, Low, and your plots will come out in that order. So we have to tell R the
+right order, and we do that with a **factor**.
 
-Start with the treatment for each well. `rep()` repeats values, so you don't
-have to type them all.
+A factor is a vector for groups, such as treatment, genotype or sex. The groups
+are called **levels**.
+
+First we need the treatment for each well. We could type all nine words, but
+`rep()` repeats them for us.
 
 ```{r}
 treatment <- rep(c("Control", "Low", "High"), each = 3)
 treatment
 ```
 
-Now turn it into a factor.
+`each = 3` repeats each word three times, so they match the order of the wells.
+Now turn it into a factor and look at the levels.
 
 ```{r}
 treatment_factor <- factor(treatment)
 levels(treatment_factor)
 ```
 
-The levels are in alphabetical order, so High comes before Low. That is not
-what we want. Set the order yourself with `levels`.
+As we expected, High comes before Low. Now we set the order ourselves with
+`levels`.
 
 ```{r}
 treatment <- factor(treatment, levels = c("Control", "Low", "High"))
@@ -234,8 +273,8 @@ levels(treatment)
 ### Why the Order Matters
 
 R uses the order of the levels in plots, tables and statistical models. Here
-is the experiment plotted two times. Don't worry about the code for now. You
-will learn it in [Basic Data Visualization](basic-visualization.qmd).
+is our experiment plotted two times. You don't have to make these plots now. We
+will do that together in [Basic Data Visualization](basic-visualization.qmd).
 
 ```{r}
 #| echo: false
@@ -258,24 +297,29 @@ ggplot(plot_data, aes(x, v)) +
   theme_minimal(base_size = 12)
 ```
 
-In the right plot you can see at once that viability falls as the dose goes
-up.
+Which one would you show your supervisor? In the right plot you can see at once
+that viability falls as the dose goes up. In the left plot you have to look
+twice.
 
-In statistical models, R compares the other groups with the **first** level.
-For most experiments the control should come first.
+There is one more reason. In statistical models, R compares the other groups
+with the **first** level. So in most experiments the control should come first.
 
 ### Count the Groups
+
+Before we go on, let's check that every group has the number of wells we
+planned.
 
 ```{r}
 table(treatment)
 ```
 
-This is a quick check that you have the number of replicates you expect.
+There are three of each, as there should be. If one of them said 2, you would
+know that a value was missing or misspelled.
 
 ### Ordered Factors
 
-Some groups have a natural ranking, such as disease stage. With
-`ordered = TRUE` you can compare them.
+Some groups have a natural ranking, such as the stage of a disease. With
+`ordered = TRUE` you can also compare them.
 
 ```{r}
 stage <- factor(c("II", "I", "III", "II"),
@@ -286,13 +330,15 @@ stage
 stage > "I"
 ```
 
-For most experiments a normal factor with the levels in the right order is
-enough.
+R now knows that II and III are higher than I. You won't need this often. For
+most experiments a normal factor with the levels in the right order is enough.
 
 ### Turn a Factor Back into Text or Numbers
 
-`as.character()` gives you the text. Be careful with `as.numeric()`, because
-it gives the position of the level and not the value.
+Here is a mistake that is easy to make. Sometimes a factor holds numbers, such
+as doses, and you want to calculate with them. `as.numeric()` looks like the
+right function. But it gives the position of the level and not the value. Run
+both lines and compare.
 
 ```{r}
 dose <- factor(c("0", "10", "50", "10"))
@@ -301,12 +347,47 @@ as.numeric(dose)                # wrong, these are positions
 as.numeric(as.character(dose))  # right, these are the doses
 ```
 
-This mistake gives no error, so it is easy to miss. Always go through
-`as.character()` first.
+The first line says 1, 2, 3, 2, but the doses are 0, 10, 50 and 10. R gives no
+error, so you have to know this one. Always go through `as.character()` first.
+
+## Fix This Code
+
+Each numbered piece of code has one mistake. Run them one at a time and read
+what R says before you change anything. You can't break R, so take your time.
+
+``` r
+# 1
+dose <- 0, 10, 50
+
+# 2
+viability(2)
+
+# 3
+mean(c("96", "94", "97"))
+
+# 4
+factor(c("Low", "High"), levels = c("low", "high"))
+```
+
+::: {.callout-tip collapse="true" title="Fix this code, click to see solution"}
+1.  R says `unexpected ','`. Several values need `c()`. Write
+    `dose <- c(0, 10, 50)`.
+2.  R says `could not find function "viability"`. Parentheses are for functions,
+    so R looks for a function with that name. Use square brackets,
+    `viability[2]`.
+3.  You get `NA` and a warning that the argument is not numeric. The numbers
+    have quotes, so they are text. Write `mean(c(96, 94, 97))`.
+4.  There is no error, but both values become `<NA>`. The levels must be spelled
+    exactly like the values, with capital letters too. Write
+    `levels = c("Low", "High")`.
+
+Numbers 3 and 4 are the dangerous ones, because R doesn't stop. Always look at
+the result.
+:::
 
 ## Exercise 4
 
-You have genotypes for eight mice. WT means wild type, HET means
+Let's do the same with mice. You have the genotypes of eight of them. WT means wild type, HET means
 heterozygous and KO means knockout.
 
 `"WT", "KO", "HET", "WT", "KO", "HET", "WT", "KO"`
@@ -363,5 +444,6 @@ text? `r mcq(c("As they appear in the data", answer = "Alphabetically", "By size
 
 True or false? `x[0]` returns the first value of `x`. `r torf(FALSE)`
 
-**What's next.** Continue to [Data Frames and Lists](df-lists.qmd), where
-you'll put `well`, `treatment` and `viability` together in one table.
+**What's next.** Right now `well`, `treatment` and `viability` are three separate
+vectors, and it is easy to change one and forget the others. In [Data Frames and
+Lists](df-lists.qmd) we put them together in one table.

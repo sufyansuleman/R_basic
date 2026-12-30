@@ -63,6 +63,7 @@ book:
     - sessions/mini-project.qmd
 
   appendices:
+    - appendix/functions.qmd
     - appendix/license.qmd
     - appendix/glossary.qmd
     - appendix/troubleshooting.qmd

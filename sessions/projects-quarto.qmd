@@ -27,12 +27,15 @@ source(here::here("R/load-packages.R"))
 **Before you start.** Complete [Overview of R and
 RStudio](introduction.qmd). You need R and RStudio installed.
 
-**Self-paced tip.** You will use the project and the `workbook.qmd` file
-from this session in the rest of the course, so follow the steps in
-order.
+**Take the steps in order.** We make a project and a file called `workbook.qmd`,
+and you will use both of them in every session after this one.
 :::
 
 ## Why Use a Project?
+
+Have you ever opened an old folder and wondered which file was the right one? It
+happens to all of us. A project helps, because everything for one piece of work
+is in one place.
 
 A project is a folder that RStudio knows about. Your code, data and
 results for one piece of work all live inside it. When you open the
@@ -46,7 +49,9 @@ else, and the code still works.
 
 ## Create Your Project
 
-1.  In RStudio, click **File**, then **New Project**.
+Let's make yours now. Open RStudio and follow along.
+
+1.  Click **File**, then **New Project**.
 2.  Choose **New Directory**, then **New Project**.
 3.  Type `learning_R` as the directory name.
 4.  Click **Browse** and choose where to keep it. A good place is a new
@@ -56,22 +61,23 @@ else, and the code still works.
     computers the Documents folder syncs with OneDrive.
 5.  Click **Create Project**.
 
-RStudio restarts and opens the project. You can see its name in the top
-right corner. The Files pane shows a new file called `learning_R.Rproj`.
+RStudio restarts and opens the project. Look in the top right corner. It should
+say `learning_R`. The Files pane shows a new file called `learning_R.Rproj`.
 Next time, double-click that file to open the project.
 
 Now make a folder for data. In the Files pane, click **New Folder** (or
 **Folder**) and name it `data`. You will use it in [Basic Data
 Import](basic-import.qmd).
 
-To check where R is working, type this in the console.
+Let's check that it worked. Type this in the console.
 
 ```{r}
 #| eval: false
 getwd()
 ```
 
-The answer should end with `learning_R`.
+The answer should end with `learning_R`. If it doesn't, the project isn't open.
+Double-click `learning_R.Rproj` and try again.
 
 ::: {.callout-tip title="Start clean every time"}
 An **object** is something R remembers under a name, such as a number or a
@@ -86,16 +92,16 @@ workspace to .RData on exit" to **Never**.
 
 ## R Scripts and Quarto Documents
 
-You can save R code in two main types of file.
+Now we need a file to write in. There are two main types.
 
 | File | Ends with | What it holds | Good for |
 |---|---|---|---|
 | R script | `.R` | Only code and comments | Code you run again and again |
 | Quarto document | `.qmd` | Text, code and results together | Notes, reports and learning |
 
-In this course we use a Quarto document as a workbook. You can write notes
-next to your code and see the results in the same place. This course
-website is also made with Quarto.
+We use a Quarto document as a workbook. Think of it as a lab notebook. You write
+notes next to your code and see the results in the same place, so you can still
+understand it in half a year. The page you are reading is also made with Quarto.
 
 ::: callout-note
 You may also see files that end with `.Rmd`. These are R Markdown
@@ -117,8 +123,11 @@ At the top left of the file there are two buttons, **Source** and
 **Visual**. Source shows the plain text. Visual looks more like a word
 processor. Click **Source** for now, so your screen matches this page.
 
-RStudio may fill the file with example text. Delete everything in the file
-and type this instead.
+RStudio may fill the file with example text. We don't need it, so delete
+everything in the file and type this instead. Go slowly, because every sign
+matters here, also the dashes and the backticks. The backticks are the three
+small marks before `{r}`. If you can't find them on your keyboard, copy the text
+this time.
 
 ````{.markdown}
 ---
@@ -141,7 +150,7 @@ RStudio.
 
 ![A workbook in RStudio](../images/rstudio-workbook.png){fig-alt="The Source pane in RStudio with the file workbook.qmd open. It shows a heading, two code chunks, and the Source and Visual buttons at the top"}
 
-The file has three parts.
+Look at what you typed. The file has three parts.
 
 -   **Header.** The lines between the two `---` marks hold settings such as
     the title and the output format.
@@ -152,18 +161,21 @@ The file has three parts.
 
 ## Run Your Code
 
-To add a new chunk, press `Ctrl + Alt + I` (`Cmd + Option + I` on a Mac).
-Then run the code in one of two ways.
+There is one chunk in your workbook. Let's run it. You can do it in two ways.
 
 -   Click the green arrow at the top right of the chunk to run all of it.
 -   Put your cursor on a line and press `Ctrl + Enter` (`Cmd + Return` on a
     Mac) to run only that line.
 
-The result appears below the chunk or in the console.
+You should see `[1] 7` below the chunk or in the console.
+
+Soon you will need more chunks. To add a new one, press `Ctrl + Alt + I`
+(`Cmd + Option + I` on a Mac).
 
 ## Render Your Document
 
-Click **Render** at the top of the file. It has a blue arrow, and in a narrow
+So far only you can see your work. Let's turn it into a page that you can send to
+someone. Click **Render** at the top of the file. It has a blue arrow, and in a narrow
 window you only see the arrow. Quarto runs all the code from top
 to bottom and makes a web page with your text, code and results. If RStudio
 asks to install a package such as `rmarkdown`, click **Yes**.
@@ -175,13 +187,17 @@ flowchart LR
     C --> D["workbook.html<br/>(web page)"]
 ```
 
-Rendering starts with an empty environment. It doesn't see objects you made
-in the console. If your document renders without an error, it has all the
-code it needs.
+One thing is good to know from the start. Rendering begins with an empty
+environment, so it doesn't see objects you made in the console. That can be
+annoying, but it is also a good test. If your document renders without an error,
+it has all the code it needs.
 
 ::: {.callout-tip title="Try it yourself"}
+Now do it once without our steps.
+
 1.  Add a new heading called `## About me` and write one sentence below it.
-2.  Add a code chunk that calculates how many hours there are in a year.
+2.  Add a code chunk that calculates how many hours there are in a year. In
+    R you multiply with `*`, as in `2 * 3`.
 3.  Render the document and find your result on the page.
 :::
 
@@ -216,9 +232,9 @@ The page should show 8760 below the code.
 
 ## Name Your Files Well
 
-Good names save time later. Compare `results_final2_new.csv` with
-`2024-05_blood_pressure_clean.csv`. Only the second tells you what is in the
-file.
+Look at these two names, `results_final2_new.csv` and
+`2024-05_blood_pressure_clean.csv`. Which one will you understand a year from
+now? Good names save you time later, and you only need a few rules.
 
 -   Use lowercase letters, numbers, `_` and `-`.
 -   Don't use spaces or special letters such as æ, ø or å.
@@ -254,6 +270,5 @@ project. `r torf(FALSE)`
 True or false? When you render, Quarto can use objects that you only
 created in the console. `r torf(FALSE)`
 
-**What's next.** Continue to [Basic R Syntax and
-Operations](basic-syntax.qmd) and write your first lines of R code in your
-workbook.
+**What's next.** Your workbook is ready, but it is nearly empty. In [Basic R
+Syntax and Operations](basic-syntax.qmd) we start to fill it.

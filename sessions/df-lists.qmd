@@ -22,25 +22,28 @@ source(here::here("R/load-packages.R"))
 **Before you start.** Complete [Vectors and Factors](vectors.qmd). You should
 be able to make a vector with `c()` and pick values with `[ ]`.
 
-**Self-paced tip.** Data frames are what you will work with most in your
-research, so spend most of your time there. The part about lists is short.
+**Where to spend your time.** Data frames are what you will work with most in
+your research, so go slowly there. The part about lists is short.
 :::
 
 ## What Is a Data Frame?
 
-A data frame is a table, like a sheet in Excel. It follows three rules.
+At the end of the last session we had three vectors that belong together. What we
+really want is a table, and in R a table is called a data frame. It looks like a
+sheet in Excel, but it follows three rules.
 
 -   Each **row** is one observation, for example one well, one patient or one
     plant.
 -   Each **column** is one variable, for example treatment or viability.
 -   All values in a column have the same type.
 
-Data in this shape is called **tidy**, and most R functions expect it.
+Data in this shape is called **tidy**, and most R functions expect it. Think of a
+spreadsheet of your own. Does it follow the three rules?
 
 ## Create a Data Frame
 
-In the last session you had three vectors from the cell experiment. Put them
-together with `data.frame()`.
+Let's put the cell experiment in a table with `data.frame()`. Each line inside
+the parentheses becomes one column.
 
 ```{r}
 cells <- data.frame(
@@ -52,7 +55,8 @@ cells <- data.frame(
 cells
 ```
 
-Before you do anything else with a data frame, look at its structure.
+You should see nine rows, one for each well. Before we do anything else, let's
+look at the structure. Make this a habit with every table you meet.
 
 ```{r}
 str(cells)
@@ -63,8 +67,9 @@ each one. `chr` is text and `num` is numbers.
 
 ## Pick Columns and Rows
 
-Use `$` to take out one column. You get a vector, so everything from the last
-session works.
+How do you get only the viability? Write the name of the table, then `$`, and then
+the name of the column. You get a vector, so everything from the last session
+works.
 
 ```{r}
 cells$viability
@@ -76,8 +81,9 @@ Type `cells$` in RStudio and a list of the columns appears. Press `Tab` to
 choose one. This saves you from spelling mistakes.
 :::
 
-With square brackets you give the row first and then the column, with a comma
-between them. Leave one empty to get all of it.
+You can also use square brackets, as you did with vectors. But a table has both
+rows and columns, so R needs to know two things. Give the row first and then the
+column, with a comma between them. Leave one empty to get all of it.
 
 ```{r}
 cells[1, 3]                       # row 1, column 3
@@ -87,22 +93,25 @@ cells[, c("well", "viability")]   # all rows, two columns
 
 ## Add and Remove Columns
 
-Give a new column a name after `$` and assign values to it. `head(cells, 3)` shows the first three rows.
+Say we want the viability as a proportion too. Write a new name after `$` and give
+it values. `head(cells, 3)` shows the first three rows, and that is enough to see
+if it worked.
 
 ```{r}
 cells$proportion <- cells$viability / 100
 head(cells, 3)
 ```
 
-Assign `NULL` to remove a column.
+We don't need this column later, so let's remove it again. Give it the value
+`NULL`, which means nothing.
 
 ```{r}
 cells$proportion <- NULL
 names(cells)
 ```
 
-Replacing a column works in the same way. Here we turn `treatment` into a
-factor with the control first.
+You can also replace a column. Do you remember why the order of the treatments
+matters? Let's make `treatment` a factor with the control first.
 
 ```{r}
 cells$treatment <- factor(cells$treatment,
@@ -112,7 +121,8 @@ levels(cells$treatment)
 
 ## Keep Some of the Rows
 
-`subset()` keeps the rows where a condition is `TRUE`.
+Now we only want the wells with the high dose. `subset()` keeps the rows where a
+condition is `TRUE`.
 
 ```{r}
 high_dose <- subset(cells, treatment == "High")
@@ -121,9 +131,13 @@ high_dose
 mean(high_dose$viability)
 ```
 
-Note the two equal signs. `==` asks if two things are equal. In [Data
-Wrangling with dplyr](data-wrangling.qmd) you will learn an easier way to do
-this for all groups at once.
+The mean is 60. For all nine wells together it was about 80, so now we begin to
+see what the drug does. Did you notice the two equal signs? `==` asks if two
+things are equal, and you will use it all the time.
+
+We could do the same for the other two groups, but that is a lot of typing. In
+[Data Wrangling with dplyr](data-wrangling.qmd) you will learn to do all the
+groups at once.
 
 ::: {.callout-warning title="Common Mistakes"}
 -   **`=` and `==`.** Use `==` to compare. `subset(cells, treatment = "High")`
@@ -136,9 +150,40 @@ this for all groups at once.
     doesn't reach R. Add a column such as `excluded` instead.
 :::
 
+## Fix This Code
+
+Each numbered piece of code has one mistake. Run them one at a time and look at
+the result. Be careful, because two of them give no error.
+
+``` r
+# 1
+cells$Viability
+
+# 2
+data.frame(id = c("A", "B", "C"), age = c(30, 41))
+
+# 3
+cells[ , viability]
+
+# 4
+subset(cells, treatment = "High")
+```
+
+::: {.callout-tip collapse="true" title="Fix this code, click to see solution"}
+1.  You get `NULL` and no error. R found no column with that name. Capital
+    letters matter, so write `cells$viability`.
+2.  R says `arguments imply differing number of rows: 3, 2`. There are three ids
+    but only two ages. If you don't know the last age, write `c(30, 41, NA)`.
+3.  R says `undefined columns selected` or `object 'viability' not found`. Inside
+    square brackets the column name needs quotes. Write `cells[ , "viability"]`.
+4.  You get all nine rows and a warning. One equal sign doesn't compare. Write
+    `treatment == "High"`.
+:::
+
 ## Exercise 5
 
-Five people took part in a health study. The numbers are made up.
+Now we leave the lab and meet some people. Five of them took part in a health
+study. The numbers are made up.
 
 | id | sex | age | weight_kg | height_m |
 |---|---|---:|---:|---:|
@@ -198,8 +243,9 @@ your institution.
 
 ## Lists
 
-A list can hold things of different types and sizes, such as a number, a
-vector and a whole data frame.
+A data frame is strict. All its columns must have the same length. Sometimes you
+need something more relaxed, where a number, a vector and a whole data frame can
+be together. That is a **list**.
 
 ```{r}
 experiment <- list(
@@ -209,7 +255,8 @@ experiment <- list(
 )
 ```
 
-Take things out by name with `$`, or by position with double square brackets.
+You take things out by name with `$`, as you did with columns, or by position with
+double square brackets.
 
 ```{r}
 experiment$name
@@ -217,9 +264,10 @@ experiment[[2]]
 head(experiment$data, 2)
 ```
 
-You will rarely make lists yourself as a beginner. You will meet them often,
-because many functions return their results as a list. One example is `t.test()`, which compares
-the means of two groups.
+So why do we spend time on this? As a beginner you will rarely make a list
+yourself. But you will meet them often, because many functions return their results as a list. Let's look at one of
+them. `t.test()` compares the means of two groups. Don't worry about the
+statistics here. We only use it to see what a list from a function looks like.
 
 ```{r}
 control <- subset(cells, treatment == "Control")
@@ -229,13 +277,20 @@ result <- t.test(control$viability, high$viability)
 names(result)
 ```
 
-`names()` shows what is inside. You can take out just the part you need, such
-as the mean of each group or the 95% confidence interval for the difference.
+There is a lot in there. `names()` shows you what you can take out, and you only
+take the part you need. We want the mean of each group and the 95% confidence
+interval for the difference.
 
 ```{r}
 result$estimate
 result$conf.int
 ```
+
+The two means are 95.7 and 60, so the difference is about 36. The confidence
+interval goes from about 26 to 46. It shows how certain we can be about that
+difference. A narrow interval means that we know it well, and a wide one means
+that we don't. When you want to understand this properly, take the fourth
+course, [Statistics with R](https://sufyansuleman.github.io/R_statistics/).
 
 A list can also hold another list. Put one `$` after the other to go deeper,
 as in `experiment$data$viability`.
@@ -294,6 +349,7 @@ Which code gives the first row of `cells`?
 
 True or false? A list can hold a data frame. `r torf(TRUE)`
 
-**What's next.** Continue to [Packages and Getting
-Help](packages-libraries.qmd), where you'll install extra tools for working
-with data and learn how to look things up.
+**What's next.** Everything until now came with R. Many of the best tools were made
+by other people, who share them for free. In [Packages and Getting
+Help](packages-libraries.qmd) we install some of them and learn how to look things
+up.

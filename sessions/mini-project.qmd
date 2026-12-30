@@ -23,15 +23,16 @@ source(here::here("R/load-packages.R"))
 Visualization](basic-visualization.qmd). Open your `learning_R` project.
 You need the `tidyverse` package installed.
 
-**Self-paced tip.** Try each step yourself before you read the code. You
-have already used most of the functions. Look back at earlier sessions when
-you need to.
+**Try before you look.** You have already used most of the functions, so try each
+step yourself before you read the code. You are allowed to look back at the
+earlier sessions.
 :::
 
 ## The Question
 
-You have worked with a clean version of the penguin data. This time you get
-the raw file from the researchers, and you answer this question.
+We have to admit something. The penguin data you have used until now was cleaned
+before you got it. This time you get the raw file from the researchers, and
+together we answer this question.
 
 > Do penguins with longer bills also have deeper bills?
 
@@ -45,7 +46,7 @@ flowchart LR
     A["Set up"] --> B["Import"] --> C["Look"] --> D["Clean"] --> E["Summarise<br/>and plot"] --> F["Report"]
 ```
 
-Before you start, write down what you expect the answer to be.
+Before you start, write down what you think the answer is. We will come back to it.
 
 ## Step 1, Set Up
 
@@ -92,6 +93,8 @@ others in one go.
 
 ## Step 3, Look at the Data
 
+You know what we do first with new data.
+
 ```{r}
 glimpse(penguins_raw)
 ```
@@ -108,7 +111,7 @@ Before you read on, look for things that would make this data hard to use.
 -   Some values are missing.
 :::
 
-Check the species names and count the missing values in the bill columns.
+Now let's check the species names and count the missing values in the bill columns.
 
 ```{r}
 penguins_raw %>%
@@ -120,15 +123,17 @@ penguins_raw %>%
   colSums()
 ```
 
-When a column name has spaces, you need backticks around it. That is one
-good reason to change the names.
+Do you remember the backticks from [Basic Data Import](basic-import.qmd)? A
+column name with spaces needs them every time. That is one good reason to change
+the names.
 
 ## Step 4, Clean the Data
 
-You need one new thing here. `select()` can change names while it picks
+It is hard to work with names like these, so let's clean up. You need two new
+things. The first is that `select()` can change names while it picks
 columns. Write the new name first, then `=`, then the old name.
 
-You also need a new function. `word()` picks a word from a text, so
+The second is a new function. `word()` picks a word from a text, so
 `word("Adelie Penguin", 1)` gives `"Adelie"`. It comes from `stringr`, which
 is part of the tidyverse. To learn more, type `?word`. The function `tolower()` changes
 capital letters to small letters.
@@ -152,7 +157,7 @@ penguins_clean <- penguins_raw %>%
 penguins_clean
 ```
 
-Always check your work after cleaning.
+Did it work? Always check after you have cleaned something.
 
 ```{r}
 nrow(penguins_raw)
@@ -174,7 +179,7 @@ write_csv(penguins_clean, "data/penguins_clean.csv")
 
 ## Step 5, Summarise and Plot
 
-Start with a plot of all the penguins together. `geom_smooth(method = "lm")`
+Now we can look for the answer. We start with a plot of all the penguins together. `geom_smooth(method = "lm")`
 adds a straight line that fits the points as well as possible. The grey band
 shows how uncertain the line is.
 
@@ -193,7 +198,8 @@ ggplot(penguins_clean, aes(x = bill_length_mm, y = bill_depth_mm)) +
 The line goes down. It looks as if penguins with longer bills have less deep
 bills. Is that what you expected?
 
-The points seem to form groups. Look at each species in a table.
+Don't write the report yet. Look at the points again. They seem to form groups, so
+let's look at each species in a table.
 
 ```{r}
 bill_summary <- penguins_clean %>%
@@ -211,7 +217,7 @@ bill_summary
 
 Gentoo penguins have long bills that are not very deep. Adelie penguins have
 short, deep bills. So the species are different, and the first plot mixed
-them. Make the plot again with one color for each species.
+them. Let's make the plot again with one color for each species.
 
 ```{r}
 #| message: false
@@ -232,12 +238,13 @@ bill_plot <- ggplot(penguins_clean,
 bill_plot
 ```
 
-Now all three lines go up. Within each species, penguins with longer bills
+Now all three lines go up. Compare this with what you wrote down at the start. Within each species, penguins with longer bills
 also have deeper bills. The first plot gave the opposite answer because it
 left out the species.
 
 This is called **Simpson's paradox**. A pattern in the whole data can
-disappear or turn around when you look at the groups inside it.
+disappear or turn around when you look at the groups inside it. If we had stopped
+after the first plot, our report would have been wrong.
 
 `scale_color_brewer()` sets the colors. We also use a different shape for each
 species, so the plot can be read without color.
@@ -263,7 +270,11 @@ someone who doesn't know R can follow. This is one way to do it.
 -   **Conclusion.** The answer in one or two sentences, and what you can't
     tell from this data.
 
-To hide the code and show only the results, change the header to this.
+Click **Render** and look at the page. It is a bit of a mess. There is code
+everywhere, messages from R at the top, and long lists that only you needed. Let's
+clean it up in three steps.
+
+**1. Hide the code and the messages.** Change the header to this.
 
 ``` yaml
 ---
@@ -272,10 +283,41 @@ author: "Your name"
 format: html
 execute:
   echo: false
+  warning: false
+  message: false
 ---
 ```
 
-Click **Render** and read the page as if you see it for the first time.
+`echo: false` hides the code. The other two lines hide the warnings and messages
+that R writes, for example when it loads the packages.
+
+**2. Hide the chunks that were only for you.** You looked at the raw data and
+counted rows to check your work. The reader doesn't need to see that, but R still
+has to run the code. Write `#| include: false` as the first line in these chunks,
+like this.
+
+````{.markdown}
+```{{r}}
+#| include: false
+glimpse(penguins_raw)
+```
+````
+
+Do the same with the chunks that use `count()`, `colSums()` and `nrow()`, and with
+the chunk that makes `penguins_clean`. Leave the two plots and the summary table.
+
+**3. Make a nice table.** Find the chunk that makes `bill_summary`. Replace the last
+line with this one.
+
+```{r}
+knitr::kable(bill_summary, digits = 1)
+```
+
+`kable()` turns a data frame into a table for your report, and `digits = 1` rounds
+the numbers to one decimal. You already have the `knitr` package, because Quarto
+uses it to run your R code.
+
+Click **Render** again and read the page as if you see it for the first time.
 
 ::: {.callout-tip collapse="true" title="Example text, click to see"}
 **Question.** Do penguins with longer bills also have deeper bills?
@@ -295,6 +337,23 @@ penguins come from three islands, so we can't say if the same is true in
 other places.
 :::
 
+### Check Your Report
+
+There is nobody to grade your report, so let's do what a supervisor would do. Go
+through the list and be honest.
+
+-   [ ] The question is at the top.
+-   [ ] It says where the data comes from, how many penguins there are and how
+    many you removed.
+-   [ ] Every table and every plot has a sentence that says what it shows.
+-   [ ] The axes have a name and a unit.
+-   [ ] The conclusion answers the question.
+-   [ ] There is no code, warning or raw output left on the page.
+-   [ ] It still renders after you restart R. Click **Session**, then **Restart R**.
+
+Then show it to someone who doesn't know R. If they can tell you the answer to the
+question, you have written a good report.
+
 ::: {.callout-warning title="Common Mistakes"}
 -   **`does not exist in current working directory`.** Check that your project
     is open and that the file is in the `data` folder.
@@ -305,7 +364,7 @@ other places.
 -   **`ggsave()` can't find the folder.** Create the `results` folder first.
 :::
 
-## Exercise 11
+## Exercise 12
 
 Now it is your turn. Use `penguins_clean` to answer a new question and add
 it to your report.
@@ -314,12 +373,13 @@ it to your report.
 
 1.  Remove the penguins with unknown sex. How many are left?
 2.  Make a table with the number of penguins, the mean and the standard
-    deviation of body mass for each species and sex.
+    deviation of body mass for each species and sex. Use `kable()` again, so it
+    looks good in your report.
 3.  Make a boxplot of body mass with species on the x axis and one color for
     each sex.
 4.  Write two sentences that answer the question.
 
-::: {.callout-tip collapse="true" title="Exercise 11, click to see solution"}
+::: {.callout-tip collapse="true" title="Exercise 12, click to see solution"}
 1.  Use `drop_na()` with the column name.
 
 ```{r}
@@ -339,7 +399,8 @@ penguins_sexed %>%
     mean_mass = mean(body_mass_g),
     sd_mass = sd(body_mass_g),
     .groups = "drop"
-  )
+  ) %>%
+  knitr::kable(digits = 0)
 ```
 
 3.  Use `fill` for the color inside the boxes.
@@ -360,8 +421,8 @@ ggplot(penguins_sexed, aes(x = species, y = body_mass_g, fill = sex)) +
 
 ## Try It with Your Own Data
 
-The best way to keep learning is to use data that matters to you. Start
-small, with one file and one question.
+The penguins have taken you a long way, but you learn even more with data that
+matters to you. Start small, with one file and one question.
 
 1.  Make a new project for it.
 2.  Put the raw file in a `data` folder and don't change it.
@@ -370,7 +431,10 @@ small, with one file and one question.
 If your data is about people, check that you are allowed to use it and keep
 it in an approved place.
 
-If you forget how to write something, look in the [Cheat Sheet](https://sufyansuleman.github.io/R_analysis/reference/cheat-sheet.html). It has the most useful code on one page.
+If you forget how to write something, look in [Functions in This
+Course](../appendix/functions.qmd). When you continue with the second course, its
+[Cheat Sheet](https://sufyansuleman.github.io/R_analysis/reference/cheat-sheet.html)
+has more code to copy.
 
 ## Summary & Self-Check
 
@@ -394,7 +458,8 @@ True or false? You should fix mistakes directly in the raw data file.
 In the first plot the line went down, but in each species it went up. What
 had we left out? `r mcq(c("Body mass", "The year", answer = "The species", "The missing values"))`
 
-**What's next.** Congratulations, you've completed the course! Take a few minutes for
+**What's next.** You did it. In the first session you typed `2 + 3`, and now you have
+turned a raw file into a report. Be proud of that. Take a few minutes for
 [Pause & Reflect](../appendix/reflection.qmd#reflect-module-3). Then continue to
 the second course, [Data Analysis with R](https://sufyansuleman.github.io/R_analysis/),
 where you learn to work with your own research data.

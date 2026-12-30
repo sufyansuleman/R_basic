@@ -1,56 +1,47 @@
 # Pause & Reflect {#sec-reflection}
 
-Learning R is as much about building habits and confidence as it is
-about memorising functions. These short reflection breaks, one after each module, are a chance to pause, notice what's clicking (and what
-isn't), and connect the material back to your own work.
+You have finished a module. Before you go on to the next one, sit down for five
+minutes and think about what you have learned. It is easy to skip this page, but it
+helps you remember.
 
-There are no right or wrong answers here, and nothing to submit. Some
-learners like to jot down their answers in their `workbook.qmd` (perhaps
-in a final "Reflections" section), in a separate notebook, or just think
-them through. If you'd like to discuss any of these questions with
-others, the R community links in [Overview of R and
-RStudio](../sessions/introduction.qmd#community-and-support) (Stack Overflow, the Posit Community and R-bloggers) are a great place to
-connect.
+There are no right or wrong answers, and nobody else will read them. Write a few
+lines in your `workbook.qmd`, under a heading called `## Reflections`, or think
+about the questions over a cup of coffee. Do you want to talk with someone about
+them? Find a colleague who is also learning R, or try one of the places in
+[Overview of R and RStudio](../sessions/introduction.qmd#community-and-support).
 
 ## After Module 1, Getting Started {#reflect-module-1}
 
-You've installed R and RStudio, written your first lines of R code, and
-created a `workbook.qmd` to keep working in.
+You have installed R and RStudio, made a project and written your first code. You
+also have a workbook that will follow you through the course.
 
--   Why are you learning R, and what did you hope to get out of this
-    course? Has anything surprised you so far?
--   Have you used other data analysis or programming tools before (e.g.
-    Excel, SPSS, Python)? What felt familiar about R so far, and what
-    felt different?
--   At this point, how comfortable do you feel typing code directly into
-    the console versus writing it in `workbook.qmd`? Is there anything
-    from this module you want to revisit before moving on?
+-   Why do you want to learn R? Write it down. It is good to have on a day when
+    nothing works.
+-   What has surprised you so far? If you have used Excel, SPSS or Python before,
+    what felt the same, and what was different?
+-   When do you type in the console, and when do you write in your workbook?
+-   Is there something you want to read again? Do it now, before we build on it.
 
 ## After Module 2, Working with Data {#reflect-module-2}
 
-You've worked with vectors, factors, data frames and lists, which are the core
-building blocks for storing data in R. You've also installed packages and
-learned how to look things up.
+You can store data in vectors, factors, data frames and lists. You can also install
+a package and look things up. There were many new words in this module, so don't
+worry if you have to look some of them up again.
 
--   Think about a dataset from your own work or studies. How might you
-    represent it as a data frame? What would the columns be?
--   Which concept in this module felt most natural? Was it vectors, factors,
-    or data frames and lists? Which one do you think you'll need to
-    revisit (the [Glossary](glossary.qmd) is a good place to start)?
--   `$`, `[ ]`, and `[[ ]]` all do slightly different things. Can you
-    explain, in your own words, when you'd use each one?
+-   Think of a dataset from your own work. What is one row? What are the columns?
+-   `$`, `[ ]` and `[[ ]]` look alike. Can you explain, in your own words, when you
+    use each one? If not, go back to [Data Frames and
+    Lists](../sessions/df-lists.qmd).
+-   Which part was the hardest? Look it up in the [Glossary](glossary.qmd), and then
+    do the exercise again without the solution.
 
 ## After Module 3, Data in Action {#reflect-module-3}
 
-You've imported data, changed it with `dplyr`, plotted it with `ggplot2` and
-finished a small project of your own.
+You have read data, cleaned it, summarised it and plotted it. And you turned a raw
+file into a report, which is what researchers do all the time.
 
--   Now that you've taken the penguin data from a raw file to a report,
-    do you think R could help with your own work? Why or why not?
--   What's one type of plot from this module (scatter plot, bar chart,
-    histogram, boxplot, etc.) that you'd like to try on your own data?
--   Looking back across all three modules, what's one thing you want to
-    practice more, and what's your plan for continuing to learn R after
-    this course? (Revisiting the [Course
-    Roadmap](../programme/roadmap.qmd) or working through the exercises
-    again with your own data are both good options.)
+-   Can R help you with your own work? Which part would you start with?
+-   Which plot from this module do you want to try on your own data?
+-   What do you want to practise more? Choose one thing and decide when you will do
+    it. You can take the exercises again with your own data, or continue with [Data
+    Analysis with R](https://sufyansuleman.github.io/R_analysis/).

@@ -38,6 +38,7 @@ and suggested pacing options.
 | **3 - Data in Action** | [Importing Data](sessions/basic-import.qmd), [Data Wrangling with dplyr](sessions/data-wrangling.qmd), [Data Visualization](sessions/basic-visualization.qmd), [Mini Project](sessions/mini-project.qmd) |
 
 Additional reference material is available in the appendices.
+[Functions in This Course](appendix/functions.qmd),
 [Glossary](appendix/glossary.qmd),
 [Troubleshooting & FAQ](appendix/troubleshooting.qmd),
 [Pause & Reflect](appendix/reflection.qmd), and
@@ -73,12 +74,11 @@ The rendered site is written to `_book/`.
 | --- | --- |
 | `sessions/` | The course session files (`.qmd`) |
 | `programme/` | Course roadmap |
-| `appendix/` | Glossary, troubleshooting, reflection, references, acknowledgements |
+| `appendix/` | List of functions, glossary, troubleshooting, reflection, references, acknowledgements |
 | `includes/` | Shared assets (bibliography, CSL style, webexercises CSS/JS) |
 | `data/` | Sample datasets used in the sessions, and older files that moved to the other courses |
 | `R/` | Helper scripts (package loading, custom functions, and redirects for pages that moved to the other courses) |
 | `images/` | Screenshots and figures used in the book |
-| `slides/` | Standalone RevealJS slide deck |
 
 ## License
 

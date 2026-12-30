@@ -1,8 +1,9 @@
 # Course Roadmap {.unnumbered}
 
-This course is **self-paced**, so there is no fixed timetable. The roadmap
-below shows the suggested order, how long each session takes, and what
-you'll be able to do once you finish it.
+This is the road we take together, from your first line of code to your own
+report. You decide the speed. The map shows the order of the sessions. The tables
+below it show how long each one takes and what you can do when you have finished
+it.
 
 ```{mermaid}
 %%{init: {"flowchart": {"wrappingWidth": 400, "subGraphTitleMargin": {"top": 4, "bottom": 22}}}}%%
@@ -32,10 +33,9 @@ flowchart TD
 ```
 
 ::: callout-tip
-**Already comfortable with some of this?** It's fine to skim rather than
-read every word, but try not to skip Module 1 entirely. Session 2
-walks you through creating the `workbook.qmd` file that every later
-session assumes you already have open.
+**Do you know some of this already?** Then read quickly, but don't skip session 2.
+That is where we make the `workbook.qmd` file, and you need it in every session
+after that.
 :::
 
 ## Module 1, Getting Started
@@ -46,7 +46,7 @@ session assumes you already have open.
 | 2 | [Projects and Quarto](../sessions/projects-quarto.qmd) | ~30 min | Keep your files in a project, and write and run code in a Quarto workbook. |
 | 3 | [Basic R Syntax and Operations](../sessions/basic-syntax.qmd) | ~60 min | Use R as a calculator, save values with a name, use functions, and check the type of your data. |
 
-**Module 1 reflection checkpoint** [Pause & Reflect after Module 1](../appendix/reflection.qmd#reflect-module-1)
+This is a good place to stop for a moment. [Pause & Reflect after Module 1](../appendix/reflection.qmd#reflect-module-1)
 
 ## Module 2, Working with Data
 
@@ -56,7 +56,7 @@ session assumes you already have open.
 | 5 | [Data Frames and Lists](../sessions/df-lists.qmd) | ~45 min | Build a data table, pick rows and columns, and take results out of a list. |
 | 6 | [Packages and Getting Help](../sessions/packages-libraries.qmd) | ~45 min | Install and load packages, read a help page, and search for help. |
 
-**Module 2 reflection checkpoint** [Pause & Reflect after Module 2](../appendix/reflection.qmd#reflect-module-2)
+Take another short break here. [Pause & Reflect after Module 2](../appendix/reflection.qmd#reflect-module-2)
 
 ## Module 3, Data in Action
 
@@ -67,28 +67,29 @@ session assumes you already have open.
 | 9 | [Basic Data Visualization](../sessions/basic-visualization.qmd) | ~60 min | Choose, make and save plots with `ggplot2`. |
 | 10 | [Mini Project](../sessions/mini-project.qmd) | ~75 min | Take a raw data file and turn it into a finished report. |
 
-**Module 3 reflection checkpoint** [Pause & Reflect after Module 3](../appendix/reflection.qmd#reflect-module-3)
+And one last time, look back at what you have learned. [Pause & Reflect after Module 3](../appendix/reflection.qmd#reflect-module-3)
 
 ## After This Course
 
-When you finish, continue to [Data Analysis with R](https://sufyansuleman.github.io/R_analysis/). You learn to organise research data, make figures for a paper and choose the
-right statistical test. After that, [Research with R](https://sufyansuleman.github.io/R_research/) shows you 12 whole projects with real data.
+You don't have to stop here. The next step is [Data Analysis with R](https://sufyansuleman.github.io/R_analysis/), where you learn to organise research data, make figures for a paper and choose the
+right statistical test. After that, [Research with R](https://sufyansuleman.github.io/R_research/) shows you 12 whole projects with real data. If you want to understand the statistics behind the tests, take
+[Statistics with R](https://sufyansuleman.github.io/R_statistics/).
 
 ## Pacing Ideas
 
-The estimates above (~8 hours total) cover reading and following along.
-Add extra time for exercises and the self-check questions. Most learners spend **8-11 hours** on the course. Here are some ways to spread that out.
+The times above add up to about 8 hours, and that is for reading and typing along.
+The exercises take a little longer, so plan for **8-11 hours** in all. Here are three
+ways to spread them out.
 
 ::: {.callout-note title="Pick a pace that suits you"}
--   **Sprint.** Two focused days, e.g. Module 1 + 2 on day one, Module
-    3 on day two. Good if you've set aside dedicated training time.
--   **Steady.** One session per working day, finishing in under two
-    weeks.
--   **Casual.** One session per week. If you take this route, skim the
-    "Summary & Self-Check" of the previous session before starting the
-    next one to refresh your memory.
+-   **Two full days.** Take modules 1 and 2 on the first day and module 3 on the
+    second. It is a lot at once, so take real breaks.
+-   **One session a day.** You finish in two weeks, and you have time to forget a
+    little and remember it again. That is how it sticks.
+-   **One session a week.** This is fine if you are busy. Read the "Summary &
+    Self-Check" of the last session before you start the next one.
 :::
 
-Whichever pace you choose, finish each session's **Summary &
-Self-Check** before moving on. It's the quickest way to confirm the
-ideas have landed.
+Whatever you choose, answer the questions at the end of a session before you go on.
+If you get them right, you are ready for the next one. If you don't, read that part
+again. Nobody is counting.

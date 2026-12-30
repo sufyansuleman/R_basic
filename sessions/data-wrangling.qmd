@@ -27,19 +27,19 @@ the `data/penguins.csv` file from [that
 session](basic-import.qmd#read-data-from-the-web). Make sure `dplyr`, `tidyr` and `readr` are installed. You get all three with
 `install.packages("tidyverse")`.
 
-**Self-paced tip.** Run each example and look at the result before you
-read on. After every step, ask yourself how many rows and columns you
-expect to see.
+**This is a long session.** You can take it in two parts, and we tell you when it
+is a good time to stop. After every step, ask yourself how many rows and columns
+you expect to see.
 :::
 
 ## Why Do We Need to Wrangle Data?
 
-Data is rarely ready to use when you get it. You may only need some of the
-rows, the columns may be in the wrong unit, or you may want an average for
-each group. Getting the data into the shape you need is called data
+Data is rarely ready to use when you get it. Think of your own. Maybe you only
+need some of the patients, or the weight is in grams and you want kilograms, or
+you need an average for each group. Getting the data into the shape you need is called data
 wrangling.
 
-In [Data Frames and Lists](df-lists.qmd) you did some of this with `$`,
+You have already started. In [Data Frames and Lists](df-lists.qmd) you did some of this with `$`,
 `[ ]` and `subset()`. The `dplyr` package does the same jobs with functions
 that are named after what they do, so the code is easier to read.
 
@@ -54,9 +54,8 @@ that are named after what they do, so the code is easier to read.
 
 ### The Data
 
-We use measurements of 344 penguins from three islands in Antarctica. You
-met this dataset in the previous session. Load the packages and read the
-data again.
+Our penguins are back. There are 344 of them, from three islands in Antarctica.
+Load the packages and read the data again.
 
 ```{r}
 library(dplyr)
@@ -83,6 +82,9 @@ that you ran the `read_csv()` line above.
 
 ## The Pipe
 
+Before we meet the functions, you need one small sign. It looks strange now, but
+you will soon use it without thinking.
+
 The pipe `%>%` takes what is on its left and gives it to the function on
 its right. You can read it as "and then". These two lines do the same
 thing.
@@ -95,8 +97,9 @@ head(penguins, 3)
 penguins %>% head(3)
 ```
 
-With one step there is little difference. With several steps, the pipe lets
-you write them in the order they happen, one per line.
+With one step there is little difference, so you may wonder why we bother. Wait
+until we have three or four steps. Then the pipe lets you write them in the order
+they happen, one per line, like a protocol in the lab.
 
 ::: callout-tip
 The keyboard shortcut for the pipe is `Ctrl + Shift + M` on Windows and
@@ -120,16 +123,19 @@ penguins %>%
   filter(species == "Gentoo")
 ```
 
-You can give more than one condition. With a comma between them, a row must
-meet all of them. This keeps Gentoo penguins that weigh more than 5500
-grams.
+Look at the top of the result. It says `124 × 8`, so 124 of the 344 penguins are
+Gentoo.
+
+You can give more than one condition. With a comma between them, a row must meet
+all of them. Let's find the really big ones, the Gentoo penguins that weigh more
+than 5500 grams.
 
 ```{r}
 penguins %>%
   filter(species == "Gentoo", body_mass_g > 5500)
 ```
 
-These are the operators you will use most.
+These are the operators you will use most. Come back to the table when you need it.
 
 | Operator | Meaning | Example |
 |---|---|---|
@@ -144,14 +150,16 @@ them. It means "or", as in `island == "Dream" | year == 2007`.
 
 ### Keep Columns with `select()`
 
-`select()` keeps the columns you name, in the order you write them.
+`filter()` works on the rows. For the columns we use `select()`. It keeps the ones
+you name, in the order you write them.
 
 ```{r}
 penguins %>%
   select(species, island, body_mass_g)
 ```
 
-Put a minus sign in front of a column to drop it and keep the rest.
+What if you want every column but one? Put a minus sign in front of it, and you
+keep the rest.
 
 ```{r}
 penguins %>%
@@ -160,8 +168,8 @@ penguins %>%
 
 ### Sort Rows with `arrange()`
 
-`arrange()` sorts from smallest to largest. Use `desc()` to sort from
-largest to smallest.
+Which penguin is the heaviest? To find out, we have to sort. `arrange()` sorts from
+smallest to largest, so we add `desc()` to get the largest first.
 
 ```{r}
 penguins %>%
@@ -169,10 +177,13 @@ penguins %>%
   arrange(desc(body_mass_g))
 ```
 
+The winner is a male Gentoo of 6300 grams.
+
 ### Create Columns with `mutate()`
 
-`mutate()` adds a new column. The new name goes on the left of `=` and the
-calculation goes on the right.
+For animals of this size, kilograms are easier to read than grams. `mutate()` adds
+a new column. The new name goes on the left of `=` and the calculation goes on the
+right.
 
 ```{r}
 penguins %>%
@@ -180,8 +191,8 @@ penguins %>%
   mutate(body_mass_kg = body_mass_g / 1000)
 ```
 
-Use `if_else()` inside `mutate()` to create a column with two groups. You
-give it a condition, the value if it is true, and the value if it is false.
+You can also use `mutate()` to make two groups. `if_else()` needs a condition, the
+value if it is true, and the value if it is false.
 
 ```{r}
 penguins %>%
@@ -189,9 +200,30 @@ penguins %>%
   mutate(size = if_else(body_mass_g > 4500, "Large", "Small"))
 ```
 
+::: {.callout-tip title="Try it yourself"}
+You now know four functions, so let's put three of them together before we go on.
+Start with `penguins`. Keep the penguins from Torgersen, keep only `species` and
+`bill_depth_mm`, and add a column with the bill depth in centimetres. How many
+rows do you expect?
+:::
+
+::: {.callout-tip collapse="true" title="Try it yourself, click to see solution"}
+```{r}
+penguins %>%
+  filter(island == "Torgersen") %>%
+  select(species, bill_depth_mm) %>%
+  mutate(bill_depth_cm = bill_depth_mm / 10)
+```
+
+There are 52 rows. Read the code from the top and say "and then" at each pipe.
+If you can follow it, you have understood the most important part of this
+session.
+:::
+
 ### Save the Result
 
-None of the code above has changed `penguins`. `dplyr` functions give you a
+Type `penguins` and look for one of the new columns. You won't find it. None of
+the code above has changed `penguins`. `dplyr` functions give you a
 new data frame and leave the original alone. To keep a result, assign it to
 a name with `<-`.
 
@@ -209,6 +241,20 @@ Change the code above to keep the Adelie penguins instead. How many rows do
 you get?
 :::
 
+::: {.callout-tip collapse="true" title="Try it yourself, click to see solution"}
+```{r}
+adelie <- penguins %>%
+  filter(species == "Adelie") %>%
+  select(island, sex, body_mass_g) %>%
+  mutate(body_mass_kg = body_mass_g / 1000)
+
+dim(adelie)
+```
+
+There are 152 rows. Did you remember to change the name `gentoo` too? If not, you
+now have Adelie penguins in an object called `gentoo`.
+:::
+
 ::: {.callout-warning title="Common Mistakes"}
 -   **Using `=` instead of `==` in `filter()`.** `filter(species = "Gentoo")`
     gives an error. Use `==` to compare.
@@ -220,12 +266,47 @@ you get?
     check that you used `<-`.
 :::
 
+### Fix This Code
+
+We want the island and the sex of all Gentoo penguins. Here are three attempts,
+and each one has a mistake. Run them one at a time.
+
+``` r
+# 1
+penguins %>%
+  filter(species = "Gentoo") %>%
+  select(island, sex)
+
+# 2
+penguins %>%
+  filter(species == Gentoo) %>%
+  select(island, sex)
+
+# 3
+penguins %>%
+  filter(species == "Gentoo")
+  select(island, sex)
+```
+
+::: {.callout-tip collapse="true" title="Fix this code, click to see solution"}
+1.  R says `We detected a named input` and asks if you meant `==`. It is right.
+    Use two equal signs to compare.
+2.  R says `object 'Gentoo' not found`. The value is text, so it needs quotes.
+3.  You get all the Gentoo penguins with every column, and then R says
+    `object 'island' not found`. The pipe is missing after `filter()`, so R stops
+    there and `select()` never gets the penguins. When a line gives an error, look
+    at the end of the line above it too.
+:::
+
+This is a good place for a break. When you come back, we start to summarise.
+
 ## Summarising Data
 
 ### Count Rows with `count()`
 
-`count()` tells you how many rows there are of each kind. It is a good
-first check of any new dataset.
+Until now we have moved rows and columns around. Now we want some answers, and the
+first question is often "how many?". `count()` tells you how many rows there are of
+each kind. It is a good first check of any new dataset.
 
 ```{r}
 penguins %>%
@@ -234,7 +315,7 @@ penguins %>%
 
 ### Calculate Summaries with `summarise()`
 
-`summarise()` turns all the rows into one row. Here we calculate the mean
+How heavy is a penguin? `summarise()` turns all the rows into one row. Here we calculate the mean
 and the standard deviation of body mass.
 
 ```{r}
@@ -245,12 +326,14 @@ penguins %>%
   )
 ```
 
-`na.rm = TRUE` tells R to leave out the missing values. We come back to
-this below.
+You found `na.rm = TRUE` on a help page in session 6. It tells R to leave out the
+missing values, and we come back to it below.
 
 ### Summaries for Each Group with `group_by()`
 
-Add `group_by()` before `summarise()` to get one row for each group.
+But this mean mixes three species. Do you remember the mean of all the wells in
+session 4? It had the same problem. We promised you a better way, and here it is.
+Add `group_by()` before `summarise()`, and you get one row for each group.
 
 ```{r}
 penguins %>%
@@ -270,6 +353,27 @@ from 150.
 `is.na()` finds the missing values, and `!` means "not". So `sum(!is.na(body_mass_g))` counts the values that are **not** missing. If
 nothing is missing, you can write `n()` instead, which counts all the rows in the group.
 
+::: {.callout-tip title="Try it yourself"}
+Which species has the longest bills? Change the code above so it uses
+`bill_length_mm`.
+:::
+
+::: {.callout-tip collapse="true" title="Try it yourself, click to see solution"}
+```{r}
+penguins %>%
+  group_by(species) %>%
+  summarise(
+    n = sum(!is.na(bill_length_mm)),
+    mean_bill = mean(bill_length_mm, na.rm = TRUE),
+    sd_bill = sd(bill_length_mm, na.rm = TRUE)
+  )
+```
+
+Chinstrap penguins have the longest bills, with a mean of 48.8 mm. Gentoo
+penguins are close, with 47.5 mm. So the heaviest species doesn't have the
+longest bill.
+:::
+
 ## Missing Data
 
 Real data often has gaps. An instrument fails, someone forgets to write
@@ -284,8 +388,8 @@ to count the missing values in each column.
 colSums(is.na(penguins))
 ```
 
-Two penguins were not measured, and the sex is unknown for 11. You can look
-at the rows with a missing value using `filter()`.
+Two penguins were not measured, and the sex is unknown for 11. Which two are they?
+You can find them with `filter()`.
 
 ```{r}
 penguins %>%
@@ -294,7 +398,8 @@ penguins %>%
 
 ### Missing Values in Calculations
 
-If one value is missing, R cannot know the mean, so the answer is `NA`.
+What is the mean of 4, 8 and a number you don't know? You can't say, and neither
+can R. So if one value is missing, the answer is `NA`.
 
 ```{r}
 mean(penguins$body_mass_g)
@@ -319,7 +424,9 @@ nrow(penguins)
 nrow(penguins_complete)
 ```
 
-Name a column to check only that one. This keeps more of your data.
+We lost 11 penguins, and nine of them only because we don't know their sex. That is
+a waste if you want to look at the weight. Name a column to check only that one,
+and you keep more of your data.
 
 ```{r}
 penguins %>%
@@ -336,92 +443,16 @@ report your results.
 
 ### Fill In Missing Values
 
-Instead of removing missing data, you can fill the gaps with estimates.
-This is called imputation. As a beginner you rarely need it, and it is easy to
-do wrong. It is often better to leave the values missing and say how many there are.
+You may have heard that you can also fill the gaps with estimates. This is called
+imputation. As a beginner you rarely need it, and it is easy to do wrong. It is
+often better to leave the values missing and say how many there are.
 
 The second course has more about this in [Dates, Text and Missing Values](https://sufyansuleman.github.io/R_analysis/sessions/dates-text-missing.html).
 
-::: {.callout-note collapse="true" title="Optional, three ways to fill in values"}
-You can skip this part and come back to it later. The code is harder than in the rest of the session.
+## Exercise 10
 
-For this part we use `airquality`, a dataset that comes with R. It has
-daily air quality measurements from New York, May to September 1973. The
-Ozone column has 37 missing values out of 153 days, which makes it a better
-example than the penguins.
-
-```{r}
-colSums(is.na(airquality))
-```
-
-Each method below works on its own copy of the data. This keeps the
-original `airquality` unchanged, so you can compare the results at the end.
-
-**Imputing with Mean or Median**
-
-```{r}
-# Impute missing values in the Ozone column with the mean
-airquality_mean <- airquality
-airquality_mean$Ozone[is.na(airquality_mean$Ozone)] <- mean(airquality$Ozone, na.rm = TRUE)
-```
-
-Alternatively, you can use the median, which is less sensitive to
-outliers.
-
-```{r}
-# Impute missing values in the Ozone column with the median
-airquality_median <- airquality
-airquality_median$Ozone[is.na(airquality_median$Ozone)] <- median(airquality$Ozone, na.rm = TRUE)
-```
-
-**Imputing with a Predictive Model**
-
-```{r}
-# Fit a model that predicts Ozone from Wind and Temp
-ozone_model <- lm(Ozone ~ Wind + Temp, data = airquality)
-
-# Find the rows where Ozone is missing
-missing_ozone <- is.na(airquality$Ozone)
-
-# Replace only the missing values with the predicted values
-airquality_model <- airquality
-airquality_model$Ozone[missing_ozone] <- predict(ozone_model, newdata = airquality[missing_ozone, ])
-```
-
-The code above uses a linear regression model to predict the missing
-Ozone values. The `lm()` function fits the model. Its first argument is a
-formula, here Ozone predicted from Wind and Temp, and `data` is the
-dataset. We use Wind and Temp because they have no missing values. If a
-predictor is missing in a row, the model cannot predict Ozone for that
-row. The `predict()` function then gives the predicted values for the rows
-in `newdata`.
-
-**Comparing the Methods**
-
-```{r}
-# Average and spread of Ozone before and after imputation
-data.frame(
-  Method = c("Original", "Mean", "Median", "Model"),
-  Missing = c(sum(is.na(airquality$Ozone)), sum(is.na(airquality_mean$Ozone)),
-              sum(is.na(airquality_median$Ozone)), sum(is.na(airquality_model$Ozone))),
-  Average = c(mean(airquality$Ozone, na.rm = TRUE), mean(airquality_mean$Ozone),
-              mean(airquality_median$Ozone), mean(airquality_model$Ozone)),
-  SD = c(sd(airquality$Ozone, na.rm = TRUE), sd(airquality_mean$Ozone),
-         sd(airquality_median$Ozone), sd(airquality_model$Ozone))
-)
-```
-
-All three methods fill in the 37 missing values, but none of them gives
-back the real data. Filling every gap with the same number makes Ozone
-look less spread out than it is, which you can see in the lower SD. The
-model keeps more of the spread, but it predicts a negative Ozone value for
-3 days, which is not possible in real life. Always check imputed values
-before you use them, and report how you handled missing data.
-:::
-
-## Exercise 9
-
-Use the `penguins` data and write each answer in your workbook.
+Now you put it all together. Use the `penguins` data and write each answer in your
+workbook. Take one question at a time, and look back whenever you need to.
 
 1.  Keep the penguins from Dream island with flippers longer than 200 mm.
     How many are there?
@@ -436,7 +467,7 @@ Use the `penguins` data and write each answer in your workbook.
 6.  Bonus. Remove the penguins with unknown sex, then calculate the mean
     body mass for each combination of species and sex.
 
-::: {.callout-tip collapse="true" title="Exercise 9, click to see solution"}
+::: {.callout-tip collapse="true" title="Exercise 10, click to see solution"}
 **1.** There are 22 penguins.
 
 ```{r}
@@ -521,5 +552,6 @@ data frame. `r torf(FALSE)`
 Which function do you put before `summarise()` to get one row for each
 species? `r fitb(c("group_by()", "group_by", "group_by(species)"), ignore_case = TRUE)`
 
-**What's next.** Continue to [Basic Data
-Visualization](basic-visualization.qmd), where you'll turn data into plots.
+**What's next.** We found that Gentoo penguins are the heaviest. A table can say it,
+but a plot can show it. In [Basic Data Visualization](basic-visualization.qmd) we
+start to draw.

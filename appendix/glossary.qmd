@@ -4,15 +4,12 @@ A quick reference for terms used throughout this course, in alphabetical
 order. If you come across a word you don't recognise while working
 through a session, check here first.
 
+## Words in This Course
+
 **Aesthetics**
 :   The part of a `ggplot2` plot that says which column goes where, for
     example on the x axis or as a color. Written inside `aes()`.
     See [Basic Data Visualization](../sessions/basic-visualization.qmd#the-parts-of-a-plot).
-
-**ANOVA**
-:   A test that compares the means of three or more groups at once.
-    See [Statistics 2, Choosing and Running
-    Tests](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html).
 
 **Argument**
 :   What you give to a function inside the parentheses, such as `x` in
@@ -28,21 +25,16 @@ through a session, check here first.
 :   A note in your code. R ignores everything after `#` on a line.
     See [Basic R Syntax and Operations](../sessions/basic-syntax.qmd#write-comments).
 
-**Commit**
-:   A saved version of your files in Git, with a short message about
-    what you changed.
-    See [Reproducible Research](https://sufyansuleman.github.io/R_analysis/sessions/reproducible.html).
+**Condition**
+:   A question that R answers with `TRUE` or `FALSE`, such as
+    `body_mass_g > 4000`. See [Data Wrangling with
+    dplyr](../sessions/data-wrangling.qmd#keep-rows-with-filter).
 
 **Confidence interval**
 :   A range around an estimate that shows how uncertain it is. In the
     long run, 95 of 100 such 95% intervals contain the true value.
     See [Statistics 1, Design and
     Estimates](https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html).
-
-**Confounder**
-:   A variable that affects both what you study and the result, such as
-    age. It can hide an effect or create a false one.
-    See [Regression](https://sufyansuleman.github.io/R_analysis/sessions/regression.html).
 
 **Console**
 :   The pane in RStudio where you type R code directly and see results
@@ -60,11 +52,6 @@ through a session, check here first.
     files use semicolons instead. See [Basic Data
     Import](../sessions/basic-import.qmd#which-function-do-you-need).
 
-**Data dictionary**
-:   A small table that explains every column in a dataset, with units and
-    allowed values. See [Organising Research
-    Data](https://sufyansuleman.github.io/R_analysis/sessions/research-data.html).
-
 **Data frame**
 :   A table-like data structure where each column is a variable (and
     can be a different type) and each row is an observation, similar
@@ -77,27 +64,19 @@ through a session, check here first.
     Visible in RStudio's Environment pane. See [Overview of R and
     RStudio](../sessions/introduction.qmd).
 
-**Experimental unit**
-:   The thing that gets the treatment independently of the others, such
-    as a mouse or a tank. The number of units is your `n`.
-    See [Statistics 1, Design and
-    Estimates](https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html).
+**Error**
+:   A message that says R stopped before it was finished. Look for the line
+    with the word "Error". See [Troubleshooting & FAQ](troubleshooting.qmd).
 
-**Exposure and outcome**
-:   The exposure is what you think may matter, such as smoking. The
-    outcome is what it may lead to, such as a disease. See [Epidemiology,
-    Obesity and Diabetes](https://sufyansuleman.github.io/R_research/case-studies/epidemiology.html).
+**Facet**
+:   One of several small plots side by side, with one plot for each group.
+    You make them with `facet_wrap()`. See [Basic Data
+    Visualization](../sessions/basic-visualization.qmd#line-plot).
 
 **Factor**
 :   A data structure used to represent categorical data. A factor
     stores its values as a fixed set of categories, called *levels*.
     See [Vectors and Factors](../sessions/vectors.qmd).
-
-**False discovery rate (FDR)**
-:   The expected share of false results among the findings you call
-    significant. It is used when you do many tests.
-    See [Statistics 2, Choosing and Running
-    Tests](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html).
 
 **File path**
 :   The address of a file. A relative path, such as `"data/cells.csv"`,
@@ -113,15 +92,6 @@ through a session, check here first.
 :   The part of a `ggplot2` plot that says what to draw, such as
     `geom_point()` for points. See [Basic Data
     Visualization](../sessions/basic-visualization.qmd#the-parts-of-a-plot).
-
-**Git**
-:   A program that keeps the history of your files. GitHub is a website
-    where you can keep a copy.
-    See [Reproducible Research](https://sufyansuleman.github.io/R_analysis/sessions/reproducible.html).
-
-**Key**
-:   A column that connects two tables, such as a sample ID. See [Reshaping and
-    Joining Data](https://sufyansuleman.github.io/R_analysis/sessions/reshape-join.html).
 
 **Level**
 :   One of the distinct categories that a *factor* can take. For
@@ -141,16 +111,17 @@ through a session, check here first.
     elements with `[[ ]]` or `$`. See [Data Frames and
     Lists](../sessions/df-lists.qmd).
 
-**Long and wide data**
-:   In long data each measurement has its own row. In wide data several
-    measurements are in the same row, for example one column for each week. See
-    [Reshaping and Joining Data](https://sufyansuleman.github.io/R_analysis/sessions/reshape-join.html).
+**Logical value**
+:   `TRUE` or `FALSE`. R gives you one when you compare two things. See [Basic
+    R Syntax and Operations](../sessions/basic-syntax.qmd#types-of-data).
 
-**Loop**
-:   Code that does the same task for each value in a vector, for example
-    `for (day in days)`.
-    See [Functions and Repeated
-    Work](https://sufyansuleman.github.io/R_analysis/sessions/functions-loops.html).
+**Mean**
+:   The average. Add all the values and divide by how many there are. In R you
+    use `mean()`.
+
+**Median**
+:   The middle value when you put all the values in order. Half of them are
+    below it and half are above. It is the line inside the box in a boxplot.
 
 **Missing value**
 :   A value you don't have. R writes it as `NA`. See [Data Wrangling with
@@ -161,23 +132,12 @@ through a session, check here first.
     a vector, a data frame, a function, and so on. Every object has a
     name (its *variable*) and a value.
 
-**Odds ratio**
-:   A measure of how strongly something is associated with a yes or no
-    result. A value of 1 means no association.
-    See [Regression](https://sufyansuleman.github.io/R_analysis/sessions/regression.html).
-
 **Package**
 :   A bundle of functions, data, and documentation that extends R's
     capabilities, e.g. `ggplot2` or `readr`. Install once with
     `install.packages()`, then load each session with `library()`. See
     [Packages and Getting
     Help](../sessions/packages-libraries.qmd).
-
-**Paired data**
-:   Two measurements that belong together, such as the same patient
-    before and after a treatment.
-    See [Statistics 2, Choosing and Running
-    Tests](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html).
 
 **Pipe**
 :   The operator `%>%`. It takes the result on its left and gives it to the
@@ -189,47 +149,24 @@ through a session, check here first.
     starts in this folder when you open the project. See [Projects and
     Quarto](../sessions/projects-quarto.qmd).
 
-**Pseudoreplication**
-:   Counting repeated measurements of the same sample as if they were
-    separate samples.
-    See [Statistics 1, Design and
-    Estimates](https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html).
-
-**P-value**
-:   How often you would see a difference at least this large by chance
-    if there was no real difference.
-    See [Statistics 1, Design and
-    Estimates](https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html).
-
 **Quarto document**
 :   A file (`.qmd`) that holds text, code and results together. Render it
     to make a web page, PDF or Word file. See [Projects and
     Quarto](../sessions/projects-quarto.qmd).
-
-**Regression**
-:   A model that describes how a result changes with one or more other
-    variables.
-    See [Regression](https://sufyansuleman.github.io/R_analysis/sessions/regression.html).
 
 **Render**
 :   To turn a Quarto document into a finished page. Quarto runs all the
     code from the top and adds the results. See [Projects and
     Quarto](../sessions/projects-quarto.qmd#render-your-document).
 
-**Repository**
-:   A project folder that Git follows.
-    See [Reproducible Research](https://sufyansuleman.github.io/R_analysis/sessions/reproducible.html).
-
-**Residual**
-:   The distance from a value to the value the model expects, such as
-    the mean of its group.
-    See [Statistics 2, Choosing and Running
-    Tests](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html).
-
 **Script**
 :   A plain-text file (`.R`) containing only R code, with no narrative
     text. Compare with *Quarto document*. See [Projects and
     Quarto](../sessions/projects-quarto.qmd).
+
+**Standard deviation (SD)**
+:   How far the values usually are from the mean. A small number means that
+    they lie close together. In R you use `sd()`.
 
 **Tibble**
 :   A data frame that prints in a tidier way and shows the type of each
@@ -253,9 +190,114 @@ through a session, check here first.
     data structure in R. See [Vectors and
     Factors](../sessions/vectors.qmd).
 
+**Warning**
+:   A message that says R did the job but noticed something odd. Read it and
+    decide if it matters. See [Packages and Getting
+    Help](../sessions/packages-libraries.qmd).
+
 **Working directory**
 :   The folder on your computer that R treats as its "home base" for
     the current session. Relative file paths (like `"data/file.csv"`)
     are interpreted relative to this folder. Check it with `getwd()`. In an
     RStudio *project* it is the project folder. See [Projects and
     Quarto](../sessions/projects-quarto.qmd).
+
+## Words from the Later Courses
+
+You don't need these words now. They are here for when you continue with the
+next courses.
+
+**ANOVA**
+:   A test that compares the means of three or more groups at once.
+    See [Statistics 2, Choosing and Running
+    Tests](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html).
+
+**Commit**
+:   A saved version of your files in Git, with a short message about
+    what you changed.
+    See [Reproducible Research](https://sufyansuleman.github.io/R_analysis/sessions/reproducible.html).
+
+**Confounder**
+:   A variable that affects both what you study and the result, such as
+    age. It can hide an effect or create a false one.
+    See [Regression](https://sufyansuleman.github.io/R_analysis/sessions/regression.html).
+
+**Data dictionary**
+:   A small table that explains every column in a dataset, with units and
+    allowed values. See [Organising Research
+    Data](https://sufyansuleman.github.io/R_analysis/sessions/research-data.html).
+
+**Experimental unit**
+:   The thing that gets the treatment independently of the others, such
+    as a mouse or a tank. The number of units is your `n`.
+    See [Statistics 1, Design and
+    Estimates](https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html).
+
+**Exposure and outcome**
+:   The exposure is what you think may matter, such as smoking. The
+    outcome is what it may lead to, such as a disease. See [Epidemiology,
+    Obesity and Diabetes](https://sufyansuleman.github.io/R_research/case-studies/epidemiology.html).
+
+**False discovery rate (FDR)**
+:   The expected share of false results among the findings you call
+    significant. It is used when you do many tests.
+    See [Statistics 2, Choosing and Running
+    Tests](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html).
+
+**Git**
+:   A program that keeps the history of your files. GitHub is a website
+    where you can keep a copy.
+    See [Reproducible Research](https://sufyansuleman.github.io/R_analysis/sessions/reproducible.html).
+
+**Key**
+:   A column that connects two tables, such as a sample ID. See [Reshaping and
+    Joining Data](https://sufyansuleman.github.io/R_analysis/sessions/reshape-join.html).
+
+**Long and wide data**
+:   In long data each measurement has its own row. In wide data several
+    measurements are in the same row, for example one column for each week. See
+    [Reshaping and Joining Data](https://sufyansuleman.github.io/R_analysis/sessions/reshape-join.html).
+
+**Loop**
+:   Code that does the same task for each value in a vector, for example
+    `for (day in days)`.
+    See [Functions and Repeated
+    Work](https://sufyansuleman.github.io/R_analysis/sessions/functions-loops.html).
+
+**Odds ratio**
+:   A measure of how strongly something is associated with a yes or no
+    result. A value of 1 means no association.
+    See [Regression](https://sufyansuleman.github.io/R_analysis/sessions/regression.html).
+
+**Paired data**
+:   Two measurements that belong together, such as the same patient
+    before and after a treatment.
+    See [Statistics 2, Choosing and Running
+    Tests](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html).
+
+**Pseudoreplication**
+:   Counting repeated measurements of the same sample as if they were
+    separate samples.
+    See [Statistics 1, Design and
+    Estimates](https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html).
+
+**P-value**
+:   How often you would see a difference at least this large by chance
+    if there was no real difference.
+    See [Statistics 1, Design and
+    Estimates](https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html).
+
+**Regression**
+:   A model that describes how a result changes with one or more other
+    variables.
+    See [Regression](https://sufyansuleman.github.io/R_analysis/sessions/regression.html).
+
+**Repository**
+:   A project folder that Git follows.
+    See [Reproducible Research](https://sufyansuleman.github.io/R_analysis/sessions/reproducible.html).
+
+**Residual**
+:   The distance from a value to the value the model expects, such as
+    the mean of its group.
+    See [Statistics 2, Choosing and Running
+    Tests](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html).

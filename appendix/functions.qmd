@@ -1,0 +1,176 @@
+# Functions in This Course {#sec-functions}
+
+Nobody remembers all of this, and you don't have to. Keep the page open while you
+work, and look here when you think "what was it called again?". The functions are in
+the order you meet them. To read more about one of them, type `?` and its name in
+the console.
+
+To print the page, press `Ctrl + P` (`Cmd + P` on a Mac).
+
+## Signs
+
+| Sign | What it does | Example |
+|---|---|---|
+| `<-` | Saves a value with a name | `weight <- 70` |
+| `#` | Starts a comment | `# weight in kg` |
+| `:` | Makes a row of whole numbers | `1:3` |
+| `[ ]` | Picks values by position or condition | `viability[2]` |
+| `[ , ]` | Picks rows and columns | `cells[1, 3]` |
+| `$` | Takes out one column, or one part of a list | `cells$viability` |
+| `[[ ]]` | Takes out one part of a list by position | `experiment[[2]]` |
+| `==`, `!=` | Asks if two things are equal, or not equal | `species == "Adelie"` |
+| `>`, `>=`, `<`, `<=` | Compares numbers | `viability > 90` |
+| `%in%` | Asks if a value is one of several | `island %in% c("Dream", "Biscoe")` |
+| `!` | Means "not" | `!is.na(sex)` |
+| `%>%` | Gives the result to the next function | `penguins %>% head(3)` |
+| `::` | Uses a function without loading its package | `readr::parse_number("13.1 cm")` |
+| `NA` | A missing value | `c(4, 8, NA)` |
+
+: {tbl-colwidths="[20,45,35]"}
+
+## Numbers and Vectors
+
+[Session 3](../sessions/basic-syntax.qmd) and [session 4](../sessions/vectors.qmd)
+
+| Function | What it does | Example |
+|---|---|---|
+| `sqrt()` | Square root | `sqrt(16)` |
+| `round()` | Rounds a number | `round(3.14159, digits = 2)` |
+| `log2()` | Log2 of a number | `log2(fold_change)` |
+| `class()` | Shows the type | `class(organ)` |
+| `c()` | Puts values together in a vector | `c(70, 82, 65)` |
+| `rep()` | Repeats values | `rep(c("Low", "High"), each = 3)` |
+| `length()` | Counts the values | `length(viability)` |
+| `mean()` | Average | `mean(viability)` |
+| `sd()` | Standard deviation | `sd(viability)` |
+
+: {tbl-colwidths="[20,45,35]"}
+
+## Groups
+
+[Session 4](../sessions/vectors.qmd)
+
+| Function | What it does | Example |
+|---|---|---|
+| `factor()` | Makes a factor, with the order you choose | `factor(dose, levels = c("Low", "High"))` |
+| `levels()` | Shows the groups in order | `levels(treatment)` |
+| `table()` | Counts how many there are in each group | `table(treatment)` |
+| `as.character()` | Turns a factor into text | `as.character(dose)` |
+| `as.numeric()` | Turns text into numbers | `as.numeric(as.character(dose))` |
+
+: {tbl-colwidths="[20,45,35]"}
+
+## Tables and Lists
+
+[Session 5](../sessions/df-lists.qmd)
+
+| Function | What it does | Example |
+|---|---|---|
+| `data.frame()` | Makes a table from vectors | `data.frame(id = c("A", "B"), age = c(30, 41))` |
+| `str()` | Shows the size and the type of each column | `str(cells)` |
+| `head()` | Shows the first rows | `head(cells, 3)` |
+| `names()` | Shows the names of columns or parts | `names(cells)` |
+| `subset()` | Keeps some of the rows | `subset(cells, viability > 90)` |
+| `order()` | Gives the row numbers in sorted order | `cells[order(cells$viability), ]` |
+| `list()` | Puts different things together | `list(name = "Test", hours = 24)` |
+| `t.test()` | Compares the means of two groups | `t.test(control$viability, high$viability)` |
+
+: {tbl-colwidths="[20,45,35]"}
+
+## Packages and Help
+
+[Session 6](../sessions/packages-libraries.qmd)
+
+| Function | What it does | Example |
+|---|---|---|
+| `install.packages()` | Installs a package, once | `install.packages("tidyverse")` |
+| `library()` | Loads a package, every time you start R | `library(readr)` |
+| `?` | Opens a help page | `?mean` |
+| `??` | Searches the help pages | `??regression` |
+| `help()` | Lists everything in a package | `help(package = "readr")` |
+| `example()` | Runs the examples from a help page | `example(mean)` |
+
+: {tbl-colwidths="[20,45,35]"}
+
+## Files
+
+[Session 2](../sessions/projects-quarto.qmd) and [session 7](../sessions/basic-import.qmd)
+
+| Function | What it does | Example |
+|---|---|---|
+| `getwd()` | Shows the folder R works in | `getwd()` |
+| `read_csv()` | Reads a file with commas | `read_csv("data/cells.csv")` |
+| `read_csv2()` | Reads a file with semicolons and decimal commas | `read_csv2("data/plate_export.csv", skip = 2)` |
+| `read_excel()` | Reads an Excel file. Load `readxl` first | `read_excel("data/seedlings.xlsx", sheet = 1)` |
+| `write_csv()` | Saves a table | `write_csv(cells, "data/cells.csv")` |
+| `write_csv2()` | Saves a table with semicolons and decimal commas | `write_csv2(cells, "data/cells2.csv")` |
+| `download.file()` | Downloads a file | `download.file(url, "data/penguins.csv")` |
+| `parse_number()` | Takes the number out of a text | `parse_number("13.1 cm")` |
+
+: {tbl-colwidths="[20,45,35]"}
+
+## Check Your Data
+
+[Session 7](../sessions/basic-import.qmd) and [session 8](../sessions/data-wrangling.qmd)
+
+| Function | What it does | Example |
+|---|---|---|
+| `dim()` | Number of rows and columns | `dim(penguins)` |
+| `nrow()` | Number of rows | `nrow(penguins)` |
+| `tail()` | Shows the last rows | `tail(penguins)` |
+| `summary()` | Smallest, middle, mean and largest values | `summary(penguins)` |
+| `glimpse()` | Shows every column and its type | `glimpse(penguins)` |
+| `is.na()` | Finds the missing values | `is.na(penguins$sex)` |
+| `colSums()` | Adds up each column | `colSums(is.na(penguins))` |
+
+: {tbl-colwidths="[20,45,35]"}
+
+## Work with Data
+
+[Session 8](../sessions/data-wrangling.qmd) and [session 10](../sessions/mini-project.qmd).
+Load the `tidyverse` first, and put `%>%` between the steps.
+
+| Function | What it does | Example |
+|---|---|---|
+| `filter()` | Keeps some of the rows | `filter(species == "Gentoo")` |
+| `select()` | Keeps some of the columns | `select(species, sex)` |
+| `arrange()`, `desc()` | Sorts the rows, `desc()` puts the largest first | `arrange(desc(body_mass_g))` |
+| `mutate()` | Adds or changes a column | `mutate(body_mass_kg = body_mass_g / 1000)` |
+| `if_else()` | Gives one value if true and another if false | `if_else(body_mass_g > 4500, "Large", "Small")` |
+| `count()` | Counts the rows of each kind | `count(species)` |
+| `group_by()` | Splits the work by group | `group_by(species)` |
+| `summarise()` | Turns many rows into one | `summarise(mean_mass = mean(body_mass_g, na.rm = TRUE))` |
+| `n()` | Counts the rows inside `summarise()` | `summarise(n = n())` |
+| `sum()` | Adds up values | `sum(!is.na(body_mass_g))` |
+| `drop_na()` | Removes rows with missing values | `drop_na(sex)` |
+| `word()` | Picks a word from a text | `word(species, 1)` |
+| `tolower()` | Changes capital letters to small letters | `tolower(sex)` |
+
+: {tbl-colwidths="[20,40,40]"}
+
+## Plots and Reports
+
+[Session 9](../sessions/basic-visualization.qmd) and [session 10](../sessions/mini-project.qmd).
+Put `+` between the layers of a plot.
+
+| Function | What it does | Example |
+|---|---|---|
+| `ggplot()`, `aes()` | Starts a plot and says which column goes where | `ggplot(penguins, aes(x = species, y = body_mass_g))` |
+| `geom_point()` | Points, for two measurements | `geom_point()` |
+| `geom_histogram()` | Shows how one measurement is spread out | `geom_histogram(binwidth = 250)` |
+| `geom_boxplot()` | Compares groups | `geom_boxplot(outlier.shape = NA)` |
+| `geom_jitter()` | Points that are spread out sideways | `geom_jitter(width = 0.15, height = 0)` |
+| `geom_line()` | Lines, for changes over time | `geom_line()` |
+| `geom_bar()` | Bars that count rows | `geom_bar()` |
+| `geom_smooth()` | Adds a line that fits the points | `geom_smooth(method = "lm")` |
+| `stat_summary()` | Adds a mean | `stat_summary(fun = mean, geom = "crossbar")` |
+| `facet_wrap()` | One panel for each group | `facet_wrap(~Diet)` |
+| `labs()` | Title and names on the axes | `labs(x = "Species", y = "Body mass (g)")` |
+| `scale_color_brewer()` | Colors for points and lines | `scale_color_brewer(palette = "Dark2")` |
+| `scale_fill_brewer()` | Colors inside bars and boxes | `scale_fill_brewer(palette = "Dark2")` |
+| `scale_y_continuous()` | Sets where the y axis starts and ends | `scale_y_continuous(limits = c(0, 100))` |
+| `theme_minimal()` | A plain white background | `theme_minimal()` |
+| `ggsave()` | Saves a plot | `ggsave("plot.png", width = 6, height = 4)` |
+| `knitr::kable()` | Makes a nice table in a report | `knitr::kable(bill_summary, digits = 1)` |
+
+: {tbl-colwidths="[20,40,40]"}

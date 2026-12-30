@@ -25,11 +25,12 @@ knitr::opts_knit$set(root.dir = here::here())
 Help](packages-libraries.qmd). Open your `learning_R` project and make sure
 it has a folder called `data`.
 
-**Self-paced tip.** File paths are the most common problem for beginners. If
-R can't find your file, read the "Tell R Where the File Is" part again.
+**If R can't find your file.** This happens to almost everyone in the beginning. Go
+back to the part called "Tell R Where the File Is" and check your path once more.
 :::
 
-Start by loading the package.
+From now on we work with files, just as you will with your own data. Let's load the
+package first.
 
 ```{r}
 library(readr)
@@ -37,8 +38,8 @@ library(readr)
 
 ## Which Function Do You Need?
 
-Data comes in many file types. This table shows which function reads each
-one.
+What kind of files do you have? Find yours in the table, and you can see which
+function reads it.
 
 | File | Function | Package |
 |---|---|---|
@@ -54,7 +55,8 @@ CSV files in this session.
 
 ## Tell R Where the File Is
 
-A **file path** is the address of a file. There are two kinds.
+R doesn't search your computer for a file. You have to give it the address, and
+this address is called a **file path**. There are two kinds.
 
 -   An **absolute** path is the full address, such as
     `"C:/Users/me/R_projects/learning_R/data/cells.csv"`. It only works on
@@ -62,7 +64,7 @@ A **file path** is the address of a file. There are two kinds.
 -   A **relative** path starts from the folder you are working in, such as
     `"data/cells.csv"`. It also works when you move or share the project.
 
-Use relative paths. In your project, the starting point is the `learning_R`
+We use relative paths. In your project, the starting point is the `learning_R`
 folder.
 
 ``` plaintext
@@ -89,7 +91,8 @@ won't need this.
 
 ## Save and Read Your Own Data
 
-Take the cell experiment from the last sessions and save it as a CSV file.
+Let's try it with data we know. Take the cell experiment from the last sessions
+and save it as a CSV file.
 
 ```{r}
 cells <- data.frame(
@@ -101,14 +104,14 @@ cells <- data.frame(
 write_csv(cells, "data/cells.csv")
 ```
 
-Look in your `data` folder. The file is there, and you can open it in Excel or
-send it to a colleague. Now read it back into R.
+Look in your `data` folder. Is the file there? You can open it in Excel or send it
+to a colleague. Now we read it back into R.
 
 ```{r}
 cells_from_file <- read_csv("data/cells.csv")
 ```
 
-`read_csv()` tells you what it found. There are 9 rows and 3 columns. `chr`
+R tells you what it found, which is 9 rows and 3 columns. `chr`
 means text and `dbl` means numbers. Always read this message, because it is
 your first check.
 
@@ -121,10 +124,11 @@ and shows the type of each column.
 
 ## Read Data from the Web
 
-You can also get data from the web. This file has
+Nine wells are not many. Let's get something bigger from the web. This file has
 measurements of 344 penguins from three islands in Antarctica, collected by
 Kristen Gorman and the Palmer Station research program. Download it into your
-`data` folder. Type this in the console, because you only need to do it once.
+`data` folder. Use the console, because you only need to do it once. The address
+is long, so this is a good time to copy and not type.
 
 ```{r}
 #| eval: false
@@ -139,8 +143,8 @@ Now read it like any other file.
 penguins <- read_csv("data/penguins.csv", show_col_types = FALSE)
 ```
 
-`show_col_types = FALSE` hides the message about columns. You will use this
-file in the next sessions.
+`show_col_types = FALSE` hides the message about columns. Take good care of this
+file, because the penguins stay with us for the rest of the course.
 
 ::: callout-tip
 `read_csv()` can also read straight from the web. Put the web address where the
@@ -150,8 +154,9 @@ works without internet and doesn't change.
 
 ## Check Your Data
 
-Never start an analysis before you have looked at the data. These functions
-help.
+You have a new dataset in front of you. What do you do first? It is tempting to
+make a plot right away, but look at the data before you do anything else. These
+functions help.
 
 | Function | What it shows |
 |---|---|
@@ -168,7 +173,7 @@ names(penguins)
 summary(penguins)
 ```
 
-Ask yourself these questions.
+You don't have to read every number. Ask yourself these four questions.
 
 1.  Is the number of rows what I expected?
 2.  Are the numbers read as numbers? A number column that shows
@@ -177,13 +182,13 @@ Ask yourself these questions.
     patient aged 250 is a mistake.
 4.  How many values are missing? Look for `NA's`.
 
-In the penguin data the body mass goes from 2700 to 6300 g, which is possible,
+Try them on the penguins before you read our answer. The body mass goes from 2700 to 6300 g, which is possible,
 and 2 values are missing.
 
 ## When the File Is Messy
 
-Files from lab instruments and from Excel are often not ready to use. Here you
-work with a file from a plate reader. Download it into your `data` folder first. Type this in the console.
+The penguin file was easy. Files from lab instruments and from Excel are often not
+ready to use. Here is one from a plate reader. Download it into your `data` folder first. Type this in the console.
 
 ```{r}
 #| eval: false
@@ -191,14 +196,14 @@ url <- "https://sufyansuleman.github.io/R_basic/data/plate_export.csv"
 download.file(url, "data/plate_export.csv")
 ```
 
-This is what is in the file.
+This is what is in the file. How many problems can you find?
 
 ```{r}
 #| echo: false
 cat(readLines("data/plate_export.csv"), sep = "\n")
 ```
 
-It has four problems.
+We found four.
 
 -   The first two lines are not data.
 -   The columns are separated by semicolons.
@@ -206,8 +211,7 @@ It has four problems.
 -   One value is written as `n.d.`, for "not detected".
 
 Excel makes files like this when your computer uses Danish, German or many
-other European settings. If you use `read_csv()`, everything ends up in the
-wrong place.
+other European settings. Let's see what `read_csv()` makes of it.
 
 ```{r}
 #| include: false
@@ -215,12 +219,14 @@ if (!file.exists("data/plate_export.csv")) stop("plate_export.csv is missing")
 ```
 
 ```{r}
-#| warning: false
 #| message: false
 read_csv("data/plate_export.csv")
 ```
 
-Each problem has a solution.
+Everything ended up in one column. R also gives a warning about parsing issues. Take it seriously. It means that
+the file didn't look the way R expected.
+
+Don't worry, we can fix this. Each problem has a solution.
 
 -   `read_csv2()` reads semicolons and decimal commas.
 -   `skip = 2` leaves out the first two lines.
@@ -234,7 +240,8 @@ plate <- read_csv2("data/plate_export.csv",
 plate
 ```
 
-Now `absorbance` is a number column, so you can calculate with it.
+Compare this with our first attempt. Now `absorbance` is a number column, and you
+can calculate with it.
 
 ::: callout-important
 "Not detected" is not the same as "not measured". The value may be too low
@@ -244,7 +251,8 @@ leaving out all the low values can change your results.
 
 ## Read an Excel File
 
-You can read Excel files without changing them to CSV first. The `readxl`
+Many of your own files are probably in Excel. You can read them without changing
+them to CSV first. The `readxl`
 package is installed with the tidyverse, but you need to load it yourself.
 
 First download an example file with a small plant experiment. Type this in the
@@ -270,7 +278,19 @@ seedlings
 data, so `skip = 3` leaves them out. You can also use `na`, as in `read_csv2()`.
 
 Look at the type below `Height (cm)`. It is `<chr>`, so R read the heights as
-text. One cell says `13.1 cm` and another has a question mark.
+text. One cell says `13.1 cm` and another has a question mark. You will fix this
+yourself in Exercise 9.
+
+First you need to know how to take out this column. There is a space in the name,
+so you have to put backticks around it.
+
+```{r}
+seedlings$`Height (cm)`
+```
+
+A backtick is the same sign that starts a code chunk, and not a quote. If you can't find it
+on your keyboard, type `seedlings$` and press `Tab`. RStudio writes the backticks
+for you.
 
 ::: {.callout-warning title="Common Mistakes"}
 -   **`does not exist in current working directory`.** R can't find the file.
@@ -283,6 +303,32 @@ text. One cell says `13.1 cm` and another has a question mark.
     Excel before you type or paste them.
 -   **Changing the raw file by hand.** Keep it as it is and fix problems in
     code, so everyone can see what you did.
+:::
+
+## Fix This Code
+
+All three lines should read the file `cells.csv` in your `data` folder. None of
+them does. Run them one at a time, and find out why.
+
+``` r
+# 1
+read_csv(data/cells.csv)
+
+# 2
+read_csv("data/cell.csv")
+
+# 3
+read_csv("data\cells.csv")
+```
+
+::: {.callout-tip collapse="true" title="Fix this code, click to see solution"}
+1.  R says `object 'cells.csv' not found`. The path is text, so it needs quotes.
+2.  R says `'data/cell.csv' does not exist in current working directory`. The name
+    is wrong. The file is called `cells.csv`.
+3.  R says `'\c' is an unrecognized escape`. Use `/` in a path and not `\`.
+
+The right line is `read_csv("data/cells.csv")` for all three. When R can't find a
+file, check the quotes, the spelling and the slashes in that order.
 :::
 
 ## Exercise 8
@@ -324,6 +370,76 @@ CSV file only stores the values, not the type or the order of the levels. If
 you need a factor, make it again after you read the file.
 :::
 
+## Exercise 9
+
+Exercise 8 was easy, because the file was clean. Now we take two files that are
+not. This is what you will meet with your own data.
+
+**A file with semicolons**
+
+1.  Let's make the file first. `write_csv2()` saves data with semicolons and
+    decimal commas, as Excel does in many European countries. Save `plants` from
+    Exercise 8 as `data/plants_semicolon.csv`.
+2.  Read it with `read_csv()`. How many columns do you get?
+3.  Now read it the right way, so `weight` is a number.
+
+**The seedlings**
+
+4.  Read `data/seedlings.xlsx` again. This time, tell R that `?` means missing.
+5.  Make a new column called `height_cm` with only the numbers. You met
+    `parse_number()` in [Packages and Getting Help](packages-libraries.qmd).
+6.  Look at the smallest and the largest height. Do you believe them?
+7.  Bonus. Use `table()` on the `Treatment` column. What is wrong?
+
+::: {.callout-tip collapse="true" title="Exercise 9, click to see solution"}
+```{r}
+# 1
+write_csv2(plants, "data/plants_semicolon.csv")
+
+# 2
+plants_wrong <- read_csv("data/plants_semicolon.csv", show_col_types = FALSE)
+dim(plants_wrong)
+```
+
+You get one column, because R looked for commas between the columns.
+
+```{r}
+# 3
+plants_right <- read_csv2("data/plants_semicolon.csv", show_col_types = FALSE)
+dim(plants_right)
+class(plants_right$weight)
+```
+
+R also tells you that it now uses the comma as the decimal sign.
+
+```{r}
+# 4
+seedlings <- read_excel("data/seedlings.xlsx", sheet = 1, skip = 3,
+                        na = c("", "?"))
+
+# 5
+seedlings$height_cm <- parse_number(seedlings$`Height (cm)`)
+seedlings$height_cm
+
+# 6
+summary(seedlings$height_cm)
+```
+
+The largest height is 82 cm, and all the others are below 19 cm. Somebody
+probably forgot the decimal point in 8.2. But we can't know that from the file, so
+don't just change it. Ask the person who measured the plants.
+
+```{r}
+# 7
+table(seedlings$Treatment)
+```
+
+The same treatment is written in different ways. To R, `Control` and `control` are
+two different groups. You learn to repair this in [Organising Research
+Data](https://sufyansuleman.github.io/R_analysis/sessions/research-data.html) in
+the second course.
+:::
+
 ## Summary & Self-Check
 
 **Main points**
@@ -353,6 +469,6 @@ True or false? A CSV file remembers the order of your factor levels.
 Which function shows the type and first values of every column?
 `r mcq(c("dim()", answer = "str()", "names()", "head()"))`
 
-**What's next.** Continue to [Data Wrangling with
-dplyr](data-wrangling.qmd), where you'll filter, sort and summarise the
-penguin data.
+**What's next.** The data is in R, and you know how to check it. Now we can ask it
+some questions. In [Data Wrangling with dplyr](data-wrangling.qmd) we filter, sort
+and summarise the penguins.

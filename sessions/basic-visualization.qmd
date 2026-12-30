@@ -24,11 +24,11 @@ knitr::opts_knit$set(root.dir = here::here())
 dplyr](data-wrangling.qmd). You need the files `data/cells.csv` and
 `data/penguins.csv` from [Basic Data Import](basic-import.qmd).
 
-**Self-paced tip.** Change one thing in each plot and run it again. This is
-the fastest way to see what each part does.
+**Play with the plots.** Change one thing in each plot and run it again. You can't
+break anything, and it is the fastest way to see what each part does.
 :::
 
-Load the packages and the penguin data.
+Now we get to see our penguins. Load the packages and the data first.
 
 ```{r}
 #| message: false
@@ -41,7 +41,9 @@ penguins <- read_csv("data/penguins.csv", show_col_types = FALSE)
 
 ## The Parts of a Plot
 
-Every `ggplot2` plot has three parts.
+How do you tell R what to draw? You answer three questions. Which data do you have,
+which columns do you want to show, and what should they look like? These are the
+three parts of every `ggplot2` plot.
 
 1.  **Data.** The data frame you want to plot.
 2.  **Aesthetics**, written `aes()`. They say which column goes where, for
@@ -49,16 +51,17 @@ Every `ggplot2` plot has three parts.
 3.  **Geoms**, written `geom_...()`. They say what to draw, such as points,
     lines or boxes.
 
-You build a plot in layers and join them with `+`. Start with the data and the
-aesthetics.
+You build a plot in layers and join them with `+`. Let's take it slowly, one layer
+at a time. Our question is if penguins with longer flippers also weigh more. We
+start with the data and the aesthetics.
 
 ```{r}
 #| fig-alt: "An empty plot with flipper length on the x axis and body mass on the y axis"
 ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g))
 ```
 
-You get the axes but no data, because you haven't said what to draw. Add
-points.
+Is something wrong? No. You get the axes but no data, because we haven't said what
+to draw yet. Let's add the points.
 
 ```{r}
 #| fig-alt: "Scatter plot of flipper length and body mass in penguins. Penguins with longer flippers are heavier"
@@ -66,13 +69,15 @@ ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +
   geom_point()
 ```
 
-Penguins with longer flippers are heavier. R also gives a warning that 2 rows
-were removed. These are the two penguins that were not measured.
+There is your first plot. Each point is one penguin, and the ones with longer
+flippers are heavier. R also gives a warning that 2 rows were removed. You have met
+those two before. They are the penguins that were not measured.
 
 ## Add Color and Labels
 
-To give each species its own color, put `color = species` inside `aes()`. We
-also use a different shape for each species, so readers who don't see colors
+Look at the plot again. There seem to be two clouds of points. Could it be the
+species? Let's give each species its own color. Put `color = species` inside
+`aes()`. We also use a different shape for each species, so readers who don't see colors
 well can tell them apart. `labs()` changes the labels.
 
 ```{r}
@@ -90,6 +95,9 @@ ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g,
   theme_minimal()
 ```
 
+Now you can see it. The cloud at the top right is the Gentoo penguins. There is
+also something new in the code.
+
 -   `scale_color_brewer(palette = "Dark2")` picks a set of colors that most
     people can tell apart.
 -   `theme_minimal()` gives a white background.
@@ -103,6 +111,9 @@ same, as in `geom_point(color = "darkblue")`.
 
 ## Choose the Right Plot
 
+There are many kinds of plots, but you will get far with five of them. Start with
+what you want to show, and then find the plot.
+
 | You want to show | Plot | Geom |
 |---|---|---|
 | How two measurements are related | Scatter plot | `geom_point()` |
@@ -111,11 +122,12 @@ same, as in `geom_point(color = "darkblue")`.
 | A change over time | Line plot | `geom_line()` |
 | How many there are in each group | Bar plot | `geom_bar()` |
 
-You have already made a scatter plot. Here are the others.
+You have already made a scatter plot. Let's take the other four one by one.
 
 ### Histogram
 
-A histogram shows how the values are spread out. Each bar counts the penguins
+How heavy are most of our penguins? A histogram shows how the values are spread
+out. Each bar counts the penguins
 within a range, and `binwidth` sets how wide the range is.
 
 ```{r}
@@ -127,12 +139,12 @@ ggplot(penguins, aes(x = body_mass_g)) +
   theme_minimal()
 ```
 
-Try a few values for `binwidth`. If it is too large it hides patterns, and if
+Change `binwidth` to 50, and then to 1000. What happens? If it is too large it hides patterns, and if
 it is too small it shows a lot of noise.
 
 ### Boxplot with Points
 
-A boxplot compares groups. The line in the box is the median, and the box
+Most research compares groups, and a boxplot is made for that. The line in the box is the median, and the box
 holds the middle half of the values. Points far away from the box are drawn on
 their own.
 
@@ -155,7 +167,8 @@ only move sideways, so the values stay correct.
 
 ### Line Plot
 
-Use lines when the values follow each other, most often over time.
+We leave the penguins for a moment and look at some chicks. Use lines when the
+values follow each other, most often over time.
 `ChickWeight` comes with R and holds the weight of 50 chicks on four diets,
 measured until day 21. `group = Chick` draws one line for each chick.
 
@@ -168,13 +181,15 @@ ggplot(ChickWeight, aes(x = Time, y = weight, group = Chick)) +
   theme_minimal()
 ```
 
-`facet_wrap()` makes one panel for each group. This is often clearer than many
+`facet_wrap()` makes one panel for each group. The sign `~` means "split by", so
+`~Diet` gives one panel for each diet. This is often clearer than many
 colors in one plot. `labeller = label_both` writes "Diet: 1" above the panel and not only "1". Some lines stop early, because not all the chicks were
 followed to day 21.
 
 ### Bar Plot
 
-A bar plot is good for counts. `geom_bar()` counts the rows for you.
+Back to the penguins. How many of each species live on each island? A bar plot is
+good for counts, and `geom_bar()` counts the rows for you.
 
 ```{r}
 #| fig-alt: "Bar plot of the number of penguins of each species on each island"
@@ -195,7 +210,8 @@ very different samples can have the same mean. Show the points if you can.
 
 ## Save a Plot
 
-`ggsave()` saves the last plot you made. The end of the file name decides the
+You have a plot you like, and now you want it in your slides. `ggsave()` saves the
+last plot you made. The end of the file name decides the
 file type.
 
 ```{r}
@@ -219,9 +235,38 @@ Word. PDF stays sharp at any size, and many journals ask for it.
     in [Vectors and Factors](vectors.qmd).
 :::
 
-## Exercise 10
+## Fix This Code
 
-`ToothGrowth` comes with R. Sixty guinea pigs got vitamin C at one of three
+Each plot has one mistake. Run them one at a time. One of them gives a plot, but
+not the plot we want.
+
+``` r
+# 1
+ggplot(penguins, aes(x = species, y = body_mass_g)) %>%
+  geom_boxplot()
+
+# 2
+ggplot(penguins, aes(x = flipper_length_mm, y = body_mass)) +
+  geom_point()
+
+# 3
+ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +
+  geom_point(aes(color = "blue"))
+```
+
+::: {.callout-tip collapse="true" title="Fix this code, click to see solution"}
+1.  R asks if you used `%>%` instead of `+`. Yes, we did. Layers are joined with
+    `+`.
+2.  R says `object 'body_mass' not found`. The column is called `body_mass_g`. Use
+    `names(penguins)` when you can't remember a name.
+3.  The points are red and there is a legend that says "blue". Inside `aes()`, R
+    thinks that `"blue"` is a group and picks a color for it. Write
+    `geom_point(color = "blue")`.
+:::
+
+## Exercise 11
+
+Your turn, with some new animals. `ToothGrowth` comes with R. Sixty guinea pigs got vitamin C at one of three
 doses (0.5, 1 or 2 mg per day). They got it as orange juice (`OJ`) or as
 ascorbic acid (`VC`). The column `len` is the length of the cells that make
 teeth grow.
@@ -234,7 +279,7 @@ teeth grow.
 5.  Add labels with units.
 6.  What does the plot tell you?
 
-::: {.callout-tip collapse="true" title="Exercise 10, click to see solution"}
+::: {.callout-tip collapse="true" title="Exercise 11, click to see solution"}
 ```{r}
 # 1
 str(ToothGrowth)
@@ -262,8 +307,8 @@ The help page `?ToothGrowth` gives no unit for length, so we can't write one.
 
 ## Putting It All Together
 
-Now go back to the cell experiment and do the whole workflow, from the file to
-the plot.
+Do you remember the cells from session 4? We have typed them, saved them and read
+them back again. Now we take them all the way, from the file to the plot.
 
 **1. Import** the file you saved in [Basic Data Import](basic-import.qmd).
 
@@ -299,6 +344,9 @@ ggplot(cells, aes(x = treatment, y = viability)) +
 `stat_summary()` calculates the mean for you, and `limits = c(0, 100)` makes
 the axis go from 0 to 100%.
 
+In session 4 we asked what you think the drug does. Now you can answer with a plot
+that you made yourself.
+
 ::: {.callout-tip title="Try it yourself"}
 Do the same three steps with a small dataset of your own. Save it as a CSV
 file, read it, set the order of the groups and plot it.
@@ -329,5 +377,6 @@ Which argument sets the color inside bars and boxes?
 
 True or false? You join the layers of a plot with `%>%`. `r torf(FALSE)`
 
-**What's next.** Continue to the [Mini Project](mini-project.qmd), where you
-use everything you have learned in one analysis.
+**What's next.** You have all the pieces now. In the [Mini
+Project](mini-project.qmd) we put them together, and you write your first
+report.
