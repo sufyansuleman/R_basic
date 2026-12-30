@@ -458,6 +458,16 @@ True or false? You should fix mistakes directly in the raw data file.
 In the first plot the line went down, but in each species it went up. What
 had we left out? `r mcq(c("Body mass", "The year", answer = "The species", "The missing values"))`
 
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  `ggsave()` saves the last plot you made. `write_csv()` also saves a file,
+    but it is for data.
+2.  If you change the raw file, nobody can see what you did, and you can't go
+    back. Do it in the code, and everyone can follow you.
+3.  The three species have different bills. When we mixed them, the difference
+    between the species hid what happens inside each one. That is Simpson's
+    paradox.
+:::
+
 **What's next.** You did it. In the first session you typed `2 + 3`, and now you have
 turned a raw file into a report. Be proud of that. Take a few minutes for
 [Pause & Reflect](../appendix/reflection.qmd#reflect-module-3). Then continue to

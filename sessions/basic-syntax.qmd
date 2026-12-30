@@ -358,6 +358,21 @@ logical? `r fitb(c("class()", "class"), ignore_case = TRUE)`
 In `round(3.14159, digits = 2)`, what is `digits`?
 `r mcq(c("A function", answer = "An argument", "An object", "A comment"))`
 
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  R multiplies before it adds. It does `3 * 4` first, and then it adds the 2.
+    Did you get 20? Then you went from left to right. For that you need
+    parentheses, `(2 + 3) * 4`.
+2.  The name is on the left, and the arrow puts the value into it. `=` often
+    works too, but we keep it for arguments inside functions. `==` doesn't save
+    anything. It asks if two things are equal.
+3.  Capital letters matter, so to R these are two different names. When R says
+    `object not found`, check this first.
+4.  `class()` gives you the type. Use it when a calculation fails, because a
+    number in quotes looks like a number to you, but it is text to R.
+5.  `round` is the function. What you put inside the parentheses are its
+    arguments, and `digits` says how many decimals to keep.
+:::
+
 **What's next.** You can save values, use functions and make a small vector. In
 [Vectors and Factors](vectors.qmd) we go to the lab and use all of it on the
 results of an experiment.

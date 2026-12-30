@@ -469,6 +469,19 @@ True or false? A CSV file remembers the order of your factor levels.
 Which function shows the type and first values of every column?
 `r mcq(c("dim()", answer = "str()", "names()", "head()"))`
 
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  R starts in your project folder, and from there the path goes into `data`.
+    The long address only works on your own computer. With only `plants.csv`, R
+    doesn't look inside the `data` folder.
+2.  `read_csv2()` is made for these files. `read_csv()` looks for commas between
+    the columns, so everything ends up in one column.
+3.  A CSV file is plain text. It keeps the values and nothing else, so make the
+    factor again after you read the file.
+4.  `str()` writes one line for each column. `names()` gives only the names, and
+    `dim()` gives only the size. `head()` shows the first rows, but in a narrow
+    window it may leave out some of the columns.
+:::
+
 **What's next.** The data is in R, and you know how to check it. Now we can ask it
 some questions. In [Data Wrangling with dplyr](data-wrangling.qmd) we filter, sort
 and summarise the penguins.

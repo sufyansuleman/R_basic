@@ -270,5 +270,14 @@ project. `r torf(FALSE)`
 True or false? When you render, Quarto can use objects that you only
 created in the console. `r torf(FALSE)`
 
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  An R script holds only code, and a CSV file holds only data. The `.Rproj`
+    file is the one you double-click to open the project.
+2.  When you open the project, R already starts in the right folder. A long path
+    in `setwd()` would only work on your own computer.
+3.  Rendering begins with an empty environment. What you typed in the console
+    isn't there, so the code that makes the object must be in a chunk.
+:::
+
 **What's next.** Your workbook is ready, but it is nearly empty. In [Basic R
 Syntax and Operations](basic-syntax.qmd) we start to fill it.

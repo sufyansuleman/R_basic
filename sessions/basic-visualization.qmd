@@ -377,6 +377,17 @@ Which argument sets the color inside bars and boxes?
 
 True or false? You join the layers of a plot with `%>%`. `r torf(FALSE)`
 
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  A scatter plot is made of points, and the geom is named after what it draws.
+    Each point is one observation.
+2.  With three samples there is room to show them all. A bar hides how different
+    they are, and a boxplot looks as if you had measured many more.
+3.  `fill` colors the inside. On a bar or a box, `color` only changes the line
+    around it.
+4.  Layers are joined with `+`. The pipe belongs between the data steps, before
+    you come to `ggplot()`.
+:::
+
 **What's next.** You have all the pieces now. In the [Mini
 Project](mini-project.qmd) we put them together, and you write your first
 report.

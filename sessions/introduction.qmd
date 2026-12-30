@@ -210,6 +210,16 @@ In which pane do you see the results when you type code and press Enter?
 True or false? You can see your plots in the Environment pane.
 `r torf(FALSE)`
 
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  R is the engine and RStudio is the dashboard. There is only one language
+    here, and that is R.
+2.  RStudio can't do anything without R, so the engine has to be there first.
+3.  The console is where R runs your code. You type next to the `>` sign, and
+    the answer comes on the line below.
+4.  The Environment shows the data and values that R remembers. Plots have their
+    own tab, in the pane at the bottom right.
+:::
+
 **What's next.** You have the tools, and now you need a place to work. In
 [Projects and Quarto](projects-quarto.qmd) we set up a folder and a workbook that
 you will use in the rest of the course.

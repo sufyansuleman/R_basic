@@ -444,6 +444,17 @@ text? `r mcq(c("As they appear in the data", answer = "Alphabetically", "By size
 
 True or false? `x[0]` returns the first value of `x`. `r torf(FALSE)`
 
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  R counts from 1, so the third value is 5. Did you say 7? Then you started to
+    count at 0, as some other programming languages do.
+2.  The levels are the groups that a factor knows. A value that isn't one of
+    them becomes `NA`.
+3.  To R the groups are only words, so it sorts them by the alphabet. That is
+    why High came before Low until we set the order ourselves.
+4.  There is no position 0. You get an empty vector and no error, so this
+    mistake is easy to miss.
+:::
+
 **What's next.** Right now `well`, `treatment` and `viability` are three separate
 vectors, and it is easy to change one and forget the others. In [Data Frames and
 Lists](df-lists.qmd) we put them together in one table.

@@ -383,12 +383,23 @@ In a tidy data frame, what is one row?
 `r mcq(c("One variable", answer = "One observation", "One treatment group", "One file"))`
 
 Which code takes out the viability column as a vector?
-`r mcq(c(answer = "cells$viability", "cells[viability]", "cells(viability)", "viability$cells"))`
+`r mcq(c(answer = "cells\\$viability", "cells[viability]", "cells(viability)", "viability\\$cells"))`
 
 Which code gives the first row of `cells`?
 `r mcq(c("cells[1]", answer = "cells[1, ]", "cells[, 1]", "cells$1"))`
 
 True or false? A list can hold a data frame. `r torf(TRUE)`
+
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  One row is one thing you measured, such as one well or one patient. The
+    variables are in the columns.
+2.  `$` takes out one column by its name. Inside square brackets the name needs
+    quotes, and parentheses are only for functions.
+3.  The row comes before the comma. Nothing comes after it, so you get all the
+    columns. `cells[1]` has no comma, and then R gives you the first column.
+4.  A list can hold almost anything, even another list. Our `experiment` had a
+    data frame inside, and we found it with `experiment$data`.
+:::
 
 **What's next.** Everything until now came with R. Many of the best tools were made
 by other people, who share them for free. In [Packages and Getting

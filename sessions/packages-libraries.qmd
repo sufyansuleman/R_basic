@@ -283,6 +283,19 @@ What do you type to open the help page for `read_csv`?
 Which part of a help page shows the default values?
 `r mcq(c("Description", answer = "Usage", "See Also", "References"))`
 
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  `install.packages()` gets the toolbox and puts it on your shelf. `library()`
+    only opens a toolbox that is already there.
+2.  When you close R, the toolboxes go back on the shelf. You have to open them
+    again next time, but you don't have to install them again.
+3.  One question mark opens the help page of a function you know. Load `readr`
+    first, or R can't find the page. With two question marks you search all your
+    installed packages.
+4.  Usage shows how to write the function. When you see `=` and a value after an
+    argument, that value is the default. The Arguments part explains what each
+    one means.
+:::
+
 **What's next.** So far we have typed all our data by hand. With a real dataset
 that would take days. In [Basic Data Import](basic-import.qmd) we use `readr` to
 read whole files into R.

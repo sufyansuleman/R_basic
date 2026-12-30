@@ -553,6 +553,16 @@ data frame. `r torf(FALSE)`
 Which function do you put before `summarise()` to get one row for each
 species? `r fitb(c("group_by()", "group_by", "group_by(species)"), ignore_case = TRUE)`
 
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  `filter()` works on rows and `select()` works on columns. Many people mix
+    them up in the beginning.
+2.  You get a new data frame, and `penguins` stays as it was. To keep the
+    result, give it a name with `<-`.
+3.  `group_by(species)` makes one group for each species, and `summarise()`
+    gives one row for each group. Without it you get one row for all the
+    penguins together.
+:::
+
 **What's next.** We found that Gentoo penguins are the heaviest. A table can say it,
 but a plot can show it. In [Basic Data Visualization](basic-visualization.qmd) we
 start to draw.
