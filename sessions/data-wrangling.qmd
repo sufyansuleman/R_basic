@@ -168,8 +168,9 @@ penguins %>%
 
 ### Sort Rows with `arrange()`
 
-Which penguin is the heaviest? To find out, we have to sort. `arrange()` sorts from
-smallest to largest, so we add `desc()` to get the largest first.
+Which penguin is the heaviest? To find out, we have to sort. You did this with
+`order()` in session 5, and now it gets easier. `arrange()` sorts from smallest to
+largest, so we add `desc()` to get the largest first.
 
 ```{r}
 penguins %>%

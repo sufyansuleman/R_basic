@@ -16,7 +16,7 @@ source(here::here("R/load-packages.R"))
 
 -   Explain what the rows and columns of a data frame stand for.
 -   Create a data frame and look at its structure.
--   Pick, add and remove columns, and keep the rows you need.
+-   Pick, add and remove columns, keep the rows you need, and sort them.
 -   Recognise a list and take values out of it.
 
 **Before you start.** Complete [Vectors and Factors](vectors.qmd). You should
@@ -139,6 +139,43 @@ We could do the same for the other two groups, but that is a lot of typing. In
 [Data Wrangling with dplyr](data-wrangling.qmd) you will learn to do all the
 groups at once.
 
+## Sort the Rows
+
+Which well has the lowest viability? With nine wells you can see it, but with 900
+you have to sort. We do it in two steps.
+
+First we ask R which row should come first. That is what `order()` does.
+
+```{r}
+lowest_first <- order(cells$viability)
+lowest_first
+```
+
+Does the answer look strange? These are not viabilities. They are **row numbers**.
+The first one is 8, so row 8 has the lowest viability. Then comes row 7, and the
+last one is row 3, which has the highest.
+
+You already know how to pick rows by their number. So the second step is to put the
+row numbers before the comma.
+
+```{r}
+cells[lowest_first, ]
+```
+
+Look at the numbers on the left. Each row kept its old number, so you can see how
+they moved. Well C2 is now at the top, with 55%.
+
+Do you want the highest value first? Add `decreasing = TRUE`.
+
+```{r}
+highest_first <- order(cells$viability, decreasing = TRUE)
+cells[highest_first, ]
+```
+
+You will often see the two steps in one line, as in
+`cells[order(cells$viability), ]`. Read it from the inside. `order()` finds the row
+numbers, and the square brackets pick the rows in that order.
+
 ::: {.callout-warning title="Common Mistakes"}
 -   **`=` and `==`.** Use `==` to compare. `subset(cells, treatment = "High")`
     doesn't filter anything. You get a warning and all the rows.
@@ -198,8 +235,8 @@ study. The numbers are made up.
 3.  Add a column `bmi`. BMI is the weight in kg divided by the height in m
     squared.
 4.  Make a new data frame with the people who have a BMI above 25.
-5.  Bonus. Sort `patients` by BMI, with the highest first. `order(x, decreasing = TRUE)`
-    gives the row numbers from the highest value to the lowest. Use it inside `[ , ]`, before the comma.
+5.  Bonus. Sort `patients` by BMI, with the highest first. Use `order()` in two
+    steps, as we did with the wells. Who is at the top?
 6.  Remove the `age` column.
 
 ::: {.callout-tip collapse="true" title="Exercise 5, click to see solution"}
@@ -225,7 +262,8 @@ high_bmi <- subset(patients, bmi > 25)
 high_bmi
 
 # 5
-patients[order(patients$bmi, decreasing = TRUE), ]
+highest_first <- order(patients$bmi, decreasing = TRUE)
+patients[highest_first, ]
 
 # 6
 patients$age <- NULL
@@ -233,6 +271,7 @@ names(patients)
 ```
 
 There are 5 observations of 5 variables. Three people have a BMI above 25.
+P03 is at the top of the sorted table, with a BMI of about 32.
 :::
 
 ::: callout-important
@@ -334,6 +373,8 @@ names(sample_info)
 -   `$` takes out one column. `[row, column]` picks rows and columns.
 -   `df$new <- ...` adds a column, and `df$old <- NULL` removes one.
 -   `subset()` keeps the rows that meet a condition. Use `==` to compare.
+-   `order()` gives the row numbers in sorted order. Put them before the comma in
+    `[ , ]` to sort a table.
 -   A list holds things of different types. Many functions return one.
 
 **Check your understanding**
