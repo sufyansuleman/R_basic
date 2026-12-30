@@ -280,38 +280,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../appendix/functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Functions in This Course</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../appendix/license.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">License</span></span></a>
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">License</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/glossary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/troubleshooting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Troubleshooting &amp; FAQ</span></span></a>
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Troubleshooting &amp; FAQ</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/reflection.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Pause &amp; Reflect</span></span></a>
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Pause &amp; Reflect</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">References</span></span></a>
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">References</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/acknowledgements.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Acknowledgements</span></span></a>
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Acknowledgements</span></span></a>
   </div>
 </li>
       </ul>
@@ -336,9 +342,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#bar-plot" id="toc-bar-plot" class="nav-link" data-scroll-target="#bar-plot"><span class="header-section-number">9.3.4</span> Bar Plot</a></li>
   </ul></li>
   <li><a href="#save-a-plot" id="toc-save-a-plot" class="nav-link" data-scroll-target="#save-a-plot"><span class="header-section-number">9.4</span> Save a Plot</a></li>
-  <li><a href="#exercise-10" id="toc-exercise-10" class="nav-link" data-scroll-target="#exercise-10"><span class="header-section-number">9.5</span> Exercise 10</a></li>
-  <li><a href="#putting-it-all-together" id="toc-putting-it-all-together" class="nav-link" data-scroll-target="#putting-it-all-together"><span class="header-section-number">9.6</span> Putting It All Together</a></li>
-  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">9.7</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#fix-this-code" id="toc-fix-this-code" class="nav-link" data-scroll-target="#fix-this-code"><span class="header-section-number">9.5</span> Fix This Code</a></li>
+  <li><a href="#exercise-11" id="toc-exercise-11" class="nav-link" data-scroll-target="#exercise-11"><span class="header-section-number">9.6</span> Exercise 11</a></li>
+  <li><a href="#putting-it-all-together" id="toc-putting-it-all-together" class="nav-link" data-scroll-target="#putting-it-all-together"><span class="header-section-number">9.7</span> Putting It All Together</a></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">9.8</span> Summary &amp; Self-Check</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_basic/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -383,10 +390,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Save a plot as a file.</li>
 </ul>
 <p><strong>Before you start.</strong> Complete <a href="../sessions/data-wrangling.html">Data Wrangling with dplyr</a>. You need the files <code>data/cells.csv</code> and <code>data/penguins.csv</code> from <a href="../sessions/basic-import.html">Basic Data Import</a>.</p>
-<p><strong>Self-paced tip.</strong> Change one thing in each plot and run it again. This is the fastest way to see what each part does.</p>
+<p><strong>Play with the plots.</strong> Change one thing in each plot and run it again. You can’t break anything, and it is the fastest way to see what each part does.</p>
 </div>
 </div>
-<p>Load the packages and the penguin data.</p>
+<p>Now we get to see our penguins. Load the packages and the data first.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
@@ -396,13 +403,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="the-parts-of-a-plot" class="level2" data-number="9.1">
 <h2 data-number="9.1" class="anchored" data-anchor-id="the-parts-of-a-plot"><span class="header-section-number">9.1</span> The Parts of a Plot</h2>
-<p>Every <code>ggplot2</code> plot has three parts.</p>
+<p>How do you tell R what to draw? You answer three questions. Which data do you have, which columns do you want to show, and what should they look like? These are the three parts of every <code>ggplot2</code> plot.</p>
 <ol type="1">
 <li><strong>Data.</strong> The data frame you want to plot.</li>
 <li><strong>Aesthetics</strong>, written <code>aes()</code>. They say which column goes where, for example on the x axis, the y axis or as a color.</li>
 <li><strong>Geoms</strong>, written <code>geom_...()</code>. They say what to draw, such as points, lines or boxes.</li>
 </ol>
-<p>You build a plot in layers and join them with <code>+</code>. Start with the data and the aesthetics.</p>
+<p>You build a plot in layers and join them with <code>+</code>. Let’s take it slowly, one layer at a time. Our question is if penguins with longer flippers also weigh more. We start with the data and the aesthetics.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(penguins, <span class="fu">aes</span>(<span class="at">x =</span> flipper_length_mm, <span class="at">y =</span> body_mass_g))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
@@ -413,7 +420,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>You get the axes but no data, because you haven’t said what to draw. Add points.</p>
+<p>Is something wrong? No.&nbsp;You get the axes but no data, because we haven’t said what to draw yet. Let’s add the points.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(penguins, <span class="fu">aes</span>(<span class="at">x =</span> flipper_length_mm, <span class="at">y =</span> body_mass_g)) <span class="sc">+</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -429,11 +436,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>Penguins with longer flippers are heavier. R also gives a warning that 2 rows were removed. These are the two penguins that were not measured.</p>
+<p>There is your first plot. Each point is one penguin, and the ones with longer flippers are heavier. R also gives a warning that 2 rows were removed. You have met those two before. They are the penguins that were not measured.</p>
 </section>
 <section id="add-color-and-labels" class="level2" data-number="9.2">
 <h2 data-number="9.2" class="anchored" data-anchor-id="add-color-and-labels"><span class="header-section-number">9.2</span> Add Color and Labels</h2>
-<p>To give each species its own color, put <code>color = species</code> inside <code>aes()</code>. We also use a different shape for each species, so readers who don’t see colors well can tell them apart. <code>labs()</code> changes the labels.</p>
+<p>Look at the plot again. There seem to be two clouds of points. Could it be the species? Let’s give each species its own color. Put <code>color = species</code> inside <code>aes()</code>. We also use a different shape for each species, so readers who don’t see colors well can tell them apart. <code>labs()</code> changes the labels.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(penguins, <span class="fu">aes</span>(<span class="at">x =</span> flipper_length_mm, <span class="at">y =</span> body_mass_g,</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>                     <span class="at">color =</span> species, <span class="at">shape =</span> species)) <span class="sc">+</span></span>
@@ -453,6 +460,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+<p>Now you can see it. The cloud at the top right is the Gentoo penguins. There is also something new in the code.</p>
 <ul>
 <li><code>scale_color_brewer(palette = "Dark2")</code> picks a set of colors that most people can tell apart.</li>
 <li><code>theme_minimal()</code> gives a white background.</li>
@@ -474,6 +482,7 @@ Important
 </section>
 <section id="choose-the-right-plot" class="level2" data-number="9.3">
 <h2 data-number="9.3" class="anchored" data-anchor-id="choose-the-right-plot"><span class="header-section-number">9.3</span> Choose the Right Plot</h2>
+<p>There are many kinds of plots, but you will get far with five of them. Start with what you want to show, and then find the plot.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -515,10 +524,10 @@ Important
 </tr>
 </tbody>
 </table>
-<p>You have already made a scatter plot. Here are the others.</p>
+<p>You have already made a scatter plot. Let’s take the other four one by one.</p>
 <section id="histogram" class="level3" data-number="9.3.1">
 <h3 data-number="9.3.1" class="anchored" data-anchor-id="histogram"><span class="header-section-number">9.3.1</span> Histogram</h3>
-<p>A histogram shows how the values are spread out. Each bar counts the penguins within a range, and <code>binwidth</code> sets how wide the range is.</p>
+<p>How heavy are most of our penguins? A histogram shows how the values are spread out. Each bar counts the penguins within a range, and <code>binwidth</code> sets how wide the range is.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(penguins, <span class="fu">aes</span>(<span class="at">x =</span> body_mass_g)) <span class="sc">+</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="dv">250</span>, <span class="at">fill =</span> <span class="st">"#1b9e77"</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
@@ -532,11 +541,11 @@ Important
 </div>
 </div>
 </div>
-<p>Try a few values for <code>binwidth</code>. If it is too large it hides patterns, and if it is too small it shows a lot of noise.</p>
+<p>Change <code>binwidth</code> to 50, and then to 1000. What happens? If it is too large it hides patterns, and if it is too small it shows a lot of noise.</p>
 </section>
 <section id="boxplot-with-points" class="level3" data-number="9.3.2">
 <h3 data-number="9.3.2" class="anchored" data-anchor-id="boxplot-with-points"><span class="header-section-number">9.3.2</span> Boxplot with Points</h3>
-<p>A boxplot compares groups. The line in the box is the median, and the box holds the middle half of the values. Points far away from the box are drawn on their own.</p>
+<p>Most research compares groups, and a boxplot is made for that. The line in the box is the median, and the box holds the middle half of the values. Points far away from the box are drawn on their own.</p>
 <p>A box can hide how many samples you have, so add the points on top. <code>geom_jitter()</code> spreads them out a little so they don’t cover each other.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(penguins, <span class="fu">aes</span>(<span class="at">x =</span> species, <span class="at">y =</span> body_mass_g)) <span class="sc">+</span></span>
@@ -556,7 +565,7 @@ Important
 </section>
 <section id="line-plot" class="level3" data-number="9.3.3">
 <h3 data-number="9.3.3" class="anchored" data-anchor-id="line-plot"><span class="header-section-number">9.3.3</span> Line Plot</h3>
-<p>Use lines when the values follow each other, most often over time. <code>ChickWeight</code> comes with R and holds the weight of 50 chicks on four diets, measured until day 21. <code>group = Chick</code> draws one line for each chick.</p>
+<p>We leave the penguins for a moment and look at some chicks. Use lines when the values follow each other, most often over time. <code>ChickWeight</code> comes with R and holds the weight of 50 chicks on four diets, measured until day 21. <code>group = Chick</code> draws one line for each chick.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(ChickWeight, <span class="fu">aes</span>(<span class="at">x =</span> Time, <span class="at">y =</span> weight, <span class="at">group =</span> Chick)) <span class="sc">+</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
@@ -571,11 +580,11 @@ Important
 </div>
 </div>
 </div>
-<p><code>facet_wrap()</code> makes one panel for each group. This is often clearer than many colors in one plot. <code>labeller = label_both</code> writes “Diet: 1” above the panel and not only “1”. Some lines stop early, because not all the chicks were followed to day 21.</p>
+<p><code>facet_wrap()</code> makes one panel for each group. The sign <code>~</code> means “split by”, so <code>~Diet</code> gives one panel for each diet. This is often clearer than many colors in one plot. <code>labeller = label_both</code> writes “Diet: 1” above the panel and not only “1”. Some lines stop early, because not all the chicks were followed to day 21.</p>
 </section>
 <section id="bar-plot" class="level3" data-number="9.3.4">
 <h3 data-number="9.3.4" class="anchored" data-anchor-id="bar-plot"><span class="header-section-number">9.3.4</span> Bar Plot</h3>
-<p>A bar plot is good for counts. <code>geom_bar()</code> counts the rows for you.</p>
+<p>Back to the penguins. How many of each species live on each island? A bar plot is good for counts, and <code>geom_bar()</code> counts the rows for you.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(penguins, <span class="fu">aes</span>(<span class="at">x =</span> island, <span class="at">fill =</span> species)) <span class="sc">+</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span></span>
@@ -608,7 +617,7 @@ Note
 </section>
 <section id="save-a-plot" class="level2" data-number="9.4">
 <h2 data-number="9.4" class="anchored" data-anchor-id="save-a-plot"><span class="header-section-number">9.4</span> Save a Plot</h2>
-<p><code>ggsave()</code> saves the last plot you made. The end of the file name decides the file type.</p>
+<p>You have a plot you like, and now you want it in your slides. <code>ggsave()</code> saves the last plot you made. The end of the file name decides the file type.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"penguins.png"</span>, <span class="at">width =</span> <span class="dv">6</span>, <span class="at">height =</span> <span class="dv">4</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"penguins.pdf"</span>, <span class="at">width =</span> <span class="dv">6</span>, <span class="at">height =</span> <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -634,9 +643,44 @@ Note
 </div>
 </div>
 </section>
-<section id="exercise-10" class="level2" data-number="9.5">
-<h2 data-number="9.5" class="anchored" data-anchor-id="exercise-10"><span class="header-section-number">9.5</span> Exercise 10</h2>
-<p><code>ToothGrowth</code> comes with R. Sixty guinea pigs got vitamin C at one of three doses (0.5, 1 or 2 mg per day). They got it as orange juice (<code>OJ</code>) or as ascorbic acid (<code>VC</code>). The column <code>len</code> is the length of the cells that make teeth grow.</p>
+<section id="fix-this-code" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="fix-this-code"><span class="header-section-number">9.5</span> Fix This Code</h2>
+<p>Each plot has one mistake. Run them one at a time. One of them gives a plot, but not the plot we want.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(penguins, <span class="fu">aes</span>(<span class="at">x =</span> species, <span class="at">y =</span> body_mass_g)) <span class="sc">%&gt;%</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(penguins, <span class="fu">aes</span>(<span class="at">x =</span> flipper_length_mm, <span class="at">y =</span> body_mass)) <span class="sc">+</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(penguins, <span class="fu">aes</span>(<span class="at">x =</span> flipper_length_mm, <span class="at">y =</span> body_mass_g)) <span class="sc">+</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">color =</span> <span class="st">"blue"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Fix this code, click to see solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>R asks if you used <code>%&gt;%</code> instead of <code>+</code>. Yes, we did. Layers are joined with <code>+</code>.</li>
+<li>R says <code>object 'body_mass' not found</code>. The column is called <code>body_mass_g</code>. Use <code>names(penguins)</code> when you can’t remember a name.</li>
+<li>The points are red and there is a legend that says “blue”. Inside <code>aes()</code>, R thinks that <code>"blue"</code> is a group and picks a color for it. Write <code>geom_point(color = "blue")</code>.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-11" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="exercise-11"><span class="header-section-number">9.6</span> Exercise 11</h2>
+<p>Your turn, with some new animals. <code>ToothGrowth</code> comes with R. Sixty guinea pigs got vitamin C at one of three doses (0.5, 1 or 2 mg per day). They got it as orange juice (<code>OJ</code>) or as ascorbic acid (<code>VC</code>). The column <code>len</code> is the length of the cells that make teeth grow.</p>
 <ol type="1">
 <li>Look at the data with <code>str()</code>. What type is <code>dose</code>?</li>
 <li>Make a boxplot of <code>len</code> for each dose. Write <code>x = factor(dose)</code>, so R treats the doses as groups.</li>
@@ -646,20 +690,20 @@ Note
 <li>What does the plot tell you?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 10, click to see solution
+<span class="screen-reader-only">Tip</span>Exercise 11, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(ToothGrowth)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(ToothGrowth)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>'data.frame':   60 obs. of  3 variables:
  $ len : num  4.2 11.5 7.3 5.8 6.4 10 11.2 11.2 5.2 7 ...
@@ -669,14 +713,14 @@ Note
 </div>
 <p><code>dose</code> is a number.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2 to 5</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(ToothGrowth, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(dose), <span class="at">y =</span> len)) <span class="sc">+</span></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">outlier.shape =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">height =</span> <span class="dv">0</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>supp) <span class="sc">+</span></span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Vitamin C (mg per day)"</span>,</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Cell length"</span>) <span class="sc">+</span></span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2 to 5</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(ToothGrowth, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(dose), <span class="at">y =</span> len)) <span class="sc">+</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">outlier.shape =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">height =</span> <span class="dv">0</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>supp) <span class="sc">+</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Vitamin C (mg per day)"</span>,</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Cell length"</span>) <span class="sc">+</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -693,21 +737,21 @@ Note
 </div>
 </div>
 </section>
-<section id="putting-it-all-together" class="level2" data-number="9.6">
-<h2 data-number="9.6" class="anchored" data-anchor-id="putting-it-all-together"><span class="header-section-number">9.6</span> Putting It All Together</h2>
-<p>Now go back to the cell experiment and do the whole workflow, from the file to the plot.</p>
+<section id="putting-it-all-together" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="putting-it-all-together"><span class="header-section-number">9.7</span> Putting It All Together</h2>
+<p>Do you remember the cells from session 4? We have typed them, saved them and read them back again. Now we take them all the way, from the file to the plot.</p>
 <p><strong>1. Import</strong> the file you saved in <a href="../sessions/basic-import.html">Basic Data Import</a>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>cells <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/cells.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>cells <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/cells.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>2. Wrangle.</strong> The file doesn’t store the order of the groups, so make the factor again. Then calculate the mean of each group.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>cells <span class="ot">&lt;-</span> cells <span class="sc">%&gt;%</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">treatment =</span> <span class="fu">factor</span>(treatment, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Control"</span>, <span class="st">"Low"</span>, <span class="st">"High"</span>)))</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>cells <span class="sc">%&gt;%</span></span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(treatment) <span class="sc">%&gt;%</span></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">mean =</span> <span class="fu">mean</span>(viability), <span class="at">sd =</span> <span class="fu">sd</span>(viability))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>cells <span class="ot">&lt;-</span> cells <span class="sc">%&gt;%</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">treatment =</span> <span class="fu">factor</span>(treatment, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Control"</span>, <span class="st">"Low"</span>, <span class="st">"High"</span>)))</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>cells <span class="sc">%&gt;%</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(treatment) <span class="sc">%&gt;%</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">mean =</span> <span class="fu">mean</span>(viability), <span class="at">sd =</span> <span class="fu">sd</span>(viability))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 4
   treatment     n  mean    sd
@@ -719,12 +763,12 @@ Note
 </div>
 <p><strong>3. Plot.</strong> There are only three wells in each group, which is too few for a boxplot. Show every point and add a line for the mean.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(cells, <span class="fu">aes</span>(<span class="at">x =</span> treatment, <span class="at">y =</span> viability)) <span class="sc">+</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun =</span> mean, <span class="at">geom =</span> <span class="st">"crossbar"</span>, <span class="at">width =</span> <span class="fl">0.4</span>, <span class="at">color =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.5</span>, <span class="at">color =</span> <span class="st">"#1b9e77"</span>) <span class="sc">+</span></span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>)) <span class="sc">+</span></span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Treatment"</span>, <span class="at">y =</span> <span class="st">"Viability (%)"</span>) <span class="sc">+</span></span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(cells, <span class="fu">aes</span>(<span class="at">x =</span> treatment, <span class="at">y =</span> viability)) <span class="sc">+</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun =</span> mean, <span class="at">geom =</span> <span class="st">"crossbar"</span>, <span class="at">width =</span> <span class="fl">0.4</span>, <span class="at">color =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.5</span>, <span class="at">color =</span> <span class="st">"#1b9e77"</span>) <span class="sc">+</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>)) <span class="sc">+</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Treatment"</span>, <span class="at">y =</span> <span class="st">"Viability (%)"</span>) <span class="sc">+</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -734,6 +778,7 @@ Note
 </div>
 </div>
 <p><code>stat_summary()</code> calculates the mean for you, and <code>limits = c(0, 100)</code> makes the axis go from 0 to 100%.</p>
+<p>In session 4 we asked what you think the drug does. Now you can answer with a plot that you made yourself.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -748,8 +793,8 @@ Note
 </div>
 </div>
 </section>
-<section id="summary-self-check" class="level2" data-number="9.7">
-<h2 data-number="9.7" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">9.7</span> Summary &amp; Self-Check</h2>
+<section id="summary-self-check" class="level2" data-number="9.8">
+<h2 data-number="9.8" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">9.8</span> Summary &amp; Self-Check</h2>
 <p><strong>Main points</strong></p>
 <ul>
 <li>A plot starts with <code>ggplot(data, aes(...))</code>. Add layers with <code>+</code>.</li>
@@ -763,7 +808,7 @@ Note
 <p>You have three samples in each group. What should you show? <select class="webex-select"><option value="blank"></option><option value="">Only the mean as a bar</option><option value="">A boxplot</option><option value="answer">Every data point</option><option value="">A pie chart</option></select></p>
 <p>Which argument sets the color inside bars and boxes? <input class="webex-solveme nospaces ignorecase" size="4" data-answer="[&quot;fill&quot;]"></p>
 <p>True or false? You join the layers of a plot with <code>%&gt;%</code>. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
-<p><strong>What’s next.</strong> Continue to the <a href="../sessions/mini-project.html">Mini Project</a>, where you use everything you have learned in one analysis.</p>
+<p><strong>What’s next.</strong> You have all the pieces now. In the <a href="../sessions/mini-project.html">Mini Project</a> we put them together, and you write your first report.</p>
 
 
 </section>

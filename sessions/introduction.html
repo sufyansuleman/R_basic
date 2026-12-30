@@ -284,38 +284,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../appendix/functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Functions in This Course</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../appendix/license.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">License</span></span></a>
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">License</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/glossary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/troubleshooting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Troubleshooting &amp; FAQ</span></span></a>
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Troubleshooting &amp; FAQ</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/reflection.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Pause &amp; Reflect</span></span></a>
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Pause &amp; Reflect</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">References</span></span></a>
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">References</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/acknowledgements.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Acknowledgements</span></span></a>
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Acknowledgements</span></span></a>
   </div>
 </li>
       </ul>
@@ -382,24 +388,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Run your first line of R code.</li>
 </ul>
 <p><strong>Before you start.</strong> You need a computer where you are allowed to install programs. On a work computer you may have to ask your IT department, or find R and RStudio in their software center.</p>
-<p><strong>Self-paced tip.</strong> If you already have R and RStudio, go straight to “Find Your Way Around RStudio”.</p>
+<p><strong>Already have R and RStudio?</strong> Then go straight to “Find Your Way Around RStudio”. We will meet you there.</p>
 </div>
 </div>
 <section id="what-is-r" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="what-is-r"><span class="header-section-number">1.1</span> What Is R?</h2>
+<p>Welcome. Before we install anything, let’s look at what you are about to learn.</p>
 <p>R is a free programming language made for working with data. You write instructions as code, and R carries them out. Researchers use it to clean data, make plots and run statistical analyses.</p>
-<p>You may wonder why you should write code when you can click in Excel. These are the main reasons.</p>
+<p>You may be thinking that you can do all this in Excel, just by clicking. For a small table you often can. But think about the last time you had to repeat an analysis. Could you remember every click? This is where code helps you.</p>
 <ul>
 <li><strong>You can see what was done.</strong> The code is a record of every step, from the raw data to the figure in your paper.</li>
 <li><strong>You can do it again.</strong> When new samples arrive, you run the same code once more.</li>
 <li><strong>You can share it.</strong> Your supervisor, a reviewer or your future self can check and repeat your work.</li>
 <li><strong>It has tools for your field.</strong> There are more than 20,000 free packages, with methods for ecology, epidemiology, genetics and much more.</li>
 </ul>
-<p>It takes some time to learn, and everyone gets error messages. That is a normal part of using R.</p>
+<p>It takes some time to learn, and you will get error messages. Everyone does, also people who have used R for many years. An error doesn’t mean that you are bad at this. It only means that R didn’t understand, and we will practise how to read what it says.</p>
 </section>
 <section id="what-is-rstudio" class="level2" data-number="1.2">
 <h2 data-number="1.2" class="anchored" data-anchor-id="what-is-rstudio"><span class="header-section-number">1.2</span> What Is RStudio?</h2>
-<p>RStudio is a program that makes R easier to use. Think of a car. R is the engine that does the work, and RStudio is the dashboard you use to control it.</p>
+<p>This part confuses many beginners. You install two programs, R and RStudio, but you only open one of them.</p>
+<p>Think of a car. R is the engine that does the work, and RStudio is the dashboard you use to control it.</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -421,7 +429,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="install-r" class="level2" data-number="1.3">
 <h2 data-number="1.3" class="anchored" data-anchor-id="install-r"><span class="header-section-number">1.3</span> Install R</h2>
-<p>Install R first. Go to <a href="https://cloud.r-project.org/">cloud.r-project.org</a> and follow the steps for your computer.</p>
+<p>We start with the engine. Go to <a href="https://cloud.r-project.org/">cloud.r-project.org</a> and follow the steps for your computer. Don’t worry about the settings. The standard ones are fine.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Windows</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Mac</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Linux</a></li></ul>
 <div class="tab-content">
@@ -452,6 +460,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="install-rstudio" class="level2" data-number="1.4">
 <h2 data-number="1.4" class="anchored" data-anchor-id="install-rstudio"><span class="header-section-number">1.4</span> Install RStudio</h2>
+<p>R is in place, so now we add the dashboard.</p>
 <ol type="1">
 <li>Go to <a href="https://posit.co/download/rstudio-desktop/">posit.co/download/rstudio-desktop</a>.</li>
 <li>You have already installed R, so go to the step for installing RStudio.</li>
@@ -478,14 +487,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="find-your-way-around-rstudio" class="level2" data-number="1.5">
 <h2 data-number="1.5" class="anchored" data-anchor-id="find-your-way-around-rstudio"><span class="header-section-number">1.5</span> Find Your Way Around RStudio</h2>
-<p>Open RStudio. It looks like this the first time. Your files and version numbers will be different.</p>
+<p>Open RStudio and compare your screen with this picture. Your files and version numbers will be different, and that is fine.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../images/rstudio-start.png" class="img-fluid figure-img" alt="The RStudio window with the Console on the left, the Environment at the top right and the Files pane at the bottom right"></p>
 <figcaption>RStudio when you open it for the first time</figcaption>
 </figure>
 </div>
-<p>There are three panes now. A fourth one appears when you open a file. This is how RStudio looks when you are working.</p>
+<p>There is a lot to look at, but you only need a few things. You have three panes now. A fourth one appears when you open a file. This is how RStudio looks when you are working.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../images/rstudio-panes.png" class="img-fluid figure-img" alt="The RStudio window with four numbered panes. 1 is the Source pane with a Quarto document, 2 is the Console, 3 is the Environment and 4 is the pane with Files, Plots, Packages and Help"></p>
@@ -498,6 +507,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Environment.</strong> Here you see the data and values that R remembers right now.</li>
 <li><strong>Files, Plots, Packages and Help.</strong> Here you find your files, see your plots and read help pages. Click the tabs to change between them.</li>
 </ol>
+<p>Find each of them on your own screen before you go on. The Source pane has to wait until the next session. You don’t have to remember it all now. After a few sessions you will know where to look.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -514,15 +524,15 @@ Tip
 </section>
 <section id="run-your-first-code" class="level2" data-number="1.6">
 <h2 data-number="1.6" class="anchored" data-anchor-id="run-your-first-code"><span class="header-section-number">1.6</span> Run Your First Code</h2>
-<p>Click in the Console next to the <code>&gt;</code> sign, type this and press Enter.</p>
+<p>Now we let R do some work. Click in the Console next to the <code>&gt;</code> sign, type this and press Enter.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span> <span class="sc">+</span> <span class="dv">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 5</code></pre>
 </div>
 </div>
-<p>If you see <code>[1] 5</code>, then R and RStudio work, and you have run your first R code.</p>
-<p>If it doesn’t work, try these steps.</p>
+<p>Do you see <code>[1] 5</code>? Then everything works, and you have just run your first R code. Well done. Try a few sums of your own before you go on.</p>
+<p>If it didn’t work, don’t give up. It is nearly always one of these.</p>
 <ul>
 <li>If RStudio says it can’t find R, install R and open RStudio again.</li>
 <li>If you see a <code>+</code> instead of <code>&gt;</code>, R is waiting for more. Press <code>Esc</code> and type it again.</li>
@@ -531,13 +541,13 @@ Tip
 </section>
 <section id="community-and-support" class="level2" data-number="1.7">
 <h2 data-number="1.7" class="anchored" data-anchor-id="community-and-support"><span class="header-section-number">1.7</span> Community and Support</h2>
-<p>R has a large and friendly community. These are good places to find help.</p>
+<p>This page can’t answer your questions, but many people can. R has a large and friendly community, and these are good places to find help.</p>
 <ul>
 <li><a href="https://forum.posit.co/">Posit Community</a> for questions about R, RStudio and Quarto.</li>
 <li><a href="https://stackoverflow.com/questions/tagged/r">Stack Overflow</a> for answers to most programming questions.</li>
 <li><a href="https://www.r-bloggers.com/">R-bloggers</a> for tutorials.</li>
 </ul>
-<p>Many universities also have an R user group or a statistics help desk. Ask your colleagues.</p>
+<p>Look close to home too. Many universities have an R user group or a statistics help desk, and there may be a colleague down the hall who is happy to help.</p>
 </section>
 <section id="summary-self-check" class="level2" data-number="1.8">
 <h2 data-number="1.8" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">1.8</span> Summary &amp; Self-Check</h2>
@@ -553,7 +563,7 @@ Tip
 <p>Which one do you install first? <select class="webex-select"><option value="blank"></option><option value="answer">R</option><option value="">RStudio</option></select></p>
 <p>In which pane do you see the results when you type code and press Enter? <input class="webex-solveme nospaces ignorecase" size="11" data-answer="[&quot;console&quot;,&quot;the console&quot;]"></p>
 <p>True or false? You can see your plots in the Environment pane. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
-<p><strong>What’s next.</strong> Continue to <a href="../sessions/projects-quarto.html">Projects and Quarto</a>, where you set up a folder and a workbook for the course.</p>
+<p><strong>What’s next.</strong> You have the tools, and now you need a place to work. In <a href="../sessions/projects-quarto.html">Projects and Quarto</a> we set up a folder and a workbook that you will use in the rest of the course.</p>
 
 
 </section>

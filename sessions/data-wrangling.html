@@ -280,38 +280,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../appendix/functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Functions in This Course</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../appendix/license.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">License</span></span></a>
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">License</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/glossary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/troubleshooting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Troubleshooting &amp; FAQ</span></span></a>
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Troubleshooting &amp; FAQ</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/reflection.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Pause &amp; Reflect</span></span></a>
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Pause &amp; Reflect</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">References</span></span></a>
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">References</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/acknowledgements.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Acknowledgements</span></span></a>
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Acknowledgements</span></span></a>
   </div>
 </li>
       </ul>
@@ -338,6 +344,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#sort-rows-with-arrange" id="toc-sort-rows-with-arrange" class="nav-link" data-scroll-target="#sort-rows-with-arrange"><span class="header-section-number">8.3.3</span> Sort Rows with <code>arrange()</code></a></li>
   <li><a href="#create-columns-with-mutate" id="toc-create-columns-with-mutate" class="nav-link" data-scroll-target="#create-columns-with-mutate"><span class="header-section-number">8.3.4</span> Create Columns with <code>mutate()</code></a></li>
   <li><a href="#save-the-result" id="toc-save-the-result" class="nav-link" data-scroll-target="#save-the-result"><span class="header-section-number">8.3.5</span> Save the Result</a></li>
+  <li><a href="#fix-this-code" id="toc-fix-this-code" class="nav-link" data-scroll-target="#fix-this-code"><span class="header-section-number">8.3.6</span> Fix This Code</a></li>
   </ul></li>
   <li><a href="#summarising-data" id="toc-summarising-data" class="nav-link" data-scroll-target="#summarising-data"><span class="header-section-number">8.4</span> Summarising Data</a>
   <ul class="collapse">
@@ -352,7 +359,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#remove-rows-with-missing-values" id="toc-remove-rows-with-missing-values" class="nav-link" data-scroll-target="#remove-rows-with-missing-values"><span class="header-section-number">8.5.3</span> Remove Rows with Missing Values</a></li>
   <li><a href="#fill-in-missing-values" id="toc-fill-in-missing-values" class="nav-link" data-scroll-target="#fill-in-missing-values"><span class="header-section-number">8.5.4</span> Fill In Missing Values</a></li>
   </ul></li>
-  <li><a href="#exercise-9" id="toc-exercise-9" class="nav-link" data-scroll-target="#exercise-9"><span class="header-section-number">8.6</span> Exercise 9</a></li>
+  <li><a href="#exercise-10" id="toc-exercise-10" class="nav-link" data-scroll-target="#exercise-10"><span class="header-section-number">8.6</span> Exercise 10</a></li>
   <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">8.7</span> Summary &amp; Self-Check</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_basic/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
@@ -399,13 +406,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Find missing values and decide how to handle them.</li>
 </ul>
 <p><strong>Before you start.</strong> Complete <a href="../sessions/basic-import.html">Basic Data Import</a>. You need the <code>data/penguins.csv</code> file from <a href="../sessions/basic-import.html#read-data-from-the-web">that session</a>. Make sure <code>dplyr</code>, <code>tidyr</code> and <code>readr</code> are installed. You get all three with <code>install.packages("tidyverse")</code>.</p>
-<p><strong>Self-paced tip.</strong> Run each example and look at the result before you read on. After every step, ask yourself how many rows and columns you expect to see.</p>
+<p><strong>This is a long session.</strong> You can take it in two parts, and we tell you when it is a good time to stop. After every step, ask yourself how many rows and columns you expect to see.</p>
 </div>
 </div>
 <section id="why-do-we-need-to-wrangle-data" class="level2" data-number="8.1">
 <h2 data-number="8.1" class="anchored" data-anchor-id="why-do-we-need-to-wrangle-data"><span class="header-section-number">8.1</span> Why Do We Need to Wrangle Data?</h2>
-<p>Data is rarely ready to use when you get it. You may only need some of the rows, the columns may be in the wrong unit, or you may want an average for each group. Getting the data into the shape you need is called data wrangling.</p>
-<p>In <a href="../sessions/df-lists.html">Data Frames and Lists</a> you did some of this with <code>$</code>, <code>[ ]</code> and <code>subset()</code>. The <code>dplyr</code> package does the same jobs with functions that are named after what they do, so the code is easier to read.</p>
+<p>Data is rarely ready to use when you get it. Think of your own. Maybe you only need some of the patients, or the weight is in grams and you want kilograms, or you need an average for each group. Getting the data into the shape you need is called data wrangling.</p>
+<p>You have already started. In <a href="../sessions/df-lists.html">Data Frames and Lists</a> you did some of this with <code>$</code>, <code>[ ]</code> and <code>subset()</code>. The <code>dplyr</code> package does the same jobs with functions that are named after what they do, so the code is easier to read.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -442,7 +449,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <section id="the-data" class="level3" data-number="8.1.1">
 <h3 data-number="8.1.1" class="anchored" data-anchor-id="the-data"><span class="header-section-number">8.1.1</span> The Data</h3>
-<p>We use measurements of 344 penguins from three islands in Antarctica. You met this dataset in the previous session. Load the packages and read the data again.</p>
+<p>Our penguins are back. There are 344 of them, from three islands in Antarctica. Load the packages and read the data again.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
@@ -483,6 +490,7 @@ Note
 </section>
 <section id="the-pipe" class="level2" data-number="8.2">
 <h2 data-number="8.2" class="anchored" data-anchor-id="the-pipe"><span class="header-section-number">8.2</span> The Pipe</h2>
+<p>Before we meet the functions, you need one small sign. It looks strange now, but you will soon use it without thinking.</p>
 <p>The pipe <code>%&gt;%</code> takes what is on its left and gives it to the function on its right. You can read it as “and then”. These two lines do the same thing.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(penguins, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -508,7 +516,7 @@ Note
 # ℹ 2 more variables: sex &lt;chr&gt;, year &lt;dbl&gt;</code></pre>
 </div>
 </div>
-<p>With one step there is little difference. With several steps, the pipe lets you write them in the order they happen, one per line.</p>
+<p>With one step there is little difference, so you may wonder why we bother. Wait until we have three or four steps. Then the pipe lets you write them in the order they happen, one per line, like a protocol in the lab.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -550,7 +558,8 @@ Tip
 # ℹ 2 more variables: sex &lt;chr&gt;, year &lt;dbl&gt;</code></pre>
 </div>
 </div>
-<p>You can give more than one condition. With a comma between them, a row must meet all of them. This keeps Gentoo penguins that weigh more than 5500 grams.</p>
+<p>Look at the top of the result. It says <code>124 × 8</code>, so 124 of the 344 penguins are Gentoo.</p>
+<p>You can give more than one condition. With a comma between them, a row must meet all of them. Let’s find the really big ones, the Gentoo penguins that weigh more than 5500 grams.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>penguins <span class="sc">%&gt;%</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(species <span class="sc">==</span> <span class="st">"Gentoo"</span>, body_mass_g <span class="sc">&gt;</span> <span class="dv">5500</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -572,7 +581,7 @@ Tip
 # ℹ 2 more variables: sex &lt;chr&gt;, year &lt;dbl&gt;</code></pre>
 </div>
 </div>
-<p>These are the operators you will use most.</p>
+<p>These are the operators you will use most. Come back to the table when you need it.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -618,7 +627,7 @@ Tip
 </section>
 <section id="keep-columns-with-select" class="level3" data-number="8.3.2">
 <h3 data-number="8.3.2" class="anchored" data-anchor-id="keep-columns-with-select"><span class="header-section-number">8.3.2</span> Keep Columns with <code>select()</code></h3>
-<p><code>select()</code> keeps the columns you name, in the order you write them.</p>
+<p><code>filter()</code> works on the rows. For the columns we use <code>select()</code>. It keeps the ones you name, in the order you write them.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>penguins <span class="sc">%&gt;%</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(species, island, body_mass_g)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -639,7 +648,7 @@ Tip
 # ℹ 334 more rows</code></pre>
 </div>
 </div>
-<p>Put a minus sign in front of a column to drop it and keep the rest.</p>
+<p>What if you want every column but one? Put a minus sign in front of it, and you keep the rest.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>penguins <span class="sc">%&gt;%</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>year)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -664,7 +673,7 @@ Tip
 </section>
 <section id="sort-rows-with-arrange" class="level3" data-number="8.3.3">
 <h3 data-number="8.3.3" class="anchored" data-anchor-id="sort-rows-with-arrange"><span class="header-section-number">8.3.3</span> Sort Rows with <code>arrange()</code></h3>
-<p><code>arrange()</code> sorts from smallest to largest. Use <code>desc()</code> to sort from largest to smallest.</p>
+<p>Which penguin is the heaviest? To find out, we have to sort. <code>arrange()</code> sorts from smallest to largest, so we add <code>desc()</code> to get the largest first.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>penguins <span class="sc">%&gt;%</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(species, sex, body_mass_g) <span class="sc">%&gt;%</span></span>
@@ -686,10 +695,11 @@ Tip
 # ℹ 334 more rows</code></pre>
 </div>
 </div>
+<p>The winner is a male Gentoo of 6300 grams.</p>
 </section>
 <section id="create-columns-with-mutate" class="level3" data-number="8.3.4">
 <h3 data-number="8.3.4" class="anchored" data-anchor-id="create-columns-with-mutate"><span class="header-section-number">8.3.4</span> Create Columns with <code>mutate()</code></h3>
-<p><code>mutate()</code> adds a new column. The new name goes on the left of <code>=</code> and the calculation goes on the right.</p>
+<p>For animals of this size, kilograms are easier to read than grams. <code>mutate()</code> adds a new column. The new name goes on the left of <code>=</code> and the calculation goes on the right.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>penguins <span class="sc">%&gt;%</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(species, body_mass_g) <span class="sc">%&gt;%</span></span>
@@ -711,7 +721,7 @@ Tip
 # ℹ 334 more rows</code></pre>
 </div>
 </div>
-<p>Use <code>if_else()</code> inside <code>mutate()</code> to create a column with two groups. You give it a condition, the value if it is true, and the value if it is false.</p>
+<p>You can also use <code>mutate()</code> to make two groups. <code>if_else()</code> needs a condition, the value if it is true, and the value if it is false.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>penguins <span class="sc">%&gt;%</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(species, body_mass_g) <span class="sc">%&gt;%</span></span>
@@ -733,17 +743,68 @@ Tip
 # ℹ 334 more rows</code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try it yourself
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>You now know four functions, so let’s put three of them together before we go on. Start with <code>penguins</code>. Keep the penguins from Torgersen, keep only <code>species</code> and <code>bill_depth_mm</code>, and add a column with the bill depth in centimetres. How many rows do you expect?</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try it yourself, click to see solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>penguins <span class="sc">%&gt;%</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(island <span class="sc">==</span> <span class="st">"Torgersen"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(species, bill_depth_mm) <span class="sc">%&gt;%</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">bill_depth_cm =</span> bill_depth_mm <span class="sc">/</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 52 × 3
+   species bill_depth_mm bill_depth_cm
+   &lt;chr&gt;           &lt;dbl&gt;         &lt;dbl&gt;
+ 1 Adelie           18.7          1.87
+ 2 Adelie           17.4          1.74
+ 3 Adelie           18            1.8 
+ 4 Adelie           NA           NA   
+ 5 Adelie           19.3          1.93
+ 6 Adelie           20.6          2.06
+ 7 Adelie           17.8          1.78
+ 8 Adelie           19.6          1.96
+ 9 Adelie           18.1          1.81
+10 Adelie           20.2          2.02
+# ℹ 42 more rows</code></pre>
+</div>
+</div>
+<p>There are 52 rows. Read the code from the top and say “and then” at each pipe. If you can follow it, you have understood the most important part of this session.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="save-the-result" class="level3" data-number="8.3.5">
 <h3 data-number="8.3.5" class="anchored" data-anchor-id="save-the-result"><span class="header-section-number">8.3.5</span> Save the Result</h3>
-<p>None of the code above has changed <code>penguins</code>. <code>dplyr</code> functions give you a new data frame and leave the original alone. To keep a result, assign it to a name with <code>&lt;-</code>.</p>
+<p>Type <code>penguins</code> and look for one of the new columns. You won’t find it. None of the code above has changed <code>penguins</code>. <code>dplyr</code> functions give you a new data frame and leave the original alone. To keep a result, assign it to a name with <code>&lt;-</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>gentoo <span class="ot">&lt;-</span> penguins <span class="sc">%&gt;%</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(species <span class="sc">==</span> <span class="st">"Gentoo"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(island, sex, body_mass_g) <span class="sc">%&gt;%</span></span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">body_mass_kg =</span> body_mass_g <span class="sc">/</span> <span class="dv">1000</span>)</span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(gentoo)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>gentoo <span class="ot">&lt;-</span> penguins <span class="sc">%&gt;%</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(species <span class="sc">==</span> <span class="st">"Gentoo"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(island, sex, body_mass_g) <span class="sc">%&gt;%</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">body_mass_kg =</span> body_mass_g <span class="sc">/</span> <span class="dv">1000</span>)</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(gentoo)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 124   4</code></pre>
 </div>
@@ -759,6 +820,33 @@ Tip
 </div>
 <div class="callout-body-container callout-body">
 <p>Change the code above to keep the Adelie penguins instead. How many rows do you get?</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try it yourself, click to see solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>adelie <span class="ot">&lt;-</span> penguins <span class="sc">%&gt;%</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(species <span class="sc">==</span> <span class="st">"Adelie"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(island, sex, body_mass_g) <span class="sc">%&gt;%</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">body_mass_kg =</span> body_mass_g <span class="sc">/</span> <span class="dv">1000</span>)</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(adelie)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 152   4</code></pre>
+</div>
+</div>
+<p>There are 152 rows. Did you remember to change the name <code>gentoo</code> too? If not, you now have Adelie penguins in an object called <code>gentoo</code>.</p>
+</div>
 </div>
 </div>
 <div class="callout callout-style-default callout-warning callout-titled">
@@ -780,15 +868,54 @@ Tip
 </div>
 </div>
 </section>
+<section id="fix-this-code" class="level3" data-number="8.3.6">
+<h3 data-number="8.3.6" class="anchored" data-anchor-id="fix-this-code"><span class="header-section-number">8.3.6</span> Fix This Code</h3>
+<p>We want the island and the sex of all Gentoo penguins. Here are three attempts, and each one has a mistake. Run them one at a time.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>penguins <span class="sc">%&gt;%</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="at">species =</span> <span class="st">"Gentoo"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(island, sex)</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>penguins <span class="sc">%&gt;%</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(species <span class="sc">==</span> Gentoo) <span class="sc">%&gt;%</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(island, sex)</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>penguins <span class="sc">%&gt;%</span></span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(species <span class="sc">==</span> <span class="st">"Gentoo"</span>)</span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(island, sex)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Fix this code, click to see solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>R says <code>We detected a named input</code> and asks if you meant <code>==</code>. It is right. Use two equal signs to compare.</li>
+<li>R says <code>object 'Gentoo' not found</code>. The value is text, so it needs quotes.</li>
+<li>You get all the Gentoo penguins with every column, and then R says <code>object 'island' not found</code>. The pipe is missing after <code>filter()</code>, so R stops there and <code>select()</code> never gets the penguins. When a line gives an error, look at the end of the line above it too.</li>
+</ol>
+</div>
+</div>
+</div>
+<p>This is a good place for a break. When you come back, we start to summarise.</p>
+</section>
 </section>
 <section id="summarising-data" class="level2" data-number="8.4">
 <h2 data-number="8.4" class="anchored" data-anchor-id="summarising-data"><span class="header-section-number">8.4</span> Summarising Data</h2>
 <section id="count-rows-with-count" class="level3" data-number="8.4.1">
 <h3 data-number="8.4.1" class="anchored" data-anchor-id="count-rows-with-count"><span class="header-section-number">8.4.1</span> Count Rows with <code>count()</code></h3>
-<p><code>count()</code> tells you how many rows there are of each kind. It is a good first check of any new dataset.</p>
+<p>Until now we have moved rows and columns around. Now we want some answers, and the first question is often “how many?”. <code>count()</code> tells you how many rows there are of each kind. It is a good first check of any new dataset.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>penguins <span class="sc">%&gt;%</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(species)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>penguins <span class="sc">%&gt;%</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(species)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 2
   species       n
@@ -801,13 +928,13 @@ Tip
 </section>
 <section id="calculate-summaries-with-summarise" class="level3" data-number="8.4.2">
 <h3 data-number="8.4.2" class="anchored" data-anchor-id="calculate-summaries-with-summarise"><span class="header-section-number">8.4.2</span> Calculate Summaries with <code>summarise()</code></h3>
-<p><code>summarise()</code> turns all the rows into one row. Here we calculate the mean and the standard deviation of body mass.</p>
+<p>How heavy is a penguin? <code>summarise()</code> turns all the rows into one row. Here we calculate the mean and the standard deviation of body mass.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>penguins <span class="sc">%&gt;%</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_mass =</span> <span class="fu">mean</span>(body_mass_g, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_mass =</span> <span class="fu">sd</span>(body_mass_g, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>penguins <span class="sc">%&gt;%</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_mass =</span> <span class="fu">mean</span>(body_mass_g, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_mass =</span> <span class="fu">sd</span>(body_mass_g, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 2
   mean_mass sd_mass
@@ -815,19 +942,19 @@ Tip
 1     4202.    802.</code></pre>
 </div>
 </div>
-<p><code>na.rm = TRUE</code> tells R to leave out the missing values. We come back to this below.</p>
+<p>You found <code>na.rm = TRUE</code> on a help page in session 6. It tells R to leave out the missing values, and we come back to it below.</p>
 </section>
 <section id="summaries-for-each-group-with-group_by" class="level3" data-number="8.4.3">
 <h3 data-number="8.4.3" class="anchored" data-anchor-id="summaries-for-each-group-with-group_by"><span class="header-section-number">8.4.3</span> Summaries for Each Group with <code>group_by()</code></h3>
-<p>Add <code>group_by()</code> before <code>summarise()</code> to get one row for each group.</p>
+<p>But this mean mixes three species. Do you remember the mean of all the wells in session 4? It had the same problem. We promised you a better way, and here it is. Add <code>group_by()</code> before <code>summarise()</code>, and you get one row for each group.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>penguins <span class="sc">%&gt;%</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(species) <span class="sc">%&gt;%</span></span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(body_mass_g)),</span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_mass =</span> <span class="fu">mean</span>(body_mass_g, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_mass =</span> <span class="fu">sd</span>(body_mass_g, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>penguins <span class="sc">%&gt;%</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(species) <span class="sc">%&gt;%</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(body_mass_g)),</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_mass =</span> <span class="fu">mean</span>(body_mass_g, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_mass =</span> <span class="fu">sd</span>(body_mass_g, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 4
   species       n mean_mass sd_mass
@@ -839,6 +966,52 @@ Tip
 </div>
 <p>Gentoo penguins are clearly the heaviest. The column <code>n</code> counts the penguins that were weighed. Always show how many observations a mean is based on, because a mean from 5 penguins is much less certain than a mean from 150.</p>
 <p><code>is.na()</code> finds the missing values, and <code>!</code> means “not”. So <code>sum(!is.na(body_mass_g))</code> counts the values that are <strong>not</strong> missing. If nothing is missing, you can write <code>n()</code> instead, which counts all the rows in the group.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try it yourself
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Which species has the longest bills? Change the code above so it uses <code>bill_length_mm</code>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try it yourself, click to see solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>penguins <span class="sc">%&gt;%</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(species) <span class="sc">%&gt;%</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(bill_length_mm)),</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_bill =</span> <span class="fu">mean</span>(bill_length_mm, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_bill =</span> <span class="fu">sd</span>(bill_length_mm, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 4
+  species       n mean_bill sd_bill
+  &lt;chr&gt;     &lt;int&gt;     &lt;dbl&gt;   &lt;dbl&gt;
+1 Adelie      151      38.8    2.66
+2 Chinstrap    68      48.8    3.34
+3 Gentoo      123      47.5    3.08</code></pre>
+</div>
+</div>
+<p>Chinstrap penguins have the longest bills, with a mean of 48.8 mm. Gentoo penguins are close, with 47.5 mm. So the heaviest species doesn’t have the longest bill.</p>
+</div>
+</div>
+</div>
 </section>
 </section>
 <section id="missing-data" class="level2" data-number="8.5">
@@ -848,7 +1021,7 @@ Tip
 <h3 data-number="8.5.1" class="anchored" data-anchor-id="find-missing-values"><span class="header-section-number">8.5.1</span> Find Missing Values</h3>
 <p><code>is.na()</code> returns <code>TRUE</code> for every missing value. Put it inside <code>colSums()</code> to count the missing values in each column.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(penguins))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(penguins))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>          species            island    bill_length_mm     bill_depth_mm 
                 0                 0                 2                 2 
@@ -856,10 +1029,10 @@ flipper_length_mm       body_mass_g               sex              year
                 2                 2                11                 0 </code></pre>
 </div>
 </div>
-<p>Two penguins were not measured, and the sex is unknown for 11. You can look at the rows with a missing value using <code>filter()</code>.</p>
+<p>Two penguins were not measured, and the sex is unknown for 11. Which two are they? You can find them with <code>filter()</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>penguins <span class="sc">%&gt;%</span></span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">is.na</span>(body_mass_g))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>penguins <span class="sc">%&gt;%</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">is.na</span>(body_mass_g))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 8
   species island    bill_length_mm bill_depth_mm flipper_length_mm body_mass_g
@@ -872,16 +1045,16 @@ flipper_length_mm       body_mass_g               sex              year
 </section>
 <section id="missing-values-in-calculations" class="level3" data-number="8.5.2">
 <h3 data-number="8.5.2" class="anchored" data-anchor-id="missing-values-in-calculations"><span class="header-section-number">8.5.2</span> Missing Values in Calculations</h3>
-<p>If one value is missing, R cannot know the mean, so the answer is <code>NA</code>.</p>
+<p>What is the mean of 4, 8 and a number you don’t know? You can’t say, and neither can R. So if one value is missing, the answer is <code>NA</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(penguins<span class="sc">$</span>body_mass_g)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(penguins<span class="sc">$</span>body_mass_g)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] NA</code></pre>
 </div>
 </div>
 <p>Add <code>na.rm = TRUE</code> to leave out the missing values.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(penguins<span class="sc">$</span>body_mass_g, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(penguins<span class="sc">$</span>body_mass_g, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 4201.754</code></pre>
 </div>
@@ -891,23 +1064,23 @@ flipper_length_mm       body_mass_g               sex              year
 <h3 data-number="8.5.3" class="anchored" data-anchor-id="remove-rows-with-missing-values"><span class="header-section-number">8.5.3</span> Remove Rows with Missing Values</h3>
 <p><code>drop_na()</code> from <code>tidyr</code> removes every row that has a missing value in any column. <code>nrow()</code> counts the rows, so you can see how many you lost.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>penguins_complete <span class="ot">&lt;-</span> penguins <span class="sc">%&gt;%</span></span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>()</span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(penguins)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>penguins_complete <span class="ot">&lt;-</span> penguins <span class="sc">%&gt;%</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>()</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(penguins)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 344</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(penguins_complete)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(penguins_complete)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 333</code></pre>
 </div>
 </div>
-<p>Name a column to check only that one. This keeps more of your data.</p>
+<p>We lost 11 penguins, and nine of them only because we don’t know their sex. That is a waste if you want to look at the weight. Name a column to check only that one, and you keep more of your data.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>penguins <span class="sc">%&gt;%</span></span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(body_mass_g) <span class="sc">%&gt;%</span></span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">nrow</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>penguins <span class="sc">%&gt;%</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(body_mass_g) <span class="sc">%&gt;%</span></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">nrow</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 342</code></pre>
 </div>
@@ -928,84 +1101,13 @@ Important
 </section>
 <section id="fill-in-missing-values" class="level3" data-number="8.5.4">
 <h3 data-number="8.5.4" class="anchored" data-anchor-id="fill-in-missing-values"><span class="header-section-number">8.5.4</span> Fill In Missing Values</h3>
-<p>Instead of removing missing data, you can fill the gaps with estimates. This is called imputation. As a beginner you rarely need it, and it is easy to do wrong. It is often better to leave the values missing and say how many there are.</p>
+<p>You may have heard that you can also fill the gaps with estimates. This is called imputation. As a beginner you rarely need it, and it is easy to do wrong. It is often better to leave the values missing and say how many there are.</p>
 <p>The second course has more about this in <a href="https://sufyansuleman.github.io/R_analysis/sessions/dates-text-missing.html">Dates, Text and Missing Values</a>.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Optional, three ways to fill in values
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>You can skip this part and come back to it later. The code is harder than in the rest of the session.</p>
-<p>For this part we use <code>airquality</code>, a dataset that comes with R. It has daily air quality measurements from New York, May to September 1973. The Ozone column has 37 missing values out of 153 days, which makes it a better example than the penguins.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(airquality))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  Ozone Solar.R    Wind    Temp   Month     Day 
-     37       7       0       0       0       0 </code></pre>
-</div>
-</div>
-<p>Each method below works on its own copy of the data. This keeps the original <code>airquality</code> unchanged, so you can compare the results at the end.</p>
-<p><strong>Imputing with Mean or Median</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Impute missing values in the Ozone column with the mean</span></span>
-<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>airquality_mean <span class="ot">&lt;-</span> airquality</span>
-<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>airquality_mean<span class="sc">$</span>Ozone[<span class="fu">is.na</span>(airquality_mean<span class="sc">$</span>Ozone)] <span class="ot">&lt;-</span> <span class="fu">mean</span>(airquality<span class="sc">$</span>Ozone, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Alternatively, you can use the median, which is less sensitive to outliers.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Impute missing values in the Ozone column with the median</span></span>
-<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>airquality_median <span class="ot">&lt;-</span> airquality</span>
-<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>airquality_median<span class="sc">$</span>Ozone[<span class="fu">is.na</span>(airquality_median<span class="sc">$</span>Ozone)] <span class="ot">&lt;-</span> <span class="fu">median</span>(airquality<span class="sc">$</span>Ozone, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><strong>Imputing with a Predictive Model</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit a model that predicts Ozone from Wind and Temp</span></span>
-<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>ozone_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(Ozone <span class="sc">~</span> Wind <span class="sc">+</span> Temp, <span class="at">data =</span> airquality)</span>
-<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Find the rows where Ozone is missing</span></span>
-<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>missing_ozone <span class="ot">&lt;-</span> <span class="fu">is.na</span>(airquality<span class="sc">$</span>Ozone)</span>
-<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Replace only the missing values with the predicted values</span></span>
-<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a>airquality_model <span class="ot">&lt;-</span> airquality</span>
-<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a>airquality_model<span class="sc">$</span>Ozone[missing_ozone] <span class="ot">&lt;-</span> <span class="fu">predict</span>(ozone_model, <span class="at">newdata =</span> airquality[missing_ozone, ])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>The code above uses a linear regression model to predict the missing Ozone values. The <code>lm()</code> function fits the model. Its first argument is a formula, here Ozone predicted from Wind and Temp, and <code>data</code> is the dataset. We use Wind and Temp because they have no missing values. If a predictor is missing in a row, the model cannot predict Ozone for that row. The <code>predict()</code> function then gives the predicted values for the rows in <code>newdata</code>.</p>
-<p><strong>Comparing the Methods</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Average and spread of Ozone before and after imputation</span></span>
-<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
-<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Method =</span> <span class="fu">c</span>(<span class="st">"Original"</span>, <span class="st">"Mean"</span>, <span class="st">"Median"</span>, <span class="st">"Model"</span>),</span>
-<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Missing =</span> <span class="fu">c</span>(<span class="fu">sum</span>(<span class="fu">is.na</span>(airquality<span class="sc">$</span>Ozone)), <span class="fu">sum</span>(<span class="fu">is.na</span>(airquality_mean<span class="sc">$</span>Ozone)),</span>
-<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>              <span class="fu">sum</span>(<span class="fu">is.na</span>(airquality_median<span class="sc">$</span>Ozone)), <span class="fu">sum</span>(<span class="fu">is.na</span>(airquality_model<span class="sc">$</span>Ozone))),</span>
-<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">Average =</span> <span class="fu">c</span>(<span class="fu">mean</span>(airquality<span class="sc">$</span>Ozone, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="fu">mean</span>(airquality_mean<span class="sc">$</span>Ozone),</span>
-<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a>              <span class="fu">mean</span>(airquality_median<span class="sc">$</span>Ozone), <span class="fu">mean</span>(airquality_model<span class="sc">$</span>Ozone)),</span>
-<span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">SD =</span> <span class="fu">c</span>(<span class="fu">sd</span>(airquality<span class="sc">$</span>Ozone, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="fu">sd</span>(airquality_mean<span class="sc">$</span>Ozone),</span>
-<span id="cb48-9"><a href="#cb48-9" aria-hidden="true" tabindex="-1"></a>         <span class="fu">sd</span>(airquality_median<span class="sc">$</span>Ozone), <span class="fu">sd</span>(airquality_model<span class="sc">$</span>Ozone))</span>
-<span id="cb48-10"><a href="#cb48-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>    Method Missing  Average       SD
-1 Original      37 42.12931 32.98788
-2     Mean       0 42.12931 28.69337
-3   Median       0 39.55882 29.05445
-4    Model       0 41.85913 30.75840</code></pre>
-</div>
-</div>
-<p>All three methods fill in the 37 missing values, but none of them gives back the real data. Filling every gap with the same number makes Ozone look less spread out than it is, which you can see in the lower SD. The model keeps more of the spread, but it predicts a negative Ozone value for 3 days, which is not possible in real life. Always check imputed values before you use them, and report how you handled missing data.</p>
-</div>
-</div>
-</div>
 </section>
 </section>
-<section id="exercise-9" class="level2" data-number="8.6">
-<h2 data-number="8.6" class="anchored" data-anchor-id="exercise-9"><span class="header-section-number">8.6</span> Exercise 9</h2>
-<p>Use the <code>penguins</code> data and write each answer in your workbook.</p>
+<section id="exercise-10" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="exercise-10"><span class="header-section-number">8.6</span> Exercise 10</h2>
+<p>Now you put it all together. Use the <code>penguins</code> data and write each answer in your workbook. Take one question at a time, and look back whenever you need to.</p>
 <ol type="1">
 <li>Keep the penguins from Dream island with flippers longer than 200 mm. How many are there?</li>
 <li>Show only the columns <code>species</code>, <code>sex</code> and <code>flipper_length_mm</code>, sorted from the longest flipper to the shortest.</li>
@@ -1015,16 +1117,16 @@ Important
 <li>Bonus. Remove the penguins with unknown sex, then calculate the mean body mass for each combination of species and sex.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 9, click to see solution
+<span class="screen-reader-only">Tip</span>Exercise 10, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>1.</strong> There are 22 penguins.</p>
 <div class="cell">
@@ -1152,7 +1254,7 @@ Important
 <p>Which function keeps only the rows that meet a condition? <select class="webex-select"><option value="blank"></option><option value="">select()</option><option value="answer">filter()</option><option value="">arrange()</option><option value="">mutate()</option></select></p>
 <p>True or false? <code>penguins %&gt;% filter(year == 2007)</code> changes the <code>penguins</code> data frame. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
 <p>Which function do you put before <code>summarise()</code> to get one row for each species? <input class="webex-solveme nospaces ignorecase" size="17" data-answer="[&quot;group_by()&quot;,&quot;group_by&quot;,&quot;group_by(species)&quot;]"></p>
-<p><strong>What’s next.</strong> Continue to <a href="../sessions/basic-visualization.html">Basic Data Visualization</a>, where you’ll turn data into plots.</p>
+<p><strong>What’s next.</strong> We found that Gentoo penguins are the heaviest. A table can say it, but a plot can show it. In <a href="../sessions/basic-visualization.html">Basic Data Visualization</a> we start to draw.</p>
 
 
 </section>

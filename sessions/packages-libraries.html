@@ -280,38 +280,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../appendix/functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Functions in This Course</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../appendix/license.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">License</span></span></a>
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">License</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/glossary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/troubleshooting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Troubleshooting &amp; FAQ</span></span></a>
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Troubleshooting &amp; FAQ</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/reflection.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Pause &amp; Reflect</span></span></a>
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Pause &amp; Reflect</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">References</span></span></a>
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">References</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/acknowledgements.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Acknowledgements</span></span></a>
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Acknowledgements</span></span></a>
   </div>
 </li>
       </ul>
@@ -334,8 +340,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#read-a-help-page" id="toc-read-a-help-page" class="nav-link" data-scroll-target="#read-a-help-page"><span class="header-section-number">6.3</span> Read a Help Page</a></li>
   <li><a href="#search-for-help" id="toc-search-for-help" class="nav-link" data-scroll-target="#search-for-help"><span class="header-section-number">6.4</span> Search for Help</a></li>
-  <li><a href="#exercise-7" id="toc-exercise-7" class="nav-link" data-scroll-target="#exercise-7"><span class="header-section-number">6.5</span> Exercise 7</a></li>
-  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">6.6</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#fix-this-code" id="toc-fix-this-code" class="nav-link" data-scroll-target="#fix-this-code"><span class="header-section-number">6.5</span> Fix This Code</a></li>
+  <li><a href="#exercise-7" id="toc-exercise-7" class="nav-link" data-scroll-target="#exercise-7"><span class="header-section-number">6.6</span> Exercise 7</a></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">6.7</span> Summary &amp; Self-Check</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_basic/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -380,17 +387,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Search for help when you don’t know the name of a function.</li>
 </ul>
 <p><strong>Before you start.</strong> Complete <a href="../sessions/df-lists.html">Data Frames and Lists</a>. You need an internet connection to install packages.</p>
-<p><strong>Self-paced tip.</strong> Installing the <code>tidyverse</code> can take several minutes. Start it, then read on while it runs.</p>
+<p><strong>Have some patience.</strong> Installing the <code>tidyverse</code> can take several minutes. Start it, then read on while it runs.</p>
 </div>
 </div>
 <section id="what-is-a-package" class="level2" data-number="6.1">
 <h2 data-number="6.1" class="anchored" data-anchor-id="what-is-a-package"><span class="header-section-number">6.1</span> What Is a Package?</h2>
-<p>A package is a set of functions, data and help pages that someone has bundled together for others to use. R comes with many functions, and packages add more. For example, <code>ggplot2</code> makes plots and <code>readr</code> reads data files.</p>
+<p>Until now you have used the functions that come with R. What if you need something that isn’t there? Then somebody has probably made it already, and shared it as a package.</p>
+<p>A package is a set of functions, data and help pages that someone has put together for others to use. For example, <code>ggplot2</code> makes plots and <code>readr</code> reads data files.</p>
 <p>Think of a package as a toolbox. A <strong>library</strong> is the shelf where your toolboxes are kept, which is a folder on your computer. To see where yours is, type <code>.libPaths()</code> in the console.</p>
 </section>
 <section id="install-and-load-a-package" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="install-and-load-a-package"><span class="header-section-number">6.2</span> Install and Load a Package</h2>
-<p>Using a package takes two steps.</p>
+<p>Using a package takes two steps, and it is easy to mix them up.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -412,13 +420,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>Installing puts the toolbox on your shelf. Loading takes it down and opens it.</p>
-<p>Now install the <code>tidyverse</code>. It is a collection of packages that you will use in the rest of the course, such as <code>ggplot2</code>, <code>readr</code>, <code>dplyr</code> and <code>tidyr</code>. Type this in the console and press Enter.</p>
+<p>Installing puts the toolbox on your shelf. Loading takes it down and opens it. The toolbox stays on the shelf, but you have to take it down each time you want to work.</p>
+<p>Let’s install the <code>tidyverse</code>. It is a collection of packages that you will use in the rest of the course, such as <code>ggplot2</code>, <code>readr</code>, <code>dplyr</code> and <code>tidyr</code>. Type this in the console and press Enter.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"tidyverse"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>It can take several minutes, so read on while it runs. R is finished when you see <code>&gt;</code> again.</p>
-<p>Note the quotes. <code>install.packages()</code> needs them around the name, and <code>library()</code> works without them.</p>
+<p>A lot of text will run down your screen. That is normal, so let it work. R is finished when you see <code>&gt;</code> again.</p>
+<p>Did you notice the quotes? <code>install.packages()</code> needs them around the name, and <code>library()</code> works without them.</p>
 <p>To install several packages at once, put the names inside <code>c()</code>. This is only an example. You already get these two with the tidyverse.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"ggplot2"</span>, <span class="st">"readr"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -439,7 +447,7 @@ Important
 </div>
 <section id="use-one-function-without-loading-the-package" class="level3" data-number="6.2.1">
 <h3 data-number="6.2.1" class="anchored" data-anchor-id="use-one-function-without-loading-the-package"><span class="header-section-number">6.2.1</span> Use One Function without Loading the Package</h3>
-<p>You can write the package name and <code>::</code> before a function. This is useful if you need it only once. It also shows readers where the function comes from. Here <code>parse_number()</code> takes the number out of a text. Wait until the tidyverse is installed before you run it.</p>
+<p>Sometimes you only need one tool from the box. Then write the package name and <code>::</code> before the function, and you don’t have to load anything. It also shows readers where the function comes from. Here <code>parse_number()</code> takes the number out of a text. Wait until the tidyverse is installed before you run it.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>readr<span class="sc">::</span><span class="fu">parse_number</span>(<span class="st">"13.1 cm"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -504,11 +512,11 @@ Important
 </section>
 <section id="read-a-help-page" class="level2" data-number="6.3">
 <h2 data-number="6.3" class="anchored" data-anchor-id="read-a-help-page"><span class="header-section-number">6.3</span> Read a Help Page</h2>
-<p>Everyone looks things up, including people who have used R for years. To open the help page for a function, type <code>?</code> and its name in the console.</p>
+<p>Nobody knows all of R by heart. People who have used it for years still look things up, so don’t think of it as cheating. To open the help page for a function, type <code>?</code> and its name in the console.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>?round</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The page opens in the Help pane at the bottom right. Help pages can look difficult at first. You rarely need to read all of it, so start with these parts.</p>
+<p>The page opens in the Help pane at the bottom right. Does it look difficult? Most help pages do at first. You rarely need to read all of it, so start with these parts.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -535,7 +543,7 @@ Important
 </tr>
 </tbody>
 </table>
-<p>For <code>round</code>, the Usage part shows <code>round(x, digits = 0, ...)</code>. This tells you two things.</p>
+<p>Let’s read one together. For <code>round</code>, the Usage part shows <code>round(x, digits = 0, ...)</code>. That short line tells you two things.</p>
 <ul>
 <li><code>x</code> has no default, so you must give it a value.</li>
 <li><code>digits</code> has the default value 0. If you leave it out, R rounds to a whole number.</li>
@@ -550,14 +558,14 @@ Important
 <pre><code>[1] 3.14</code></pre>
 </div>
 </div>
-<p>Here is part of the help page for <code>read_csv()</code> from <code>readr</code>.</p>
+<p>Now a harder one. This is part of the help page for <code>read_csv()</code> from <code>readr</code>. You will use this function in the next session.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../images/read_csv_help.PNG" class="img-fluid figure-img" alt="The Usage part of the help page for read_csv. It lists the arguments with their default values, such as col_names = TRUE and skip = 0"></p>
 <figcaption>Help page for read_csv</figcaption>
 </figure>
 </div>
-<p>The argument <code>col_names</code> has the default value <code>TRUE</code>. This means that R uses the first row of the file as column names, unless you say something else.</p>
+<p>It is a long list, but nearly all the arguments have a default value, so you can leave them alone. Find <code>col_names</code>. Its default is <code>TRUE</code>. This means that R uses the first row of the file as column names, unless you say something else.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -574,7 +582,7 @@ Tip
 </section>
 <section id="search-for-help" class="level2" data-number="6.4">
 <h2 data-number="6.4" class="anchored" data-anchor-id="search-for-help"><span class="header-section-number">6.4</span> Search for Help</h2>
-<p>You may not know the name of the function you need. Here are some ways to find it.</p>
+<p>A help page is only useful when you know what the function is called. What if you don’t? Here are some ways to find it.</p>
 <ul>
 <li><strong>Search your installed packages</strong> with two question marks, for example <code>??regression</code>.</li>
 <li><strong>See everything in a package</strong> with <code>help(package = "readr")</code>.</li>
@@ -582,15 +590,47 @@ Tip
 <li><strong>Search the web for the error message.</strong> Copy the message, add the letter R, and leave out your own file and object names.</li>
 <li><strong>Look in the <a href="../appendix/troubleshooting.html">Troubleshooting &amp; FAQ</a></strong> for the errors beginners meet most often.</li>
 </ul>
-<p>If you still can’t solve it, ask on <a href="https://stackoverflow.com/questions/tagged/r">Stack Overflow</a> or the <a href="https://forum.posit.co/">Posit Community</a>. You get better answers if you include these three things.</p>
+<p>Are you still stuck? Then ask on <a href="https://stackoverflow.com/questions/tagged/r">Stack Overflow</a> or the <a href="https://forum.posit.co/">Posit Community</a>. You get better answers if you include these three things.</p>
 <ol type="1">
 <li>What you want to do.</li>
 <li>The shortest code that shows the problem, with a little made-up data. Never post private data.</li>
 <li>The full error message.</li>
 </ol>
 </section>
-<section id="exercise-7" class="level2" data-number="6.5">
-<h2 data-number="6.5" class="anchored" data-anchor-id="exercise-7"><span class="header-section-number">6.5</span> Exercise 7</h2>
+<section id="fix-this-code" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="fix-this-code"><span class="header-section-number">6.5</span> Fix This Code</h2>
+<p>You will meet these three errors again and again, so let’s get to know them now. Type the lines in the console, one at a time.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyvese)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(readr)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="fu">parse_number</span>(<span class="st">"13.1 cm"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Fix this code, click to see solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>R says <code>there is no package called 'tidyvese'</code>. Read the name slowly. There is an <code>r</code> missing.</li>
+<li>R says <code>object 'readr' not found</code>. <code>install.packages()</code> needs quotes. Write <code>install.packages("readr")</code>. You don’t have to run it, because you already have <code>readr</code> from the tidyverse.</li>
+<li>R says <code>could not find function "parse_number"</code>. The package is installed but not loaded. Run <code>library(readr)</code> first, or write <code>readr::parse_number("13.1 cm")</code>. If the line worked, you had already loaded <code>readr</code>.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-7" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="exercise-7"><span class="header-section-number">6.6</span> Exercise 7</h2>
 <ol type="1">
 <li>Load <code>readr</code> and <code>ggplot2</code>. You installed both with the <code>tidyverse</code>.</li>
 <li>Open the help page for <code>mean</code>. Which argument tells R to leave out missing values, and what is its default?</li>
@@ -598,7 +638,7 @@ Tip
 <li>Find a function in <code>readr</code> that saves a data frame as a CSV file.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -607,21 +647,21 @@ Tip
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li>Put this in a chunk in your workbook. If there is no error, the packages are loaded.</li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ol start="2" type="1">
 <li><p>Type <code>?mean</code>. The argument is <code>na.rm</code>, and its default is <code>FALSE</code>. R keeps the missing values unless you tell it to leave them out.</p></li>
 <li><p>Set <code>na.rm</code> to <code>TRUE</code>.</p></li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(<span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">8</span>, <span class="cn">NA</span>, <span class="dv">6</span>), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(<span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">8</span>, <span class="cn">NA</span>, <span class="dv">6</span>), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 6</code></pre>
 </div>
@@ -633,8 +673,8 @@ Tip
 </div>
 </div>
 </section>
-<section id="summary-self-check" class="level2" data-number="6.6">
-<h2 data-number="6.6" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">6.6</span> Summary &amp; Self-Check</h2>
+<section id="summary-self-check" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">6.7</span> Summary &amp; Self-Check</h2>
 <p><strong>Main points</strong></p>
 <ul>
 <li>Install a package once with <code>install.packages("name")</code>. Load it with <code>library(name)</code> every time you start R.</li>
@@ -647,7 +687,7 @@ Tip
 <p>True or false? You need to run <code>library()</code> again each time you start R. <select class="webex-select"><option value="blank"></option><option value="answer">TRUE</option><option value="">FALSE</option></select></p>
 <p>What do you type to open the help page for <code>read_csv</code>? <input class="webex-solveme nospaces ignorecase" size="14" data-answer="[&quot;?read_csv&quot;,&quot;help(read_csv)&quot;,&quot;?read_csv()&quot;]"></p>
 <p>Which part of a help page shows the default values? <select class="webex-select"><option value="blank"></option><option value="">Description</option><option value="answer">Usage</option><option value="">See Also</option><option value="">References</option></select></p>
-<p><strong>What’s next.</strong> Continue to <a href="../sessions/basic-import.html">Basic Data Import</a>, where you’ll use <code>readr</code> to load data into R.</p>
+<p><strong>What’s next.</strong> So far we have typed all our data by hand. With a real dataset that would take days. In <a href="../sessions/basic-import.html">Basic Data Import</a> we use <code>readr</code> to read whole files into R.</p>
 
 
 </section>

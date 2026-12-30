@@ -280,38 +280,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../appendix/functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Functions in This Course</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../appendix/license.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">License</span></span></a>
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">License</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/glossary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/troubleshooting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Troubleshooting &amp; FAQ</span></span></a>
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Troubleshooting &amp; FAQ</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/reflection.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Pause &amp; Reflect</span></span></a>
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Pause &amp; Reflect</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">References</span></span></a>
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">References</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/acknowledgements.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Acknowledgements</span></span></a>
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Acknowledgements</span></span></a>
   </div>
 </li>
       </ul>
@@ -333,8 +339,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#check-your-data" id="toc-check-your-data" class="nav-link" data-scroll-target="#check-your-data"><span class="header-section-number">7.5</span> Check Your Data</a></li>
   <li><a href="#when-the-file-is-messy" id="toc-when-the-file-is-messy" class="nav-link" data-scroll-target="#when-the-file-is-messy"><span class="header-section-number">7.6</span> When the File Is Messy</a></li>
   <li><a href="#read-an-excel-file" id="toc-read-an-excel-file" class="nav-link" data-scroll-target="#read-an-excel-file"><span class="header-section-number">7.7</span> Read an Excel File</a></li>
-  <li><a href="#exercise-8" id="toc-exercise-8" class="nav-link" data-scroll-target="#exercise-8"><span class="header-section-number">7.8</span> Exercise 8</a></li>
-  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">7.9</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#fix-this-code" id="toc-fix-this-code" class="nav-link" data-scroll-target="#fix-this-code"><span class="header-section-number">7.8</span> Fix This Code</a></li>
+  <li><a href="#exercise-8" id="toc-exercise-8" class="nav-link" data-scroll-target="#exercise-8"><span class="header-section-number">7.9</span> Exercise 8</a></li>
+  <li><a href="#exercise-9" id="toc-exercise-9" class="nav-link" data-scroll-target="#exercise-9"><span class="header-section-number">7.10</span> Exercise 9</a></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">7.11</span> Summary &amp; Self-Check</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_basic/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -380,16 +388,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Fix common problems, such as decimal commas and extra title rows.</li>
 </ul>
 <p><strong>Before you start.</strong> Complete <a href="../sessions/packages-libraries.html">Packages and Getting Help</a>. Open your <code>learning_R</code> project and make sure it has a folder called <code>data</code>.</p>
-<p><strong>Self-paced tip.</strong> File paths are the most common problem for beginners. If R can’t find your file, read the “Tell R Where the File Is” part again.</p>
+<p><strong>If R can’t find your file.</strong> This happens to almost everyone in the beginning. Go back to the part called “Tell R Where the File Is” and check your path once more.</p>
 </div>
 </div>
-<p>Start by loading the package.</p>
+<p>From now on we work with files, just as you will with your own data. Let’s load the package first.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="which-function-do-you-need" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="which-function-do-you-need"><span class="header-section-number">7.1</span> Which Function Do You Need?</h2>
-<p>Data comes in many file types. This table shows which function reads each one.</p>
+<p>What kind of files do you have? Find yours in the table, and you can see which function reads it.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -435,12 +443,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="tell-r-where-the-file-is" class="level2" data-number="7.2">
 <h2 data-number="7.2" class="anchored" data-anchor-id="tell-r-where-the-file-is"><span class="header-section-number">7.2</span> Tell R Where the File Is</h2>
-<p>A <strong>file path</strong> is the address of a file. There are two kinds.</p>
+<p>R doesn’t search your computer for a file. You have to give it the address, and this address is called a <strong>file path</strong>. There are two kinds.</p>
 <ul>
 <li>An <strong>absolute</strong> path is the full address, such as <code>"C:/Users/me/R_projects/learning_R/data/cells.csv"</code>. It only works on your computer.</li>
 <li>A <strong>relative</strong> path starts from the folder you are working in, such as <code>"data/cells.csv"</code>. It also works when you move or share the project.</li>
 </ul>
-<p>Use relative paths. In your project, the starting point is the <code>learning_R</code> folder.</p>
+<p>We use relative paths. In your project, the starting point is the <code>learning_R</code> folder.</p>
 <pre class="plaintext"><code>learning_R/
 ├── learning_R.Rproj
 ├── workbook.qmd
@@ -476,7 +484,7 @@ Note
 </section>
 <section id="save-and-read-your-own-data" class="level2" data-number="7.3">
 <h2 data-number="7.3" class="anchored" data-anchor-id="save-and-read-your-own-data"><span class="header-section-number">7.3</span> Save and Read Your Own Data</h2>
-<p>Take the cell experiment from the last sessions and save it as a CSV file.</p>
+<p>Let’s try it with data we know. Take the cell experiment from the last sessions and save it as a CSV file.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>cells <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">well =</span> <span class="fu">c</span>(<span class="st">"A1"</span>, <span class="st">"A2"</span>, <span class="st">"A3"</span>, <span class="st">"B1"</span>, <span class="st">"B2"</span>, <span class="st">"B3"</span>, <span class="st">"C1"</span>, <span class="st">"C2"</span>, <span class="st">"C3"</span>),</span>
@@ -486,7 +494,7 @@ Note
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(cells, <span class="st">"data/cells.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Look in your <code>data</code> folder. The file is there, and you can open it in Excel or send it to a colleague. Now read it back into R.</p>
+<p>Look in your <code>data</code> folder. Is the file there? You can open it in Excel or send it to a colleague. Now we read it back into R.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>cells_from_file <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/cells.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
@@ -500,7 +508,7 @@ dbl (1): viability
 ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
 </div>
 </div>
-<p><code>read_csv()</code> tells you what it found. There are 9 rows and 3 columns. <code>chr</code> means text and <code>dbl</code> means numbers. Always read this message, because it is your first check.</p>
+<p>R tells you what it found, which is 9 rows and 3 columns. <code>chr</code> means text and <code>dbl</code> means numbers. Always read this message, because it is your first check.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>cells_from_file</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -522,7 +530,7 @@ dbl (1): viability
 </section>
 <section id="read-data-from-the-web" class="level2" data-number="7.4">
 <h2 data-number="7.4" class="anchored" data-anchor-id="read-data-from-the-web"><span class="header-section-number">7.4</span> Read Data from the Web</h2>
-<p>You can also get data from the web. This file has measurements of 344 penguins from three islands in Antarctica, collected by Kristen Gorman and the Palmer Station research program. Download it into your <code>data</code> folder. Type this in the console, because you only need to do it once.</p>
+<p>Nine wells are not many. Let’s get something bigger from the web. This file has measurements of 344 penguins from three islands in Antarctica, collected by Kristen Gorman and the Palmer Station research program. Download it into your <code>data</code> folder. Use the console, because you only need to do it once. The address is long, so this is a good time to copy and not type.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">"https://sufyansuleman.github.io/R_basic/data/penguins.csv"</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">download.file</span>(url, <span class="st">"data/penguins.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -531,7 +539,7 @@ dbl (1): viability
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/penguins.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>show_col_types = FALSE</code> hides the message about columns. You will use this file in the next sessions.</p>
+<p><code>show_col_types = FALSE</code> hides the message about columns. Take good care of this file, because the penguins stay with us for the rest of the course.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -548,7 +556,7 @@ Tip
 </section>
 <section id="check-your-data" class="level2" data-number="7.5">
 <h2 data-number="7.5" class="anchored" data-anchor-id="check-your-data"><span class="header-section-number">7.5</span> Check Your Data</h2>
-<p>Never start an analysis before you have looked at the data. These functions help.</p>
+<p>You have a new dataset in front of you. What do you do first? It is tempting to make a plot right away, but look at the data before you do anything else. These functions help.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -618,23 +626,23 @@ Tip
  NA's   :2         NA's   :2                                       </code></pre>
 </div>
 </div>
-<p>Ask yourself these questions.</p>
+<p>You don’t have to read every number. Ask yourself these four questions.</p>
 <ol type="1">
 <li>Is the number of rows what I expected?</li>
 <li>Are the numbers read as numbers? A number column that shows <code>Class :character</code> has text in it somewhere.</li>
 <li>Are the smallest and largest values possible? A body mass of 0 g or a patient aged 250 is a mistake.</li>
 <li>How many values are missing? Look for <code>NA's</code>.</li>
 </ol>
-<p>In the penguin data the body mass goes from 2700 to 6300 g, which is possible, and 2 values are missing.</p>
+<p>Try them on the penguins before you read our answer. The body mass goes from 2700 to 6300 g, which is possible, and 2 values are missing.</p>
 </section>
 <section id="when-the-file-is-messy" class="level2" data-number="7.6">
 <h2 data-number="7.6" class="anchored" data-anchor-id="when-the-file-is-messy"><span class="header-section-number">7.6</span> When the File Is Messy</h2>
-<p>Files from lab instruments and from Excel are often not ready to use. Here you work with a file from a plate reader. Download it into your <code>data</code> folder first. Type this in the console.</p>
+<p>The penguin file was easy. Files from lab instruments and from Excel are often not ready to use. Here is one from a plate reader. Download it into your <code>data</code> folder first. Type this in the console.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">"https://sufyansuleman.github.io/R_basic/data/plate_export.csv"</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">download.file</span>(url, <span class="st">"data/plate_export.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>This is what is in the file.</p>
+<p>This is what is in the file. How many problems can you find?</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
 <pre><code>Plate reader export;;
@@ -648,16 +656,22 @@ C1;High;0,42
 C2;High;0,39</code></pre>
 </div>
 </div>
-<p>It has four problems.</p>
+<p>We found four.</p>
 <ul>
 <li>The first two lines are not data.</li>
 <li>The columns are separated by semicolons.</li>
 <li>The numbers have decimal commas.</li>
 <li>One value is written as <code>n.d.</code>, for “not detected”.</li>
 </ul>
-<p>Excel makes files like this when your computer uses Danish, German or many other European settings. If you use <code>read_csv()</code>, everything ends up in the wrong place.</p>
+<p>Excel makes files like this when your computer uses Danish, German or many other European settings. Let’s see what <code>read_csv()</code> makes of it.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(<span class="st">"data/plate_export.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: One or more parsing issues, call `problems()` on your data frame for details,
+e.g.:
+  dat &lt;- vroom(...)
+  problems(dat)</code></pre>
+</div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 8 × 1
   `Plate reader export;;`  
@@ -672,17 +686,18 @@ C2;High;0,39</code></pre>
 8 C2;High;0,39             </code></pre>
 </div>
 </div>
-<p>Each problem has a solution.</p>
+<p>Everything ended up in one column. R also gives a warning about parsing issues. Take it seriously. It means that the file didn’t look the way R expected.</p>
+<p>Don’t worry, we can fix this. Each problem has a solution.</p>
 <ul>
 <li><code>read_csv2()</code> reads semicolons and decimal commas.</li>
 <li><code>skip = 2</code> leaves out the first two lines.</li>
 <li><code>na = c("", "NA", "n.d.")</code> tells R which values mean missing.</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>plate <span class="ot">&lt;-</span> <span class="fu">read_csv2</span>(<span class="st">"data/plate_export.csv"</span>,</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>                   <span class="at">skip =</span> <span class="dv">2</span>,</span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>                   <span class="at">na =</span> <span class="fu">c</span>(<span class="st">""</span>, <span class="st">"NA"</span>, <span class="st">"n.d."</span>))</span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>plate</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>plate <span class="ot">&lt;-</span> <span class="fu">read_csv2</span>(<span class="st">"data/plate_export.csv"</span>,</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>                   <span class="at">skip =</span> <span class="dv">2</span>,</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>                   <span class="at">na =</span> <span class="fu">c</span>(<span class="st">""</span>, <span class="st">"NA"</span>, <span class="st">"n.d."</span>))</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>plate</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 3
   well  treatment absorbance
@@ -695,7 +710,7 @@ C2;High;0,39</code></pre>
 6 C2    High            0.39</code></pre>
 </div>
 </div>
-<p>Now <code>absorbance</code> is a number column, so you can calculate with it.</p>
+<p>Compare this with our first attempt. Now <code>absorbance</code> is a number column, and you can calculate with it.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -712,17 +727,17 @@ Important
 </section>
 <section id="read-an-excel-file" class="level2" data-number="7.7">
 <h2 data-number="7.7" class="anchored" data-anchor-id="read-an-excel-file"><span class="header-section-number">7.7</span> Read an Excel File</h2>
-<p>You can read Excel files without changing them to CSV first. The <code>readxl</code> package is installed with the tidyverse, but you need to load it yourself.</p>
+<p>Many of your own files are probably in Excel. You can read them without changing them to CSV first. The <code>readxl</code> package is installed with the tidyverse, but you need to load it yourself.</p>
 <p>First download an example file with a small plant experiment. Type this in the console.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">"https://sufyansuleman.github.io/R_basic/data/seedlings.xlsx"</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">download.file</span>(url, <span class="st">"data/seedlings.xlsx"</span>, <span class="at">mode =</span> <span class="st">"wb"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">"https://sufyansuleman.github.io/R_basic/data/seedlings.xlsx"</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">download.file</span>(url, <span class="st">"data/seedlings.xlsx"</span>, <span class="at">mode =</span> <span class="st">"wb"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>On Windows you need <code>mode = "wb"</code> for Excel files. Without it the file can’t be opened.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>seedlings <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"data/seedlings.xlsx"</span>, <span class="at">sheet =</span> <span class="dv">1</span>, <span class="at">skip =</span> <span class="dv">3</span>)</span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>seedlings</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>seedlings <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"data/seedlings.xlsx"</span>, <span class="at">sheet =</span> <span class="dv">1</span>, <span class="at">skip =</span> <span class="dv">3</span>)</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>seedlings</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 10 × 4
    `Plant ID` Treatment `Date measured` `Height (cm)`
@@ -740,7 +755,16 @@ Important
 </div>
 </div>
 <p><code>sheet</code> is the number or the name of the sheet. The first three rows are not data, so <code>skip = 3</code> leaves them out. You can also use <code>na</code>, as in <code>read_csv2()</code>.</p>
-<p>Look at the type below <code>Height (cm)</code>. It is <code>&lt;chr&gt;</code>, so R read the heights as text. One cell says <code>13.1 cm</code> and another has a question mark.</p>
+<p>Look at the type below <code>Height (cm)</code>. It is <code>&lt;chr&gt;</code>, so R read the heights as text. One cell says <code>13.1 cm</code> and another has a question mark. You will fix this yourself in Exercise 9.</p>
+<p>First you need to know how to take out this column. There is a space in the name, so you have to put backticks around it.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>seedlings<span class="sc">$</span><span class="st">`</span><span class="at">Height (cm)</span><span class="st">`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "12.4"    "11.8"    "13.1 cm" "17.9"    "18.6"    "16.8"    "7.9"    
+ [8] "7.9"     "?"       "82"     </code></pre>
+</div>
+</div>
+<p>A backtick is the same sign that starts a code chunk, and not a quote. If you can’t find it on your keyboard, type <code>seedlings$</code> and press <code>Tab</code>. RStudio writes the backticks for you.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -761,8 +785,41 @@ Important
 </div>
 </div>
 </section>
-<section id="exercise-8" class="level2" data-number="7.8">
-<h2 data-number="7.8" class="anchored" data-anchor-id="exercise-8"><span class="header-section-number">7.8</span> Exercise 8</h2>
+<section id="fix-this-code" class="level2" data-number="7.8">
+<h2 data-number="7.8" class="anchored" data-anchor-id="fix-this-code"><span class="header-section-number">7.8</span> Fix This Code</h2>
+<p>All three lines should read the file <code>cells.csv</code> in your <code>data</code> folder. None of them does. Run them one at a time, and find out why.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(data<span class="sc">/</span>cells.csv)</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(<span class="st">"data/cell.csv"</span>)</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(<span class="st">"data\cells.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Fix this code, click to see solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>R says <code>object 'cells.csv' not found</code>. The path is text, so it needs quotes.</li>
+<li>R says <code>'data/cell.csv' does not exist in current working directory</code>. The name is wrong. The file is called <code>cells.csv</code>.</li>
+<li>R says <code>'\c' is an unrecognized escape</code>. Use <code>/</code> in a path and not <code>\</code>.</li>
+</ol>
+<p>The right line is <code>read_csv("data/cells.csv")</code> for all three. When R can’t find a file, check the quotes, the spelling and the slashes in that order.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-8" class="level2" data-number="7.9">
+<h2 data-number="7.9" class="anchored" data-anchor-id="exercise-8"><span class="header-section-number">7.9</span> Exercise 8</h2>
 <p>R comes with some datasets. <code>PlantGrowth</code> holds the dried weight of plants grown under a control condition and two treatments.</p>
 <ol type="1">
 <li>Save <code>PlantGrowth</code> as <code>data/plant_growth.csv</code>.</li>
@@ -773,7 +830,7 @@ Important
 <li>How many plants are there in each group? Use <code>table()</code>.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -782,37 +839,37 @@ Important
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(PlantGrowth, <span class="st">"data/plant_growth.csv"</span>)</span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>plants <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/plant_growth.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
-<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(plants)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(PlantGrowth, <span class="st">"data/plant_growth.csv"</span>)</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>plants <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/plant_growth.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(plants)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 30  2</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(PlantGrowth<span class="sc">$</span>group)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(PlantGrowth<span class="sc">$</span>group)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> Factor w/ 3 levels "ctrl","trt1",..: 1 1 1 1 1 1 1 1 1 1 ...</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(plants<span class="sc">$</span>group)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(plants<span class="sc">$</span>group)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> chr [1:30] "ctrl" "ctrl" "ctrl" "ctrl" "ctrl" "ctrl" "ctrl" "ctrl" "ctrl" ...</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 5</span></span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(plants<span class="sc">$</span>weight)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 5</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(plants<span class="sc">$</span>weight)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
   3.590   4.550   5.155   5.073   5.530   6.310 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 6</span></span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(plants<span class="sc">$</span>group)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 6</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(plants<span class="sc">$</span>group)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 ctrl trt1 trt2 
@@ -824,8 +881,103 @@ ctrl trt1 trt2
 </div>
 </div>
 </section>
-<section id="summary-self-check" class="level2" data-number="7.9">
-<h2 data-number="7.9" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">7.9</span> Summary &amp; Self-Check</h2>
+<section id="exercise-9" class="level2" data-number="7.10">
+<h2 data-number="7.10" class="anchored" data-anchor-id="exercise-9"><span class="header-section-number">7.10</span> Exercise 9</h2>
+<p>Exercise 8 was easy, because the file was clean. Now we take two files that are not. This is what you will meet with your own data.</p>
+<p><strong>A file with semicolons</strong></p>
+<ol type="1">
+<li>Let’s make the file first. <code>write_csv2()</code> saves data with semicolons and decimal commas, as Excel does in many European countries. Save <code>plants</code> from Exercise 8 as <code>data/plants_semicolon.csv</code>.</li>
+<li>Read it with <code>read_csv()</code>. How many columns do you get?</li>
+<li>Now read it the right way, so <code>weight</code> is a number.</li>
+</ol>
+<p><strong>The seedlings</strong></p>
+<ol start="4" type="1">
+<li>Read <code>data/seedlings.xlsx</code> again. This time, tell R that <code>?</code> means missing.</li>
+<li>Make a new column called <code>height_cm</code> with only the numbers. You met <code>parse_number()</code> in <a href="../sessions/packages-libraries.html">Packages and Getting Help</a>.</li>
+<li>Look at the smallest and the largest height. Do you believe them?</li>
+<li>Bonus. Use <code>table()</code> on the <code>Treatment</code> column. What is wrong?</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Exercise 9, click to see solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv2</span>(plants, <span class="st">"data/plants_semicolon.csv"</span>)</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>plants_wrong <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/plants_semicolon.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: One or more parsing issues, call `problems()` on your data frame for details,
+e.g.:
+  dat &lt;- vroom(...)
+  problems(dat)</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(plants_wrong)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 30  1</code></pre>
+</div>
+</div>
+<p>You get one column, because R looked for commas between the columns.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>plants_right <span class="ot">&lt;-</span> <span class="fu">read_csv2</span>(<span class="st">"data/plants_semicolon.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>ℹ Using "','" as decimal and "'.'" as grouping mark. Use `read_delim()` for more control.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(plants_right)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 30  2</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(plants_right<span class="sc">$</span>weight)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "numeric"</code></pre>
+</div>
+</div>
+<p>R also tells you that it now uses the comma as the decimal sign.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>seedlings <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"data/seedlings.xlsx"</span>, <span class="at">sheet =</span> <span class="dv">1</span>, <span class="at">skip =</span> <span class="dv">3</span>,</span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>                        <span class="at">na =</span> <span class="fu">c</span>(<span class="st">""</span>, <span class="st">"?"</span>))</span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 5</span></span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>seedlings<span class="sc">$</span>height_cm <span class="ot">&lt;-</span> <span class="fu">parse_number</span>(seedlings<span class="sc">$</span><span class="st">`</span><span class="at">Height (cm)</span><span class="st">`</span>)</span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a>seedlings<span class="sc">$</span>height_cm</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] 12.4 11.8 13.1 17.9 18.6 16.8  7.9  7.9   NA 82.0</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 6</span></span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(seedlings<span class="sc">$</span>height_cm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
+   7.90   11.80   13.10   20.93   17.90   82.00       1 </code></pre>
+</div>
+</div>
+<p>The largest height is 82 cm, and all the others are below 19 cm. Somebody probably forgot the decimal point in 8.2. But we can’t know that from the file, so don’t just change it. Ask the person who measured the plants.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 7</span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(seedlings<span class="sc">$</span>Treatment)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+control Control drought Drought   shade   Shade  Shaded 
+      1       2       1       3       1       1       1 </code></pre>
+</div>
+</div>
+<p>The same treatment is written in different ways. To R, <code>Control</code> and <code>control</code> are two different groups. You learn to repair this in <a href="https://sufyansuleman.github.io/R_analysis/sessions/research-data.html">Organising Research Data</a> in the second course.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="summary-self-check" class="level2" data-number="7.11">
+<h2 data-number="7.11" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">7.11</span> Summary &amp; Self-Check</h2>
 <p><strong>Main points</strong></p>
 <ul>
 <li>Keep data in the <code>data</code> folder of your project and use relative paths, such as <code>"data/cells.csv"</code>.</li>
@@ -839,7 +991,7 @@ ctrl trt1 trt2
 <p>Your data has semicolons between the columns and decimal commas. Which function do you use? <select class="webex-select"><option value="blank"></option><option value="">read_csv()</option><option value="answer">read_csv2()</option><option value="">read_tsv()</option><option value="">write_csv()</option></select></p>
 <p>True or false? A CSV file remembers the order of your factor levels. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
 <p>Which function shows the type and first values of every column? <select class="webex-select"><option value="blank"></option><option value="">dim()</option><option value="answer">str()</option><option value="">names()</option><option value="">head()</option></select></p>
-<p><strong>What’s next.</strong> Continue to <a href="../sessions/data-wrangling.html">Data Wrangling with dplyr</a>, where you’ll filter, sort and summarise the penguin data.</p>
+<p><strong>What’s next.</strong> The data is in R, and you know how to check it. Now we can ask it some questions. In <a href="../sessions/data-wrangling.html">Data Wrangling with dplyr</a> we filter, sort and summarise the penguins.</p>
 
 
 </section>

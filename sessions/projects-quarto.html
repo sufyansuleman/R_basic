@@ -284,38 +284,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../appendix/functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Functions in This Course</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../appendix/license.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">License</span></span></a>
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">License</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/glossary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/troubleshooting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Troubleshooting &amp; FAQ</span></span></a>
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Troubleshooting &amp; FAQ</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/reflection.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Pause &amp; Reflect</span></span></a>
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Pause &amp; Reflect</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">References</span></span></a>
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">References</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/acknowledgements.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Acknowledgements</span></span></a>
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Acknowledgements</span></span></a>
   </div>
 </li>
       </ul>
@@ -382,30 +388,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Render your document to a web page.</li>
 </ul>
 <p><strong>Before you start.</strong> Complete <a href="../sessions/introduction.html">Overview of R and RStudio</a>. You need R and RStudio installed.</p>
-<p><strong>Self-paced tip.</strong> You will use the project and the <code>workbook.qmd</code> file from this session in the rest of the course, so follow the steps in order.</p>
+<p><strong>Take the steps in order.</strong> We make a project and a file called <code>workbook.qmd</code>, and you will use both of them in every session after this one.</p>
 </div>
 </div>
 <section id="why-use-a-project" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="why-use-a-project"><span class="header-section-number">2.1</span> Why Use a Project?</h2>
+<p>Have you ever opened an old folder and wondered which file was the right one? It happens to all of us. A project helps, because everything for one piece of work is in one place.</p>
 <p>A project is a folder that RStudio knows about. Your code, data and results for one piece of work all live inside it. When you open the project, R starts in that folder and looks for your files there.</p>
 <p>This folder is called the <strong>working directory</strong>. Without a project, you have to tell R where it is each time with <code>setwd()</code> and a long path such as <code>C:/Users/me/R_projects/learning_R</code>. That path only works on your own computer. With a project you can move the folder or send it to someone else, and the code still works.</p>
 </section>
 <section id="create-your-project" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="create-your-project"><span class="header-section-number">2.2</span> Create Your Project</h2>
+<p>Let’s make yours now. Open RStudio and follow along.</p>
 <ol type="1">
-<li>In RStudio, click <strong>File</strong>, then <strong>New Project</strong>.</li>
+<li>Click <strong>File</strong>, then <strong>New Project</strong>.</li>
 <li>Choose <strong>New Directory</strong>, then <strong>New Project</strong>.</li>
 <li>Type <code>learning_R</code> as the directory name.</li>
 <li>Click <strong>Browse</strong> and choose where to keep it. A good place is a new folder called <code>R_projects</code> in your user folder, for example <code>C:/Users/me/R_projects</code>. Don’t use a network drive or a folder that syncs with OneDrive, because they can give strange errors. On many work computers the Documents folder syncs with OneDrive.</li>
 <li>Click <strong>Create Project</strong>.</li>
 </ol>
-<p>RStudio restarts and opens the project. You can see its name in the top right corner. The Files pane shows a new file called <code>learning_R.Rproj</code>. Next time, double-click that file to open the project.</p>
+<p>RStudio restarts and opens the project. Look in the top right corner. It should say <code>learning_R</code>. The Files pane shows a new file called <code>learning_R.Rproj</code>. Next time, double-click that file to open the project.</p>
 <p>Now make a folder for data. In the Files pane, click <strong>New Folder</strong> (or <strong>Folder</strong>) and name it <code>data</code>. You will use it in <a href="../sessions/basic-import.html">Basic Data Import</a>.</p>
-<p>To check where R is working, type this in the console.</p>
+<p>Let’s check that it worked. Type this in the console.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">getwd</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The answer should end with <code>learning_R</code>.</p>
+<p>The answer should end with <code>learning_R</code>. If it doesn’t, the project isn’t open. Double-click <code>learning_R.Rproj</code> and try again.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -423,7 +431,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="r-scripts-and-quarto-documents" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="r-scripts-and-quarto-documents"><span class="header-section-number">2.3</span> R Scripts and Quarto Documents</h2>
-<p>You can save R code in two main types of file.</p>
+<p>Now we need a file to write in. There are two main types.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -454,7 +462,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>In this course we use a Quarto document as a workbook. You can write notes next to your code and see the results in the same place. This course website is also made with Quarto.</p>
+<p>We use a Quarto document as a workbook. Think of it as a lab notebook. You write notes next to your code and see the results in the same place, so you can still understand it in half a year. The page you are reading is also made with Quarto.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -479,7 +487,7 @@ Note
 <li>Check that <code>workbook.qmd</code> is in the Files pane.</li>
 </ol>
 <p>At the top left of the file there are two buttons, <strong>Source</strong> and <strong>Visual</strong>. Source shows the plain text. Visual looks more like a word processor. Click <strong>Source</strong> for now, so your screen matches this page.</p>
-<p>RStudio may fill the file with example text. Delete everything in the file and type this instead.</p>
+<p>RStudio may fill the file with example text. We don’t need it, so delete everything in the file and type this instead. Go slowly, because every sign matters here, also the dashes and the backticks. The backticks are the three small marks before <code>{r}</code>. If you can’t find them on your keyboard, copy the text this time.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "My R workbook"</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Your name"</span></span>
@@ -500,7 +508,7 @@ Note
 <figcaption>A workbook in RStudio</figcaption>
 </figure>
 </div>
-<p>The file has three parts.</p>
+<p>Look at what you typed. The file has three parts.</p>
 <ul>
 <li><strong>Header.</strong> The lines between the two <code>---</code> marks hold settings such as the title and the output format.</li>
 <li><strong>Text.</strong> This is where you write notes. <code>##</code> starts a heading, <code>**bold**</code> makes text bold, and <code>-</code> starts a list item.</li>
@@ -509,16 +517,17 @@ Note
 </section>
 <section id="run-your-code" class="level2" data-number="2.5">
 <h2 data-number="2.5" class="anchored" data-anchor-id="run-your-code"><span class="header-section-number">2.5</span> Run Your Code</h2>
-<p>To add a new chunk, press <code>Ctrl + Alt + I</code> (<code>Cmd + Option + I</code> on a Mac). Then run the code in one of two ways.</p>
+<p>There is one chunk in your workbook. Let’s run it. You can do it in two ways.</p>
 <ul>
 <li>Click the green arrow at the top right of the chunk to run all of it.</li>
 <li>Put your cursor on a line and press <code>Ctrl + Enter</code> (<code>Cmd + Return</code> on a Mac) to run only that line.</li>
 </ul>
-<p>The result appears below the chunk or in the console.</p>
+<p>You should see <code>[1] 7</code> below the chunk or in the console.</p>
+<p>Soon you will need more chunks. To add a new one, press <code>Ctrl + Alt + I</code> (<code>Cmd + Option + I</code> on a Mac).</p>
 </section>
 <section id="render-your-document" class="level2" data-number="2.6">
 <h2 data-number="2.6" class="anchored" data-anchor-id="render-your-document"><span class="header-section-number">2.6</span> Render Your Document</h2>
-<p>Click <strong>Render</strong> at the top of the file. It has a blue arrow, and in a narrow window you only see the arrow. Quarto runs all the code from top to bottom and makes a web page with your text, code and results. If RStudio asks to install a package such as <code>rmarkdown</code>, click <strong>Yes</strong>.</p>
+<p>So far only you can see your work. Let’s turn it into a page that you can send to someone. Click <strong>Render</strong> at the top of the file. It has a blue arrow, and in a narrow window you only see the arrow. Quarto runs all the code from top to bottom and makes a web page with your text, code and results. If RStudio asks to install a package such as <code>rmarkdown</code>, click <strong>Yes</strong>.</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -535,7 +544,7 @@ Note
 </div>
 </div>
 </div>
-<p>Rendering starts with an empty environment. It doesn’t see objects you made in the console. If your document renders without an error, it has all the code it needs.</p>
+<p>One thing is good to know from the start. Rendering begins with an empty environment, so it doesn’t see objects you made in the console. That can be annoying, but it is also a good test. If your document renders without an error, it has all the code it needs.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -546,9 +555,10 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
+<p>Now do it once without our steps.</p>
 <ol type="1">
 <li>Add a new heading called <code>## About me</code> and write one sentence below it.</li>
-<li>Add a code chunk that calculates how many hours there are in a year.</li>
+<li>Add a code chunk that calculates how many hours there are in a year. In R you multiply with <code>*</code>, as in <code>2 * 3</code>.</li>
 <li>Render the document and find your result on the page.</li>
 </ol>
 </div>
@@ -598,7 +608,7 @@ Note
 </section>
 <section id="name-your-files-well" class="level2" data-number="2.7">
 <h2 data-number="2.7" class="anchored" data-anchor-id="name-your-files-well"><span class="header-section-number">2.7</span> Name Your Files Well</h2>
-<p>Good names save time later. Compare <code>results_final2_new.csv</code> with <code>2024-05_blood_pressure_clean.csv</code>. Only the second tells you what is in the file.</p>
+<p>Look at these two names, <code>results_final2_new.csv</code> and <code>2024-05_blood_pressure_clean.csv</code>. Which one will you understand a year from now? Good names save you time later, and you only need a few rules.</p>
 <ul>
 <li>Use lowercase letters, numbers, <code>_</code> and <code>-</code>.</li>
 <li>Don’t use spaces or special letters such as æ, ø or å.</li>
@@ -620,7 +630,7 @@ Note
 <p>Which file type holds text, R code and results together? <select class="webex-select"><option value="blank"></option><option value="">R script (.R)</option><option value="answer">Quarto document (.qmd)</option><option value="">CSV file (.csv)</option><option value="">Project file (.Rproj)</option></select></p>
 <p>True or false? You need to run <code>setwd()</code> each time you open an RStudio project. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
 <p>True or false? When you render, Quarto can use objects that you only created in the console. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
-<p><strong>What’s next.</strong> Continue to <a href="../sessions/basic-syntax.html">Basic R Syntax and Operations</a> and write your first lines of R code in your workbook.</p>
+<p><strong>What’s next.</strong> Your workbook is ready, but it is nearly empty. In <a href="../sessions/basic-syntax.html">Basic R Syntax and Operations</a> we start to fill it.</p>
 
 
 </section>

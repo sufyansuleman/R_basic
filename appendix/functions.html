@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Appendix A — Functions in This Course – Getting Started with R</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../appendix/license.html" rel="next">
+<link href="../sessions/mini-project.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../includes/webex.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://sufyansuleman.github.io/R_basic/"> 
+<span class="menu-text">1. Getting Started with R</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://sufyansuleman.github.io/R_analysis/"> 
+<span class="menu-text">2. Data Analysis with R</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://sufyansuleman.github.io/R_research/"> 
+<span class="menu-text">3. Research with R</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://sufyansuleman.github.io/R_statistics/"> 
+<span class="menu-text">4. Statistics with R</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/sufyansuleman/R_basic" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendix/functions.html">Appendices</a></li><li class="breadcrumb-item"><a href="../appendix/functions.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Functions in This Course</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Course Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Start Here</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../programme/roadmap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Course Roadmap</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Module 1, Getting Started</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Overview of R and RStudio</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/projects-quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Projects and Quarto</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/basic-syntax.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Basic R Syntax and Operations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Module 2, Working with Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/vectors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Vectors and Factors</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/df-lists.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Data Frames and Lists</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/packages-libraries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Packages and Getting Help</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Module 3, Data in Action</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/basic-import.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Basic Data Import</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/data-wrangling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Data Wrangling with dplyr</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/basic-visualization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Basic Data Visualization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/mini-project.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Mini Project</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/functions.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Functions in This Course</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/license.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">License</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/troubleshooting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Troubleshooting &amp; FAQ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/reflection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Pause &amp; Reflect</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">References</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/acknowledgements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Acknowledgements</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#signs" id="toc-signs" class="nav-link active" data-scroll-target="#signs"><span class="header-section-number">A.1</span> Signs</a></li>
+  <li><a href="#numbers-and-vectors" id="toc-numbers-and-vectors" class="nav-link" data-scroll-target="#numbers-and-vectors"><span class="header-section-number">A.2</span> Numbers and Vectors</a></li>
+  <li><a href="#groups" id="toc-groups" class="nav-link" data-scroll-target="#groups"><span class="header-section-number">A.3</span> Groups</a></li>
+  <li><a href="#tables-and-lists" id="toc-tables-and-lists" class="nav-link" data-scroll-target="#tables-and-lists"><span class="header-section-number">A.4</span> Tables and Lists</a></li>
+  <li><a href="#packages-and-help" id="toc-packages-and-help" class="nav-link" data-scroll-target="#packages-and-help"><span class="header-section-number">A.5</span> Packages and Help</a></li>
+  <li><a href="#files" id="toc-files" class="nav-link" data-scroll-target="#files"><span class="header-section-number">A.6</span> Files</a></li>
+  <li><a href="#check-your-data" id="toc-check-your-data" class="nav-link" data-scroll-target="#check-your-data"><span class="header-section-number">A.7</span> Check Your Data</a></li>
+  <li><a href="#work-with-data" id="toc-work-with-data" class="nav-link" data-scroll-target="#work-with-data"><span class="header-section-number">A.8</span> Work with Data</a></li>
+  <li><a href="#plots-and-reports" id="toc-plots-and-reports" class="nav-link" data-scroll-target="#plots-and-reports"><span class="header-section-number">A.9</span> Plots and Reports</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_basic/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendix/functions.html">Appendices</a></li><li class="breadcrumb-item"><a href="../appendix/functions.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Functions in This Course</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-functions" class="quarto-section-identifier">Appendix A — Functions in This Course</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Nobody remembers all of this, and you don’t have to. Keep the page open while you work, and look here when you think “what was it called again?”. The functions are in the order you meet them. To read more about one of them, type <code>?</code> and its name in the console.</p>
+<p>To print the page, press <code>Ctrl + P</code> (<code>Cmd + P</code> on a Mac).</p>
+<section id="signs" class="level2" data-number="A.1">
+<h2 data-number="A.1" class="anchored" data-anchor-id="signs"><span class="header-section-number">A.1</span> Signs</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 45%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Sign</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&lt;-</code></td>
+<td>Saves a value with a name</td>
+<td><code>weight &lt;- 70</code></td>
+</tr>
+<tr class="even">
+<td><code>#</code></td>
+<td>Starts a comment</td>
+<td><code># weight in kg</code></td>
+</tr>
+<tr class="odd">
+<td><code>:</code></td>
+<td>Makes a row of whole numbers</td>
+<td><code>1:3</code></td>
+</tr>
+<tr class="even">
+<td><code>[ ]</code></td>
+<td>Picks values by position or condition</td>
+<td><code>viability[2]</code></td>
+</tr>
+<tr class="odd">
+<td><code>[ , ]</code></td>
+<td>Picks rows and columns</td>
+<td><code>cells[1, 3]</code></td>
+</tr>
+<tr class="even">
+<td><code>$</code></td>
+<td>Takes out one column, or one part of a list</td>
+<td><code>cells$viability</code></td>
+</tr>
+<tr class="odd">
+<td><code>[[ ]]</code></td>
+<td>Takes out one part of a list by position</td>
+<td><code>experiment[[2]]</code></td>
+</tr>
+<tr class="even">
+<td><code>==</code>, <code>!=</code></td>
+<td>Asks if two things are equal, or not equal</td>
+<td><code>species == "Adelie"</code></td>
+</tr>
+<tr class="odd">
+<td><code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code></td>
+<td>Compares numbers</td>
+<td><code>viability &gt; 90</code></td>
+</tr>
+<tr class="even">
+<td><code>%in%</code></td>
+<td>Asks if a value is one of several</td>
+<td><code>island %in% c("Dream", "Biscoe")</code></td>
+</tr>
+<tr class="odd">
+<td><code>!</code></td>
+<td>Means “not”</td>
+<td><code>!is.na(sex)</code></td>
+</tr>
+<tr class="even">
+<td><code>%&gt;%</code></td>
+<td>Gives the result to the next function</td>
+<td><code>penguins %&gt;% head(3)</code></td>
+</tr>
+<tr class="odd">
+<td><code>::</code></td>
+<td>Uses a function without loading its package</td>
+<td><code>readr::parse_number("13.1 cm")</code></td>
+</tr>
+<tr class="even">
+<td><code>NA</code></td>
+<td>A missing value</td>
+<td><code>c(4, 8, NA)</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="numbers-and-vectors" class="level2" data-number="A.2">
+<h2 data-number="A.2" class="anchored" data-anchor-id="numbers-and-vectors"><span class="header-section-number">A.2</span> Numbers and Vectors</h2>
+<p><a href="../sessions/basic-syntax.html">Session 3</a> and <a href="../sessions/vectors.html">session 4</a></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 45%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>sqrt()</code></td>
+<td>Square root</td>
+<td><code>sqrt(16)</code></td>
+</tr>
+<tr class="even">
+<td><code>round()</code></td>
+<td>Rounds a number</td>
+<td><code>round(3.14159, digits = 2)</code></td>
+</tr>
+<tr class="odd">
+<td><code>log2()</code></td>
+<td>Log2 of a number</td>
+<td><code>log2(fold_change)</code></td>
+</tr>
+<tr class="even">
+<td><code>class()</code></td>
+<td>Shows the type</td>
+<td><code>class(organ)</code></td>
+</tr>
+<tr class="odd">
+<td><code>c()</code></td>
+<td>Puts values together in a vector</td>
+<td><code>c(70, 82, 65)</code></td>
+</tr>
+<tr class="even">
+<td><code>rep()</code></td>
+<td>Repeats values</td>
+<td><code>rep(c("Low", "High"), each = 3)</code></td>
+</tr>
+<tr class="odd">
+<td><code>length()</code></td>
+<td>Counts the values</td>
+<td><code>length(viability)</code></td>
+</tr>
+<tr class="even">
+<td><code>mean()</code></td>
+<td>Average</td>
+<td><code>mean(viability)</code></td>
+</tr>
+<tr class="odd">
+<td><code>sd()</code></td>
+<td>Standard deviation</td>
+<td><code>sd(viability)</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="groups" class="level2" data-number="A.3">
+<h2 data-number="A.3" class="anchored" data-anchor-id="groups"><span class="header-section-number">A.3</span> Groups</h2>
+<p><a href="../sessions/vectors.html">Session 4</a></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 45%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>factor()</code></td>
+<td>Makes a factor, with the order you choose</td>
+<td><code>factor(dose, levels = c("Low", "High"))</code></td>
+</tr>
+<tr class="even">
+<td><code>levels()</code></td>
+<td>Shows the groups in order</td>
+<td><code>levels(treatment)</code></td>
+</tr>
+<tr class="odd">
+<td><code>table()</code></td>
+<td>Counts how many there are in each group</td>
+<td><code>table(treatment)</code></td>
+</tr>
+<tr class="even">
+<td><code>as.character()</code></td>
+<td>Turns a factor into text</td>
+<td><code>as.character(dose)</code></td>
+</tr>
+<tr class="odd">
+<td><code>as.numeric()</code></td>
+<td>Turns text into numbers</td>
+<td><code>as.numeric(as.character(dose))</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tables-and-lists" class="level2" data-number="A.4">
+<h2 data-number="A.4" class="anchored" data-anchor-id="tables-and-lists"><span class="header-section-number">A.4</span> Tables and Lists</h2>
+<p><a href="../sessions/df-lists.html">Session 5</a></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 45%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>data.frame()</code></td>
+<td>Makes a table from vectors</td>
+<td><code>data.frame(id = c("A", "B"), age = c(30, 41))</code></td>
+</tr>
+<tr class="even">
+<td><code>str()</code></td>
+<td>Shows the size and the type of each column</td>
+<td><code>str(cells)</code></td>
+</tr>
+<tr class="odd">
+<td><code>head()</code></td>
+<td>Shows the first rows</td>
+<td><code>head(cells, 3)</code></td>
+</tr>
+<tr class="even">
+<td><code>names()</code></td>
+<td>Shows the names of columns or parts</td>
+<td><code>names(cells)</code></td>
+</tr>
+<tr class="odd">
+<td><code>subset()</code></td>
+<td>Keeps some of the rows</td>
+<td><code>subset(cells, viability &gt; 90)</code></td>
+</tr>
+<tr class="even">
+<td><code>order()</code></td>
+<td>Gives the row numbers in sorted order</td>
+<td><code>cells[order(cells$viability), ]</code></td>
+</tr>
+<tr class="odd">
+<td><code>list()</code></td>
+<td>Puts different things together</td>
+<td><code>list(name = "Test", hours = 24)</code></td>
+</tr>
+<tr class="even">
+<td><code>t.test()</code></td>
+<td>Compares the means of two groups</td>
+<td><code>t.test(control$viability, high$viability)</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="packages-and-help" class="level2" data-number="A.5">
+<h2 data-number="A.5" class="anchored" data-anchor-id="packages-and-help"><span class="header-section-number">A.5</span> Packages and Help</h2>
+<p><a href="../sessions/packages-libraries.html">Session 6</a></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 45%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>install.packages()</code></td>
+<td>Installs a package, once</td>
+<td><code>install.packages("tidyverse")</code></td>
+</tr>
+<tr class="even">
+<td><code>library()</code></td>
+<td>Loads a package, every time you start R</td>
+<td><code>library(readr)</code></td>
+</tr>
+<tr class="odd">
+<td><code>?</code></td>
+<td>Opens a help page</td>
+<td><code>?mean</code></td>
+</tr>
+<tr class="even">
+<td><code>??</code></td>
+<td>Searches the help pages</td>
+<td><code>??regression</code></td>
+</tr>
+<tr class="odd">
+<td><code>help()</code></td>
+<td>Lists everything in a package</td>
+<td><code>help(package = "readr")</code></td>
+</tr>
+<tr class="even">
+<td><code>example()</code></td>
+<td>Runs the examples from a help page</td>
+<td><code>example(mean)</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="files" class="level2" data-number="A.6">
+<h2 data-number="A.6" class="anchored" data-anchor-id="files"><span class="header-section-number">A.6</span> Files</h2>
+<p><a href="../sessions/projects-quarto.html">Session 2</a> and <a href="../sessions/basic-import.html">session 7</a></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 45%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>getwd()</code></td>
+<td>Shows the folder R works in</td>
+<td><code>getwd()</code></td>
+</tr>
+<tr class="even">
+<td><code>read_csv()</code></td>
+<td>Reads a file with commas</td>
+<td><code>read_csv("data/cells.csv")</code></td>
+</tr>
+<tr class="odd">
+<td><code>read_csv2()</code></td>
+<td>Reads a file with semicolons and decimal commas</td>
+<td><code>read_csv2("data/plate_export.csv", skip = 2)</code></td>
+</tr>
+<tr class="even">
+<td><code>read_excel()</code></td>
+<td>Reads an Excel file. Load <code>readxl</code> first</td>
+<td><code>read_excel("data/seedlings.xlsx", sheet = 1)</code></td>
+</tr>
+<tr class="odd">
+<td><code>write_csv()</code></td>
+<td>Saves a table</td>
+<td><code>write_csv(cells, "data/cells.csv")</code></td>
+</tr>
+<tr class="even">
+<td><code>write_csv2()</code></td>
+<td>Saves a table with semicolons and decimal commas</td>
+<td><code>write_csv2(cells, "data/cells2.csv")</code></td>
+</tr>
+<tr class="odd">
+<td><code>download.file()</code></td>
+<td>Downloads a file</td>
+<td><code>download.file(url, "data/penguins.csv")</code></td>
+</tr>
+<tr class="even">
+<td><code>parse_number()</code></td>
+<td>Takes the number out of a text</td>
+<td><code>parse_number("13.1 cm")</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="check-your-data" class="level2" data-number="A.7">
+<h2 data-number="A.7" class="anchored" data-anchor-id="check-your-data"><span class="header-section-number">A.7</span> Check Your Data</h2>
+<p><a href="../sessions/basic-import.html">Session 7</a> and <a href="../sessions/data-wrangling.html">session 8</a></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 45%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>dim()</code></td>
+<td>Number of rows and columns</td>
+<td><code>dim(penguins)</code></td>
+</tr>
+<tr class="even">
+<td><code>nrow()</code></td>
+<td>Number of rows</td>
+<td><code>nrow(penguins)</code></td>
+</tr>
+<tr class="odd">
+<td><code>tail()</code></td>
+<td>Shows the last rows</td>
+<td><code>tail(penguins)</code></td>
+</tr>
+<tr class="even">
+<td><code>summary()</code></td>
+<td>Smallest, middle, mean and largest values</td>
+<td><code>summary(penguins)</code></td>
+</tr>
+<tr class="odd">
+<td><code>glimpse()</code></td>
+<td>Shows every column and its type</td>
+<td><code>glimpse(penguins)</code></td>
+</tr>
+<tr class="even">
+<td><code>is.na()</code></td>
+<td>Finds the missing values</td>
+<td><code>is.na(penguins$sex)</code></td>
+</tr>
+<tr class="odd">
+<td><code>colSums()</code></td>
+<td>Adds up each column</td>
+<td><code>colSums(is.na(penguins))</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="work-with-data" class="level2" data-number="A.8">
+<h2 data-number="A.8" class="anchored" data-anchor-id="work-with-data"><span class="header-section-number">A.8</span> Work with Data</h2>
+<p><a href="../sessions/data-wrangling.html">Session 8</a> and <a href="../sessions/mini-project.html">session 10</a>. Load the <code>tidyverse</code> first, and put <code>%&gt;%</code> between the steps.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 40%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>filter()</code></td>
+<td>Keeps some of the rows</td>
+<td><code>filter(species == "Gentoo")</code></td>
+</tr>
+<tr class="even">
+<td><code>select()</code></td>
+<td>Keeps some of the columns</td>
+<td><code>select(species, sex)</code></td>
+</tr>
+<tr class="odd">
+<td><code>arrange()</code>, <code>desc()</code></td>
+<td>Sorts the rows, <code>desc()</code> puts the largest first</td>
+<td><code>arrange(desc(body_mass_g))</code></td>
+</tr>
+<tr class="even">
+<td><code>mutate()</code></td>
+<td>Adds or changes a column</td>
+<td><code>mutate(body_mass_kg = body_mass_g / 1000)</code></td>
+</tr>
+<tr class="odd">
+<td><code>if_else()</code></td>
+<td>Gives one value if true and another if false</td>
+<td><code>if_else(body_mass_g &gt; 4500, "Large", "Small")</code></td>
+</tr>
+<tr class="even">
+<td><code>count()</code></td>
+<td>Counts the rows of each kind</td>
+<td><code>count(species)</code></td>
+</tr>
+<tr class="odd">
+<td><code>group_by()</code></td>
+<td>Splits the work by group</td>
+<td><code>group_by(species)</code></td>
+</tr>
+<tr class="even">
+<td><code>summarise()</code></td>
+<td>Turns many rows into one</td>
+<td><code>summarise(mean_mass = mean(body_mass_g, na.rm = TRUE))</code></td>
+</tr>
+<tr class="odd">
+<td><code>n()</code></td>
+<td>Counts the rows inside <code>summarise()</code></td>
+<td><code>summarise(n = n())</code></td>
+</tr>
+<tr class="even">
+<td><code>sum()</code></td>
+<td>Adds up values</td>
+<td><code>sum(!is.na(body_mass_g))</code></td>
+</tr>
+<tr class="odd">
+<td><code>drop_na()</code></td>
+<td>Removes rows with missing values</td>
+<td><code>drop_na(sex)</code></td>
+</tr>
+<tr class="even">
+<td><code>word()</code></td>
+<td>Picks a word from a text</td>
+<td><code>word(species, 1)</code></td>
+</tr>
+<tr class="odd">
+<td><code>tolower()</code></td>
+<td>Changes capital letters to small letters</td>
+<td><code>tolower(sex)</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="plots-and-reports" class="level2" data-number="A.9">
+<h2 data-number="A.9" class="anchored" data-anchor-id="plots-and-reports"><span class="header-section-number">A.9</span> Plots and Reports</h2>
+<p><a href="../sessions/basic-visualization.html">Session 9</a> and <a href="../sessions/mini-project.html">session 10</a>. Put <code>+</code> between the layers of a plot.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 40%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ggplot()</code>, <code>aes()</code></td>
+<td>Starts a plot and says which column goes where</td>
+<td><code>ggplot(penguins, aes(x = species, y = body_mass_g))</code></td>
+</tr>
+<tr class="even">
+<td><code>geom_point()</code></td>
+<td>Points, for two measurements</td>
+<td><code>geom_point()</code></td>
+</tr>
+<tr class="odd">
+<td><code>geom_histogram()</code></td>
+<td>Shows how one measurement is spread out</td>
+<td><code>geom_histogram(binwidth = 250)</code></td>
+</tr>
+<tr class="even">
+<td><code>geom_boxplot()</code></td>
+<td>Compares groups</td>
+<td><code>geom_boxplot(outlier.shape = NA)</code></td>
+</tr>
+<tr class="odd">
+<td><code>geom_jitter()</code></td>
+<td>Points that are spread out sideways</td>
+<td><code>geom_jitter(width = 0.15, height = 0)</code></td>
+</tr>
+<tr class="even">
+<td><code>geom_line()</code></td>
+<td>Lines, for changes over time</td>
+<td><code>geom_line()</code></td>
+</tr>
+<tr class="odd">
+<td><code>geom_bar()</code></td>
+<td>Bars that count rows</td>
+<td><code>geom_bar()</code></td>
+</tr>
+<tr class="even">
+<td><code>geom_smooth()</code></td>
+<td>Adds a line that fits the points</td>
+<td><code>geom_smooth(method = "lm")</code></td>
+</tr>
+<tr class="odd">
+<td><code>stat_summary()</code></td>
+<td>Adds a mean</td>
+<td><code>stat_summary(fun = mean, geom = "crossbar")</code></td>
+</tr>
+<tr class="even">
+<td><code>facet_wrap()</code></td>
+<td>One panel for each group</td>
+<td><code>facet_wrap(~Diet)</code></td>
+</tr>
+<tr class="odd">
+<td><code>labs()</code></td>
+<td>Title and names on the axes</td>
+<td><code>labs(x = "Species", y = "Body mass (g)")</code></td>
+</tr>
+<tr class="even">
+<td><code>scale_color_brewer()</code></td>
+<td>Colors for points and lines</td>
+<td><code>scale_color_brewer(palette = "Dark2")</code></td>
+</tr>
+<tr class="odd">
+<td><code>scale_fill_brewer()</code></td>
+<td>Colors inside bars and boxes</td>
+<td><code>scale_fill_brewer(palette = "Dark2")</code></td>
+</tr>
+<tr class="even">
+<td><code>scale_y_continuous()</code></td>
+<td>Sets where the y axis starts and ends</td>
+<td><code>scale_y_continuous(limits = c(0, 100))</code></td>
+</tr>
+<tr class="odd">
+<td><code>theme_minimal()</code></td>
+<td>A plain white background</td>
+<td><code>theme_minimal()</code></td>
+</tr>
+<tr class="even">
+<td><code>ggsave()</code></td>
+<td>Saves a plot</td>
+<td><code>ggsave("plot.png", width = 6, height = 4)</code></td>
+</tr>
+<tr class="odd">
+<td><code>knitr::kable()</code></td>
+<td>Makes a nice table in a report</td>
+<td><code>knitr::kable(bill_summary, digits = 1)</code></td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+
+</main> <!-- /main -->
+<script data-goatcounter="https://easy-r.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+<script>
+  // Footer visitor count: homepage visits on GitHub Pages plus the
+  // visits recorded at the site's previous address (path "/").
+  // Waits for the page: Quarto places this script before the footer.
+  document.addEventListener("DOMContentLoaded", function () {
+    var el = document.getElementById("visitor-count");
+    if (!el) return;
+    var base = "https://easy-r.goatcounter.com/counter/";
+    Promise.all(["/", "/R_basic/"].map(function (path) {
+      return fetch(base + encodeURIComponent(path) + ".json")
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (d) {
+          return Number(String(d.count).replace(/\D/g, ""));
+        });
+    })).then(function (n) {
+      el.textContent = "Visitors: " + (n[0] + n[1]);
+    }).catch(function () { /* leave the footer blank */ });
+  });
+</script>
+<script>
+
+/* update total correct if #webex-total_correct exists */
+update_total_correct = function() {
+  console.log("webex: update total_correct");
+
+  var t = document.getElementsByClassName("webex-total_correct");
+  for (var i = 0; i < t.length; i++) {
+    p = t[i].parentElement;
+    var correct = p.getElementsByClassName("webex-correct").length;
+    var solvemes = p.getElementsByClassName("webex-solveme").length;
+    var radiogroups = p.getElementsByClassName("webex-radiogroup").length;
+    var selects = p.getElementsByClassName("webex-select").length;
+
+    t[i].innerHTML = correct + " of " + (solvemes + radiogroups + selects) + " correct";
+  }
+}
+
+/* webex-solution button toggling function */
+b_func = function() {
+  console.log("webex: toggle hide");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('open')) {
+    cl.remove("open");
+  } else {
+    cl.add("open");
+  }
+}
+
+/* check answers */
+check_func = function() {
+  console.log("webex: check answers");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('unchecked')) {
+    cl.remove("unchecked");
+    this.innerHTML = "Hide Answers";
+  } else {
+    cl.add("unchecked");
+    this.innerHTML = "Show Answers";
+  }
+}
+
+/* function for checking solveme answers */
+solveme_func = function(e) {
+  console.log("webex: check solveme");
+
+  var real_answers = JSON.parse(this.dataset.answer);
+  var my_answer = this.value;
+  var cl = this.classList;
+  if (cl.contains("ignorecase")) {
+    my_answer = my_answer.toLowerCase();
+  }
+  if (cl.contains("nospaces")) {
+    my_answer = my_answer.replace(/ /g, "")
+  }
+
+  if (my_answer == "") {
+    cl.remove("webex-correct");
+    cl.remove("webex-incorrect");
+  } else if (real_answers.includes(my_answer)) {
+    cl.add("webex-correct");
+    cl.remove("webex-incorrect");
+  } else {
+    cl.add("webex-incorrect");
+    cl.remove("webex-correct");
+  }
+
+  // match numeric answers within a specified tolerance
+  if(this.dataset.tol > 0){
+    var tol = JSON.parse(this.dataset.tol);
+    var matches = real_answers.map(x => Math.abs(x - my_answer) < tol)
+    if (matches.reduce((a, b) => a + b, 0) > 0) {
+      cl.add("webex-correct");
+    } else {
+      cl.remove("webex-correct");
+    }
+  }
+
+  // added regex bit
+  if (cl.contains("regex")){
+    answer_regex = RegExp(real_answers.join("|"))
+    if (answer_regex.test(my_answer)) {
+      cl.add("webex-correct");
+    }
+  }
+
+  update_total_correct();
+}
+
+/* function for checking select answers */
+select_func = function(e) {
+  console.log("webex: check select");
+
+  var cl = this.classList
+
+  /* add style */
+  cl.remove("webex-incorrect");
+  cl.remove("webex-correct");
+  if (this.value == "answer") {
+    cl.add("webex-correct");
+  } else if (this.value != "blank") {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+/* function for checking radiogroups answers */
+radiogroups_func = function(e) {
+  console.log("webex: check radiogroups");
+
+  var checked_button = document.querySelector('input[name=' + this.id + ']:checked');
+  var cl = checked_button.parentElement.classList;
+  var labels = checked_button.parentElement.parentElement.children;
+
+  /* get rid of styles */
+  for (i = 0; i < labels.length; i++) {
+    labels[i].classList.remove("webex-incorrect");
+    labels[i].classList.remove("webex-correct");
+  }
+
+  /* add style */
+  if (checked_button.value == "answer") {
+    cl.add("webex-correct");
+  } else {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+window.onload = function() {
+  console.log("webex onload");
+  /* set up solution buttons */
+  var buttons = document.getElementsByTagName("button");
+
+  for (var i = 0; i < buttons.length; i++) {
+    if (buttons[i].parentElement.classList.contains('webex-solution')) {
+      buttons[i].onclick = b_func;
+    }
+  }
+
+  var check_sections = document.getElementsByClassName("webex-check");
+  console.log("check:", check_sections.length);
+  for (var i = 0; i < check_sections.length; i++) {
+    check_sections[i].classList.add("unchecked");
+
+    let btn = document.createElement("button");
+    btn.innerHTML = "Show Answers";
+    btn.classList.add("webex-check-button");
+    btn.onclick = check_func;
+    check_sections[i].appendChild(btn);
+
+    let spn = document.createElement("span");
+    spn.classList.add("webex-total_correct");
+    check_sections[i].appendChild(spn);
+  }
+
+  /* set up webex-solveme inputs */
+  var solveme = document.getElementsByClassName("webex-solveme");
+
+  for (var i = 0; i < solveme.length; i++) {
+    /* make sure input boxes don't auto-anything */
+    solveme[i].setAttribute("autocomplete","off");
+    solveme[i].setAttribute("autocorrect", "off");
+    solveme[i].setAttribute("autocapitalize", "off");
+    solveme[i].setAttribute("spellcheck", "false");
+    solveme[i].value = "";
+
+    /* adjust answer for ignorecase or nospaces */
+    var cl = solveme[i].classList;
+    var real_answer = solveme[i].dataset.answer;
+    if (cl.contains("ignorecase")) {
+      real_answer = real_answer.toLowerCase();
+    }
+    if (cl.contains("nospaces")) {
+      real_answer = real_answer.replace(/ /g, "");
+    }
+    solveme[i].dataset.answer = real_answer;
+
+    /* attach checking function */
+    solveme[i].onkeyup = solveme_func;
+    solveme[i].onchange = solveme_func;
+
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  /* set up radiogroups */
+  var radiogroups = document.getElementsByClassName("webex-radiogroup");
+  for (var i = 0; i < radiogroups.length; i++) {
+    radiogroups[i].onchange = radiogroups_func;
+  }
+
+  /* set up selects */
+  var selects = document.getElementsByClassName("webex-select");
+  for (var i = 0; i < selects.length; i++) {
+    selects[i].onchange = select_func;
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  update_total_correct();
+}
+
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/sufyansuleman\.github\.io\/R_basic\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../sessions/mini-project.html" class="pagination-link" aria-label="Mini Project">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Mini Project</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../appendix/license.html" class="pagination-link" aria-label="License">
+        <span class="nav-page-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">License</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link active" href="../appendix/license.html" aria-current="page">
+<p>License: CC BY 4.0</p>
+</a>
+  </li>  
+</ul>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/sufyansuleman/R_basic/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><span id="visitor-count"></span></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -284,38 +284,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../appendix/functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Functions in This Course</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../appendix/license.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">License</span></span></a>
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">License</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/glossary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/troubleshooting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Troubleshooting &amp; FAQ</span></span></a>
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Troubleshooting &amp; FAQ</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/reflection.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Pause &amp; Reflect</span></span></a>
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Pause &amp; Reflect</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">References</span></span></a>
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">References</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/acknowledgements.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Acknowledgements</span></span></a>
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Acknowledgements</span></span></a>
   </div>
 </li>
       </ul>
@@ -343,8 +349,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#ordered-factors" id="toc-ordered-factors" class="nav-link" data-scroll-target="#ordered-factors"><span class="header-section-number">4.7.3</span> Ordered Factors</a></li>
   <li><a href="#turn-a-factor-back-into-text-or-numbers" id="toc-turn-a-factor-back-into-text-or-numbers" class="nav-link" data-scroll-target="#turn-a-factor-back-into-text-or-numbers"><span class="header-section-number">4.7.4</span> Turn a Factor Back into Text or Numbers</a></li>
   </ul></li>
-  <li><a href="#exercise-4" id="toc-exercise-4" class="nav-link" data-scroll-target="#exercise-4"><span class="header-section-number">4.8</span> Exercise 4</a></li>
-  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">4.9</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#fix-this-code" id="toc-fix-this-code" class="nav-link" data-scroll-target="#fix-this-code"><span class="header-section-number">4.8</span> Fix This Code</a></li>
+  <li><a href="#exercise-4" id="toc-exercise-4" class="nav-link" data-scroll-target="#exercise-4"><span class="header-section-number">4.9</span> Exercise 4</a></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">4.10</span> Summary &amp; Self-Check</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_basic/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -388,13 +395,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Do a calculation on a whole vector at once.</li>
 <li>Use a factor to store groups, such as treatments, in the right order.</li>
 </ul>
-<p><strong>Before you start.</strong> Complete <a href="../sessions/basic-syntax.html">Basic R Syntax and Operations</a>. Have your <code>workbook.qmd</code> file open, ready to type your code into.</p>
-<p><strong>Self-paced tip.</strong> This session starts a small cell experiment that comes back in later sessions as a data frame, a file and a plot. Keep the code in your workbook.</p>
+<p><strong>Before you start.</strong> Complete <a href="../sessions/basic-syntax.html">Basic R Syntax and Operations</a>. Open your <code>workbook.qmd</code> and add a new heading, <code>## Session 4</code>. We type everything below it.</p>
+<p><strong>Keep your code.</strong> We start a small cell experiment in this session. It comes back later as a table, a file and a plot, so you will need it again.</p>
 </div>
 </div>
 <section id="the-experiment" class="level2" data-number="4.1">
 <h2 data-number="4.1" class="anchored" data-anchor-id="the-experiment"><span class="header-section-number">4.1</span> The Experiment</h2>
-<p>Imagine you grow cells in nine wells of a plate. Three wells get no drug (the control), three get a low dose and three get a high dose. After 24 hours you measure the viability, which is the percentage of cells that are alive.</p>
+<p>Let’s start in the lab. You grow cells in nine wells of a plate. Three wells get no drug (the control), three get a low dose and three get a high dose. After 24 hours you measure the percentage of cells that are still alive. This is called the viability.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -451,11 +458,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>The numbers are made up for this course.</p>
+<p>The numbers are made up, but we will treat them like real data. Look at the table for a moment before you go on. What do you think the drug does?</p>
 </section>
 <section id="create-a-vector" class="level2" data-number="4.2">
 <h2 data-number="4.2" class="anchored" data-anchor-id="create-a-vector"><span class="header-section-number">4.2</span> Create a Vector</h2>
-<p>A vector holds several values of the same type in a fixed order. You make one with <code>c()</code>, which is short for combine.</p>
+<p>The nine numbers belong together, so we don’t want nine separate objects. In the last session you put values together in a vector with <code>c()</code>. Let’s do that again, once for the viability and once for the names of the wells.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>viability <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">96</span>, <span class="dv">94</span>, <span class="dv">97</span>, <span class="dv">85</span>, <span class="dv">88</span>, <span class="dv">82</span>, <span class="dv">61</span>, <span class="dv">55</span>, <span class="dv">64</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>well <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"A1"</span>, <span class="st">"A2"</span>, <span class="st">"A3"</span>, <span class="st">"B1"</span>, <span class="st">"B2"</span>, <span class="st">"B3"</span>, <span class="st">"C1"</span>, <span class="st">"C2"</span>, <span class="st">"C3"</span>)</span>
@@ -469,17 +476,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>[1] "A1" "A2" "A3" "B1" "B2" "B3" "C1" "C2" "C3"</code></pre>
 </div>
 </div>
-<p><code>viability</code> is a numeric vector and <code>well</code> is a character vector. Text needs quotes and numbers don’t.</p>
+<p>You should see the nine numbers first and then the nine names. Notice the quotes. Text needs them and numbers don’t.</p>
+<p>There are two things to remember about a vector. All its values have the same type, so <code>viability</code> is numeric and <code>well</code> is character. And the values stay in the order you typed them, which we will use now.</p>
 </section>
 <section id="pick-values" class="level2" data-number="4.3">
 <h2 data-number="4.3" class="anchored" data-anchor-id="pick-values"><span class="header-section-number">4.3</span> Pick Values</h2>
-<p>Use square brackets to pick a value by its position. R counts from 1.</p>
+<p>Say you only want the second measurement. Write the name of the vector, and put the position in square brackets.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>viability[<span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 94</code></pre>
 </div>
 </div>
+<p>You should get 94. R counts from 1, so <code>[1]</code> is the first value.</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -498,7 +507,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>You can ask for several positions. <code>1:3</code> means 1, 2 and 3.</p>
+<p>Do you need more than one? Then ask for several positions. <code>1:3</code> means 1, 2 and 3.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>viability[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -509,6 +518,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>[1] 96 64</code></pre>
 </div>
 </div>
+<p>In the second line we need <code>c()</code>, because 1 and 9 are two separate positions.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -519,20 +529,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Try <code>viability[9]</code> and <code>viability[10]</code>. What does R give you when the position doesn’t exist?</p>
+<p>We only have nine values. What do you think happens if you ask for number 10? Make a guess first. Then run <code>viability[9]</code> and <code>viability[10]</code>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try it yourself, click to see the answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><code>viability[9]</code> is 64. <code>viability[10]</code> gives <code>NA</code>, which is how R writes a missing value. You don’t get an error. So if an <code>NA</code> turns up where you didn’t expect it, check your positions first.</p>
+</div>
 </div>
 </div>
 </section>
 <section id="calculate-with-a-vector" class="level2" data-number="4.4">
 <h2 data-number="4.4" class="anchored" data-anchor-id="calculate-with-a-vector"><span class="header-section-number">4.4</span> Calculate with a Vector</h2>
-<p>R does the calculation on every value at once. Here we change percent to a proportion.</p>
+<p>In Excel you write a formula in one cell and drag it down. In R you write it once, and R does it for every value. Let’s change the percentages to proportions.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>viability <span class="sc">/</span> <span class="dv">100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.96 0.94 0.97 0.85 0.88 0.82 0.61 0.55 0.64</code></pre>
 </div>
 </div>
-<p>Many functions take a whole vector and return one number.</p>
+<p>Other functions take the whole vector and give you one number back.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(viability)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -547,15 +573,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>[1] 16.10728</code></pre>
 </div>
 </div>
-<p><code>length()</code> counts the values, <code>mean()</code> calculates the average, and <code>sd()</code> calculates the standard deviation, which says how spread out the values are.</p>
-<p>You can also compare every value with a number. The answer is a <strong>logical</strong> vector, with <code>TRUE</code> or <code>FALSE</code> for each value.</p>
+<p>Let’s read the three answers together. <code>length()</code> counts the values, and there are 9. <code>mean()</code> gives the average, which is about 80. <code>sd()</code> gives the standard deviation, about 16, and it says how spread out the values are.</p>
+<p>Now stop and think about that mean. Is it useful? It mixes wells with and without the drug, so it doesn’t describe any of the three groups. We will calculate one mean for each group in <a href="../sessions/data-wrangling.html">Data Wrangling with dplyr</a>.</p>
+<p>Here is another question. In which wells are more than 90% of the cells alive? Let R check every value for you.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>viability <span class="sc">&gt;</span> <span class="dv">90</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1]  TRUE  TRUE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE</code></pre>
 </div>
 </div>
-<p>Put this inside the square brackets to keep only the values where the answer is <code>TRUE</code>. It works on another vector of the same length too.</p>
+<p>You get one answer for each well. A vector of <code>TRUE</code> and <code>FALSE</code> is called a <strong>logical</strong> vector.</p>
+<p>Now put the same question inside the square brackets. R keeps the values where the answer is <code>TRUE</code>. It works on another vector of the same length too.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>viability[viability <span class="sc">&gt;</span> <span class="dv">90</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -566,11 +594,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>[1] "A1" "A2" "A3"</code></pre>
 </div>
 </div>
-<p>The second line gives the names of the wells where more than 90% of the cells are alive.</p>
+<p>The first line gives the values and the second gives the names of the wells. Go back to the table and find A1, A2 and A3. They are the three controls, so only the cells without the drug are above 90%.</p>
 </section>
 <section id="change-a-vector" class="level2" data-number="4.5">
 <h2 data-number="4.5" class="anchored" data-anchor-id="change-a-vector"><span class="header-section-number">4.5</span> Change a Vector</h2>
-<p>Make a copy first, so you keep the original values.</p>
+<p>Sometimes you have to correct a value or add a new one. Make a copy first. Then you still have the original if something goes wrong.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>viability_new <span class="ot">&lt;-</span> viability</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -583,6 +611,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>[1] 95 97 85 88 82 61 55 64 90</code></pre>
 </div>
 </div>
+<p>A lot happens in these lines, so take them one at a time. Print <code>viability_new</code> after each line. You will see it grow to ten values, then change, and then go back to nine.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -604,7 +633,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="exercise-3" class="level2" data-number="4.6">
 <h2 data-number="4.6" class="anchored" data-anchor-id="exercise-3"><span class="header-section-number">4.6</span> Exercise 3</h2>
-<p>A lab measured the expression of five genes. Expression is given relative to the control, so 1 means no change and 2 means twice as much.</p>
+<p>Now it is your turn, with new data. A lab measured the expression of five genes. Expression is given relative to the control, so 1 means no change and 2 means twice as much.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -643,7 +672,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>GAPDH was only used as a reference. Remove it from both vectors.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -652,7 +681,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
@@ -693,8 +722,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="factors" class="level2" data-number="4.7">
 <h2 data-number="4.7" class="anchored" data-anchor-id="factors"><span class="header-section-number">4.7</span> Factors</h2>
-<p>Research data is often divided into groups, such as treatment, genotype or sex. In R you store groups in a <strong>factor</strong>. The groups in a factor are called <strong>levels</strong>.</p>
-<p>Start with the treatment for each well. <code>rep()</code> repeats values, so you don’t have to type them all.</p>
+<p>Let’s go back to our cells. You know that Low comes before High. R doesn’t. To R they are only words, and it sorts words by the alphabet. That gives Control, High, Low, and your plots will come out in that order. So we have to tell R the right order, and we do that with a <strong>factor</strong>.</p>
+<p>A factor is a vector for groups, such as treatment, genotype or sex. The groups are called <strong>levels</strong>.</p>
+<p>First we need the treatment for each well. We could type all nine words, but <code>rep()</code> repeats them for us.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>treatment <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Control"</span>, <span class="st">"Low"</span>, <span class="st">"High"</span>), <span class="at">each =</span> <span class="dv">3</span>)</span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>treatment</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -703,7 +733,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 [8] "High"    "High"   </code></pre>
 </div>
 </div>
-<p>Now turn it into a factor.</p>
+<p><code>each = 3</code> repeats each word three times, so they match the order of the wells. Now turn it into a factor and look at the levels.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>treatment_factor <span class="ot">&lt;-</span> <span class="fu">factor</span>(treatment)</span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(treatment_factor)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -711,7 +741,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>[1] "Control" "High"    "Low"    </code></pre>
 </div>
 </div>
-<p>The levels are in alphabetical order, so High comes before Low. That is not what we want. Set the order yourself with <code>levels</code>.</p>
+<p>As we expected, High comes before Low. Now we set the order ourselves with <code>levels</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>treatment <span class="ot">&lt;-</span> <span class="fu">factor</span>(treatment, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Control"</span>, <span class="st">"Low"</span>, <span class="st">"High"</span>))</span>
 <span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(treatment)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -721,7 +751,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="why-the-order-matters" class="level3" data-number="4.7.1">
 <h3 data-number="4.7.1" class="anchored" data-anchor-id="why-the-order-matters"><span class="header-section-number">4.7.1</span> Why the Order Matters</h3>
-<p>R uses the order of the levels in plots, tables and statistical models. Here is the experiment plotted two times. Don’t worry about the code for now. You will learn it in <a href="../sessions/basic-visualization.html">Basic Data Visualization</a>.</p>
+<p>R uses the order of the levels in plots, tables and statistical models. Here is our experiment plotted two times. You don’t have to make these plots now. We will do that together in <a href="../sessions/basic-visualization.html">Basic Data Visualization</a>.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -731,11 +761,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>In the right plot you can see at once that viability falls as the dose goes up.</p>
-<p>In statistical models, R compares the other groups with the <strong>first</strong> level. For most experiments the control should come first.</p>
+<p>Which one would you show your supervisor? In the right plot you can see at once that viability falls as the dose goes up. In the left plot you have to look twice.</p>
+<p>There is one more reason. In statistical models, R compares the other groups with the <strong>first</strong> level. So in most experiments the control should come first.</p>
 </section>
 <section id="count-the-groups" class="level3" data-number="4.7.2">
 <h3 data-number="4.7.2" class="anchored" data-anchor-id="count-the-groups"><span class="header-section-number">4.7.2</span> Count the Groups</h3>
+<p>Before we go on, let’s check that every group has the number of wells we planned.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(treatment)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -744,11 +775,11 @@ Control     Low    High
       3       3       3 </code></pre>
 </div>
 </div>
-<p>This is a quick check that you have the number of replicates you expect.</p>
+<p>There are three of each, as there should be. If one of them said 2, you would know that a value was missing or misspelled.</p>
 </section>
 <section id="ordered-factors" class="level3" data-number="4.7.3">
 <h3 data-number="4.7.3" class="anchored" data-anchor-id="ordered-factors"><span class="header-section-number">4.7.3</span> Ordered Factors</h3>
-<p>Some groups have a natural ranking, such as disease stage. With <code>ordered = TRUE</code> you can compare them.</p>
+<p>Some groups have a natural ranking, such as the stage of a disease. With <code>ordered = TRUE</code> you can also compare them.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>stage <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"II"</span>, <span class="st">"I"</span>, <span class="st">"III"</span>, <span class="st">"II"</span>),</span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>                <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"I"</span>, <span class="st">"II"</span>, <span class="st">"III"</span>),</span>
@@ -764,11 +795,11 @@ Levels: I &lt; II &lt; III</code></pre>
 <pre><code>[1]  TRUE FALSE  TRUE  TRUE</code></pre>
 </div>
 </div>
-<p>For most experiments a normal factor with the levels in the right order is enough.</p>
+<p>R now knows that II and III are higher than I. You won’t need this often. For most experiments a normal factor with the levels in the right order is enough.</p>
 </section>
 <section id="turn-a-factor-back-into-text-or-numbers" class="level3" data-number="4.7.4">
 <h3 data-number="4.7.4" class="anchored" data-anchor-id="turn-a-factor-back-into-text-or-numbers"><span class="header-section-number">4.7.4</span> Turn a Factor Back into Text or Numbers</h3>
-<p><code>as.character()</code> gives you the text. Be careful with <code>as.numeric()</code>, because it gives the position of the level and not the value.</p>
+<p>Here is a mistake that is easy to make. Sometimes a factor holds numbers, such as doses, and you want to calculate with them. <code>as.numeric()</code> looks like the right function. But it gives the position of the level and not the value. Run both lines and compare.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>dose <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"0"</span>, <span class="st">"10"</span>, <span class="st">"50"</span>, <span class="st">"10"</span>))</span>
 <span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -781,12 +812,49 @@ Levels: I &lt; II &lt; III</code></pre>
 <pre><code>[1]  0 10 50 10</code></pre>
 </div>
 </div>
-<p>This mistake gives no error, so it is easy to miss. Always go through <code>as.character()</code> first.</p>
+<p>The first line says 1, 2, 3, 2, but the doses are 0, 10, 50 and 10. R gives no error, so you have to know this one. Always go through <code>as.character()</code> first.</p>
 </section>
 </section>
-<section id="exercise-4" class="level2" data-number="4.8">
-<h2 data-number="4.8" class="anchored" data-anchor-id="exercise-4"><span class="header-section-number">4.8</span> Exercise 4</h2>
-<p>You have genotypes for eight mice. WT means wild type, HET means heterozygous and KO means knockout.</p>
+<section id="fix-this-code" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="fix-this-code"><span class="header-section-number">4.8</span> Fix This Code</h2>
+<p>Each numbered piece of code has one mistake. Run them one at a time and read what R says before you change anything. You can’t break R, so take your time.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>dose <span class="ot">&lt;-</span> <span class="dv">0</span>, <span class="dv">10</span>, <span class="dv">50</span></span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a><span class="fu">viability</span>(<span class="dv">2</span>)</span>
+<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
+<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(<span class="fu">c</span>(<span class="st">"96"</span>, <span class="st">"94"</span>, <span class="st">"97"</span>))</span>
+<span id="cb53-9"><a href="#cb53-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-10"><a href="#cb53-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
+<span id="cb53-11"><a href="#cb53-11" aria-hidden="true" tabindex="-1"></a><span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"Low"</span>, <span class="st">"High"</span>), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"low"</span>, <span class="st">"high"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Fix this code, click to see solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>R says <code>unexpected ','</code>. Several values need <code>c()</code>. Write <code>dose &lt;- c(0, 10, 50)</code>.</li>
+<li>R says <code>could not find function "viability"</code>. Parentheses are for functions, so R looks for a function with that name. Use square brackets, <code>viability[2]</code>.</li>
+<li>You get <code>NA</code> and a warning that the argument is not numeric. The numbers have quotes, so they are text. Write <code>mean(c(96, 94, 97))</code>.</li>
+<li>There is no error, but both values become <code>&lt;NA&gt;</code>. The levels must be spelled exactly like the values, with capital letters too. Write <code>levels = c("Low", "High")</code>.</li>
+</ol>
+<p>Numbers 3 and 4 are the dangerous ones, because R doesn’t stop. Always look at the result.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-4" class="level2" data-number="4.9">
+<h2 data-number="4.9" class="anchored" data-anchor-id="exercise-4"><span class="header-section-number">4.9</span> Exercise 4</h2>
+<p>Let’s do the same with mice. You have the genotypes of eight of them. WT means wild type, HET means heterozygous and KO means knockout.</p>
 <p><code>"WT", "KO", "HET", "WT", "KO", "HET", "WT", "KO"</code></p>
 <ol type="1">
 <li>Create a vector called <code>genotype</code>.</li>
@@ -796,7 +864,7 @@ Levels: I &lt; II &lt; III</code></pre>
 <li>What happens if you write <code>"wt"</code> for one of the mice? Try it.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -805,29 +873,29 @@ Levels: I &lt; II &lt; III</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
-<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>genotype <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"WT"</span>, <span class="st">"KO"</span>, <span class="st">"HET"</span>, <span class="st">"WT"</span>, <span class="st">"KO"</span>, <span class="st">"HET"</span>, <span class="st">"WT"</span>, <span class="st">"KO"</span>)</span>
-<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
-<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a>genotype <span class="ot">&lt;-</span> <span class="fu">factor</span>(genotype, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"WT"</span>, <span class="st">"HET"</span>, <span class="st">"KO"</span>))</span>
-<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
-<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(genotype)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>genotype <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"WT"</span>, <span class="st">"KO"</span>, <span class="st">"HET"</span>, <span class="st">"WT"</span>, <span class="st">"KO"</span>, <span class="st">"HET"</span>, <span class="st">"WT"</span>, <span class="st">"KO"</span>)</span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
+<span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a>genotype <span class="ot">&lt;-</span> <span class="fu">factor</span>(genotype, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"WT"</span>, <span class="st">"HET"</span>, <span class="st">"KO"</span>))</span>
+<span id="cb54-6"><a href="#cb54-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb54-7"><a href="#cb54-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
+<span id="cb54-8"><a href="#cb54-8" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(genotype)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "WT"  "HET" "KO" </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
-<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(genotype)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(genotype)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>genotype
  WT HET  KO 
   3   2   3 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 5</span></span>
-<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a><span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"wt"</span>, <span class="st">"KO"</span>, <span class="st">"HET"</span>), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"WT"</span>, <span class="st">"HET"</span>, <span class="st">"KO"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 5</span></span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a><span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"wt"</span>, <span class="st">"KO"</span>, <span class="st">"HET"</span>), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"WT"</span>, <span class="st">"HET"</span>, <span class="st">"KO"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] &lt;NA&gt; KO   HET 
 Levels: WT HET KO</code></pre>
@@ -838,8 +906,8 @@ Levels: WT HET KO</code></pre>
 </div>
 </div>
 </section>
-<section id="summary-self-check" class="level2" data-number="4.9">
-<h2 data-number="4.9" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">4.9</span> Summary &amp; Self-Check</h2>
+<section id="summary-self-check" class="level2" data-number="4.10">
+<h2 data-number="4.10" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">4.10</span> Summary &amp; Self-Check</h2>
 <p><strong>Main points</strong></p>
 <ul>
 <li>Make a vector with <code>c()</code>. All values must have the same type.</li>
@@ -853,7 +921,7 @@ Levels: WT HET KO</code></pre>
 <p>What are the groups in a factor called? <select class="webex-select"><option value="blank"></option><option value="">indices</option><option value="">vectors</option><option value="answer">levels</option><option value="">objects</option></select></p>
 <p>If you don’t set the order, how does R order the levels of a factor made from text? <select class="webex-select"><option value="blank"></option><option value="">As they appear in the data</option><option value="answer">Alphabetically</option><option value="">By size</option><option value="">At random</option></select></p>
 <p>True or false? <code>x[0]</code> returns the first value of <code>x</code>. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
-<p><strong>What’s next.</strong> Continue to <a href="../sessions/df-lists.html">Data Frames and Lists</a>, where you’ll put <code>well</code>, <code>treatment</code> and <code>viability</code> together in one table.</p>
+<p><strong>What’s next.</strong> Right now <code>well</code>, <code>treatment</code> and <code>viability</code> are three separate vectors, and it is easy to change one and forget the others. In <a href="../sessions/df-lists.html">Data Frames and Lists</a> we put them together in one table.</p>
 
 
 </section>

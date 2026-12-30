@@ -71,7 +71,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../appendix/license.html" rel="next">
+<link href="../appendix/functions.html" rel="next">
 <link href="../sessions/basic-visualization.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -284,38 +284,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../appendix/functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Functions in This Course</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../appendix/license.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">License</span></span></a>
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">License</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/glossary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/troubleshooting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Troubleshooting &amp; FAQ</span></span></a>
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Troubleshooting &amp; FAQ</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/reflection.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Pause &amp; Reflect</span></span></a>
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Pause &amp; Reflect</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">References</span></span></a>
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">References</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/acknowledgements.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Acknowledgements</span></span></a>
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Acknowledgements</span></span></a>
   </div>
 </li>
       </ul>
@@ -336,8 +342,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#step-3-look-at-the-data" id="toc-step-3-look-at-the-data" class="nav-link" data-scroll-target="#step-3-look-at-the-data"><span class="header-section-number">10.4</span> Step 3, Look at the Data</a></li>
   <li><a href="#step-4-clean-the-data" id="toc-step-4-clean-the-data" class="nav-link" data-scroll-target="#step-4-clean-the-data"><span class="header-section-number">10.5</span> Step 4, Clean the Data</a></li>
   <li><a href="#step-5-summarise-and-plot" id="toc-step-5-summarise-and-plot" class="nav-link" data-scroll-target="#step-5-summarise-and-plot"><span class="header-section-number">10.6</span> Step 5, Summarise and Plot</a></li>
-  <li><a href="#step-6-write-the-report" id="toc-step-6-write-the-report" class="nav-link" data-scroll-target="#step-6-write-the-report"><span class="header-section-number">10.7</span> Step 6, Write the Report</a></li>
-  <li><a href="#exercise-11" id="toc-exercise-11" class="nav-link" data-scroll-target="#exercise-11"><span class="header-section-number">10.8</span> Exercise 11</a></li>
+  <li><a href="#step-6-write-the-report" id="toc-step-6-write-the-report" class="nav-link" data-scroll-target="#step-6-write-the-report"><span class="header-section-number">10.7</span> Step 6, Write the Report</a>
+  <ul class="collapse">
+  <li><a href="#check-your-report" id="toc-check-your-report" class="nav-link" data-scroll-target="#check-your-report"><span class="header-section-number">10.7.1</span> Check Your Report</a></li>
+  </ul></li>
+  <li><a href="#exercise-12" id="toc-exercise-12" class="nav-link" data-scroll-target="#exercise-12"><span class="header-section-number">10.8</span> Exercise 12</a></li>
   <li><a href="#try-it-with-your-own-data" id="toc-try-it-with-your-own-data" class="nav-link" data-scroll-target="#try-it-with-your-own-data"><span class="header-section-number">10.9</span> Try It with Your Own Data</a></li>
   <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">10.10</span> Summary &amp; Self-Check</a></li>
   </ul>
@@ -384,12 +393,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Save your clean data and your plot as files.</li>
 </ul>
 <p><strong>Before you start.</strong> Complete <a href="../sessions/basic-visualization.html">Basic Data Visualization</a>. Open your <code>learning_R</code> project. You need the <code>tidyverse</code> package installed.</p>
-<p><strong>Self-paced tip.</strong> Try each step yourself before you read the code. You have already used most of the functions. Look back at earlier sessions when you need to.</p>
+<p><strong>Try before you look.</strong> You have already used most of the functions, so try each step yourself before you read the code. You are allowed to look back at the earlier sessions.</p>
 </div>
 </div>
 <section id="the-question" class="level2" data-number="10.1">
 <h2 data-number="10.1" class="anchored" data-anchor-id="the-question"><span class="header-section-number">10.1</span> The Question</h2>
-<p>You have worked with a clean version of the penguin data. This time you get the raw file from the researchers, and you answer this question.</p>
+<p>We have to admit something. The penguin data you have used until now was cleaned before you got it. This time you get the raw file from the researchers, and together we answer this question.</p>
 <blockquote class="blockquote">
 <p>Do penguins with longer bills also have deeper bills?</p>
 </blockquote>
@@ -409,7 +418,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>Before you start, write down what you expect the answer to be.</p>
+<p>Before you start, write down what you think the answer is. We will come back to it.</p>
 </section>
 <section id="step-1-set-up" class="level2" data-number="10.2">
 <h2 data-number="10.2" class="anchored" data-anchor-id="step-1-set-up"><span class="header-section-number">10.2</span> Step 1, Set Up</h2>
@@ -437,6 +446,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="step-3-look-at-the-data" class="level2" data-number="10.4">
 <h2 data-number="10.4" class="anchored" data-anchor-id="step-3-look-at-the-data"><span class="header-section-number">10.4</span> Step 3, Look at the Data</h2>
+<p>You know what we do first with new data.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(penguins_raw)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -485,7 +495,7 @@ $ Comments              &lt;chr&gt; "Not enough blood for isotopes.", NA, NA, "A
 </div>
 </div>
 </div>
-<p>Check the species names and count the missing values in the bill columns.</p>
+<p>Now let’s check the species names and count the missing values in the bill columns.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>penguins_raw <span class="sc">%&gt;%</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(Species)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -506,12 +516,12 @@ $ Comments              &lt;chr&gt; "Not enough blood for isotopes.", NA, NA, "A
                  2                  2 </code></pre>
 </div>
 </div>
-<p>When a column name has spaces, you need backticks around it. That is one good reason to change the names.</p>
+<p>Do you remember the backticks from <a href="../sessions/basic-import.html">Basic Data Import</a>? A column name with spaces needs them every time. That is one good reason to change the names.</p>
 </section>
 <section id="step-4-clean-the-data" class="level2" data-number="10.5">
 <h2 data-number="10.5" class="anchored" data-anchor-id="step-4-clean-the-data"><span class="header-section-number">10.5</span> Step 4, Clean the Data</h2>
-<p>You need one new thing here. <code>select()</code> can change names while it picks columns. Write the new name first, then <code>=</code>, then the old name.</p>
-<p>You also need a new function. <code>word()</code> picks a word from a text, so <code>word("Adelie Penguin", 1)</code> gives <code>"Adelie"</code>. It comes from <code>stringr</code>, which is part of the tidyverse. To learn more, type <code>?word</code>. The function <code>tolower()</code> changes capital letters to small letters.</p>
+<p>It is hard to work with names like these, so let’s clean up. You need two new things. The first is that <code>select()</code> can change names while it picks columns. Write the new name first, then <code>=</code>, then the old name.</p>
+<p>The second is a new function. <code>word()</code> picks a word from a text, so <code>word("Adelie Penguin", 1)</code> gives <code>"Adelie"</code>. It comes from <code>stringr</code>, which is part of the tidyverse. To learn more, type <code>?word</code>. The function <code>tolower()</code> changes capital letters to small letters.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>penguins_clean <span class="ot">&lt;-</span> penguins_raw <span class="sc">%&gt;%</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(</span>
@@ -546,7 +556,7 @@ $ Comments              &lt;chr&gt; "Not enough blood for isotopes.", NA, NA, "A
 # ℹ 332 more rows</code></pre>
 </div>
 </div>
-<p>Always check your work after cleaning.</p>
+<p>Did it work? Always check after you have cleaned something.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(penguins_raw)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -575,7 +585,7 @@ $ Comments              &lt;chr&gt; "Not enough blood for isotopes.", NA, NA, "A
 </section>
 <section id="step-5-summarise-and-plot" class="level2" data-number="10.6">
 <h2 data-number="10.6" class="anchored" data-anchor-id="step-5-summarise-and-plot"><span class="header-section-number">10.6</span> Step 5, Summarise and Plot</h2>
-<p>Start with a plot of all the penguins together. <code>geom_smooth(method = "lm")</code> adds a straight line that fits the points as well as possible. The grey band shows how uncertain the line is.</p>
+<p>Now we can look for the answer. We start with a plot of all the penguins together. <code>geom_smooth(method = "lm")</code> adds a straight line that fits the points as well as possible. The grey band shows how uncertain the line is.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(penguins_clean, <span class="fu">aes</span>(<span class="at">x =</span> bill_length_mm, <span class="at">y =</span> bill_depth_mm)) <span class="sc">+</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
@@ -593,7 +603,7 @@ $ Comments              &lt;chr&gt; "Not enough blood for isotopes.", NA, NA, "A
 </div>
 </div>
 <p>The line goes down. It looks as if penguins with longer bills have less deep bills. Is that what you expected?</p>
-<p>The points seem to form groups. Look at each species in a table.</p>
+<p>Don’t write the report yet. Look at the points again. They seem to form groups, so let’s look at each species in a table.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>bill_summary <span class="ot">&lt;-</span> penguins_clean <span class="sc">%&gt;%</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(species) <span class="sc">%&gt;%</span></span>
@@ -615,7 +625,7 @@ $ Comments              &lt;chr&gt; "Not enough blood for isotopes.", NA, NA, "A
 3 Gentoo      123        47.5      3.08       15.0    0.981</code></pre>
 </div>
 </div>
-<p>Gentoo penguins have long bills that are not very deep. Adelie penguins have short, deep bills. So the species are different, and the first plot mixed them. Make the plot again with one color for each species.</p>
+<p>Gentoo penguins have long bills that are not very deep. Adelie penguins have short, deep bills. So the species are different, and the first plot mixed them. Let’s make the plot again with one color for each species.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>bill_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(penguins_clean,</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>                    <span class="fu">aes</span>(<span class="at">x =</span> bill_length_mm, <span class="at">y =</span> bill_depth_mm,</span>
@@ -639,8 +649,8 @@ $ Comments              &lt;chr&gt; "Not enough blood for isotopes.", NA, NA, "A
 </div>
 </div>
 </div>
-<p>Now all three lines go up. Within each species, penguins with longer bills also have deeper bills. The first plot gave the opposite answer because it left out the species.</p>
-<p>This is called <strong>Simpson’s paradox</strong>. A pattern in the whole data can disappear or turn around when you look at the groups inside it.</p>
+<p>Now all three lines go up. Compare this with what you wrote down at the start. Within each species, penguins with longer bills also have deeper bills. The first plot gave the opposite answer because it left out the species.</p>
+<p>This is called <strong>Simpson’s paradox</strong>. A pattern in the whole data can disappear or turn around when you look at the groups inside it. If we had stopped after the first plot, our report would have been wrong.</p>
 <p><code>scale_color_brewer()</code> sets the colors. We also use a different shape for each species, so the plot can be read without color.</p>
 <p>Save the plot.</p>
 <div class="cell">
@@ -657,15 +667,70 @@ $ Comments              &lt;chr&gt; "Not enough blood for isotopes.", NA, NA, "A
 <li><strong>Results.</strong> The table, the plot and what they show.</li>
 <li><strong>Conclusion.</strong> The answer in one or two sentences, and what you can’t tell from this data.</li>
 </ul>
-<p>To hide the code and show only the results, change the header to this.</p>
+<p>Click <strong>Render</strong> and look at the page. It is a bit of a mess. There is code everywhere, messages from R at the top, and long lists that only you needed. Let’s clean it up in three steps.</p>
+<p><strong>1. Hide the code and the messages.</strong> Change the header to this.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Bill size in penguins"</span></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="fu">author</span><span class="kw">:</span><span class="at"> </span><span class="st">"Your name"</span></span>
 <span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span><span class="at"> html</span></span>
 <span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="fu">execute</span><span class="kw">:</span></span>
 <span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">echo</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
-<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Click <strong>Render</strong> and read the page as if you see it for the first time.</p>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">warning</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">message</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>echo: false</code> hides the code. The other two lines hide the warnings and messages that R writes, for example when it loads the packages.</p>
+<p><strong>2. Hide the chunks that were only for you.</strong> You looked at the raw data and counted rows to check your work. The reader doesn’t need to see that, but R still has to run the code. Write <code>#| include: false</code> as the first line in these chunks, like this.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(penguins_raw)</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Do the same with the chunks that use <code>count()</code>, <code>colSums()</code> and <code>nrow()</code>, and with the chunk that makes <code>penguins_clean</code>. Leave the two plots and the summary table.</p>
+<p><strong>3. Make a nice table.</strong> Find the chunk that makes <code>bill_summary</code>. Replace the last line with this one.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(bill_summary, <span class="at">digits =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">species</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">mean_length</th>
+<th style="text-align: right;">sd_length</th>
+<th style="text-align: right;">mean_depth</th>
+<th style="text-align: right;">sd_depth</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Adelie</td>
+<td style="text-align: right;">151</td>
+<td style="text-align: right;">38.8</td>
+<td style="text-align: right;">2.7</td>
+<td style="text-align: right;">18.3</td>
+<td style="text-align: right;">1.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chinstrap</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">48.8</td>
+<td style="text-align: right;">3.3</td>
+<td style="text-align: right;">18.4</td>
+<td style="text-align: right;">1.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gentoo</td>
+<td style="text-align: right;">123</td>
+<td style="text-align: right;">47.5</td>
+<td style="text-align: right;">3.1</td>
+<td style="text-align: right;">15.0</td>
+<td style="text-align: right;">1.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><code>kable()</code> turns a data frame into a table for your report, and <code>digits = 1</code> rounds the numbers to one decimal. You already have the <code>knitr</code> package, because Quarto uses it to run your R code.</p>
+<p>Click <strong>Render</strong> again and read the page as if you see it for the first time.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -685,6 +750,19 @@ $ Comments              &lt;chr&gt; "Not enough blood for isotopes.", NA, NA, "A
 </div>
 </div>
 </div>
+<section id="check-your-report" class="level3" data-number="10.7.1">
+<h3 data-number="10.7.1" class="anchored" data-anchor-id="check-your-report"><span class="header-section-number">10.7.1</span> Check Your Report</h3>
+<p>There is nobody to grade your report, so let’s do what a supervisor would do. Go through the list and be honest.</p>
+<ul class="task-list">
+<li><label><input type="checkbox">The question is at the top.</label></li>
+<li><label><input type="checkbox">It says where the data comes from, how many penguins there are and how many you removed.</label></li>
+<li><label><input type="checkbox">Every table and every plot has a sentence that says what it shows.</label></li>
+<li><label><input type="checkbox">The axes have a name and a unit.</label></li>
+<li><label><input type="checkbox">The conclusion answers the question.</label></li>
+<li><label><input type="checkbox">There is no code, warning or raw output left on the page.</label></li>
+<li><label><input type="checkbox">It still renders after you restart R. Click <strong>Session</strong>, then <strong>Restart R</strong>.</label></li>
+</ul>
+<p>Then show it to someone who doesn’t know R. If they can tell you the answer to the question, you have written a good report.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -704,15 +782,16 @@ $ Comments              &lt;chr&gt; "Not enough blood for isotopes.", NA, NA, "A
 </div>
 </div>
 </section>
-<section id="exercise-11" class="level2" data-number="10.8">
-<h2 data-number="10.8" class="anchored" data-anchor-id="exercise-11"><span class="header-section-number">10.8</span> Exercise 11</h2>
+</section>
+<section id="exercise-12" class="level2" data-number="10.8">
+<h2 data-number="10.8" class="anchored" data-anchor-id="exercise-12"><span class="header-section-number">10.8</span> Exercise 12</h2>
 <p>Now it is your turn. Use <code>penguins_clean</code> to answer a new question and add it to your report.</p>
 <blockquote class="blockquote">
 <p>Are male penguins heavier than female penguins in every species?</p>
 </blockquote>
 <ol type="1">
 <li>Remove the penguins with unknown sex. How many are left?</li>
-<li>Make a table with the number of penguins, the mean and the standard deviation of body mass for each species and sex.</li>
+<li>Make a table with the number of penguins, the mean and the standard deviation of body mass for each species and sex. Use <code>kable()</code> again, so it looks good in your report.</li>
 <li>Make a boxplot of body mass with species on the x axis and one color for each sex.</li>
 <li>Write two sentences that answer the question.</li>
 </ol>
@@ -722,7 +801,7 @@ $ Comments              &lt;chr&gt; "Not enough blood for isotopes.", NA, NA, "A
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 11, click to see solution
+<span class="screen-reader-only">Tip</span>Exercise 12, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -732,10 +811,10 @@ $ Comments              &lt;chr&gt; "Not enough blood for isotopes.", NA, NA, "A
 <li>Use <code>drop_na()</code> with the column name.</li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>penguins_sexed <span class="ot">&lt;-</span> penguins_clean <span class="sc">%&gt;%</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(sex)</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(penguins_sexed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>penguins_sexed <span class="ot">&lt;-</span> penguins_clean <span class="sc">%&gt;%</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(sex)</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(penguins_sexed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 333</code></pre>
 </div>
@@ -744,39 +823,86 @@ $ Comments              &lt;chr&gt; "Not enough blood for isotopes.", NA, NA, "A
 <li>Group by two columns.</li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>penguins_sexed <span class="sc">%&gt;%</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(species, sex) <span class="sc">%&gt;%</span></span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>(),</span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_mass =</span> <span class="fu">mean</span>(body_mass_g),</span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_mass =</span> <span class="fu">sd</span>(body_mass_g),</span>
-<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
-<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 5
-  species   sex        n mean_mass sd_mass
-  &lt;chr&gt;     &lt;chr&gt;  &lt;int&gt;     &lt;dbl&gt;   &lt;dbl&gt;
-1 Adelie    female    73     3369.    269.
-2 Adelie    male      73     4043.    347.
-3 Chinstrap female    34     3527.    285.
-4 Chinstrap male      34     3939.    362.
-5 Gentoo    female    58     4680.    282.
-6 Gentoo    male      61     5485.    313.</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>penguins_sexed <span class="sc">%&gt;%</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(species, sex) <span class="sc">%&gt;%</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>(),</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_mass =</span> <span class="fu">mean</span>(body_mass_g),</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_mass =</span> <span class="fu">sd</span>(body_mass_g),</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">species</th>
+<th style="text-align: left;">sex</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">mean_mass</th>
+<th style="text-align: right;">sd_mass</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Adelie</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">3369</td>
+<td style="text-align: right;">269</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Adelie</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">4043</td>
+<td style="text-align: right;">347</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Chinstrap</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">3527</td>
+<td style="text-align: right;">285</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chinstrap</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">3939</td>
+<td style="text-align: right;">362</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gentoo</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">4680</td>
+<td style="text-align: right;">282</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gentoo</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">5485</td>
+<td style="text-align: right;">313</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 <ol start="3" type="1">
 <li>Use <code>fill</code> for the color inside the boxes.</li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(penguins_sexed, <span class="fu">aes</span>(<span class="at">x =</span> species, <span class="at">y =</span> body_mass_g, <span class="at">fill =</span> sex)) <span class="sc">+</span></span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_brewer</span>(<span class="at">palette =</span> <span class="st">"Dark2"</span>) <span class="sc">+</span></span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Species"</span>, <span class="at">y =</span> <span class="st">"Body mass (g)"</span>, <span class="at">fill =</span> <span class="st">"Sex"</span>) <span class="sc">+</span></span>
-<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(penguins_sexed, <span class="fu">aes</span>(<span class="at">x =</span> species, <span class="at">y =</span> body_mass_g, <span class="at">fill =</span> sex)) <span class="sc">+</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_brewer</span>(<span class="at">palette =</span> <span class="st">"Dark2"</span>) <span class="sc">+</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Species"</span>, <span class="at">y =</span> <span class="st">"Body mass (g)"</span>, <span class="at">fill =</span> <span class="st">"Sex"</span>) <span class="sc">+</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="mini-project_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" alt="Boxplot of body mass for female and male penguins of each species. Males are heavier in all three species" width="672"></p>
+<p><img src="mini-project_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" alt="Boxplot of body mass for female and male penguins of each species. Males are heavier in all three species" width="672"></p>
 </figure>
 </div>
 </div>
@@ -790,14 +916,14 @@ $ Comments              &lt;chr&gt; "Not enough blood for isotopes.", NA, NA, "A
 </section>
 <section id="try-it-with-your-own-data" class="level2" data-number="10.9">
 <h2 data-number="10.9" class="anchored" data-anchor-id="try-it-with-your-own-data"><span class="header-section-number">10.9</span> Try It with Your Own Data</h2>
-<p>The best way to keep learning is to use data that matters to you. Start small, with one file and one question.</p>
+<p>The penguins have taken you a long way, but you learn even more with data that matters to you. Start small, with one file and one question.</p>
 <ol type="1">
 <li>Make a new project for it.</li>
 <li>Put the raw file in a <code>data</code> folder and don’t change it.</li>
 <li>Follow the same six steps.</li>
 </ol>
 <p>If your data is about people, check that you are allowed to use it and keep it in an approved place.</p>
-<p>If you forget how to write something, look in the <a href="https://sufyansuleman.github.io/R_analysis/reference/cheat-sheet.html">Cheat Sheet</a>. It has the most useful code on one page.</p>
+<p>If you forget how to write something, look in <a href="../appendix/functions.html">Functions in This Course</a>. When you continue with the second course, its <a href="https://sufyansuleman.github.io/R_analysis/reference/cheat-sheet.html">Cheat Sheet</a> has more code to copy.</p>
 </section>
 <section id="summary-self-check" class="level2" data-number="10.10">
 <h2 data-number="10.10" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">10.10</span> Summary &amp; Self-Check</h2>
@@ -813,7 +939,7 @@ $ Comments              &lt;chr&gt; "Not enough blood for isotopes.", NA, NA, "A
 <p>Which function saves a plot as a file? <select class="webex-select"><option value="blank"></option><option value="">write_csv()</option><option value="answer">ggsave()</option><option value="">geom_smooth()</option><option value="">select()</option></select></p>
 <p>True or false? You should fix mistakes directly in the raw data file. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
 <p>In the first plot the line went down, but in each species it went up. What had we left out? <select class="webex-select"><option value="blank"></option><option value="">Body mass</option><option value="">The year</option><option value="answer">The species</option><option value="">The missing values</option></select></p>
-<p><strong>What’s next.</strong> Congratulations, you’ve completed the course! Take a few minutes for <a href="../appendix/reflection.html#reflect-module-3">Pause &amp; Reflect</a>. Then continue to the second course, <a href="https://sufyansuleman.github.io/R_analysis/">Data Analysis with R</a>, where you learn to work with your own research data.</p>
+<p><strong>What’s next.</strong> You did it. In the first session you typed <code>2 + 3</code>, and now you have turned a raw file into a report. Be proud of that. Take a few minutes for <a href="../appendix/reflection.html#reflect-module-3">Pause &amp; Reflect</a>. Then continue to the second course, <a href="https://sufyansuleman.github.io/R_analysis/">Data Analysis with R</a>, where you learn to work with your own research data.</p>
 
 
 </section>
@@ -1531,8 +1657,8 @@ window.onload = function() {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../appendix/license.html" class="pagination-link" aria-label="License">
-        <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">License</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../appendix/functions.html" class="pagination-link" aria-label="Functions in This Course">
+        <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Functions in This Course</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

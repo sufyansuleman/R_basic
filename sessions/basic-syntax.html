@@ -280,38 +280,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../appendix/functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Functions in This Course</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../appendix/license.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">License</span></span></a>
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">License</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/glossary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/troubleshooting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Troubleshooting &amp; FAQ</span></span></a>
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Troubleshooting &amp; FAQ</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/reflection.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Pause &amp; Reflect</span></span></a>
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Pause &amp; Reflect</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">References</span></span></a>
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">References</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendix/acknowledgements.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Acknowledgements</span></span></a>
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Acknowledgements</span></span></a>
   </div>
 </li>
       </ul>
@@ -338,9 +344,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#use-functions" id="toc-use-functions" class="nav-link" data-scroll-target="#use-functions"><span class="header-section-number">3.3</span> Use Functions</a></li>
   <li><a href="#put-several-values-together" id="toc-put-several-values-together" class="nav-link" data-scroll-target="#put-several-values-together"><span class="header-section-number">3.4</span> Put Several Values Together</a></li>
   <li><a href="#types-of-data" id="toc-types-of-data" class="nav-link" data-scroll-target="#types-of-data"><span class="header-section-number">3.5</span> Types of Data</a></li>
-  <li><a href="#exercise-1" id="toc-exercise-1" class="nav-link" data-scroll-target="#exercise-1"><span class="header-section-number">3.6</span> Exercise 1</a></li>
-  <li><a href="#exercise-2" id="toc-exercise-2" class="nav-link" data-scroll-target="#exercise-2"><span class="header-section-number">3.7</span> Exercise 2</a></li>
-  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">3.8</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#fix-this-code" id="toc-fix-this-code" class="nav-link" data-scroll-target="#fix-this-code"><span class="header-section-number">3.6</span> Fix This Code</a></li>
+  <li><a href="#exercise-1" id="toc-exercise-1" class="nav-link" data-scroll-target="#exercise-1"><span class="header-section-number">3.7</span> Exercise 1</a></li>
+  <li><a href="#exercise-2" id="toc-exercise-2" class="nav-link" data-scroll-target="#exercise-2"><span class="header-section-number">3.8</span> Exercise 2</a></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">3.9</span> Summary &amp; Self-Check</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_basic/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -386,19 +393,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Tell numbers, text and <code>TRUE</code> or <code>FALSE</code> apart with <code>class()</code>.</li>
 </ul>
 <p><strong>Before you start.</strong> Complete <a href="../sessions/projects-quarto.html">Projects and Quarto</a>. Open your <code>learning_R</code> project and your <code>workbook.qmd</code> file.</p>
-<p><strong>Self-paced tip.</strong> Type each example yourself instead of copying it. You learn the syntax faster, and you get used to finding small typing mistakes.</p>
+<p><strong>Type, don’t copy.</strong> It feels slow, but you learn the code faster this way. You also get used to finding small typing mistakes, and you will need that.</p>
 </div>
 </div>
 <section id="use-r-as-a-calculator" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="use-r-as-a-calculator"><span class="header-section-number">3.1</span> Use R as a Calculator</h2>
-<p>Click in the console, type this and press Enter.</p>
+<p>R can do everything your calculator can, so let’s start there. Click in the console, type this and press Enter.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dv">3</span> <span class="sc">+</span> <span class="dv">4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 7</code></pre>
 </div>
 </div>
-<p>R shows the answer, which is 7. The <code>[1]</code> in front is not part of the answer. It is a position number, and it says that 7 is the first value in the result. This helps when there are many values, because each line begins with the position of its first value.</p>
+<p>R shows the answer, which is 7. But what is the <code>[1]</code> in front? It isn’t part of the answer. It is a position number, and it says that 7 is the first value in the result. With only one value that isn’t much help. Ask for more values, and you will see why it is there.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dv">101</span><span class="sc">:</span><span class="dv">140</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -407,8 +414,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 [39] 139 140</code></pre>
 </div>
 </div>
-<p>The <code>:</code> makes all the whole numbers from 101 to 140. The numbers in brackets may be different on your screen, because they depend on how wide your console is.</p>
-<p>These are the signs you need.</p>
+<p>The <code>:</code> makes all the whole numbers from 101 to 140. Each line begins with the position of its first value, so you can find your way in a long result. The numbers in brackets may be different on your screen, because they depend on how wide your console is.</p>
+<p>These are the signs you need to calculate.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -466,7 +473,7 @@ Note
 </div>
 <section id="write-comments" class="level3" data-number="3.1.1">
 <h3 data-number="3.1.1" class="anchored" data-anchor-id="write-comments"><span class="header-section-number">3.1.1</span> Write Comments</h3>
-<p>R ignores everything after <code>#</code> on a line. This is called a <strong>comment</strong>. Use it to explain your code to other people and to yourself.</p>
+<p>You write the code today, but you may have to read it again in a year. So leave a note to yourself. R ignores everything after <code>#</code> on a line, and we call this a <strong>comment</strong>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># weight in kg divided by height in m squared</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="dv">70</span> <span class="sc">/</span> <span class="fl">1.75</span><span class="sc">^</span><span class="dv">2</span>  <span class="co"># this is the BMI</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -477,14 +484,14 @@ Note
 </section>
 <section id="order-of-operations" class="level3" data-number="3.1.2">
 <h3 data-number="3.1.2" class="anchored" data-anchor-id="order-of-operations"><span class="header-section-number">3.1.2</span> Order of Operations</h3>
-<p>R calculates in the same order as you learned in school.</p>
+<p>R calculates in the same order as you learned in school. If that is a while ago, here it is again.</p>
 <ol type="1">
 <li>Parentheses <code>()</code></li>
 <li>Powers <code>^</code></li>
 <li>Multiply <code>*</code> and divide <code>/</code>, from left to right</li>
 <li>Add <code>+</code> and subtract <code>-</code>, from left to right</li>
 </ol>
-<p>If you are not sure, use parentheses. They also make the code easier to read.</p>
+<p>Are you not sure? Then use parentheses. An extra pair does no harm, and it makes the code easier to read.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -566,11 +573,11 @@ Note
 </section>
 <section id="save-a-value-with-a-name" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="save-a-value-with-a-name"><span class="header-section-number">3.2</span> Save a Value with a Name</h2>
-<p>You often need a result again later. Give it a name with the arrow <code>&lt;-</code>, and R will remember it.</p>
+<p>So far R has forgotten every answer as soon as you got it. Most of the time you need a result again later. Give it a name with the arrow <code>&lt;-</code>, and R will remember it.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>weight <span class="ot">&lt;-</span> <span class="dv">70</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>R shows nothing, because it only saved the value. Type the name to see it.</p>
+<p>Nothing happened? That is how it should be. R saved the value and didn’t show it. Type the name to see it.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>weight</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -579,7 +586,7 @@ Note
 </div>
 <p>A saved value is called an <strong>object</strong>. Many people also call it a <strong>variable</strong>. Look in the Environment pane at the top right. <code>weight</code> is there now.</p>
 <p>The arrow is a <code>&lt;</code> and a <code>-</code>. In RStudio you can press <code>Alt</code> and <code>-</code> (<code>Option</code> and <code>-</code> on a Mac) to write it.</p>
-<p>You can use the name instead of the number.</p>
+<p>Now you can use the name instead of the number. Let’s calculate the BMI again, this time with names.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>height <span class="ot">&lt;-</span> <span class="fl">1.75</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>bmi <span class="ot">&lt;-</span> weight <span class="sc">/</span> height<span class="sc">^</span><span class="dv">2</span></span>
@@ -588,7 +595,7 @@ Note
 <pre><code>[1] 22.85714</code></pre>
 </div>
 </div>
-<p>If you save a new value with the same name, the old one is gone.</p>
+<p>What if the weight was wrong? Save a new value with the same name, and the old one is gone.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>weight <span class="ot">&lt;-</span> <span class="dv">80</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>weight</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -596,16 +603,17 @@ Note
 <pre><code>[1] 80</code></pre>
 </div>
 </div>
-<p>Now look at <code>bmi</code> again.</p>
+<p>Here is a question for you. We changed <code>weight</code>, so what is <code>bmi</code> now? Make a guess before you look.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>bmi</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 22.85714</code></pre>
 </div>
 </div>
-<p>It didn’t change. R calculated it with the old weight and doesn’t go back. Run the line that makes <code>bmi</code> again to get the new value. This is why you should run your code from top to bottom.</p>
+<p>It didn’t change. Did you guess right? R calculated it with the old weight and doesn’t go back. Run the line that makes <code>bmi</code> again to get the new value. This is why we run our code from top to bottom.</p>
 <section id="choose-good-names" class="level3" data-number="3.2.1">
 <h3 data-number="3.2.1" class="anchored" data-anchor-id="choose-good-names"><span class="header-section-number">3.2.1</span> Choose Good Names</h3>
+<p>You decide what your objects are called, but R has a few rules.</p>
 <ul>
 <li>Start with a letter.</li>
 <li>Use only letters, numbers, <code>_</code> and <code>.</code> in the name.</li>
@@ -633,14 +641,14 @@ Note
 </section>
 <section id="use-functions" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="use-functions"><span class="header-section-number">3.3</span> Use Functions</h2>
-<p>A <strong>function</strong> does a job for you. You write its name and then parentheses. Inside the parentheses you give it what it needs.</p>
+<p>There is no sign for a square root in the table above. For that we need a function. A <strong>function</strong> does a job for you. You write its name and then parentheses, and inside the parentheses you give it what it needs.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sqrt</span>(<span class="dv">16</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 4</code></pre>
 </div>
 </div>
-<p><code>sqrt()</code> calculates the square root. What you put inside the parentheses is called an <strong>argument</strong>. Some functions take more than one, with a comma between them.</p>
+<p>What you put inside the parentheses is called an <strong>argument</strong>. Here it is 16. Some functions take more than one, with a comma between them.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fl">3.14159</span>, <span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -648,7 +656,7 @@ Note
 </div>
 </div>
 <p><code>round()</code> needs a number, and <code>digits</code> says how many decimals to keep. Arguments often have a name, and you give them a value with <code>=</code>.</p>
-<p>You can use a function on an object and save the result.</p>
+<p>You can also use a function on an object and save the result. Look at our BMI. Nobody needs all those decimals.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>bmi_rounded <span class="ot">&lt;-</span> <span class="fu">round</span>(bmi, <span class="at">digits =</span> <span class="dv">1</span>)</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>bmi_rounded</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -656,11 +664,11 @@ Note
 <pre><code>[1] 22.9</code></pre>
 </div>
 </div>
-<p>Almost everything you do in R is done with functions. In <a href="../sessions/packages-libraries.html">Packages and Getting Help</a> you will learn how to find out which arguments a function has.</p>
+<p>Almost everything we do from now on is done with functions. You don’t have to remember all their arguments. In <a href="../sessions/packages-libraries.html">Packages and Getting Help</a> you will learn how to look them up.</p>
 </section>
 <section id="put-several-values-together" class="level2" data-number="3.4">
 <h2 data-number="3.4" class="anchored" data-anchor-id="put-several-values-together"><span class="header-section-number">3.4</span> Put Several Values Together</h2>
-<p>In research you rarely have only one number. The function <code>c()</code> puts values together in a <strong>vector</strong>. The name is short for combine.</p>
+<p>One patient is not much of a study. You usually have many values, and you want to keep them together. The function <code>c()</code> does that. It puts them in a <strong>vector</strong>. The name is short for combine.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>weights <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">70</span>, <span class="dv">82</span>, <span class="dv">65</span>, <span class="dv">91</span>)</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>weights</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -668,7 +676,7 @@ Note
 <pre><code>[1] 70 82 65 91</code></pre>
 </div>
 </div>
-<p>R can calculate with all of them at once.</p>
+<p>Now see what happens when you calculate with it.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>weights <span class="sc">+</span> <span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -679,11 +687,24 @@ Note
 <pre><code>[1] 77</code></pre>
 </div>
 </div>
-<p>The first line adds 2 to every value. <code>mean()</code> calculates the average. You will learn much more about vectors in the next session.</p>
+<p>The first line added 2 to every value, and you only had to write it once. <code>mean()</code> calculates the average. We will do much more with vectors in the next session.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Names to avoid
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>You now know a few functions, such as <code>c()</code>, <code>mean()</code> and <code>round()</code>. Don’t give your own objects the same names. The code can still work, but it is hard to read and can give strange errors.</p>
+</div>
+</div>
 </section>
 <section id="types-of-data" class="level2" data-number="3.5">
 <h2 data-number="3.5" class="anchored" data-anchor-id="types-of-data"><span class="header-section-number">3.5</span> Types of Data</h2>
-<p>R handles numbers and text in different ways. These are the three types you will meet most.</p>
+<p>You can multiply a weight, but you can’t multiply a liver. R knows this too, because every value has a type. These are the three you will meet most.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -720,8 +741,8 @@ Note
 <pre><code>[1] FALSE</code></pre>
 </div>
 </div>
-<p>R compared the two numbers. 37.5 is not larger than 38, so the answer is <code>FALSE</code>.</p>
-<p><code>class()</code> tells you the type. It is a good first check when your code doesn’t do what you expect.</p>
+<p>The third line is a question. Is 37.5 larger than 38? It isn’t, so R answers <code>FALSE</code>.</p>
+<p>Are you in doubt about a type? Ask R with <code>class()</code>. It is a good first check when your code doesn’t do what you expect.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(temperature)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -746,11 +767,49 @@ Note
 </div>
 </div>
 </section>
-<section id="exercise-1" class="level2" data-number="3.6">
-<h2 data-number="3.6" class="anchored" data-anchor-id="exercise-1"><span class="header-section-number">3.6</span> Exercise 1</h2>
+<section id="fix-this-code" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="fix-this-code"><span class="header-section-number">3.6</span> Fix This Code</h2>
+<p>Now let’s make some errors on purpose. Each numbered piece of code has one mistake. Run them one at a time, read what R says, and then fix the code. You can’t break R, so take your time.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fl">3.14159</span> <span class="at">digits =</span> <span class="dv">2</span>)</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>tissue <span class="ot">&lt;-</span> kidney</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>Body_weight <span class="ot">&lt;-</span> <span class="dv">80</span></span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>body_weight <span class="sc">+</span> <span class="dv">5</span></span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a><span class="st">"80"</span> <span class="sc">/</span> <span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Fix this code, click to see solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>R says <code>unexpected symbol</code>. The comma is missing. Write <code>round(3.14159, digits = 2)</code>.</li>
+<li>R says <code>object 'kidney' not found</code>. Text needs quotes. Write <code>tissue &lt;- "kidney"</code>.</li>
+<li>R says <code>object 'body_weight' not found</code>. We saved it with a capital B. Use the same name both times.</li>
+<li>R says <code>non-numeric argument to binary operator</code>. <code>"80"</code> has quotes, so it is text. Write <code>80 / 2</code>.</li>
+</ol>
+<p>Did you see that R often tells you which name it couldn’t find? Always start there.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-1" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="exercise-1"><span class="header-section-number">3.7</span> Exercise 1</h2>
 <p>Use <code>class()</code> to find the type of <code>organ</code> and <code>has_fever</code>. What is the type of <code>"37.5"</code>?</p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -759,18 +818,18 @@ Note
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(organ)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(organ)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "character"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(has_fever)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(has_fever)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "logical"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(<span class="st">"37.5"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(<span class="st">"37.5"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "character"</code></pre>
 </div>
@@ -780,9 +839,9 @@ Note
 </div>
 </div>
 </section>
-<section id="exercise-2" class="level2" data-number="3.7">
-<h2 data-number="3.7" class="anchored" data-anchor-id="exercise-2"><span class="header-section-number">3.7</span> Exercise 2</h2>
-<p>A patient has a temperature of 101.3 degrees Fahrenheit.</p>
+<section id="exercise-2" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="exercise-2"><span class="header-section-number">3.8</span> Exercise 2</h2>
+<p>A colleague in the United States measured a patient’s temperature. It was 101.3 degrees Fahrenheit. Is that a fever? Let R help you to find out.</p>
 <ol type="1">
 <li>Save the temperature with a good name.</li>
 <li>Calculate the temperature in Celsius. Subtract 32, then multiply by 5 and divide by 9. Save the result.</li>
@@ -790,21 +849,8 @@ Note
 <li>Does the patient have a temperature above 38? Let R give the answer as <code>TRUE</code> or <code>FALSE</code>.</li>
 <li>Four other patients had 98.6, 100.4, 99.5 and 102.2 degrees Fahrenheit. Put them in a vector and change all of them to Celsius at once.</li>
 </ol>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Names to avoid
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Don’t use the names of functions that you need, such as <code>c</code>, <code>mean</code>, <code>sum</code>, <code>data</code> or <code>library</code>. The code can still work, but it is hard to read and can give strange errors.</p>
-</div>
-</div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -813,28 +859,28 @@ Note
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>temp_f <span class="ot">&lt;-</span> <span class="fl">101.3</span></span>
-<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
-<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>temp_c <span class="ot">&lt;-</span> (temp_f <span class="sc">-</span> <span class="dv">32</span>) <span class="sc">*</span> <span class="dv">5</span> <span class="sc">/</span> <span class="dv">9</span></span>
-<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
-<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(temp_c, <span class="at">digits =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>temp_f <span class="ot">&lt;-</span> <span class="fl">101.3</span></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>temp_c <span class="ot">&lt;-</span> (temp_f <span class="sc">-</span> <span class="dv">32</span>) <span class="sc">*</span> <span class="dv">5</span> <span class="sc">/</span> <span class="dv">9</span></span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(temp_c, <span class="at">digits =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 38.5</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>temp_c <span class="sc">&gt;</span> <span class="dv">38</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>temp_c <span class="sc">&gt;</span> <span class="dv">38</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] TRUE</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 5</span></span>
-<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>more_temps <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">98.6</span>, <span class="fl">100.4</span>, <span class="fl">99.5</span>, <span class="fl">102.2</span>)</span>
-<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>(more_temps <span class="sc">-</span> <span class="dv">32</span>) <span class="sc">*</span> <span class="dv">5</span> <span class="sc">/</span> <span class="dv">9</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 5</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>more_temps <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">98.6</span>, <span class="fl">100.4</span>, <span class="fl">99.5</span>, <span class="fl">102.2</span>)</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>(more_temps <span class="sc">-</span> <span class="dv">32</span>) <span class="sc">*</span> <span class="dv">5</span> <span class="sc">/</span> <span class="dv">9</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 37.0 38.0 37.5 39.0</code></pre>
 </div>
@@ -844,8 +890,8 @@ Note
 </div>
 </div>
 </section>
-<section id="summary-self-check" class="level2" data-number="3.8">
-<h2 data-number="3.8" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">3.8</span> Summary &amp; Self-Check</h2>
+<section id="summary-self-check" class="level2" data-number="3.9">
+<h2 data-number="3.9" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">3.9</span> Summary &amp; Self-Check</h2>
 <p><strong>Main points</strong></p>
 <ul>
 <li>R calculates powers first, then <code>*</code> and <code>/</code>, then <code>+</code> and <code>-</code>. Use parentheses to change the order.</li>
@@ -862,7 +908,7 @@ Note
 <p>True or false? In R, <code>my_var</code> and <code>My_Var</code> refer to the same object. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
 <p>Which function tells you whether an object is numeric, character or logical? <input class="webex-solveme nospaces ignorecase" size="7" data-answer="[&quot;class()&quot;,&quot;class&quot;]"></p>
 <p>In <code>round(3.14159, digits = 2)</code>, what is <code>digits</code>? <select class="webex-select"><option value="blank"></option><option value="">A function</option><option value="answer">An argument</option><option value="">An object</option><option value="">A comment</option></select></p>
-<p><strong>What’s next.</strong> Continue to <a href="../sessions/vectors.html">Vectors and Factors</a>, where you’ll store and work with collections of values.</p>
+<p><strong>What’s next.</strong> You can save values, use functions and make a small vector. In <a href="../sessions/vectors.html">Vectors and Factors</a> we go to the lab and use all of it on the results of an experiment.</p>
 
 
 </section>
