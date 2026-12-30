@@ -72,7 +72,7 @@ And one last time, look back at what you have learned. [Pause & Reflect after Mo
 ## After This Course
 
 You don't have to stop here. The next step is [Data Analysis with R](https://sufyansuleman.github.io/R_analysis/), where you learn to organise research data, make figures for a paper and choose the
-right statistical test. After that, [Research with R](https://sufyansuleman.github.io/R_research/) shows you 12 whole projects with real data. If you want to understand the statistics behind the tests, take
+right statistical test. After that, [Research with R](https://sufyansuleman.github.io/R_research/) shows you 13 whole projects with real data. If you want to understand the statistics behind the tests, take
 [Statistics with R](https://sufyansuleman.github.io/R_statistics/).
 
 ## Pacing Ideas
