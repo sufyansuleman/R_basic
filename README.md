@@ -44,29 +44,11 @@ Additional reference material is available in the appendices.
 [Pause & Reflect](appendix/reflection.qmd), and
 [References](appendix/references.qmd).
 
-## Running the Book Locally
+## How to Use This Course
 
-1. Open `R_basic.Rproj` in RStudio.
-2. Install the required packages.
-
-   ```r
-   install.packages(c(
-     "here", "tidyverse", "dplyr", "ggplot2", "readr",
-     "usethis", "webexercises", "plotly", "knitr", "rmarkdown",
-     "readxl"
-   ))
-   ```
-
-3. Make sure you have [Quarto](https://quarto.org/docs/get-started/)
-   installed, then render or preview the book.
-
-   ```sh
-   quarto render
-   # or, for a live-reloading preview:
-   quarto preview
-   ```
-
-The rendered site is written to `_book/`.
+Read the [course online](https://sufyansuleman.github.io/R_basic/) and do the work alongside it in RStudio. You don't need to
+download this repository. [Session 1](https://sufyansuleman.github.io/R_basic/sessions/introduction.html) shows you how to
+install R and RStudio.
 
 ## Project Structure
 
