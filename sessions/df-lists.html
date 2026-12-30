@@ -366,11 +366,12 @@ window.Quarto = {
   <li><a href="#pick-columns-and-rows" id="toc-pick-columns-and-rows" class="nav-link" data-scroll-target="#pick-columns-and-rows"><span class="header-section-number">5.3</span> Pick Columns and Rows</a></li>
   <li><a href="#add-and-remove-columns" id="toc-add-and-remove-columns" class="nav-link" data-scroll-target="#add-and-remove-columns"><span class="header-section-number">5.4</span> Add and Remove Columns</a></li>
   <li><a href="#keep-some-of-the-rows" id="toc-keep-some-of-the-rows" class="nav-link" data-scroll-target="#keep-some-of-the-rows"><span class="header-section-number">5.5</span> Keep Some of the Rows</a></li>
-  <li><a href="#fix-this-code" id="toc-fix-this-code" class="nav-link" data-scroll-target="#fix-this-code"><span class="header-section-number">5.6</span> Fix This Code</a></li>
-  <li><a href="#exercise-5" id="toc-exercise-5" class="nav-link" data-scroll-target="#exercise-5"><span class="header-section-number">5.7</span> Exercise 5</a></li>
-  <li><a href="#lists" id="toc-lists" class="nav-link" data-scroll-target="#lists"><span class="header-section-number">5.8</span> Lists</a></li>
-  <li><a href="#exercise-6" id="toc-exercise-6" class="nav-link" data-scroll-target="#exercise-6"><span class="header-section-number">5.9</span> Exercise 6</a></li>
-  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">5.10</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#sort-the-rows" id="toc-sort-the-rows" class="nav-link" data-scroll-target="#sort-the-rows"><span class="header-section-number">5.6</span> Sort the Rows</a></li>
+  <li><a href="#fix-this-code" id="toc-fix-this-code" class="nav-link" data-scroll-target="#fix-this-code"><span class="header-section-number">5.7</span> Fix This Code</a></li>
+  <li><a href="#exercise-5" id="toc-exercise-5" class="nav-link" data-scroll-target="#exercise-5"><span class="header-section-number">5.8</span> Exercise 5</a></li>
+  <li><a href="#lists" id="toc-lists" class="nav-link" data-scroll-target="#lists"><span class="header-section-number">5.9</span> Lists</a></li>
+  <li><a href="#exercise-6" id="toc-exercise-6" class="nav-link" data-scroll-target="#exercise-6"><span class="header-section-number">5.10</span> Exercise 6</a></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">5.11</span> Summary &amp; Self-Check</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_basic/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -411,7 +412,7 @@ window.Quarto = {
 <ul>
 <li>Explain what the rows and columns of a data frame stand for.</li>
 <li>Create a data frame and look at its structure.</li>
-<li>Pick, add and remove columns, and keep the rows you need.</li>
+<li>Pick, add and remove columns, keep the rows you need, and sort them.</li>
 <li>Recognise a list and take values out of it.</li>
 </ul>
 <p><strong>Before you start.</strong> Complete <a href="../sessions/vectors.html">Vectors and Factors</a>. You should be able to make a vector with <code>c()</code> and pick values with <code>[ ]</code>.</p>
@@ -567,6 +568,54 @@ Tip
 </div>
 <p>The mean is 60. For all nine wells together it was about 80, so now we begin to see what the drug does. Did you notice the two equal signs? <code>==</code> asks if two things are equal, and you will use it all the time.</p>
 <p>We could do the same for the other two groups, but that is a lot of typing. In <a href="../sessions/data-wrangling.html">Data Wrangling with dplyr</a> you will learn to do all the groups at once.</p>
+</section>
+<section id="sort-the-rows" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="sort-the-rows"><span class="header-section-number">5.6</span> Sort the Rows</h2>
+<p>Which well has the lowest viability? With nine wells you can see it, but with 900 you have to sort. We do it in two steps.</p>
+<p>First we ask R which row should come first. That is what <code>order()</code> does.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>lowest_first <span class="ot">&lt;-</span> <span class="fu">order</span>(cells<span class="sc">$</span>viability)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>lowest_first</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 8 7 9 6 4 5 2 1 3</code></pre>
+</div>
+</div>
+<p>Does the answer look strange? These are not viabilities. They are <strong>row numbers</strong>. The first one is 8, so row 8 has the lowest viability. Then comes row 7, and the last one is row 3, which has the highest.</p>
+<p>You already know how to pick rows by their number. So the second step is to put the row numbers before the comma.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>cells[lowest_first, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  well treatment viability
+8   C2      High        55
+7   C1      High        61
+9   C3      High        64
+6   B3       Low        82
+4   B1       Low        85
+5   B2       Low        88
+2   A2   Control        94
+1   A1   Control        96
+3   A3   Control        97</code></pre>
+</div>
+</div>
+<p>Look at the numbers on the left. Each row kept its old number, so you can see how they moved. Well C2 is now at the top, with 55%.</p>
+<p>Do you want the highest value first? Add <code>decreasing = TRUE</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>highest_first <span class="ot">&lt;-</span> <span class="fu">order</span>(cells<span class="sc">$</span>viability, <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>cells[highest_first, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  well treatment viability
+3   A3   Control        97
+1   A1   Control        96
+2   A2   Control        94
+5   B2       Low        88
+4   B1       Low        85
+6   B3       Low        82
+9   C3      High        64
+7   C1      High        61
+8   C2      High        55</code></pre>
+</div>
+</div>
+<p>You will often see the two steps in one line, as in <code>cells[order(cells$viability), ]</code>. Read it from the inside. <code>order()</code> finds the row numbers, and the square brackets pick the rows in that order.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -586,20 +635,20 @@ Tip
 </div>
 </div>
 </section>
-<section id="fix-this-code" class="level2" data-number="5.6">
-<h2 data-number="5.6" class="anchored" data-anchor-id="fix-this-code"><span class="header-section-number">5.6</span> Fix This Code</h2>
+<section id="fix-this-code" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="fix-this-code"><span class="header-section-number">5.7</span> Fix This Code</h2>
 <p>Each numbered piece of code has one mistake. Run them one at a time and look at the result. Be careful, because two of them give no error.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>cells<span class="sc">$</span>Viability</span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">id =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>), <span class="at">age =</span> <span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">41</span>))</span>
-<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
-<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>cells[ , viability]</span>
-<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
-<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a><span class="fu">subset</span>(cells, <span class="at">treatment =</span> <span class="st">"High"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>cells<span class="sc">$</span>Viability</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">id =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>), <span class="at">age =</span> <span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">41</span>))</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>cells[ , viability]</span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a><span class="fu">subset</span>(cells, <span class="at">treatment =</span> <span class="st">"High"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -622,8 +671,8 @@ Tip
 </div>
 </div>
 </section>
-<section id="exercise-5" class="level2" data-number="5.7">
-<h2 data-number="5.7" class="anchored" data-anchor-id="exercise-5"><span class="header-section-number">5.7</span> Exercise 5</h2>
+<section id="exercise-5" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="exercise-5"><span class="header-section-number">5.8</span> Exercise 5</h2>
 <p>Now we leave the lab and meet some people. Five of them took part in a health study. The numbers are made up.</p>
 <table class="caption-top table">
 <thead>
@@ -678,7 +727,7 @@ Tip
 <li>Check the structure. How many observations and variables are there?</li>
 <li>Add a column <code>bmi</code>. BMI is the weight in kg divided by the height in m squared.</li>
 <li>Make a new data frame with the people who have a BMI above 25.</li>
-<li>Bonus. Sort <code>patients</code> by BMI, with the highest first. <code>order(x, decreasing = TRUE)</code> gives the row numbers from the highest value to the lowest. Use it inside <code>[ , ]</code>, before the comma.</li>
+<li>Bonus. Sort <code>patients</code> by BMI, with the highest first. Use <code>order()</code> in two steps, as we did with the wells. Who is at the top?</li>
 <li>Remove the <code>age</code> column.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -694,17 +743,17 @@ Tip
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>patients <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">id =</span> <span class="fu">c</span>(<span class="st">"P01"</span>, <span class="st">"P02"</span>, <span class="st">"P03"</span>, <span class="st">"P04"</span>, <span class="st">"P05"</span>),</span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">sex =</span> <span class="fu">c</span>(<span class="st">"female"</span>, <span class="st">"male"</span>, <span class="st">"female"</span>, <span class="st">"male"</span>, <span class="st">"female"</span>),</span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">age =</span> <span class="fu">c</span>(<span class="dv">34</span>, <span class="dv">51</span>, <span class="dv">47</span>, <span class="dv">29</span>, <span class="dv">62</span>),</span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">weight_kg =</span> <span class="fu">c</span>(<span class="dv">62</span>, <span class="dv">95</span>, <span class="dv">88</span>, <span class="dv">74</span>, <span class="dv">70</span>),</span>
-<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">height_m =</span> <span class="fu">c</span>(<span class="fl">1.68</span>, <span class="fl">1.80</span>, <span class="fl">1.65</span>, <span class="fl">1.83</span>, <span class="fl">1.60</span>)</span>
-<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
-<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(patients)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>patients <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">id =</span> <span class="fu">c</span>(<span class="st">"P01"</span>, <span class="st">"P02"</span>, <span class="st">"P03"</span>, <span class="st">"P04"</span>, <span class="st">"P05"</span>),</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">sex =</span> <span class="fu">c</span>(<span class="st">"female"</span>, <span class="st">"male"</span>, <span class="st">"female"</span>, <span class="st">"male"</span>, <span class="st">"female"</span>),</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">age =</span> <span class="fu">c</span>(<span class="dv">34</span>, <span class="dv">51</span>, <span class="dv">47</span>, <span class="dv">29</span>, <span class="dv">62</span>),</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">weight_kg =</span> <span class="fu">c</span>(<span class="dv">62</span>, <span class="dv">95</span>, <span class="dv">88</span>, <span class="dv">74</span>, <span class="dv">70</span>),</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">height_m =</span> <span class="fu">c</span>(<span class="fl">1.68</span>, <span class="fl">1.80</span>, <span class="fl">1.65</span>, <span class="fl">1.83</span>, <span class="fl">1.60</span>)</span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(patients)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>'data.frame':   5 obs. of  5 variables:
  $ id       : chr  "P01" "P02" "P03" "P04" ...
@@ -713,9 +762,9 @@ Tip
  $ weight_kg: num  62 95 88 74 70
  $ height_m : num  1.68 1.8 1.65 1.83 1.6</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>patients<span class="sc">$</span>bmi <span class="ot">&lt;-</span> patients<span class="sc">$</span>weight_kg <span class="sc">/</span> patients<span class="sc">$</span>height_m<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>patients</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>patients<span class="sc">$</span>bmi <span class="ot">&lt;-</span> patients<span class="sc">$</span>weight_kg <span class="sc">/</span> patients<span class="sc">$</span>height_m<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>patients</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   id    sex age weight_kg height_m      bmi
 1 P01 female  34        62     1.68 21.96712
@@ -724,17 +773,18 @@ Tip
 4 P04   male  29        74     1.83 22.09681
 5 P05 female  62        70     1.60 27.34375</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>high_bmi <span class="ot">&lt;-</span> <span class="fu">subset</span>(patients, bmi <span class="sc">&gt;</span> <span class="dv">25</span>)</span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>high_bmi</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>high_bmi <span class="ot">&lt;-</span> <span class="fu">subset</span>(patients, bmi <span class="sc">&gt;</span> <span class="dv">25</span>)</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>high_bmi</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   id    sex age weight_kg height_m      bmi
 2 P02   male  51        95     1.80 29.32099
 3 P03 female  47        88     1.65 32.32323
 5 P05 female  62        70     1.60 27.34375</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 5</span></span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>patients[<span class="fu">order</span>(patients<span class="sc">$</span>bmi, <span class="at">decreasing =</span> <span class="cn">TRUE</span>), ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 5</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>highest_first <span class="ot">&lt;-</span> <span class="fu">order</span>(patients<span class="sc">$</span>bmi, <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>patients[highest_first, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   id    sex age weight_kg height_m      bmi
 3 P03 female  47        88     1.65 32.32323
@@ -743,14 +793,14 @@ Tip
 4 P04   male  29        74     1.83 22.09681
 1 P01 female  34        62     1.68 21.96712</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 6</span></span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>patients<span class="sc">$</span>age <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
-<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(patients)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 6</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>patients<span class="sc">$</span>age <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(patients)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "id"        "sex"       "weight_kg" "height_m"  "bmi"      </code></pre>
 </div>
 </div>
-<p>There are 5 observations of 5 variables. Three people have a BMI above 25.</p>
+<p>There are 5 observations of 5 variables. Three people have a BMI above 25. P03 is at the top of the sorted table, with a BMI of about 32.</p>
 </div>
 </div>
 </div>
@@ -768,27 +818,27 @@ Important
 </div>
 </div>
 </section>
-<section id="lists" class="level2" data-number="5.8">
-<h2 data-number="5.8" class="anchored" data-anchor-id="lists"><span class="header-section-number">5.8</span> Lists</h2>
+<section id="lists" class="level2" data-number="5.9">
+<h2 data-number="5.9" class="anchored" data-anchor-id="lists"><span class="header-section-number">5.9</span> Lists</h2>
 <p>A data frame is strict. All its columns must have the same length. Sometimes you need something more relaxed, where a number, a vector and a whole data frame can be together. That is a <strong>list</strong>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>experiment <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">name =</span> <span class="st">"Drug test 1"</span>,</span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">hours =</span> <span class="dv">24</span>,</span>
-<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> cells</span>
-<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>experiment <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">name =</span> <span class="st">"Drug test 1"</span>,</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">hours =</span> <span class="dv">24</span>,</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> cells</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>You take things out by name with <code>$</code>, as you did with columns, or by position with double square brackets.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>experiment<span class="sc">$</span>name</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>experiment<span class="sc">$</span>name</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "Drug test 1"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>experiment[[<span class="dv">2</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>experiment[[<span class="dv">2</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 24</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(experiment<span class="sc">$</span>data, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(experiment<span class="sc">$</span>data, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  well treatment viability
 1   A1   Control        96
@@ -797,11 +847,11 @@ Important
 </div>
 <p>So why do we spend time on this? As a beginner you will rarely make a list yourself. But you will meet them often, because many functions return their results as a list. Let’s look at one of them. <code>t.test()</code> compares the means of two groups. Don’t worry about the statistics here. We only use it to see what a list from a function looks like.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>control <span class="ot">&lt;-</span> <span class="fu">subset</span>(cells, treatment <span class="sc">==</span> <span class="st">"Control"</span>)</span>
-<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>high <span class="ot">&lt;-</span> <span class="fu">subset</span>(cells, treatment <span class="sc">==</span> <span class="st">"High"</span>)</span>
-<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">t.test</span>(control<span class="sc">$</span>viability, high<span class="sc">$</span>viability)</span>
-<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(result)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>control <span class="ot">&lt;-</span> <span class="fu">subset</span>(cells, treatment <span class="sc">==</span> <span class="st">"Control"</span>)</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>high <span class="ot">&lt;-</span> <span class="fu">subset</span>(cells, treatment <span class="sc">==</span> <span class="st">"High"</span>)</span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">t.test</span>(control<span class="sc">$</span>viability, high<span class="sc">$</span>viability)</span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(result)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "statistic"   "parameter"   "p.value"     "conf.int"    "estimate"   
  [6] "null.value"  "stderr"      "alternative" "method"      "data.name"  </code></pre>
@@ -809,12 +859,12 @@ Important
 </div>
 <p>There is a lot in there. <code>names()</code> shows you what you can take out, and you only take the part you need. We want the mean of each group and the 95% confidence interval for the difference.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>result<span class="sc">$</span>estimate</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>result<span class="sc">$</span>estimate</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>mean of x mean of y 
  95.66667  60.00000 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>result<span class="sc">$</span>conf.int</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>result<span class="sc">$</span>conf.int</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 25.51683 45.81650
 attr(,"conf.level")
@@ -824,8 +874,8 @@ attr(,"conf.level")
 <p>The two means are 95.7 and 60, so the difference is about 36. The confidence interval goes from about 26 to 46. It shows how certain we can be about that difference. A narrow interval means that we know it well, and a wide one means that we don’t. When you want to understand this properly, take the fourth course, <a href="https://sufyansuleman.github.io/R_statistics/">Statistics with R</a>.</p>
 <p>A list can also hold another list. Put one <code>$</code> after the other to go deeper, as in <code>experiment$data$viability</code>.</p>
 </section>
-<section id="exercise-6" class="level2" data-number="5.9">
-<h2 data-number="5.9" class="anchored" data-anchor-id="exercise-6"><span class="header-section-number">5.9</span> Exercise 6</h2>
+<section id="exercise-6" class="level2" data-number="5.10">
+<h2 data-number="5.10" class="anchored" data-anchor-id="exercise-6"><span class="header-section-number">5.10</span> Exercise 6</h2>
 <ol type="1">
 <li>Create a list called <code>sample_info</code> with a sample name, a vector of three pH measurements and a logical value that says if the sample passed quality control.</li>
 <li>Take out the pH values and calculate the mean.</li>
@@ -845,23 +895,23 @@ attr(,"conf.level")
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
-<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>sample_info <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">sample =</span> <span class="st">"Soil_01"</span>,</span>
-<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">ph =</span> <span class="fu">c</span>(<span class="fl">6.8</span>, <span class="fl">7.1</span>, <span class="fl">6.9</span>),</span>
-<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">passed =</span> <span class="cn">TRUE</span></span>
-<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
-<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(sample_info<span class="sc">$</span>ph)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>sample_info <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">sample =</span> <span class="st">"Soil_01"</span>,</span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">ph =</span> <span class="fu">c</span>(<span class="fl">6.8</span>, <span class="fl">7.1</span>, <span class="fl">6.9</span>),</span>
+<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">passed =</span> <span class="cn">TRUE</span></span>
+<span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb55-7"><a href="#cb55-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-8"><a href="#cb55-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
+<span id="cb55-9"><a href="#cb55-9" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(sample_info<span class="sc">$</span>ph)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 6.933333</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
-<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>sample_info<span class="sc">$</span>collected_by <span class="ot">&lt;-</span> <span class="st">"Maria"</span></span>
-<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
-<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(sample_info)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>sample_info<span class="sc">$</span>collected_by <span class="ot">&lt;-</span> <span class="st">"Maria"</span></span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(sample_info)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "sample"       "ph"           "passed"       "collected_by"</code></pre>
 </div>
@@ -870,8 +920,8 @@ attr(,"conf.level")
 </div>
 </div>
 </section>
-<section id="summary-self-check" class="level2" data-number="5.10">
-<h2 data-number="5.10" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">5.10</span> Summary &amp; Self-Check</h2>
+<section id="summary-self-check" class="level2" data-number="5.11">
+<h2 data-number="5.11" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">5.11</span> Summary &amp; Self-Check</h2>
 <p><strong>Main points</strong></p>
 <ul>
 <li>In a data frame each row is one observation and each column is one variable.</li>
@@ -879,6 +929,7 @@ attr(,"conf.level")
 <li><code>$</code> takes out one column. <code>[row, column]</code> picks rows and columns.</li>
 <li><code>df$new &lt;- ...</code> adds a column, and <code>df$old &lt;- NULL</code> removes one.</li>
 <li><code>subset()</code> keeps the rows that meet a condition. Use <code>==</code> to compare.</li>
+<li><code>order()</code> gives the row numbers in sorted order. Put them before the comma in <code>[ , ]</code> to sort a table.</li>
 <li>A list holds things of different types. Many functions return one.</li>
 </ul>
 <p><strong>Check your understanding</strong></p>
