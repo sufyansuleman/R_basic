@@ -921,6 +921,27 @@ Levels: WT HET KO</code></pre>
 <p>What are the groups in a factor called? <select class="webex-select"><option value="blank"></option><option value="">indices</option><option value="">vectors</option><option value="answer">levels</option><option value="">objects</option></select></p>
 <p>If you don’t set the order, how does R order the levels of a factor made from text? <select class="webex-select"><option value="blank"></option><option value="">As they appear in the data</option><option value="answer">Alphabetically</option><option value="">By size</option><option value="">At random</option></select></p>
 <p>True or false? <code>x[0]</code> returns the first value of <code>x</code>. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Why? Open this when you have answered
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>R counts from 1, so the third value is 5. Did you say 7? Then you started to count at 0, as some other programming languages do.</li>
+<li>The levels are the groups that a factor knows. A value that isn’t one of them becomes <code>NA</code>.</li>
+<li>To R the groups are only words, so it sorts them by the alphabet. That is why High came before Low until we set the order ourselves.</li>
+<li>There is no position 0. You get an empty vector and no error, so this mistake is easy to miss.</li>
+</ol>
+</div>
+</div>
+</div>
 <p><strong>What’s next.</strong> Right now <code>well</code>, <code>treatment</code> and <code>viability</code> are three separate vectors, and it is easy to change one and forget the others. In <a href="../sessions/df-lists.html">Data Frames and Lists</a> we put them together in one table.</p>
 
 

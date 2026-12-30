@@ -991,6 +991,27 @@ control Control drought Drought   shade   Shade  Shaded
 <p>Your data has semicolons between the columns and decimal commas. Which function do you use? <select class="webex-select"><option value="blank"></option><option value="">read_csv()</option><option value="answer">read_csv2()</option><option value="">read_tsv()</option><option value="">write_csv()</option></select></p>
 <p>True or false? A CSV file remembers the order of your factor levels. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
 <p>Which function shows the type and first values of every column? <select class="webex-select"><option value="blank"></option><option value="">dim()</option><option value="answer">str()</option><option value="">names()</option><option value="">head()</option></select></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Why? Open this when you have answered
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>R starts in your project folder, and from there the path goes into <code>data</code>. The long address only works on your own computer. With only <code>plants.csv</code>, R doesn’t look inside the <code>data</code> folder.</li>
+<li><code>read_csv2()</code> is made for these files. <code>read_csv()</code> looks for commas between the columns, so everything ends up in one column.</li>
+<li>A CSV file is plain text. It keeps the values and nothing else, so make the factor again after you read the file.</li>
+<li><code>str()</code> writes one line for each column. <code>names()</code> gives only the names, and <code>dim()</code> gives only the size. <code>head()</code> shows the first rows, but in a narrow window it may leave out some of the columns.</li>
+</ol>
+</div>
+</div>
+</div>
 <p><strong>What’s next.</strong> The data is in R, and you know how to check it. Now we can ask it some questions. In <a href="../sessions/data-wrangling.html">Data Wrangling with dplyr</a> we filter, sort and summarise the penguins.</p>
 
 

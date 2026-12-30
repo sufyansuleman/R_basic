@@ -687,6 +687,27 @@ Tip
 <p>True or false? You need to run <code>library()</code> again each time you start R. <select class="webex-select"><option value="blank"></option><option value="answer">TRUE</option><option value="">FALSE</option></select></p>
 <p>What do you type to open the help page for <code>read_csv</code>? <input class="webex-solveme nospaces ignorecase" size="14" data-answer="[&quot;?read_csv&quot;,&quot;help(read_csv)&quot;,&quot;?read_csv()&quot;]"></p>
 <p>Which part of a help page shows the default values? <select class="webex-select"><option value="blank"></option><option value="">Description</option><option value="answer">Usage</option><option value="">See Also</option><option value="">References</option></select></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Why? Open this when you have answered
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><code>install.packages()</code> gets the toolbox and puts it on your shelf. <code>library()</code> only opens a toolbox that is already there.</li>
+<li>When you close R, the toolboxes go back on the shelf. You have to open them again next time, but you don’t have to install them again.</li>
+<li>One question mark opens the help page of a function you know. Load <code>readr</code> first, or R can’t find the page. With two question marks you search all your installed packages.</li>
+<li>Usage shows how to write the function. When you see <code>=</code> and a value after an argument, that value is the default. The Arguments part explains what each one means.</li>
+</ol>
+</div>
+</div>
+</div>
 <p><strong>What’s next.</strong> So far we have typed all our data by hand. With a real dataset that would take days. In <a href="../sessions/basic-import.html">Basic Data Import</a> we use <code>readr</code> to read whole files into R.</p>
 
 

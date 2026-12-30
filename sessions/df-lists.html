@@ -112,35 +112,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 <link rel="stylesheet" href="../includes/webex.css">
 </head>
@@ -934,9 +905,30 @@ attr(,"conf.level")
 </ul>
 <p><strong>Check your understanding</strong></p>
 <p>In a tidy data frame, what is one row? <select class="webex-select"><option value="blank"></option><option value="">One variable</option><option value="answer">One observation</option><option value="">One treatment group</option><option value="">One file</option></select></p>
-<p>Which code takes out the viability column as a vector? <select class="webex-select"><option value="blank"></option><option value="answer">cells\(viability&lt;/option&gt;&lt;option value=''&gt;cells[viability]&lt;/option&gt;&lt;option value=''&gt;cells(viability)&lt;/option&gt;&lt;option value=''&gt;viability\)cells</option></select></p>
+<p>Which code takes out the viability column as a vector? <select class="webex-select"><option value="blank"></option><option value="answer">cells$viability</option><option value="">cells[viability]</option><option value="">cells(viability)</option><option value="">viability$cells</option></select></p>
 <p>Which code gives the first row of <code>cells</code>? <select class="webex-select"><option value="blank"></option><option value="">cells[1]</option><option value="answer">cells[1, ]</option><option value="">cells[, 1]</option><option value="">cells$1</option></select></p>
 <p>True or false? A list can hold a data frame. <select class="webex-select"><option value="blank"></option><option value="answer">TRUE</option><option value="">FALSE</option></select></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Why? Open this when you have answered
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>One row is one thing you measured, such as one well or one patient. The variables are in the columns.</li>
+<li><code>$</code> takes out one column by its name. Inside square brackets the name needs quotes, and parentheses are only for functions.</li>
+<li>The row comes before the comma. Nothing comes after it, so you get all the columns. <code>cells[1]</code> has no comma, and then R gives you the first column.</li>
+<li>A list can hold almost anything, even another list. Our <code>experiment</code> had a data frame inside, and we found it with <code>experiment$data</code>.</li>
+</ol>
+</div>
+</div>
+</div>
 <p><strong>What’s next.</strong> Everything until now came with R. Many of the best tools were made by other people, who share them for free. In <a href="../sessions/packages-libraries.html">Packages and Getting Help</a> we install some of them and learn how to look things up.</p>
 
 

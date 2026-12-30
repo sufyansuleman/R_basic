@@ -1254,6 +1254,26 @@ Important
 <p>Which function keeps only the rows that meet a condition? <select class="webex-select"><option value="blank"></option><option value="">select()</option><option value="answer">filter()</option><option value="">arrange()</option><option value="">mutate()</option></select></p>
 <p>True or false? <code>penguins %&gt;% filter(year == 2007)</code> changes the <code>penguins</code> data frame. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
 <p>Which function do you put before <code>summarise()</code> to get one row for each species? <input class="webex-solveme nospaces ignorecase" size="17" data-answer="[&quot;group_by()&quot;,&quot;group_by&quot;,&quot;group_by(species)&quot;]"></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Why? Open this when you have answered
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><code>filter()</code> works on rows and <code>select()</code> works on columns. Many people mix them up in the beginning.</li>
+<li>You get a new data frame, and <code>penguins</code> stays as it was. To keep the result, give it a name with <code>&lt;-</code>.</li>
+<li><code>group_by(species)</code> makes one group for each species, and <code>summarise()</code> gives one row for each group. Without it you get one row for all the penguins together.</li>
+</ol>
+</div>
+</div>
+</div>
 <p><strong>What’s next.</strong> We found that Gentoo penguins are the heaviest. A table can say it, but a plot can show it. In <a href="../sessions/basic-visualization.html">Basic Data Visualization</a> we start to draw.</p>
 
 
